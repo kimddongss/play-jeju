@@ -111,7 +111,7 @@ function stadium(p){
  fan.scene.hidden=!showFans;
  stand.scene.hidden=false;
  if(showDoor){
-  const k=crop(wall.image,asset('tunnel'),50),s=1+2.05*ease(8.94,9.85,p);
+  const k=crop(wall.image,asset('tunnel'),50),s=1+(portrait?4.7:3.25)*ease(8.94,9.85,p);
   wall.image.style.transform='scale('+k*s+')';
  }
  if(showFans){
@@ -130,10 +130,11 @@ function table(){
 }
 function dip(el,t){
  const {tipX,tipY,z,left,top}=table();
- const w=(portrait?864:1150)*z,h=w*941/1672;
+ const w=(portrait?864:1280)*z,h=w*941/1672;
  el.style.width=w+'px';el.style.height=h+'px';
  const x=left+tipX*z-.071*w,y=top+tipY*z-.836*h;
- el.style.transform='translate3d('+(x+(1-t)*W*.72)+'px,'+(y-(1-t)*h*.15)+'px,0)';
+ el.style.transformOrigin='7.1% 83.6%';
+ el.style.transform='translate3d('+(x+(1-t)*W*.72)+'px,'+(y-(1-t)*h*.15)+'px,0) rotate('+(portrait?4:11)+'deg)';
 }
 function windowView(p){
  const {w,h,x,y,r,b,z,left,top}=table();
@@ -180,7 +181,15 @@ function hall(p){
   projection.hidden=last;
   const values=records[slot];
   const label=slot===-2?tr('그리고 오늘, 당신이 도착했다.','And today, you arrived.'):tr(scenes[now][5],scenes[now][6]);
-  $('figure').textContent=last?label:tr(values[0],values[1]);
+  const figure=$('figure'),metric=last?label:tr(values[0],values[1]);
+  figure.textContent=metric;
+  if(!last&&metric.includes(' · ')){
+    const secondary=document.createElement('span');
+    secondary.className='submetric';
+    const at=metric.indexOf(' · ');
+    secondary.textContent=metric.slice(at);
+    if(figure.replaceChildren)figure.replaceChildren(metric.slice(0,at),secondary);
+  }
   $('event-name').textContent=last?'':tr(values[2],values[3]);
   if(!last){
     const atlas=(slot%2)*100+'% '+Math.floor(slot/2)*100/3+'%';
@@ -196,7 +205,7 @@ function hall(p){
  projection.style.opacity=reveal;
  const k=1+clamp((p-1.5)/6.6)*.55;
  const grip=ease(7.94,8.34,p);
- const w=Math.max(W,H*1672/941);
+ const w=Math.max(W,H*2.09);
  const z=k*Math.pow(Math.max(W/(w*.075),H/(w*.059))*1.02/k,grip);
  $('passage').style.transform='scale('+z+')';
  walk.style.clipPath=opening?'polygon(0 0,'+(50-50*opening)+'% 0,'+(50-50*opening)+'% 100%,'+(50+50*opening)+'% 100%,'+(50+50*opening)+'% 0,100% 0,100% 100%,0 100%)':'none';
@@ -397,7 +406,7 @@ function cover(p){
    leaf.style.transform='translate3d('+(160-320*t)+'%,0,0) rotate('+(14-28*t)+'deg)';
  }else if(p>=19.23&&p<20.29){
    const t=(p-19.23)/1.06;reed.hidden=cloth.hidden=false;
-   reed.style.transform='translate3d('+(-118+268*t)+'%,0,0) rotate('+(-8+18*t)+'deg)';
+   reed.style.transform='translate3d('+(-125+250*t)+'%,0,0) rotate('+(-8+18*t)+'deg)';
    cloth.style.transform='translate3d(0,'+(-106+106*ease(.23,.5,t)-106*ease(.51,1,t))+'%,0)';
  }else if(p>=20.66&&p<=21.81){
    const t=(p-20.66)/1.15;
@@ -471,7 +480,9 @@ function compose(p){
 function tick(t){
  frame=0;
  const dt=Math.min(.035,(t-lastTick)/1000||.016);lastTick=t;
- const p=max*clamp(scrollY/distance);
+ const scaled=max*clamp(scrollY/distance);
+ // Scroll offsets round to a physical pixel. Resolve a cut consistently on both screens.
+ const p=cuts.find(c=>Math.abs(c-scaled)<=.501*max/distance)??scaled;
  const change=scrollY-lastY;lastY=scrollY;
  const still=reduced.matches;
  pan=still?0:mix(pan,mouse,1-Math.exp(-dt*8));
