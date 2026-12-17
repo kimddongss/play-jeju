@@ -100,31 +100,34 @@ function activity(f,key,p){
 const water=$('rowing'),oar=water.getContext('2d'),blade=new Image();
 blade.onload=()=>{prevP=-1;request()};
 blade.src=file('paddle');
+function paddlePose(t){
+ const reach=ease(0,.28,t),pull=ease(.29,.79,t),lift=ease(.65,.86,t),out=ease(.78,1,t);
+ const depth=ease(.24,.47,t)*(1-ease(.61,.78,t));
+ const height=Math.min(H,W*1.32),length=Math.min(.248*W,.31*H);
+ const x=W*(.5+(portrait?.177:.139)+.43*(1-reach)+.133*pull+.30*out);
+ const y=H*(portrait?.65:.645)+height*(.012-.10*Math.sin(reach*Math.PI*.75)+.137*pull-.11*lift+.16*out);
+ const theta=.45+.27*reach+.58*pull-.72*lift;
+ const size=length*(.89+.34*pull);
+ const thick=length*(.96-.13*reach+.28*pull-.47*lift);
+ const edge=-22+97*depth;
+ const waterX=x+Math.cos(theta)*size*edge/266;
+ const waterY=y+Math.sin(theta)*size*edge/266;
+ return {x,y,theta,size,thick,length,lift,depth,edge,waterX,waterY};
+}
 function paddleStroke(c,t){
  if(t<=0||t>=1.19)return;
- const reach=ease(0,.28,t),pull=ease(.29,.79,t),lift=ease(.65,.86,t),out=ease(.78,1,t);
- const depth=ease(.24,.44,t)*(1-ease(.61,.78,t));
- const height=Math.min(H,W*1.32),length=Math.min(.225*W,.298*H);
- // Project the far end relative to the bow. As it passes the paddler
- // the wet blade gets closer, turns edge-on and leaves the field of view.
- const x=W*(.5+(portrait?.20:.147)+.40*(1-reach)+.139*pull+.265*out);
- const y=H*(portrait?.65:.674)+height*(.022-.13*Math.sin(reach*Math.PI*.75)+.157*pull-.13*lift+.19*out);
- const theta=.45+.28*reach+.60*pull-.74*lift;
- const size=length*(.89+.37*pull);
- const thick=length*(.93-.22*reach+.32*pull-.49*lift);
- const waterX=x+Math.cos(theta)*size*depth*.6;
- const waterY=y+Math.sin(theta)*size*depth*.6;
- // A wake remains at each catch as the bow glides past.
+ const {x,y,theta,size,thick,length,lift,depth,edge,waterX,waterY}=paddlePose(t);
+ // Anchor each ring to the blade's actual contact point, not the current tip.
  for(let i=0;i<6;i++){
-  const age=(t-.235-i*.084)/.50;
+  const birth=.28+i*.078,age=(t-birth)/.46;
   if(age<=0||age>=1)continue;
-  const a=ease(.29,.79,.235+i*.084);
-  const rx=W*(.5+(portrait?.20:.147)+.139*a)+length*(.15+.08*age);
-  const ry=H*(portrait?.693:.714)+height*(.135*a+.07*age);
-  const radius=length*(.14+age*.64);
-  c.save();c.translate(rx,ry);c.scale(1,.23);
-  c.globalAlpha=Math.sin(Math.PI*age)*.80;
-  c.lineWidth=1+length*.006;
+  const hit=paddlePose(birth);
+  const rx=hit.waterX+length*.066*age;
+  const ry=hit.waterY+length*.19*age;
+  const radius=length*(.10+age*.49);
+  c.save();c.translate(rx,ry);c.scale(1,.21);
+  c.globalAlpha=Math.sin(Math.PI*age)*.9;
+  c.lineWidth=1.6+length*.007;
   for(let j=0;j<9;j++){
     c.beginPath();const start=j*.7+i*1.26;
     c.arc(0,0,radius*(1+.025*Math.sin(j+i)),start,start+.49+.16*Math.cos(i*j));
@@ -142,7 +145,9 @@ function paddleStroke(c,t){
   c.fillStyle=shaft;c.fill();
   c.fillStyle='#17141a';c.beginPath();c.ellipse(267,0,11,22,0,0,2*Math.PI);c.fill();
   // Clip the submerged end off the blade, keeping the socket above water.
-  c.beginPath();c.rect(-26+183*depth,-100,327,200);c.clip();
+  c.beginPath();c.moveTo(edge-8,-100);
+  for(let i=-99;i<=100;i+=3)c.lineTo(edge+depth*(3*Math.sin(.21*i+t*34)-i*.24),i);
+  c.lineTo(302,100);c.lineTo(302,-100);c.closePath();c.clip();
   c.rotate(-Math.atan2(138,227));c.translate(-1074,-622);
   c.beginPath();c.moveTo(1067,634);
   c.bezierCurveTo(1072,596,1149,607,1210,634);
@@ -158,7 +163,9 @@ function paddleStroke(c,t){
  // Sunlit flecks along the leading edge and droplets following a short arc.
  if(t>.23&&t<.97){
   c.save();
-  c.globalAlpha=.92*ease(.23,.37,t)*(1-ease(.76,.97,t));
+  c.globalAlpha=.95*ease(.23,.37,t)*(1-ease(.76,.97,t));
+  c.beginPath();c.ellipse(waterX,waterY,.216*length,.041*length,-.10,0,Math.PI*2);
+  c.strokeStyle='#ffcf89c2';c.lineWidth=length*.008;c.stroke();
   for(let i=1;i<=55;i++){
    const q=(i*.61803+t*2.8)%1;
    const a=(i*.731%1-.5)*2;
@@ -166,7 +173,7 @@ function paddleStroke(c,t){
    const top=length*(.026+.11*(i*.471%1))*4*q*(1-q);
    const dx=waterX+dist-(lift*length*q*.52);
    const dy=waterY-top+Math.abs(dist)*.18+lift*length*q*q*.84;
-   const r=(.002+.006*(i*.371%1))*length;
+   const r=(.003+.007*(i*.371%1))*length;
    c.beginPath();c.ellipse(dx,dy,r,r*(1+lift*1.4),.24,0,Math.PI*2);
    c.fillStyle=i%3?'#fff0c3':'#edab63';c.fill();
   }
@@ -187,68 +194,63 @@ function row(p){
  paddleStroke(oar,t-.99);oar.restore();
 }
 
-// One focus point on the striker's torso connects three lens distances.
-// Keep the player and the ball opaque. Only the empty turf at the edge of
-// the middle photograph is feathered into the pitch.
+// Register each focal length on the striker, and cut only when the
+// incoming photograph covers the entire viewport at the current scale.
 function prepareShot(stand){
  const key=W/H<1.48?'strike-v':'strike';
  if(!stand.mid){
   stand.mid=makeLayer(stand.scene,'strike-mid','cutout');
   stand.detail=makeLayer(stand.scene,key,'cutout');
-  stand.mid.hidden=stand.detail.hidden=true;
-  for(const img of [stand.mid,stand.detail])img.onload=()=>{prevP=-1;request()};
+  stand.field=makeLayer(stand.scene,'strike-approach','cutout');
+  for(const img of [stand.mid,stand.detail,stand.field]){
+   img.hidden=true;
+   img.onload=()=>{prevP=-1;request()};
+  }
  }else if(stand.shot!==key){
   stand.detail.src=file(key);
  }
  stand.shot=key;
 }
 function closeUp(stand,p){
- const wide=stand.image,mid=stand.mid,detail=stand.detail;
+ const {image:wide,mid,detail,field}=stand;
  const approach=ease(10.18,10.51,p)*(1-ease(10.625,10.88,p));
- mid.hidden=detail.hidden=true;
+ mid.hidden=detail.hidden=field.hidden=true;
+ wide.hidden=false;
  wide.style.transform='none';
- if(!approach||reduced.matches||!mid.naturalWidth)return;
+ if(!approach||reduced.matches)return;
+ // Each source is described by width, height, subject centre and height.
  const [sw,sh,sx,sy,player]=portrait?[941,1672,641,1010,35]:[1672,941,951,500,35];
  const base=Math.max(W/sw,H/sh);
- const [dw,dh,dx,dy,body]=stand.shot==='strike-v'?[941,1672,483,811,459]:[1672,941,848,467,764];
- const end=Math.max(W/dw,H/dh)*1.018;
- const peak=detail.naturalWidth?body*end:Math.max(W/1672,H/941)*269;
- const size=player*base*Math.pow(peak/(player*base),approach);
- const travel=ease(.04,.65,approach);
- // Clamp the seat photo to the viewport while tracking an off-centre player.
- const scale=Math.min(6.5,size/(player*base));
- const center=(offset,extent,target)=>{
-  const turn=mix(offset,target,travel)-offset*scale,limit=extent*(scale-1)/2;
-  return Math.max(-limit,Math.min(limit,turn));
- };
+ const lenses=[
+  [field,1254,1254,642,627,86],
+  [mid,1672,941,833,495,261],
+  stand.shot==='strike-v'?[detail,941,1672,483,811,459]:[detail,1672,941,848,467,764]
+ ].filter(([img])=>img.naturalWidth&&(img!==mid||W/H>.70||!detail.naturalWidth));
+ if(!lenses.length)return;
+ const [,dw,dh,dx,dy,body]=lenses.at(-1);
+ const end=Math.max(W/dw,H/dh)*(W/H<.44?1.025:W/H<1.48?1.14:1.045);
+ const startSize=player*base;
+ const size=startSize*Math.pow(body*end/startSize,approach);
+ const travel=ease(.01,.49,approach);
  const ox=(sx-sw/2)*base,oy=(sy-sh/2)*base;
- const tx=center(ox,W,(dx-dw/2)*end),ty=center(oy,H,(dy-dh/2)*end);
- const cx=W/2+tx+ox*scale,cy=H/2+ty+oy*scale;
- wide.style.transformOrigin='50% 50%';
- wide.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+scale+')';
- const lens=(img,w,h,x,y,k)=>{
+ const cx=W/2+mix(ox,(dx-dw/2)*end,travel);
+ const cy=H/2+mix(oy,(dy-dh/2)*end,travel);
+ const bound=(pos,extent,full)=>Math.max(extent-full,Math.min(0,pos));
+ for(const [img,w,h,x,y,height] of lenses.reverse()){
+  const k=size/height;
+  if(k*w<W||k*h<H)continue;
+  const left=bound(cx-x*k,W,w*k),top=bound(cy-y*k,H,h*k);
+  wide.hidden=true;
   img.hidden=false;
   img.style.width=w+'px';img.style.height=h+'px';
-  img.style.transform='translate3d('+(cx-x*k)+'px,'+(cy-y*k)+'px,0) scale('+k+')';
- };
- if(approach<.18)return;
- const k=size/261;
- const focused=detail.naturalWidth&&approach>=.72;
- if(!focused||approach<.995){
-  lens(mid,1672,941,833,495,k);
-  const r=ease(.24,.79,approach);
-  mid.style.maskImage='radial-gradient(ellipse '+mix(334,790,r)+'px '+mix(213,421,r)+'px at 833px 495px,black 67%,transparent 100%)';
+  img.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+k+')';
+  return;
  }
- if(focused){
-  const z=size/body;
-  lens(detail,dw,dh,dx,dy,z);
-  // Expand the fully opaque contact frame through the edges of the viewport.
-  const fill=ease(.72,.995,approach);
-  const edge=(1-fill)*12;
-  const ramp='transparent,black '+edge+'%,black '+(100-edge)+'%,transparent';
-  detail.style.maskImage=edge?'linear-gradient(to right,'+ramp+'),linear-gradient(to bottom,'+ramp+')':'none';
-  detail.style.maskComposite='intersect';
- }
+ const z=size/startSize;
+ const tx=bound(cx-(W/2+ox)*z,W,W*z);
+ const ty=bound(cy-(H/2+oy)*z,H,H*z);
+ wide.style.transformOrigin='0 0';
+ wide.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+z+')';
 }
 
 function celebrate(f,p){
