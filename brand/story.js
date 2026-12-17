@@ -39,7 +39,7 @@ const parts = {
   ],
 };
 const beats={
-  cheer:[10.63,11.04,11.29,11.78],
+  cheer:[10.89,11.13,11.29,11.78],
 };
 // Opaque foreground cut-outs, registered to the same field for the whole stadium sequence.
 const masks={
@@ -48,9 +48,9 @@ const masks={
   crowd:[800,451,'M0 451V308L9 298L24 297Q147 324 225 308L231 303L247 311L245 322L267 376L277 374L276 331Q275 304 289 319L285 344L294 355Q302 324 318 341L316 357L335 373L348 369Q327 333 358 319Q379 300 401 322L410 343L404 371L424 381L444 347L421 324Q425 302 441 315L450 333Q485 366 468 401L481 407L505 378L501 363L511 345L520 373Q505 319 554 319L581 334L588 328Q559 271 590 299L601 315L599 331L627 358Q610 313 648 309L669 314L676 336L676 350L692 364L710 402L720 451Z'],
   'crowd-v':[405,720,'M0 720V541L11 531L19 530Q76 550 138 538L147 536L154 543L164 575L174 574L175 550L185 544L182 560L189 568L210 580L220 566Q199 535 242 537L258 553L255 572L276 581L283 564L266 543L269 532L294 556L300 592L319 577Q287 523 329 548L348 568L347 589L365 600L392 633L405 633V720Z']
 };
-const vertical={'world-games':'lacrosse-day-v','korea-games':'match-walk-v',lodge:'lodge-v',tunnel:'tunnel-v',b_rev:'bm_rev',cheer:'cheer-v',saddle:'saddle-v',dive:'dive-v',paddle:'paddle-v',sunset:'paddle-v',crowd:'crowd-v'};
+const vertical={'world-games':'lacrosse-day-v','korea-games':'match-walk-v',lodge:'lodge-v',tunnel:'tunnel-v',b_rev:'bm_rev',cheer:'cheer-v',saddle:'saddle-v',dive:'dive-v',paddle:'paddle-v-water',sunset:'paddle-v-water',crowd:'crowd-v'};
 const asset=key=>portrait&&vertical[key]||key;
-const view=key=>({'world-games':'lacrosse-day','korea-games':'match-walk',cheer:'b_rev',sunset:'paddle',tunnel:'b_rev'}[key]||key);
+const view=key=>({'world-games':'lacrosse-day','korea-games':'match-walk',cheer:'b_rev',paddle:'paddle-water',sunset:'paddle-water',tunnel:'b_rev'}[key]||key);
 const destinations={lacrosse:1,bm_rev:4,saddle:6,dive:7,ridge:8,market:9};
 const album=['bm_rev','saddle','dive','ridge','market'];
 function makeLayer(parent,src,cls=''){
@@ -89,10 +89,168 @@ function activity(f,key,p){
  }else if(key==='paddle'||key==='sunset'){
    // The last two chapters share the same sun, horizon and boat.
    const tilt=ease(23.37,24.54,p);
+   const wave=key==='paddle'?Math.sin(Math.PI*clamp((p-21.45)/2.85)):0;
+   const yaw=Math.sin((p-21.45)*4.46)*wave;
    f.image.style.transformOrigin='50% 14%';
-   f.image.style.transform='scale('+(1+.065*ease(21.28,23.37,p)+.15*tilt)+')';
+   f.image.style.transform='translateY('+(.44*yaw)+'%) rotate('+(.56*yaw)+'deg) scale('+(1+.065*ease(21.28,23.37,p)+.02*wave+.15*tilt)+')';
  }
 }
+// Two strokes, each with a reach, a catch, a pull and a recovery. Use
+// the same wet amber blade as the original still, over a clean water plate.
+const water=$('rowing'),oar=water.getContext('2d'),blade=new Image();
+blade.onload=()=>{prevP=-1;request()};
+blade.src=file('paddle');
+function paddleStroke(c,t){
+ if(t<=0||t>=1.19)return;
+ const reach=ease(0,.28,t),pull=ease(.29,.79,t),lift=ease(.65,.86,t),out=ease(.78,1,t);
+ const depth=ease(.24,.44,t)*(1-ease(.61,.78,t));
+ const height=Math.min(H,W*1.32),length=Math.min(.225*W,.298*H);
+ // Project the far end relative to the bow. As it passes the paddler
+ // the wet blade gets closer, turns edge-on and leaves the field of view.
+ const x=W*(.5+(portrait?.20:.147)+.40*(1-reach)+.139*pull+.265*out);
+ const y=H*(portrait?.65:.674)+height*(.022-.13*Math.sin(reach*Math.PI*.75)+.157*pull-.13*lift+.19*out);
+ const theta=.45+.28*reach+.60*pull-.74*lift;
+ const size=length*(.89+.37*pull);
+ const thick=length*(.93-.22*reach+.32*pull-.49*lift);
+ const waterX=x+Math.cos(theta)*size*depth*.6;
+ const waterY=y+Math.sin(theta)*size*depth*.6;
+ // A wake remains at each catch as the bow glides past.
+ for(let i=0;i<6;i++){
+  const age=(t-.235-i*.084)/.50;
+  if(age<=0||age>=1)continue;
+  const a=ease(.29,.79,.235+i*.084);
+  const rx=W*(.5+(portrait?.20:.147)+.139*a)+length*(.15+.08*age);
+  const ry=H*(portrait?.693:.714)+height*(.135*a+.07*age);
+  const radius=length*(.14+age*.64);
+  c.save();c.translate(rx,ry);c.scale(1,.23);
+  c.globalAlpha=Math.sin(Math.PI*age)*.80;
+  c.lineWidth=1+length*.006;
+  for(let j=0;j<9;j++){
+    c.beginPath();const start=j*.7+i*1.26;
+    c.arc(0,0,radius*(1+.025*Math.sin(j+i)),start,start+.49+.16*Math.cos(i*j));
+    c.strokeStyle=j%3===0?'#201d21bb':j%2?'#ffce89e0':'#fffcdfb5';c.stroke();
+  }
+  c.restore();
+ }
+ if(t<1){
+  c.save();
+  c.translate(x,y);c.rotate(theta);c.scale(size/266,thick/266);
+  // The carbon shaft extends to the hand below the camera.
+  const shaft=c.createLinearGradient(0,-22,0,22);
+  ['#f5ac59','#495462','#242732','#121218','#08080b','#4b271c'].forEach((s,i)=>shaft.addColorStop(i/5,s));
+  c.beginPath();c.moveTo(253,-16);c.lineTo(2600,-64);c.lineTo(2600,64);c.lineTo(253,16);c.closePath();
+  c.fillStyle=shaft;c.fill();
+  c.fillStyle='#17141a';c.beginPath();c.ellipse(267,0,11,22,0,0,2*Math.PI);c.fill();
+  // Clip the submerged end off the blade, keeping the socket above water.
+  c.beginPath();c.rect(-26+183*depth,-100,327,200);c.clip();
+  c.rotate(-Math.atan2(138,227));c.translate(-1074,-622);
+  c.beginPath();c.moveTo(1067,634);
+  c.bezierCurveTo(1072,596,1149,607,1210,634);
+  c.bezierCurveTo(1263,659,1294,689,1310,735);
+  c.quadraticCurveTo(1283,734,1278,764);
+  c.bezierCurveTo(1231,754,1195,762,1145,735);
+  c.bezierCurveTo(1098,710,1059,665,1067,634);
+  c.closePath();c.clip();
+  c.drawImage(blade,1056,598,265,180,1056,598,265,180);
+  c.fillStyle='rgba(10,37,53,'+(.27*depth)+')';c.fillRect(1055,596,268,184);
+  c.restore();
+ }
+ // Sunlit flecks along the leading edge and droplets following a short arc.
+ if(t>.23&&t<.97){
+  c.save();
+  c.globalAlpha=.92*ease(.23,.37,t)*(1-ease(.76,.97,t));
+  for(let i=1;i<=55;i++){
+   const q=(i*.61803+t*2.8)%1;
+   const a=(i*.731%1-.5)*2;
+   const dist=length*(.22+.33*q)*a;
+   const top=length*(.026+.11*(i*.471%1))*4*q*(1-q);
+   const dx=waterX+dist-(lift*length*q*.52);
+   const dy=waterY-top+Math.abs(dist)*.18+lift*length*q*q*.84;
+   const r=(.002+.006*(i*.371%1))*length;
+   c.beginPath();c.ellipse(dx,dy,r,r*(1+lift*1.4),.24,0,Math.PI*2);
+   c.fillStyle=i%3?'#fff0c3':'#edab63';c.fill();
+  }
+  c.restore();
+ }
+}
+function row(p){
+ const still=reduced.matches;
+ water.hidden=now!==10||!blade.naturalWidth||(!still&&(p<21.48||p>24.45));
+ if(water.hidden)return;
+ const d=Math.min(2,window.devicePixelRatio||1,2100/Math.max(W,H));
+ const w=Math.round(W*d),h=Math.round(H*d);
+ if(water.width!==w||water.height!==h){water.width=w;water.height=h}
+ oar.setTransform(w/W,0,0,h/H,0,0);oar.clearRect(0,0,W,H);
+ const t=still?.26:p<=22.64?.56*clamp((p-21.48)/1.16):.56+1.63*clamp((p-22.64)/1.8);
+ paddleStroke(oar,t);
+ oar.save();oar.translate(W,0);oar.scale(-1,1);
+ paddleStroke(oar,t-.99);oar.restore();
+}
+
+// One focus point on the striker's torso connects three lens distances.
+// Keep the player and the ball opaque. Only the empty turf at the edge of
+// the middle photograph is feathered into the pitch.
+function prepareShot(stand){
+ const key=W/H<1.48?'strike-v':'strike';
+ if(!stand.mid){
+  stand.mid=makeLayer(stand.scene,'strike-mid','cutout');
+  stand.detail=makeLayer(stand.scene,key,'cutout');
+  stand.mid.hidden=stand.detail.hidden=true;
+  for(const img of [stand.mid,stand.detail])img.onload=()=>{prevP=-1;request()};
+ }else if(stand.shot!==key){
+  stand.detail.src=file(key);
+ }
+ stand.shot=key;
+}
+function closeUp(stand,p){
+ const wide=stand.image,mid=stand.mid,detail=stand.detail;
+ const approach=ease(10.18,10.51,p)*(1-ease(10.625,10.88,p));
+ mid.hidden=detail.hidden=true;
+ wide.style.transform='none';
+ if(!approach||reduced.matches||!mid.naturalWidth)return;
+ const [sw,sh,sx,sy,player]=portrait?[941,1672,641,1010,35]:[1672,941,951,500,35];
+ const base=Math.max(W/sw,H/sh);
+ const [dw,dh,dx,dy,body]=stand.shot==='strike-v'?[941,1672,483,811,459]:[1672,941,848,467,764];
+ const end=Math.max(W/dw,H/dh)*1.018;
+ const peak=detail.naturalWidth?body*end:Math.max(W/1672,H/941)*269;
+ const size=player*base*Math.pow(peak/(player*base),approach);
+ const travel=ease(.04,.65,approach);
+ // Clamp the seat photo to the viewport while tracking an off-centre player.
+ const scale=Math.min(6.5,size/(player*base));
+ const center=(offset,extent,target)=>{
+  const turn=mix(offset,target,travel)-offset*scale,limit=extent*(scale-1)/2;
+  return Math.max(-limit,Math.min(limit,turn));
+ };
+ const ox=(sx-sw/2)*base,oy=(sy-sh/2)*base;
+ const tx=center(ox,W,(dx-dw/2)*end),ty=center(oy,H,(dy-dh/2)*end);
+ const cx=W/2+tx+ox*scale,cy=H/2+ty+oy*scale;
+ wide.style.transformOrigin='50% 50%';
+ wide.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+scale+')';
+ const lens=(img,w,h,x,y,k)=>{
+  img.hidden=false;
+  img.style.width=w+'px';img.style.height=h+'px';
+  img.style.transform='translate3d('+(cx-x*k)+'px,'+(cy-y*k)+'px,0) scale('+k+')';
+ };
+ if(approach<.18)return;
+ const k=size/261;
+ const focused=detail.naturalWidth&&approach>=.72;
+ if(!focused||approach<.995){
+  lens(mid,1672,941,833,495,k);
+  const r=ease(.24,.79,approach);
+  mid.style.maskImage='radial-gradient(ellipse '+mix(334,790,r)+'px '+mix(213,421,r)+'px at 833px 495px,black 67%,transparent 100%)';
+ }
+ if(focused){
+  const z=size/body;
+  lens(detail,dw,dh,dx,dy,z);
+  // Expand the fully opaque contact frame through the edges of the viewport.
+  const fill=ease(.72,.995,approach);
+  const edge=(1-fill)*12;
+  const ramp='transparent,black '+edge+'%,black '+(100-edge)+'%,transparent';
+  detail.style.maskImage=edge?'linear-gradient(to right,'+ramp+'),linear-gradient(to bottom,'+ramp+')':'none';
+  detail.style.maskComposite='intersect';
+ }
+}
+
 function celebrate(f,p){
  const el=f.hand;
  const [rise,contact,release,rest]=beats.cheer;
@@ -107,7 +265,8 @@ function celebrate(f,p){
 }
 function stadium(p){
  const stand=frames[4],wall=frames[3],fan=frames[5];
- const showDoor=now===3,showFans=now===5;
+ const showDoor=now===3,showFans=now===5&&p>=10.88;
+ closeUp(stand,p);
  wall.scene.hidden=!showDoor;
  fan.scene.hidden=!showFans;
  stand.scene.hidden=false;
@@ -117,7 +276,7 @@ function stadium(p){
  }
  if(showFans){
   const k=crop(fan.image,asset('crowd'),50);
-  fan.image.style.transform='translateY('+H*.40*(1-ease(10.4,10.98,p))+'px) scale('+k+')';
+  fan.image.style.transform='translateY('+H*.40*(1-ease(10.88,11.12,p))+'px) scale('+k+')';
   celebrate(fan,p);
  }
 }
@@ -158,10 +317,17 @@ const cuts=[0,1.5,5.04,8.34,9.85,10.4,13.30,16.05,18.18,19.76,21.235,24.54];
 // Compress only the two pre-match shots. Existing links and the phone,
 // cloud wipe and remaining scenes use their original story coordinates.
 const previewStart=cuts[1],previewEnd=8.11,rate=.21;
-const units=p=>p-(1-rate)*Math.max(0,Math.min(p,previewEnd)-previewStart);
+// Make the approach, contact and return individually scrubbable without
+// stretching the rest of the trip. Invert the extra distance in reverse order.
+const compressed=p=>p-(1-rate)*Math.max(0,Math.min(p,previewEnd)-previewStart);
+const shotStart=10.18,shotEnd=10.88,slowdown=1.38;
+const units=p=>compressed(p)+slowdown*Math.max(0,Math.min(shotEnd,p)-shotStart);
 const scrollMax=units(max);
 const fraction=p=>units(p)/scrollMax;
-const fromUnits=u=>u+(1/rate-1)*Math.max(0,Math.min(u,units(previewEnd))-previewStart);
+function fromUnits(u){
+ const v=u-slowdown/(1+slowdown)*Math.max(0,Math.min(u,units(shotEnd))-units(shotStart));
+ return v+(1/rate-1)*Math.max(0,Math.min(v,units(previewEnd))-previewStart);
+}
 const sceneAt=p=>cuts.reduce((i,start,j)=>p>=start?j:i,0);
 const thumbnail=['lodge','lacrosse-day','match-walk','tunnel','b_rev','cheer-view','saddle','dive','ridge','market','paddle','sunset'];
 const frames=scenes.map(([key,,focus],i)=>{
@@ -185,6 +351,7 @@ const loadFrame=i=>{
  const f=frames[i];if(!f?.image)return;
  const key=scenes[i][0];
  const raw=asset(key);
+ if(i===4)prepareShot(f);
  if(f.image.dataset.key===raw)return;
  f.image.dataset.key=raw;
  if(i===3||i===5){
@@ -237,10 +404,31 @@ function localize(){
  });
  now=-1;phoneKey='';prevP=-1;request();
 }
+// Normal next/previous scrolling is too fast to see contact. Give the
+// seat-to-goal button a short replay that a wheel or finger can interrupt.
+let replay=null;
+function cancelReplay(){replay=null}
+for(const event of ['wheel','touchstart','pointerdown','keydown','resize','hashchange'])
+ addEventListener(event,cancelReplay,{passive:true,capture:true});
+function playGoal(target){
+ const token=replay={},start=scrollY;
+ function fly(t){
+   if(token!==replay)return;
+   token.begin??=t;
+   const progress=reduced.matches?1:clamp((t-token.begin)/1530);
+   scrollTo({top:mix(start,target,progress),behavior:'instant'});
+   request();
+   if(progress<1)requestAnimationFrame(fly);else replay=null;
+ }
+ requestAnimationFrame(fly);
+}
 function jump(i){
+ cancelReplay();
  if(panel.open)panel.close();
  if(i<0||i>=scenes.length)return;
- scrollTo({top:distance*fraction(scenes[i][1]),behavior:reduced.matches?'instant':'smooth'});
+ const target=distance*fraction(scenes[i][1]);
+ if(!reduced.matches&&((now===4&&i===5)||(now===5&&i===4)))return playGoal(target);
+ scrollTo({top:target,behavior:reduced.matches?'instant':'smooth'});
 }
 $('contents').onclick=()=>{panel.showModal();$('dismiss').focus()};
 $('dismiss').onclick=()=>panel.close();
@@ -358,28 +546,25 @@ function mist(){
 }
 function cloudWipe(p){
  const cloud=$('cloud');
- cloud.hidden=p<=8.11||p>=8.68;
+ // Cover both cuts completely before the next scene can be seen.
+ const [start,cut,finish]=p<12?[8.11,cuts[3],8.68]:[19.30,cuts[9],20.20];
+ cloud.hidden=p<=start||p>=finish;
  if(cloud.hidden)return;
- // A white bank rushes through the door. At 8.34 every pixel is opaque.
- const inwards=p<8.34;
- const t=inwards?ease(8.11,8.34,p):ease(8.34,8.68,p);
+ const inwards=p<cut;
+ const t=inwards?ease(start,cut,p):ease(cut,finish,p);
  const radius=t*148-23;
  const first=inwards?'black':'transparent',last=inwards?'transparent':'black';
  cloud.style.maskImage='radial-gradient(ellipse farthest-corner at 50% 50%, '+first+' '+radius+'%,'+last+' '+(radius+23)+'%)';
- cloud.style.backgroundSize=(Math.max(W,H*1.78)*(1+.42*ease(8.11,8.68,p)))+'px auto';
+ cloud.style.backgroundSize=(Math.max(W,H*1.78)*(1+.42*ease(start,finish,p)))+'px auto';
 }
 function cover(p){
  cloudWipe(p);
- const surf=$('surf'),reed=$('reed'),cloth=$('cloth');
- surf.hidden=reed.hidden=cloth.hidden=true;
+ const surf=$('surf');
+ surf.hidden=true;
  if(p>=17.64&&p<18.72){
    // White water moves down the lens as we surface, hiding the cut to the ridge.
    const t=(p-17.64)/1.08;surf.hidden=false;
    surf.style.transform='translateY('+(-101+202*t)+'%)';
- }else if(p>=19.23&&p<20.29){
-   const t=(p-19.23)/1.06;reed.hidden=cloth.hidden=false;
-   reed.style.transform='translate3d('+(-125+250*t)+'%,0,0) rotate('+(-8+18*t)+'deg)';
-   cloth.style.transform='translate3d(0,'+(-106+106*ease(.23,.5,t)-106*ease(.51,1,t))+'%,0)';
  }else if(p>=20.66&&p<=21.81){
    const t=(p-20.66)/1.15;
    const y=H*(1.10-3.2*t);
@@ -411,11 +596,11 @@ function particles(p){
   }
   ctx.restore();
  }
- const goal=ease(10.40,10.88,p)*(1-ease(11.29,11.77,p));
+ const goal=ease(10.88,11.11,p)*(1-ease(11.29,11.77,p));
  if(goal>0){
   ctx.save();ctx.globalAlpha=goal*.88;
   for(let i=1;i<62;i++){
-   const d=(p-10.4)*1.5,sz=(3+(i%5))*Math.min(W/800,1.2);
+   const d=(p-10.88)*1.68,sz=(3+(i%5))*Math.min(W/800,1.2);
    ctx.save();ctx.translate(((i*.618+1+.08*Math.sin(i+d*5))%1)*W,((i*.316+d*d*.58)%1)*H);
    ctx.rotate(i+d*5);ctx.fillStyle=i%3?'#ff8324':'#ffefce';
    ctx.fillRect(0,0,sz*1.45,sz*Math.cos(i+d*8));ctx.restore();
@@ -451,7 +636,7 @@ function compose(p){
  $('shade').style.opacity=hero;
  const intro=1-ease(.04,.40,p);
  opacity($('intro'),intro);$('intro').inert=intro<.65;
- const spans={1:[1.50,5.04],2:[5.04,8.11],3:[8.73,9.69],4:[9.85,10.4],5:[10.57,11.72],6:[13.36,14.54],7:[16.10,17.59],8:[18.63,19.28],9:[20.20,20.76],10:[21.84,23.42]};
+ const spans={1:[1.50,5.04],2:[5.04,8.11],3:[8.73,9.69],4:[9.85,10.25],5:[10.89,11.72],6:[13.36,14.54],7:[16.10,17.59],8:[18.63,19.28],9:[20.20,20.76],10:[21.84,23.42]};
  const beat=spans[i];
  const fade=preview ? .46 : .14;
  const title=beat&&portal.hidden?(still?1:ease(beat[0],beat[0]+fade,p)*(1-ease(beat[1]-fade,beat[1],p))):0;
@@ -459,9 +644,10 @@ function compose(p){
  $('beat').style.transform='translateY('+((1-title)*18)+'px)';
  const end=ease(26.63,27.10,p);
  opacity($('finish'),end);$('finish').inert=end<.68;
+ row(p);
  particles(p);
  if(!still)cover(p);
- else for(const id of ['surf','reed','cloth','cloud'])$(id).hidden=true;
+ else for(const id of ['surf','cloud'])$(id).hidden=true;
 }
 function tick(t){
  frame=0;
@@ -486,11 +672,11 @@ function request(){if(!frame)frame=requestAnimationFrame(tick)}
 addEventListener('scroll',request,{passive:true});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!reduced.matches){mouse=e.clientX/W-.5;request()}},{passive:true});
 addEventListener('resize',size);addEventListener('pageshow',size);
-reduced.addEventListener('change',size);
+reduced.addEventListener('change',()=>{cancelReplay();size()});
 size();localize();
 function openFragment(){
  const key=(location.hash||'').slice(1);
- const waypoints={home:0,'stadium-cloud':8.34,'saddle-preview':12.30,'dive-preview':15.11,memories:25.56,'cheer-arrival':10.55};
+ const waypoints={home:0,'stadium-cloud':8.34,'market-cloud':19.76,'saddle-preview':12.30,'dive-preview':15.11,memories:25.56,'strike':10.56,'cheer-arrival':11.04,'rowing':22.64,'left-stroke':23.71};
  const i=scenes.findIndex(s=>s[0]===key);
  const p=/^at-\d{1,4}$/.test(key)?Math.min(max,Number(key.slice(3))/100):Object.hasOwn(waypoints,key)?waypoints[key]:scenes[i]?.[1];
  if(p!=null){

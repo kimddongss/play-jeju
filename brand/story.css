@@ -3,14 +3,14 @@
 *{box-sizing:border-box}
 html{scrollbar-width:none;background:#080808;color:white;overflow-x:hidden}
 html::-webkit-scrollbar{display:none}
-body{font:500 16px/1.35 SUIT,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;margin:0;word-break:keep-all;height:1925vh;height:1925svh}
+body{font:500 16px/1.35 SUIT,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;margin:0;word-break:keep-all;height:2005vh;height:2005svh}
 body:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}
 button,a{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;cursor:pointer;touch-action:manipulation;border:0;padding:0;-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}
 svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 h1,h2,p{margin:0}
-#film,#world,#world img,#vignette,#shade,#atmos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#film,#world,#world img,#vignette,#shade,#rowing,#atmos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #film{position:fixed;overflow:hidden;isolation:isolate;pointer-events:auto}
 #world img,#portal img{object-fit:cover;user-select:none}
 #world{background:#211c17;overflow:hidden;isolation:isolate}
@@ -193,9 +193,7 @@ noscript{position:fixed;bottom:20%;left:10%;background:black;padding:20px;z-inde
 }
 #skip{padding:10px 5px;white-space:nowrap;font-size:14px;font-weight:750;text-shadow:0 1px 5px #0009}
 #skip:hover{text-decoration:underline}
-#surf,#reed,#cloth{position:absolute;pointer-events:none;max-width:none}
-#reed{width:140vw;height:120vh;object-fit:cover;left:-17vw;top:-10vh;filter:blur(1px)}
-#cloth{inset:-4% -4% -2%;background:repeating-linear-gradient(90deg,#0002,transparent 4%,#fff1 7%,#0002 15%),linear-gradient(116deg,#8d2e13,#db6a20 50%,#a32b0b);box-shadow:0 6px 32px #140d0570;border-bottom:12px solid #883210}
+#surf{position:absolute;pointer-events:none;max-width:none}
 #choices button span{z-index:2}
 @media(min-aspect-ratio:1/1){
  #shade{background:linear-gradient(90deg,#07151f9e 0%,#08172082 26%,#09141909 52%,transparent)}
