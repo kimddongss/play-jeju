@@ -37,9 +37,7 @@ const parts = {
   'cheer-v': [
     ['fist', 'M413 1202 Q419 1128 458 1051 L475 1013 Q476 938 490 896 L504 850 Q487 778 519 721 L515 684 Q507 655 516 645 L505 622 Q478 614 460 580 Q445 546 475 546 Q470 510 495 510 Q514 501 528 510 Q546 499 555 517 Q573 514 578 534 Q593 535 584 603 L593 624 Q608 629 625 686 Q662 710 676 742 V1202 Z']
   ],
-  coast: [
-    ['shoes', 'M359 676 Q367 644 422 618 Q445 607 475 611 Q452 600 481 597 Q498 519 531 531 Q561 553 538 607 L545 676 Z M578 676 L602 617 Q604 573 635 555 C654 545 668 567 666 615 L669 629 Q691 632 694 641 Q756 635 794 676 Z']
-  ],
+  coast: [['seated',null]],
   orchard: [
     // The opening between the fingers is transparent so the fruit stays on its branch.
     ['pick', 'M847 676 Q832 635 848 586 Q800 545 793 503 Q707 475 659 402 L636 376 L617 335 Q594 289 602 275 Q596 252 616 252 Q616 232 634 233 L628 256 632 289 Q650 282 656 313 Q657 330 702 333 L720 334 Q759 332 784 292 L800 287 806 282 788 249 Q752 223 755 190 Q754 177 768 175 L790 198 Q818 202 844 240 L875 271 916 370 Q950 366 995 436 Q1051 376 1163 469 L1200 497 V676 Z']
@@ -48,8 +46,8 @@ const parts = {
 };
 const beats={
   cheer:[10.63,11.04,11.29,11.78],
-  coast:[13.44,13.89,14.10,14.53],
-  orchard:[16.19,16.74,17.02,17.58],
+  coast:[13.32,13.84,15.31,16.05],
+  orchard:[16.19,16.74,17.02,18.17],
   diner:[21.90,22.45,22.88,23.35]
 };
 // Opaque foreground cut-outs, registered to the same field for the whole stadium sequence.
@@ -83,25 +81,54 @@ function setAction(f,key){
  f.hand?.remove();f.hand=null;
  if(!parts[raw])return;
  const [part,path]=parts[raw][0];
- const el=f.hand=makeLayer(f.scene,path?raw:'chopsticks',part+' cutout');
+ if(key==='orchard'){
+   f.branch=makeLayer(f.scene,'picked','branch cutout');
+   f.branch.hidden=true;
+ }
+ const el=f.hand=makeLayer(f.scene,path?raw:key==='coast'?'seated':'chopsticks',part+' cutout');
  if(path)el.style.clipPath='path("'+path+'")';
  el.hidden=true;
+}
+// The empty patch replaces only the space hidden by the fruit. Fingers and fruit
+// share the same transform after contact so a reverse scroll reattaches the stem.
+function pick(f,p,reach){
+ const z=Math.max(W/1200,H/676),x=(W-1200*z)*.57,y=(H-676*z)*.5;
+ const pose='translate3d('+x+'px,'+y+'px,0) scale('+z+')';
+ const turn=ease(16.98,17.28,p),pull=ease(17.14,17.73,p),away=1-reach;
+ const branch=f.branch,arm=f.hand,detached=p>=16.98;
+ branch.hidden=!detached;
+ for(const el of [branch,arm]){el.style.width='1200px';el.style.height='676px'}
+ branch.style.transform=pose;
+ const hand=parts.orchard[0][1];
+ const fruit='L634 233 Q648 198 694 198 L700 194 L710 197 Q732 189 756 201 L761 192 ';
+ arm.style.clipPath='path("'+(detached?hand.replace(/L634 233 .*?L790 198 /,fruit+'Q754 177 768 175 L790 198 '):hand)+'")';
+ const dx=away*139+pull*(portrait?12:26),dy=away*530+turn*10+pull*182;
+ arm.style.transform=pose+' translate('+dx+'px,'+dy+'px) translate(705px,202px) rotate('+(turn*12-pull*8)+'deg) scale('+(1+pull*.14)+') translate(-705px,-202px)';
+}
+function seated(el,p){
+ // The traveller stays seated as the next destination comes up on the phone.
+ const w=Math.min(H*.67,W*1.09),h=w*2/3;
+ const rise=ease(13.32,13.86,p);
+ const x=(W-w)*.5+(portrait?0:W*.055);
+ el.style.width=w+'px';el.style.height=h+'px';
+ el.style.transform='translate3d('+x+'px,'+(H-(h-1)*rise)+'px,0)';
 }
 function perform(f,key,p){
  const el=f.hand;
  if(!el)return;
  const [rise,contact,release,rest]=beats[key];
  const t=ease(rise,contact,p)*(1-ease(release,rest,p));
- el.hidden=t<=0||!device.hidden||!portal.hidden;
+ if(f.branch)f.branch.hidden=true;
+ el.hidden=t<=0||(key!=='coast'&&(!device.hidden||!portal.hidden));
  if(el.hidden)return;
  if(key==='diner'){dip(el,t);return}
+ if(key==='coast'){seated(el,p);return}
+ if(key==='orchard'){pick(f,p,ease(rise,contact,p));return}
  const w=f.raw.endsWith('-v')?676:1200,h=w===676?1202:676;
  const z=Math.max(W/w,H/h),away=1-t,focus=scenes[now][2];
  el.style.width=w+'px';el.style.height=h+'px';
  let x=0,y=0,r=0;
  if(key==='cheer'){y=away*(portrait?735:654);x=away*73;r=away*5}
- if(key==='coast')y=away*167;
- if(key==='orchard'){x=away*143;y=away*532}
  el.style.transform='translate3d('+((W-w*z)*focus/100+x*z)+'px,'+((H-h*z)/2+y*z)+'px,0) scale('+z+') rotate('+r+'deg)';
 }
 function stadium(p){
@@ -125,16 +152,21 @@ function stadium(p){
 // The same sunset fills the glass and the screen on either side of the window cut.
 function table(){
  const [w,h,x,y,r,b,tipX,tipY]=portrait?[941,1672,334,523,712,696,425,1117]:[1672,941,648,147,1171,338,728,671];
- const z=Math.max(W/w,H/h);
- return {w,h,x,y,r,b,tipX,tipY,z,left:(W-w*z)/2,top:(H-h*z)/2};
+ // Anchor the camera at the bowl, independent of the crop used for the window.
+ const z=portrait?Math.max(W/w,H/h,W*.39/217):Math.max(W/w,H/h,Math.min(W*.303/300,H*1.54/h));
+ const left=Math.max(W-w*z,Math.min(0,W*(portrait?.465:.486)-tipX*z));
+ const top=Math.max(H-h*z,Math.min(0,H*(portrait?.677:.734)-tipY*z));
+ return {w,h,x,y,r,b,tipX,tipY,z,left,top};
 }
 function dip(el,t){
  const {tipX,tipY,z,left,top}=table();
- const w=(portrait?864:1280)*z,h=w*941/1672;
+ const tip=left+tipX*z, level=top+tipY*z;
+ const w=Math.max((W-tip)*1.245,Math.min((portrait?564:620)*z,H*.99)),h=w*941/1672;
  el.style.width=w+'px';el.style.height=h+'px';
- const x=left+tipX*z-.071*w,y=top+tipY*z-.836*h;
+ const x=tip-.071*w,y=level-.836*h;
+ const angle=portrait?3:Math.min(23,Math.max(12,Math.atan2(H-level,w*.62)*180/Math.PI-5));
  el.style.transformOrigin='7.1% 83.6%';
- el.style.transform='translate3d('+(x+(1-t)*W*.72)+'px,'+(y-(1-t)*h*.15)+'px,0) rotate('+(portrait?4:11)+'deg)';
+ el.style.transform='translate3d('+(x+(1-t)*W*.72)+'px,'+(y-(1-t)*h*.15)+'px,0) rotate('+angle+'deg)';
 }
 function windowView(p){
  const {w,h,x,y,r,b,z,left,top}=table();
@@ -166,9 +198,14 @@ const records=[
 const stops=[1.50,2.24,2.94,3.64,4.34,5.04,5.74,6.44,7.14,7.76,8.34];
 const eventIds=[0,1,2,3,-1,4,5,6,-1,-2];
 const walk=$('walk'),projection=$('projection'),record=$('record');
+const sportShots=['lacrosse','volleyball','football-night','night-trail','training','wheel','torch'].map((key,i)=>{
+ const el=makeLayer(projection,key,'sport');
+ el.style.objectPosition=[72,62,55,65,64,59,69][i]+'% 50%';
+ el.hidden=true;
+ return el;
+});
 let activeEvent='';
 function hall(p){
- const opening=ease(8.34,8.72,p);
  const s=stops.slice(1).filter(x=>p>=x).length;
  const slot=eventIds[s]??-2;
  const q=clamp((p-stops[s])/(stops[s+1]-stops[s]||1));
@@ -191,34 +228,32 @@ function hall(p){
     if(figure.replaceChildren)figure.replaceChildren(metric.slice(0,at),secondary);
   }
   $('event-name').textContent=last?'':tr(values[2],values[3]);
-  if(!last){
-    const atlas=(slot%2)*100+'% '+Math.floor(slot/2)*100/3+'%';
-    projection.style.backgroundPosition=atlas;
-    projection.dataset.sport=slot;
-  }
+  sportShots.forEach((el,i)=>el.hidden=i!==slot);
  }
  const sun=ease(4.35,5.4,p),orange=ease(5.42,6.84,p);
  const light=[47+208*sun,202+17*sun-94*orange,255-114*sun-111*orange].map(Math.round).join(' ');
  walk.style.setProperty('--light',light);
  walk.style.setProperty('--glow',.15+.50*reveal);
  record.style.opacity=reveal;
- projection.style.opacity=reveal;
+
  const k=1+clamp((p-1.5)/6.6)*.55;
  const grip=ease(7.94,8.34,p);
  const w=Math.max(W,H*2.09);
  const z=k*Math.pow(Math.max(W/(w*.075),H/(w*.059))*1.02/k,grip);
  $('passage').style.transform='scale('+z+')';
- walk.style.clipPath=opening?'polygon(0 0,'+(50-50*opening)+'% 0,'+(50-50*opening)+'% 100%,'+(50+50*opening)+'% 100%,'+(50+50*opening)+'% 0,100% 0,100% 100%,0 100%)':'none';
- const turn=portrait?0:-17;
- projection.style.transform='perspective(1300px) rotateY('+turn+'deg) scale('+(1+.085*q)+')';
- projection.style.clipPath='inset(0 '+(100*(1-ease(0,.28,q)))+'% 0 0)';
+ // Each event fills the viewport from the corridor, with one opaque photograph at a time.
+ if(!last){
+   const k=50*(1-reveal);
+   projection.style.clipPath='inset('+k*.84+'% '+k+'% '+k*1.16+'% '+k+'%)';
+   sportShots[slot].style.transform='scale('+(1+.066*q)+')';
+ }
  $('direct').hidden=now!==1&&now!==2;
 }
 
 // Crossing a mark changes the image, title and both navigation states in one frame.
 const cuts=[0,1.5,5.04,8.34,9.85,10.4,13.30,16.05,18.18,19.76,21.235,24.54];
 const sceneAt=p=>cuts.reduce((i,start,j)=>p>=start?j:i,0);
-const thumbnail=['lodge','passage','passage','tunnel','b_rev','cheer-view','coast-view','orchard-view','ridge','market','diner-wide','sunset'];
+const thumbnail=['lodge','lacrosse','torch','tunnel','b_rev','cheer-view','coast-view','orchard-view','ridge','market','diner-wide','sunset'];
 const frames=scenes.map(([key,,focus],i)=>{
   const scene=document.createElement('div');
   scene.className='scene';scene.hidden=true;
@@ -334,7 +369,7 @@ function opacity(el,x){
  el.hidden=x<.001;if(!el.hidden)el.style.opacity=x;
 }
 // The portal and the destination share object-fit, focus and the final viewport rectangle.
-// Move the grip below the frame before the portal grows. Never scale the visitor's hand.
+// Keep one rigid grip, case and screen registration. The camera moves through the glass.
 function phone(p,hero){
  let key,enter=1,travel=0,exit=0,reel=false;
  if(p<1.5){
@@ -361,22 +396,28 @@ function phone(p,hero){
  const sw=mix(portrait?Math.min(H*.277,W*.54):Math.min(W*.355,H*.341),portrait?Math.min(H*.186,W*.397):Math.min(W*.29,H*.309),hero),sh=sw*652/328;
  const cx=W*(.50+(portrait?.19:.284)*hero)+pan*sw*.02;
  const cy=Math.max(H-1.69*sw,H*(portrait?.548+.10*hero:.5-.012*hero))+H*(1.14*(1-enter+exit));
- const k=sw/328,release=ease(0,.29,travel),dive=ease(.24,1,travel);
- const held=release===0;
- device.hidden=release>=1;
- portal.hidden=false;
- device.style.transform='translate3d('+(cx-782*k)+'px,'+(cy-383*k+release*(H+sh))+'px,0) scale('+k+')';
- // Keep only the hand below the free-floating view during release.
- $('grip').style.clipPath=held?'none':'polygon(0 0,36% 0,36% 77%,57.6% 77%,57.6% 0,100% 0,100% 100%,0 100%)';
- $('pendant').hidden=!held;
- const w=mix(sw,W,dive),h=mix(sh,H,dive);
+ const dive=travel;
+ // A small overscan puts even the rounded corners beyond every viewport edge.
+ const zoom=Math.pow(Math.max(W/sw,H/sh)*1.18,dive);
+ const w=sw*zoom,h=sh*zoom,k=w/328;
+ const u=mix(cx,W/2,ease(0,.85,dive)),v=mix(cy,H/2,ease(0,.85,dive));
+ device.hidden=portal.hidden=false;
+ device.style.transform='translate3d('+(u-782*k)+'px,'+(v-383*k)+'px,0) scale('+k+')';
  portal.style.width=w+'px';portal.style.height=h+'px';
- portal.style.transform='translate3d('+mix(cx-sw/2,0,dive)+'px,'+mix(cy-sh/2,0,dive)+'px,0)';
- portal.style.borderRadius=(sw*.122*(1-ease(.04,.86,dive)))+'px';
- portal.style.boxShadow=held?'none':'0 0 0 '+(sw*.022*(1-ease(0,.5,dive)))+'px #141518';
+ portal.style.transform='translate3d('+(u-w/2)+'px,'+(v-h/2)+'px,0)';
+ portal.style.borderRadius=w*.122+'px';
+ // The landscape stops expanding at the viewport edges while the physical
+ // phone keeps moving past them, giving both sides of the cut the same crop.
+ const vw=Math.min(w,W+2*Math.abs(u-W/2)),vh=Math.min(h,H+2*Math.abs(v-H/2));
+ const gate=$('gate');
+ for(const el of [display,gate]){
+   el.style.width=vw+'px';el.style.height=vh+'px';
+   el.style.left=(w-vw)/2+'px';el.style.top=(h-vh)/2+'px';
+ }
  $('hud').style.opacity=reel?0:1-ease(0,.21,travel);
- // The phone enters the same dark gate that starts the exhibition.
- $('gate').style.transform='translateY('+(-101+101*ease(.43,.98,dive)*(key==='bm_rev'&&!reel?1:0))+'%)';
+ const open=key==='bm_rev'&&!reel?ease(.27,.86,dive):0;
+ gate.hidden=open===0;
+ gate.style.clipPath='inset('+(100-100*open)+'% 0 0 0)';
  return enter*(1-exit)*(1-dive);
 }
 
@@ -398,7 +439,20 @@ function mist(){
  }
  vapour=tile;return tile;
 }
+function cloudWipe(p){
+ const cloud=$('cloud');
+ cloud.hidden=p<=8.11||p>=8.68;
+ if(cloud.hidden)return;
+ // A white bank rushes through the door. At 8.34 every pixel is opaque.
+ const inwards=p<8.34;
+ const t=inwards?ease(8.11,8.34,p):ease(8.34,8.68,p);
+ const radius=t*148-23;
+ const first=inwards?'black':'transparent',last=inwards?'transparent':'black';
+ cloud.style.maskImage='radial-gradient(ellipse farthest-corner at 50% 50%, '+first+' '+radius+'%,'+last+' '+(radius+23)+'%)';
+ cloud.style.backgroundSize=(Math.max(W,H*1.78)*(1+.42*ease(8.11,8.68,p)))+'px auto';
+}
 function cover(p){
+ cloudWipe(p);
  const leaf=$('leaf'),reed=$('reed'),cloth=$('cloth');
  leaf.hidden=reed.hidden=cloth.hidden=true;
  if(p>=17.64&&p<18.72){
@@ -456,7 +510,7 @@ function compose(p){
    f.scene.hidden=i!==j;
    if(f.hand)f.hand.hidden=true;
  });
- const exhibition=p>=1.5&&p<8.72;
+ const exhibition=p>=1.5&&p<8.34;
  walk.hidden=!exhibition;
  $('direct').hidden=true;
  if(exhibition)hall(p);
@@ -475,7 +529,7 @@ function compose(p){
  opacity($('finish'),end);$('finish').inert=end<.68;
  particles(p);
  if(!still)cover(p);
- else for(const id of ['leaf','reed','cloth'])$(id).hidden=true;
+ else for(const id of ['leaf','reed','cloth','cloud'])$(id).hidden=true;
 }
 function tick(t){
  frame=0;
@@ -504,7 +558,7 @@ reduced.addEventListener('change',size);
 size();localize();
 function openFragment(){
  const key=(location.hash||'').slice(1);
- const waypoints={home:0,noodles:22.64,'orchard-preview':15.11,'orchard-arrival':16.11,'coast-preview':12.30,'coast-arrival':13.36,'noodles-arrival':21.86,memories:25.56,'cheer-arrival':10.55};
+ const waypoints={home:0,pick:17.52,seated:14,'stadium-cloud':8.34,noodles:22.64,'orchard-preview':15.11,'orchard-arrival':16.11,'coast-preview':12.30,'coast-arrival':13.36,'noodles-arrival':21.86,memories:25.56,'cheer-arrival':10.55};
  const i=scenes.findIndex(s=>s[0]===key);
  const p=/^at-\d{1,4}$/.test(key)?Math.min(max,Number(key.slice(3))/100):Object.hasOwn(waypoints,key)?waypoints[key]:scenes[i]?.[1];
  if(p!=null){
