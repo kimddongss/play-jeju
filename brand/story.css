@@ -51,9 +51,11 @@ header{top:max(var(--edge),env(safe-area-inset-top));text-shadow:0 1px 8px #0006
 .launch{background:#fff;color:#111;padding:0 25px;gap:24px;font-size:16px;font-weight:800;height:54px;pointer-events:auto}
 #begin{margin-top:clamp(24px,5.4vh,64px)}
 #begin svg{transform:rotate(90deg)}
-#beat{bottom:calc(var(--edge) + 100px);left:var(--g);max-width:85vw;text-shadow:0 3px 24px #000b}
-#beat h2{font-size:clamp(30px,3.3vw,70px);font-weight:850;line-height:1.16;letter-spacing:-.055em;text-wrap:balance}
-#beat .eyebrow{margin-bottom:12px}
+#beat{bottom:calc(var(--edge) + 100px);left:var(--g);max-width:72vw;text-shadow:0 3px 10px #0005,0 6px 28px #000a}
+#beat h2{font-size:clamp(36px,min(4.38vw,8.3vh),92px);font-weight:850;line-height:1.16;letter-spacing:-.055em;text-wrap:balance}
+#beat .eyebrow{font-size:clamp(14px,1.22vw,22px);margin-bottom:16px}
+#beat .eyebrow:before{width:2.65em}
+#beat:before{content:"";position:absolute;inset:-8vh -7vw;z-index:-1;background:radial-gradient(ellipse at 30% 56%,#04132154,transparent 70%)}
 #finish{width:100%;text-align:center;top:43%;transform:translateY(-50%);text-shadow:0 3px 32px #0006}
 #last{font-size:clamp(19px,2vw,45px);font-weight:650;margin-bottom:1.5vh}
 #finish h2{font-size:min(14vw,22vh);margin-right:1vw}
@@ -61,8 +63,8 @@ header{top:max(var(--edge),env(safe-area-inset-top));text-shadow:0 1px 8px #0006
 .ghost{background:#0b1723b3;color:white}
 #film:has(#finish:not([hidden])) #vignette{background:linear-gradient(180deg,#0009,transparent 22%,#23150e40 49%,transparent 75%,#000a)}
 footer{bottom:max(var(--edge),env(safe-area-inset-bottom));gap:clamp(16px,3.6vw,80px)}
-#where{gap:16px;font-size:16px;font-weight:700;min-width:min(17vw,240px);text-shadow:0 1px 6px #0009}
-#number{font-size:21px;font-weight:850;font-variant-numeric:tabular-nums}
+#where{gap:16px;font-size:clamp(18px,1.53vw,30px);font-weight:700;min-width:min(17vw,240px);text-shadow:0 1px 6px #0009}
+#number{font-size:clamp(26px,2.02vw,40px);font-weight:850;font-variant-numeric:tabular-nums}
 #place{border-left:1px solid #fff7;padding-left:16px}
 #track{display:flex;align-items:center;flex:1;gap:5px}
 @media(min-aspect-ratio:1/1) and (min-width:761px){
@@ -105,7 +107,8 @@ noscript{position:fixed;bottom:20%;left:10%;background:black;padding:20px;z-inde
  #device #pendant{width:150px;height:150px;left:553px;top:697px}
  #film:has(#device:not([hidden])) #vignette{background:linear-gradient(#0007,transparent 32%,transparent 84%,#0007)}
  #beat{bottom:calc(var(--edge) + 92px)}
- #beat h2{max-width:76vw}
+ #beat{max-width:90vw}
+ #beat h2{max-width:88vw}
  #finish h2{font-size:16vw}
  #track button span{display:none}
 }
@@ -113,15 +116,15 @@ noscript{position:fixed;bottom:20%;left:10%;background:black;padding:20px;z-inde
  :root{--g:5vw;--edge:18px}
  .tools,#controls{gap:5px}.jump{font-size:13px;gap:6px;padding:0 14px;height:40px}
  .jump svg{width:15px}
- #where{gap:10px;min-width:0;font-size:14px}
- #number{font-size:18px}
+ #where{gap:10px;min-width:0;font-size:16px}
+ #number{font-size:22px}
  #place{padding-left:10px}
  footer{bottom:max(30px,env(safe-area-inset-bottom))}
  #track{position:absolute;left:0;right:0;bottom:-25px;gap:4px}
  #track button{height:32px}
  #track button:before,#track button:after{height:2px}
  .actions{gap:8px}.actions .launch{font-size:14px;gap:10px;padding-inline:17px;height:46px}
- #beat h2{font-size:clamp(26px,6.6vw,35px)}
+ #beat h2{font-size:clamp(30px,7.8vw,40px)}
  #choices{grid-template-columns:repeat(2,1fr);gap:10px}
  #choices button{height:clamp(84px,12dvh,152px)}
  #choices button span{font-size:13px;padding:20px 9px 9px}
@@ -133,7 +136,7 @@ noscript{position:fixed;bottom:20%;left:10%;background:black;padding:20px;z-inde
  .eyebrow{font-size:10px;margin-bottom:8px}
  #begin,.actions .launch{height:40px;font-size:14px;margin-top:16px}
  #beat{bottom:80px}
- #beat h2{font-size:26px}
+ #beat h2{font-size:clamp(27px,7.9vh,36px)}
  #track{display:none}
 }
 /* Separate depth planes keep the playfield stationary and every hand outside the phone. */
@@ -192,7 +195,8 @@ noscript{position:fixed;bottom:20%;left:10%;background:black;padding:20px;z-inde
  #intro .eyebrow{margin-bottom:1vh}
  #shade{background:linear-gradient(180deg,#081e3470 0%,#091c3482 20%,transparent 42%)}
  #beat{bottom:auto;top:16%;text-shadow:0 2px 7px #06213888,0 4px 24px #001426a6}
- #beat h2{font-size:clamp(24px,6.3vw,36px)}
+ #beat h2{font-size:clamp(28px,8.25vw,54px);line-height:1.2}
+ #beat .eyebrow{font-size:clamp(13px,3.55vw,18px);margin-bottom:10px}
 }
 @media(max-width:760px){
  #skip{font-size:12px;padding:10px 4px}
@@ -201,7 +205,12 @@ noscript{position:fixed;bottom:20%;left:10%;background:black;padding:20px;z-inde
  #contents{min-width:38px;height:38px}
  #explore{padding-inline:10px;font-size:12px}
  #word{font-size:clamp(16px,5vw,23px)}
- #where{font-size:clamp(11px,3.4vw,14px)}
+ #where{font-size:clamp(14px,4.15vw,19px)}
+ #place{line-height:1.2}
+ #number{font-size:clamp(20px,5.92vw,26px)}
+ #beat .eyebrow{margin-bottom:10px}
+ #controls{flex-shrink:0}
+ :lang(en) #where{font-size:clamp(13px,3.85vw,18px)}
  footer{gap:6px}
  #choices button span{font-size:12px}
 }
@@ -218,6 +227,7 @@ noscript{position:fixed;bottom:20%;left:10%;background:black;padding:20px;z-inde
  #event-name{font-size:4vh;margin-top:3vh}
  #event-name:not(:empty):before{margin-bottom:2vh}
  #track{display:flex}
+ #beat .eyebrow{margin-bottom:7px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){body{height:1800svh}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}

@@ -11,14 +11,14 @@ const scenes=[
  ['lodge',0,52,'경기 날 아침','Match morning','',''],
  ['world-games',1.88,50,'세계가 제주로 왔다','The world came to Jeju','세계가 제주로 왔다.','The world came to Jeju.'],
  ['korea-games',5.40,50,'대한민국이 제주에 모였다','Korea gathered in Jeju','대한민국이 제주에 모였다.','Korea gathered in Jeju.'],
- ['tunnel',8.87,50,'경기장 입구','The tunnel','관중석까지, 몇 걸음.','Just a few steps to the stands.'],
- ['b_rev',10.10,50,'제주월드컵경기장','Jeju World Cup Stadium','눈앞에 펼쳐진 그라운드.','The pitch comes into view.'],
- ['cheer',11.16,50,'골의 순간','Match day','낯선 옆자리도 한 팀이 된다.','Strangers in the stands. Teammates now.'],
- ['coast',14,61,'제주 바다','The coast','휘슬이 멎고, 파도가 들린다.','The whistle fades. The waves take over.'],
- ['orchard',16.87,57,'감귤밭','The orchard','손에 남은 귤 향.','A little citrus on your fingers.'],
- ['ridge',18.98,53,'오름','The ridge','바람 따라 오름 위로.','Follow the wind up the ridge.'],
- ['market',20.48,50,'전통시장','The market','저녁 불이 켜지는 골목.','The market lights come on.'],
- ['diner',22.64,50,'동네 국숫집','The noodle shop','창가에 앉아, 고기국수 한 그릇.','A window seat and a bowl of gogi-guksu.'],
+ ['tunnel',8.87,50,'경기장 입구','The tunnel','여기까지 함성이 들리네.','I can hear the crowd already.'],
+ ['b_rev',10.10,50,'제주월드컵경기장','Jeju World Cup Stadium','와, 골대가 코앞이야.','The goal’s right there!'],
+ ['cheer',11.16,50,'골의 순간','The goal','들어갔다!','It’s in!'],
+ ['coast',14,61,'제주 바다','The coast','조금만 더 있다 가자.','Let’s stay a little longer.'],
+ ['orchard',16.87,57,'감귤밭','The orchard','이게 제일 달겠다.','I bet this one’s sweet.'],
+ ['ridge',18.98,53,'오름','The ridge','올라오길 잘했다.','I’m glad we made the climb.'],
+ ['market',20.48,50,'전통시장','The market','뭐부터 먹어 볼까?','What should we try first?'],
+ ['diner',22.64,50,'동네 국숫집','The noodle shop','아, 국물 진짜 좋다.','Oh, that broth is good.'],
  ['sunset',27.15,55,'다시 바다','Sunset','','']
 ];
 const max=scenes.at(-1)[1], num=i=>String(i+1).padStart(2,'0');
