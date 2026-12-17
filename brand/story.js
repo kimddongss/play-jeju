@@ -56,7 +56,7 @@ const view=key=>({cheer:'b_rev',coast:coastPlate()[0],orchard:'orchard-view',tun
 const destinations={lacrosse:1,bm_rev:4,coast:6,orchard:7,ridge:8,market:9};
 const album=['bm_rev','coast','orchard','ridge','market'];
 function makeLayer(parent,src,cls=''){
- const el=new Image(); el.alt='';el.decoding='async';el.className=cls;
+ const el=new Image(); el.alt='';el.decoding='sync';el.className=cls;
  el.src=file(src);parent.append(el);return el;
 }
 function crop(layer,key,focus){
@@ -210,7 +210,7 @@ function windowView(p){
  pane.transform='translate3d('+(u-width/2)+'px,'+(v-height/2)+'px,0)';
 }
 
-// A single walk down one corridor. Each record drives both languages and the projection.
+// Full-bleed match cuts. Closing lines keep the last photo of their chapter.
 const records=[
  ["19개 팀 · 57경기","19 teams · 57 games","2025 World Lacrosse Men's U20 Championship","2025 World Lacrosse Men's U20 Championship"],
  ['이틀간 5,310명','5,310 over two days','2026 한·중·일 여자배구 탑클럽 슈퍼매치 제주대회',"2026 Korea–China–Japan Women's Volleyball Top Club Super Match, Jeju"],
@@ -222,6 +222,8 @@ const records=[
 ];
 const stops=[1.50,2.24,2.94,3.64,4.34,5.04,5.74,6.44,7.14,7.76,8.34];
 const eventIds=[0,1,2,3,-1,4,5,6,-1,-2];
+const photos=[];
+for(const slot of eventIds)photos.push(slot<0?photos.at(-1):slot);
 const walk=$('walk'),projection=$('projection'),record=$('record');
 const sportShots=['lacrosse','volleyball','football-night','night-trail','training','wheel','torch'].map((key,i)=>{
  const el=makeLayer(projection,key,'sport');
@@ -235,12 +237,11 @@ function hall(p){
  const slot=eventIds[s]??-2;
  const q=clamp((p-stops[s])/(stops[s+1]-stops[s]||1));
  const reveal=s<10?ease(0,.19,q)*(1-ease(.83,1,q)):0;
- const last=slot<0;
+ const last=slot<0,shot=photos[s];
  const switchKey=lang+'-'+s;
  if(activeEvent!==switchKey){
   activeEvent=switchKey;
   record.classList.toggle('statement',last);
-  projection.hidden=last;
   const values=records[slot];
   const label=slot===-2?tr('그리고 오늘, 당신이 도착했다.','And today, you arrived.'):tr(scenes[now][5],scenes[now][6]);
   const figure=$('figure'),metric=last?label:tr(values[0],values[1]);
@@ -253,27 +254,18 @@ function hall(p){
     if(figure.replaceChildren)figure.replaceChildren(metric.slice(0,at),secondary);
   }
   $('event-name').textContent=last?'':tr(values[2],values[3]);
-  sportShots.forEach((el,i)=>el.hidden=i!==slot);
+  sportShots.forEach((el,i)=>el.hidden=i!==shot);
  }
- const entering=slot===0&&q<=.83;
- $('passage').hidden=$('wash').hidden=entering;
  const sun=ease(4.35,5.4,p),orange=ease(5.42,6.84,p);
  const light=[47+208*sun,202+17*sun-94*orange,255-114*sun-111*orange].map(Math.round).join(' ');
  walk.style.setProperty('--light',light);
  walk.style.setProperty('--glow',.15+.50*reveal);
  record.style.opacity=reveal;
 
- const k=1+clamp((p-1.5)/6.6)*.55;
- const grip=ease(7.94,8.34,p);
- const w=Math.max(W,H*2.09);
- const z=k*Math.pow(Math.max(W/(w*.075),H/(w*.059))*1.02/k,grip);
- $('passage').style.transform='scale('+z+')';
- // Each event fills the viewport from the corridor, with one opaque photograph at a time.
- if(!last){
-   const k=50*(1-(slot===0?1-ease(.83,1,q):reveal));
-   projection.style.clipPath='inset('+k*.84+'% '+k+'% '+k*1.16+'% '+k+'%)';
-   sportShots[slot].style.transform='scale('+(1+.066*q)+')';
- }
+ // Only text fades. A single opaque photo covers every scroll position until the cloud wipe.
+ projection.style.setProperty('--dim',last ? .38*reveal : 0);
+ const elapsed=p-stops[eventIds.indexOf(shot)];
+ sportShots[shot].style.transform='scale('+(1+.084*elapsed)+')';
  $('direct').hidden=now!==1&&now!==2;
 }
 
@@ -287,7 +279,7 @@ const frames=scenes.map(([key,,focus],i)=>{
   let image;
   if(i<1||i>2){
     image=i?new Image():$('home');
-    image.alt='';image.decoding='async';image.fetchPriority=i>3?'low':'auto';
+    image.alt='';image.decoding='sync';image.fetchPriority=i>3?'low':'auto';
     image.style.objectPosition=focus+'% 50%';
     scene.append(image);
   }

@@ -144,7 +144,7 @@ noscript{position:fixed;bottom:20%;left:10%;background:black;padding:20px;z-inde
  #track{display:none}
 }
 /* Separate depth planes keep the playfield stationary and every hand outside the phone. */
-#world .scene,#walk,#wash,#lens{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#world .scene,#walk,#lens{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #world .scene:nth-child(4),#world .scene:nth-child(6){z-index:1}
 #world .cutout,#world #sea{inset:0 auto auto 0;transform-origin:0 0;object-fit:fill;max-width:none}
 #world #sea{object-fit:cover;object-position:55% 50%}
@@ -159,9 +159,6 @@ noscript{position:fixed;bottom:20%;left:10%;background:black;padding:20px;z-inde
 #direct:after{content:'↗';padding-left:16px}
 #direct:hover{background:#fff;color:#111}
 #walk{--light:55 201 255;--glow:.34;background:#06090b;isolation:isolate}
-#passage{position:absolute;left:50%;top:50%;width:max(100vw,209dvh);height:auto;transform-origin:50% 57.4%;translate:-50% -57.4%}
-#walk:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0007,transparent 50%),linear-gradient(0deg,#0009,transparent 36%);z-index:-1}
-#wash{background:radial-gradient(ellipse at 76% 48%,rgb(var(--light)/.38),transparent 54%),linear-gradient(0deg,rgb(var(--light)/.62),transparent 48%),rgb(var(--light)/.20);mix-blend-mode:color;opacity:.88}
 #projection,.sport,#projection:after{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .sport{object-fit:cover}
 #projection:after,#lens{content:"";background:linear-gradient(90deg,#040b11c9,rgba(0,10,21,.58) 26%,transparent 65%),linear-gradient(0deg,#07161f55,transparent 42%)}
@@ -233,6 +230,7 @@ noscript{position:fixed;bottom:20%;left:10%;background:black;padding:20px;z-inde
  #track{display:flex}
  #beat .eyebrow{margin-bottom:7px;font-size:12px}
 }
+#projection:after{background-color:rgb(0 0 0 / var(--dim,0))}
 @media(prefers-reduced-motion:reduce){body{height:1800svh}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
