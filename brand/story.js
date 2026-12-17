@@ -41,14 +41,16 @@ const frames=scenes.map(([key,,focus],i)=>{
 });
 let W,H,portrait,distance,now=-1,frame=0,phoneKey='',lastY=0,velocity=0,theta=0,speed=0,lastTick=0;
 let mouse=0,pan=0,prevP=-1;
+const vertical={tunnel:'tunnel-v',b_rev:'bm_rev',cheer:'cheer-v',noodles:'noodles-v'};
+const asset=key=>portrait&&vertical[key]||key;
 const loadFrame=i=>{
   const f=frames[i]; if(!f)return;
-  const k=i===2&&portrait?'bm_rev':scenes[i][0];
+  const k=asset(scenes[i][0]);
   if(f.image.dataset.key!==k){f.image.dataset.key=k;f.image.src=file(k)}
 };
 function size(){
   W=$('film').clientWidth;H=$('film').clientHeight;portrait=H>=W;
-  distance=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  distance=Math.max(1,document.documentElement.scrollHeight-innerHeight);phoneKey='';
   fx.width=W;fx.height=H;prevP=-1;
   loadFrame(1);loadFrame(2);request();
 }
@@ -86,7 +88,11 @@ function jump(i){
 }
 $('contents').onclick=()=>{panel.showModal();$('dismiss').focus()};
 $('dismiss').onclick=()=>panel.close();
-panel.onclick=e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close()};
+panel.onclick=e=>{
+ if(e.target!==panel)return;
+ const b=panel.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)panel.close();
+};
 $('language').onclick=()=>{
   lang=tr('en','ko');const u=new URL(location.href);u.searchParams.set('lang',lang);
   history.replaceState(null,'',u);localize();
@@ -134,26 +140,27 @@ function phone(p,hero){
    return 0;
  }
  if(phoneKey!==key){
-   phoneKey=key;display.src=file(key);
+   phoneKey=key;display.src=file(asset(key));
    const idx=key==='bm_rev'||key==='tunnel'?2:scenes.findIndex(s=>s[0]===key);
    $('query').textContent=tr(scenes[idx][3],scenes[idx][4]);
    $('geo').textContent=idx===2?tr('서귀포시','Seogwipo'):tr('제주도','Jeju Island');
    display.style.objectPosition=scenes[idx][2]+'% center';
  }
- const zoom=Math.pow(1+(Math.max(W/(H*.33),1.67)-1)*dive,1);
- const natural=portrait?Math.min(H*.277,W*.53):H*.341;
- const start=portrait?Math.min(H*.211,W*.469):Math.min(H*.312,W*.239);
+ 
+ const natural=portrait?Math.min(H*.277,W*.54):H*.341;
+ const start=portrait?Math.min(H*.215,W*.50):H*.309;
  const sw=mix(natural,start,hero),sh=sw*652/328;
  const cx=W*(.50+(portrait?.01:.195)*hero)+pan*sw*.02*(1-dive);
- const cy=H*(.5+(portrait?.148:.002)*hero+.99*(1-enter+exit));
- const w=mix(sw,W+2,dive),h=mix(sh,H+2,dive);
- const k=Math.max(zoom,w/sw)*sw/328;
+ const cy=Math.max(H-1.69*sw,H*(portrait?.548+.10*hero:.5-.012*hero))+H*(1.08*(1-enter+exit));
+ const zoom=Math.pow(Math.max((W+3)/sw,(H+2*Math.abs(cy-H/2)+3)/sh),dive);
+ const w=sw*zoom,h=sh*zoom,k=w/328;
  device.hidden=portal.hidden=false;
  device.style.transform='translate3d('+(cx-782*k)+'px,'+(cy-383*k)+'px,0) scale('+k+')';
- device.style.opacity=1-ease(.06,.49,dive);
- portal.style.width=w+'px';portal.style.height=h+'px';
- portal.style.transform='translate3d('+(cx-w/2)+'px,'+(cy-h/2)+'px,0)';
- portal.style.borderRadius=(sw*.122*(1-dive))+'px';
+ device.style.opacity=1-ease(.9,1,dive);
+ const coverW=Math.min(w,W+2*Math.abs(cx-W/2)+2),coverH=Math.min(h,H+2*Math.abs(cy-H/2)+2);
+ portal.style.width=coverW+'px';portal.style.height=coverH+'px';
+ portal.style.transform='translate3d('+(cx-coverW/2)+'px,'+(cy-coverH/2)+'px,0)';
+ portal.style.borderRadius=(w*.122*(1-ease(.40,.94,dive)))+'px';
  $('hud').style.opacity=(1-ease(0,.14,dive))*(p>10?0:1);
  return enter*(1-exit)*(1-dive);
 }
@@ -231,6 +238,16 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!reduced.matches)
 addEventListener('resize',size);addEventListener('pageshow',size);
 reduced.addEventListener('change',size);
 size();localize();
+function openFragment(){
+ const i=scenes.findIndex(s=>s[0]===location.hash.slice(1));
+ if(i>0){
+  loadFrame(i);loadFrame(i-1);
+  scrollTo({top:distance*scenes[i][1]/max,behavior:'instant'});
+  request();
+ }
+}
+addEventListener('hashchange',openFragment);
+if(location.hash)openFragment();
 addEventListener('load',()=>{
  if(!navigator.connection?.saveData)frames.forEach((_,i)=>loadFrame(i));
 });
