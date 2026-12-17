@@ -27,13 +27,17 @@ h1,h2,p{margin:0}
 #hud{display:flex;flex-direction:column;align-items:center;padding:11% 7% 6%;background:linear-gradient(#0001,transparent 30%,transparent 68%,#000a);font-weight:750}
 #finder,#locality{display:flex;align-items:center;gap:3cqw}
 #finder{width:100%;border-radius:30cqw;background:#fffffff2;color:#16191b;box-shadow:0 6px 16px #0002;padding:6% 7%;font-size:5.1cqw;letter-spacing:-.035em}
+#splash{position:absolute;inset:-1px;display:grid;place-items:center;background:#ff6900;color:#fff;pointer-events:none}
+#splash span{font-size:15.25cqw;white-space:nowrap}
+#hud.opening{justify-content:flex-end;background:none}
+#hud.opening :is(#finder,#locality){display:none}
 #hud svg{height:6cqw;width:6cqw;stroke-width:2}
 #locality{margin-top:auto;font-size:5cqw;letter-spacing:0;text-shadow:0 1px 4px #0006}
 #hud i{width:41%;height:1.15cqw;border-radius:9px;background:white;margin-top:8cqw}
 header,footer,.tools,.bar,#controls,#where,.actions{display:flex;align-items:center}
 header,footer{position:absolute;left:var(--g);right:var(--g);justify-content:space-between;z-index:4}
 header{top:max(var(--edge),env(safe-area-inset-top));text-shadow:0 1px 8px #0006}
-#word,#finish h2{font-weight:950;line-height:1;letter-spacing:-.058em;transform:skew(-9deg)}
+#word,#finish h2,#splash span{font-weight:950;line-height:1;letter-spacing:-.058em;transform:skew(-9deg)}
 #word{font-size:clamp(21px,2.15vw,34px)}
 .tools{gap:12px}
 .tools button,#controls button,#dismiss,.jump,.launch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:60px;transition:background .22s,color .22s,border-color .22s,transform .22s;font-size:14px;font-weight:750}

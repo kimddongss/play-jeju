@@ -398,6 +398,10 @@ function opacity(el,x){
 // The portal and the destination share object-fit, focus and the final viewport rectangle.
 // Keep one rigid grip, case and screen registration. The camera moves through the glass.
 function phone(p,hero){
+ // Slide the app cover inside the glass before we zoom into the same lacrosse photo.
+ const splash=$('splash');
+ splash.hidden=p>=.60;
+ if(!splash.hidden)splash.style.transform='translate3d(0,'+(-100*ease(0,.60,p))+'%,0)';
  let key,enter=1,travel=0,exit=0,reel=false;
  if(p<1.5){
    key='lacrosse';travel=ease(.64,1.5,p);
@@ -416,7 +420,8 @@ function phone(p,hero){
  const idx=destinations[key];
  if(phoneKey!==key){
    phoneKey=key;display.src=file(view(key));
-   $('query').textContent=idx===1?tr('제주 스포츠','Sports in Jeju'):tr(scenes[idx][3],scenes[idx][4]);
+   $('hud').classList.toggle('opening',key==='lacrosse');
+   $('query').textContent=tr(scenes[idx][3],scenes[idx][4]);
    $('geo').textContent=idx===4?tr('서귀포시','Seogwipo'):tr('제주도','Jeju Island');
    display.style.objectPosition=idx===1?sportShots[0].style.objectPosition:scenes[idx][2]+'% center';
  }
