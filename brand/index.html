@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="경기가 끝나도, 제주는 계속된다. 제주월드컵경기장에서 바다와 감귤밭, 오름과 동네 국숫집까지 이어지는 하루.">
+<meta name="description" content="경기가 끝나도, 제주는 계속된다. 제주월드컵경기장 직관부터 승마, 스쿠버다이빙, 오름 산책과 노을 카약까지.">
 <meta property="og:title" content="PLAY JEJU — Beyond the Game">
 <meta property="og:image" content="https://kimddongss.github.io/play-jeju/brand/media/b_rev.webp">
 <title>PLAY JEJU — Beyond the Game</title>
 <link rel="preload" as="image" media="(orientation:landscape)" href="media/lodge.webp">
 <link rel="preload" as="image" media="(orientation:portrait)" href="media/lodge-v.webp">
 <link rel="preload" as="image" href="media/grip.webp">
-<link rel="preload" as="image" href="media/lacrosse.webp">
-<link rel="preload" as="image" href="media/leaf.webp" fetchpriority="low">
-<link rel="stylesheet" href="story.css?v=20">
-<script defer src="story.js?v=20"></script>
+<link rel="preload" as="image" media="(orientation:landscape)" href="media/lacrosse-day.webp">
+<link rel="preload" as="image" media="(orientation:portrait)" href="media/lacrosse-day-v.webp">
+<link rel="stylesheet" href="story.css?v=21">
+<script defer src="story.js?v=21"></script>
 <script defer src="charm.js"></script>
 </head>
 <body>
@@ -28,17 +28,9 @@
  <div id="world" aria-hidden="true">
   <img id="home" src="media/lodge.webp" alt="" fetchpriority="high">
  </div>
- <img id="sea" src="media/sunset.webp" alt="">
- <section id="walk" hidden>
-  <div id="projection" aria-hidden="true"></div>
-  <div id="record" aria-live="polite" aria-atomic="true">
-   <h2 id="figure"></h2><p id="event-name"></p>
-  </div>
- </section>
- <button id="direct" type="button" hidden>경기장으로 바로 가기</button>
  <div id="shade"></div>
  <div id="cloud" hidden></div>
- <div id="leaf" hidden></div>
+ <div id="surf" hidden></div>
  <div id="cloth" hidden></div>
  <img id="reed" src="media/silvergrass.webp" alt="" hidden>
  <canvas id="atmos" aria-hidden="true"></canvas>
@@ -47,7 +39,7 @@
    <div id="pendant"><img src="media/charm.png" alt=""><canvas id="model" width="320" height="320"></canvas></div>
  </div>
  <div id="portal" aria-hidden="true">
-   <img id="display" src="media/lacrosse.webp" alt="">
+   <img id="display" alt="">
    <div id="lens"></div>
    <div id="splash"><span>PLAY JEJU</span></div>
    <div id="hud"><span id="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg><span id="query"></span></span><span id="locality"><svg><use href="#pin"/></svg><span id="geo">서귀포시</span></span><i></i></div>
@@ -68,6 +60,10 @@
   <button id="begin" class="launch"><span>여행 시작하기</span><svg><use href="#arr"/></svg></button>
  </section>
  <section id="beat" hidden><div class="eyebrow" id="eyeline"></div><h2 id="line"></h2></section>
+ <div id="match-actions" hidden>
+  <button id="direct" class="jump" type="button"><span>경기장으로 바로 가기</span><svg aria-hidden="true"><use href="#arr"/></svg></button>
+  <button id="details" type="button" aria-haspopup="dialog" aria-controls="archive"><span>대회 기록 보기</span><svg aria-hidden="true"><use href="#arr"/></svg></button>
+ </div>
  <section id="finish" hidden>
   <p id="last"></p><h2>PLAY JEJU</h2>
   <div class="actions"><a class="launch" id="visit" href="../?tab=jeju"><span>제주 체험 둘러보기</span><svg><use href="#arr"/></svg></a>
@@ -81,8 +77,14 @@
  <noscript><p>PLAY JEJU · <a href="../">홈으로</a> · 이 이야기를 보려면 자바스크립트를 켜 주세요.</p></noscript>
 </main>
 <dialog id="chapters" aria-labelledby="ch-title">
- <div class="bar"><h2 id="ch-title">여행 장면</h2><button id="dismiss" autofocus><svg><use href="#close"/></svg></button></div>
+ <div class="bar"><h2 id="ch-title">여행 장면</h2><button id="all-events" type="button" aria-haspopup="dialog" aria-controls="archive">대회 기록 보기</button><button id="dismiss" autofocus><svg><use href="#close"/></svg></button></div>
  <div id="choices"></div>
+</dialog>
+<dialog id="archive" aria-labelledby="archive-title">
+ <div class="bar"><h2 id="archive-title">제주 스포츠 기록</h2><button id="archive-close" type="button" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+ <section><h3 id="international"></h3><dl id="global-events"></dl></section>
+ <section><h3 id="domestic"></h3><dl id="local-events"></dl></section>
+ <p id="arrival"></p>
 </dialog>
 </body>
 </html>
