@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="경기가 끝나도, 제주는 계속된다. 제주월드컵경기장에서 바다와 감귤밭, 오름과 동네 국숫집까지 이어지는 하루.">
+<meta property="og:title" content="PLAY JEJU — Beyond the Game">
+<meta property="og:image" content="https://kimddongss.github.io/play-jeju/brand/media/b_rev.webp">
+<title>PLAY JEJU — Beyond the Game</title>
+<link rel="preload" as="image" href="media/home.webp">
+<link rel="preload" as="image" href="media/grip.webp">
+<link rel="preload" as="image" href="media/bm_rev.webp">
+<link rel="stylesheet" href="story.css">
+<script defer src="story.js"></script>
+<script defer src="charm.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10q0 5-7 12Q5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</defs></svg>
+<main id="film">
+ <div id="world" aria-hidden="true">
+  <img id="home" src="media/home.webp" alt="" fetchpriority="high">
+ </div>
+ <div id="shade"></div>
+ <canvas id="atmos" aria-hidden="true"></canvas>
+ <div id="device" aria-hidden="true">
+   <img id="grip" src="media/grip.webp" alt="" fetchpriority="high">
+   <div id="pendant"><img src="media/charm.png" alt=""><canvas id="model" width="320" height="320"></canvas></div>
+ </div>
+ <div id="portal" aria-hidden="true">
+   <img id="display" src="media/bm_rev.webp" alt="">
+   <div id="hud"><span id="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg><span id="query">제주월드컵경기장</span></span><span id="locality"><svg><use href="#pin"/></svg><span id="geo">서귀포시</span></span><i></i></div>
+ </div>
+ <div id="vignette"></div>
+ <header>
+  <a id="word" href="../">PLAY JEJU</a>
+  <div class="tools">
+   <a id="explore" class="jump" href="../?tab=jeju"><span>제주 체험</span><svg><use href="#arr"/></svg></a>
+   <button id="language" type="button">EN</button>
+   <button id="contents" type="button" aria-haspopup="dialog" aria-controls="chapters"><svg><use href="#grid"/></svg></button>
+  </div>
+ </header>
+ <section id="intro">
+  <p class="eyebrow">Beyond the game</p>
+  <h1 id="tagline">경기가 끝나도,<br><strong>제주는 계속된다.</strong></h1>
+  <button id="begin" class="launch"><span>여행 시작하기</span><svg><use href="#arr"/></svg></button>
+ </section>
+ <section id="beat" hidden><div class="eyebrow" id="eyeline"></div><h2 id="line"></h2></section>
+ <section id="finish" hidden>
+  <p id="last"></p><h2>PLAY JEJU</h2>
+  <div class="actions"><a class="launch" id="visit" href="../?tab=jeju"><span>제주 체험 둘러보기</span><svg><use href="#arr"/></svg></a>
+  <a class="launch ghost" id="matches" href="../?tab=game"><span>경기 일정</span><svg><use href="#arr"/></svg></a></div>
+ </section>
+ <footer>
+   <div id="where" aria-live="polite" aria-atomic="true"><b id="number">01</b><span id="place">출발</span></div>
+   <nav id="track"></nav>
+   <div id="controls"><button id="prev"><svg><use href="#arr"/></svg></button><button id="next"><svg><use href="#arr"/></svg></button></div>
+ </footer>
+ <noscript><p>PLAY JEJU · <a href="../">홈으로</a> · 이 이야기를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+</main>
+<dialog id="chapters" aria-labelledby="ch-title">
+ <div class="bar"><h2 id="ch-title">여행 장면</h2><button id="dismiss" autofocus><svg><use href="#close"/></svg></button></div>
+ <div id="choices"></div>
+</dialog>
+</body>
+</html>

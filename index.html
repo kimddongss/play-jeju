@@ -48,6 +48,11 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 #demo select{width:auto;min-height:44px;padding:4px 10px;font-size:15px}#demo .btn{min-height:44px;font-size:14px;padding:0 12px}#demo span{margin-left:auto}
 @media(max-width:760px){#demo select,#demo .btn{flex:1 1 120px;max-width:100%;font-size:14px}#demo .v{flex:1 1 100%}#demo .v button{flex:1;padding:0 4px}#demo span{flex:1 1 100%;margin:0;font-size:12px;text-align:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.story-link{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;color:var(--ink);font-weight:var(--weight-secondary)}
+.wh nav .story-link{padding:0 14px;border-radius:12px}
+.tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
+.story-link:hover{background:var(--raised);color:#ffab61}
+@media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
 </style></head><body>
 <div id="demo" role="group" aria-label="시연 설정"></div>
 <style>
@@ -254,8 +259,9 @@ const RAW=`08/21 10:00 일본 호주 제1경기장
 08/21 17:00 미국 캐나다 제2경기장
 08/22 11:00 태국 일본 제2경기장`;
 // 기본 언어: 0 한국어(개발용), 1 English(공모전 제출용). 주소 끝에 ?lang=en 을 붙이면 영어로 열립니다.
+const launch=new URLSearchParams(location.search);
 const DEFAULT_LANG=0,QL=L.indexOf(new URLSearchParams(location.search).get('lang'));
-let S={view:innerWidth<560?'app':'web',lang:QL<0?DEFAULT_LANG:QL,sc:'gap',tab:'home',age:'20',consent:true,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plan:-1,thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,gt:-1,gm:-1,mode:'list',ty:-1,mp:0};
+let S={view:innerWidth<560?'app':'web',lang:QL<0?DEFAULT_LANG:QL,sc:'gap',tab:['game','jeju'].includes(launch.get('tab'))?launch.get('tab'):'home',age:'20',consent:true,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plan:-1,thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,gt:-1,gm:-1,mode:'list',ty:-1,mp:0};
 const T={
 nb:['이웃','Neighbors','เพื่อนบ้าน','ご近所'],
 nextg:['다음 경기','Next game','แข่งนัดถัดไป','次の試合'],left:['{n}분 남음','{n} min left','เหลือ {n} นาที','残り{n}分'],
@@ -485,10 +491,11 @@ function showToast(msg){S.toast=msg;clearTimeout(tTimer);draw();tTimer=setTimeou
 function draw(top){
   if(S.loc==='ab'&&S.tab==='help')S.tab='home';
   const k=key(document.activeElement),r=$('root'),b=$('body'),y=b?b.scrollTop:0,ry=r.scrollTop,v=S.view,ks=tabs();
+  const storyLink=`<a class="story-link" href="./brand/?lang=${L[S.lang]}">${v==='app'?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8l6 4-6 4z"/></svg>':''}${d('브랜드','Brand')}</a>`;
   $('demo').innerHTML=`<div class="v">${[['app',d('모바일 앱','Mobile app')],['web',d('웹사이트','Website')],['org',d('조직위','Organizer')]].map(([i,n])=>`<button data-vw="${i}" aria-pressed="${i===v}">${n}</button>`).join('')}</div>${v==='org'?'':`<select id="sc" aria-label="${d('상황','Situation')}">${opt(Object.entries(SC).map(([i,x])=>[i,d(...x.n)]),S.sc)}</select><select id="loc" aria-label="${d('접속 위치','Location')}">${opt([['kr',d('한국에서 접속','In Korea')],['ab',d('해외에서 접속','Outside Korea')]],S.loc)}</select>`}${v==='app'?`<button class="btn o" data-a="splash">${d('입장 광고','Opening ad')}</button>`:''}<span>${d('시연용 예시, 공식 서비스 아님','Demo only, not an official service')}</span>`;
   r.className=v;r.lang=v==='org'?'ko':L[S.lang];const body=`<div class="ab ${S.tab}" id="body">${v==='org'?'':V[S.tab]()}</div>`;
-  if(v==='app')r.innerHTML=`<div class="phone"><div class="scr"><div class="ah"><div class="brand"><div><b>${esc(nm(S.ev.name))}</b><span>${meta()}</span></div></div><div class="ah-act"><button class="lgb" data-a="lang" aria-label="${t('lg')}: ${LN[S.lang]}">${ic('globe')}<span>${['KO','EN','TH','JA','简','繁','VI','ES','FR'][S.lang]}</span></button>${bellBtn()}<button class="ib" data-a="set" aria-label="${t('set')}">${ic('set')}</button></div></div>${body}<nav class="tabs" style="grid-template-columns:repeat(${ks.length},minmax(0,1fr))">${ks.map(x=>`<button data-tab="${x}" ${x===S.tab?'aria-current="page"':''}>${ic(x)}${t(x)}</button>`).join('')}</nav>${fab()}${toastBar()}<div id="ov"></div></div></div>`;
-  else if(v==='web')r.innerHTML=`<header class="wh"><div class="brand"><b>PLAY JEJU</b></div><nav>${ks.map(x=>`<button data-tab="${x}" ${x===S.tab?'aria-current="page"':''}>${t(x)}</button>`).join('')}</nav><select id="lang" aria-label="${t('lg')}">${langs()}</select>${bellBtn()}<button class="ib" data-a="set" aria-label="${t('set')}">${ic('set')}</button></header><p class="meta"><b>${esc(nm(S.ev.name))}</b>${meta()}</p>${body}${fab()}${toastBar()}<div id="ov"></div>`;
+  if(v==='app')r.innerHTML=`<div class="phone"><div class="scr"><div class="ah"><div class="brand"><div><b>${esc(nm(S.ev.name))}</b><span>${meta()}</span></div></div><div class="ah-act"><button class="lgb" data-a="lang" aria-label="${t('lg')}: ${LN[S.lang]}">${ic('globe')}<span>${['KO','EN','TH','JA','简','繁','VI','ES','FR'][S.lang]}</span></button>${bellBtn()}<button class="ib" data-a="set" aria-label="${t('set')}">${ic('set')}</button></div></div>${body}<nav class="tabs" style="grid-template-columns:repeat(${ks.length+1},minmax(0,1fr))">${ks.map(x=>`<button data-tab="${x}" ${x===S.tab?'aria-current="page"':''}>${ic(x)}${t(x)}</button>`).join('')}${storyLink}</nav>${fab()}${toastBar()}<div id="ov"></div></div></div>`;
+  else if(v==='web')r.innerHTML=`<header class="wh"><div class="brand"><b>PLAY JEJU</b></div><nav>${ks.map(x=>`<button data-tab="${x}" ${x===S.tab?'aria-current="page"':''}>${t(x)}</button>`).join('')}${storyLink}</nav><select id="lang" aria-label="${t('lg')}">${langs()}</select>${bellBtn()}<button class="ib" data-a="set" aria-label="${t('set')}">${ic('set')}</button></header><p class="meta"><b>${esc(nm(S.ev.name))}</b>${meta()}</p>${body}${fab()}${toastBar()}<div id="ov"></div>`;
   else r.innerHTML=`<nav class="on"><div class="brand"><b>PLAY JEJU 조직위</b></div>${Object.entries(ON).map(([x,n])=>`<button data-ot="${x}" ${x===S.ot?'aria-current="page"':''}>${n}</button>`).join('')}</nav><div class="om">${O[S.ot]()}</div>`;
   if(S.chat&&v!=='org'){$('ov').innerHTML=chatBox();const q=$('chat');q.scrollTop=q.scrollHeight}
   mountMaps();
