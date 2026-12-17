@@ -100,8 +100,8 @@ function pick(f,p,reach){
  for(const el of [branch,arm]){el.style.width='1200px';el.style.height='676px'}
  branch.style.transform=pose;
  const hand=parts.orchard[0][1];
- const fruit='L634 233 Q648 198 694 198 L700 194 L710 197 Q732 189 756 201 L761 192 ';
- arm.style.clipPath='path("'+(detached?hand.replace(/L634 233 .*?L790 198 /,fruit+'Q754 177 768 175 L790 198 '):hand)+'")';
+ const fruit='Q648 198 694 198 L700 194 L710 197 Q732 189 755 201 L755 190 ';
+ arm.style.clipPath='path("'+(detached?hand.replace(/L628 256 .*?755 190 /,fruit):hand)+'")';
  const dx=away*139+pull*(portrait?12:26),dy=away*530+turn*10+pull*182;
  arm.style.transform=pose+' translate('+dx+'px,'+dy+'px) translate(705px,202px) rotate('+(turn*12-pull*8)+'deg) scale('+(1+pull*.14)+') translate(-705px,-202px)';
 }
