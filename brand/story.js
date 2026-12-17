@@ -37,17 +37,10 @@ const parts = {
   'cheer-v': [
     ['fist', 'M413 1202 Q419 1128 458 1051 L475 1013 Q476 938 490 896 L504 850 Q487 778 519 721 L515 684 Q507 655 516 645 L505 622 Q478 614 460 580 Q445 546 475 546 Q470 510 495 510 Q514 501 528 510 Q546 499 555 517 Q573 514 578 534 Q593 535 584 603 L593 624 Q608 629 625 686 Q662 710 676 742 V1202 Z']
   ],
-  coast: [['seated',null]],
-  orchard: [
-    // The opening between the fingers is transparent so the fruit stays on its branch.
-    ['pick', 'M847 676 Q832 635 848 586 Q800 545 793 503 Q707 475 659 402 L636 376 L617 335 Q594 289 602 275 Q596 252 616 252 Q616 232 634 233 L628 256 632 289 Q650 282 656 313 Q657 330 702 333 L720 334 Q759 332 784 292 L800 287 806 282 788 249 Q752 223 755 190 Q754 177 768 175 L790 198 Q818 202 844 240 L875 271 916 370 Q950 366 995 436 Q1051 376 1163 469 L1200 497 V676 Z']
-  ],
   diner:[['dip',null]],'diner-v':[['dip',null]]
 };
 const beats={
   cheer:[10.63,11.04,11.29,11.78],
-  coast:[13.32,13.84,15.31,16.05],
-  orchard:[16.19,16.74,17.02,18.17],
   diner:[21.90,22.45,22.88,23.35]
 };
 // Opaque foreground cut-outs, registered to the same field for the whole stadium sequence.
@@ -58,9 +51,9 @@ const masks={
   'crowd-v':[405,720,'M0 720V541L11 531L19 530Q76 550 138 538L147 536L154 543L164 575L174 574L175 550L185 544L182 560L189 568L210 580L220 566Q199 535 242 537L258 553L255 572L276 581L283 564L266 543L269 532L294 556L300 592L319 577Q287 523 329 548L348 568L347 589L365 600L392 633L405 633V720Z']
 };
 const vertical={lodge:'lodge-v',tunnel:'tunnel-v',b_rev:'bm_rev',cheer:'cheer-v',diner:'diner-v',crowd:'crowd-v'};
-const asset=key=>portrait&&vertical[key]||key;
-const view=key=>({cheer:'b_rev',coast:'coast-view',orchard:'orchard-view',tunnel:'b_rev'}[key]||key);
-const destinations={bm_rev:4,coast:6,orchard:7,ridge:8,market:9};
+const asset=key=>key==='coast'?coastPlate()[0]:portrait&&vertical[key]||key;
+const view=key=>({cheer:'b_rev',coast:coastPlate()[0],orchard:'orchard-view',tunnel:'b_rev'}[key]||key);
+const destinations={lacrosse:1,bm_rev:4,coast:6,orchard:7,ridge:8,market:9};
 const album=['bm_rev','coast','orchard','ridge','market'];
 function makeLayer(parent,src,cls=''){
  const el=new Image(); el.alt='';el.decoding='async';el.className=cls;
@@ -79,51 +72,83 @@ function setAction(f,key){
  if(f.raw===raw)return;
  f.raw=raw;
  f.hand?.remove();f.hand=null;
+ if(key==='orchard'){prepareOrchard(f);return}
  if(!parts[raw])return;
  const [part,path]=parts[raw][0];
- if(key==='orchard'){
-   f.branch=makeLayer(f.scene,'picked','branch cutout');
-   f.branch.hidden=true;
- }
- const el=f.hand=makeLayer(f.scene,path?raw:key==='coast'?'seated':'chopsticks',part+' cutout');
+ const el=f.hand=makeLayer(f.scene,path?raw:'chopsticks',part+' cutout');
  if(path)el.style.clipPath='path("'+path+'")';
  el.hidden=true;
 }
-// The empty patch replaces only the space hidden by the fruit. Fingers and fruit
-// share the same transform after contact so a reverse scroll reattaches the stem.
-function pick(f,p,reach){
- const z=Math.max(W/1200,H/676),x=(W-1200*z)*.57,y=(H-676*z)*.5;
- const pose='translate3d('+x+'px,'+y+'px,0) scale('+z+')';
- const turn=ease(16.98,17.28,p),pull=ease(17.14,17.73,p),away=1-reach;
- const branch=f.branch,arm=f.hand,detached=p>=16.98;
- branch.hidden=!detached;
- for(const el of [branch,arm]){el.style.width='1200px';el.style.height='676px'}
- branch.style.transform=pose;
- const hand=parts.orchard[0][1];
- const fruit='Q648 198 694 198 L700 194 L710 197 Q732 189 755 201 L755 190 ';
- arm.style.clipPath='path("'+(detached?hand.replace(/L628 256 .*?755 190 /,fruit):hand)+'")';
- const dx=away*139+pull*(portrait?12:26),dy=away*530+turn*10+pull*182;
- arm.style.transform=pose+' translate('+dx+'px,'+dy+'px) translate(705px,202px) rotate('+(turn*8-pull*6)+'deg) scale('+(1+turn*.145+pull*.055)+') translate(-705px,-202px)';
+// Crop only around the outside of the hand. The hand with the fruit is a
+// single photograph, with all original pixels inside the grip left intact.
+const wristLeft='M1154 941 Q1143 888 1169 817 Q1099 759 1104 700 Q989 663 917 564 L881 527 Q866 504 861 476 ';
+const wristRight='C1082 256 1096 274 1108 276 Q1151 285 1160 310 L1186 348 Q1216 364 1224 394 L1274 514 Q1320 511 1386 606 Q1453 539 1579 630 L1672 694 V941 Z';
+const openPalm=wristLeft+
+ 'Q824 418 837 391 C824 365 841 348 857 354 C851 316 886 310 909 348 Q923 363 927 376 L968 405 Q991 409 1029 431 Q1058 427 1094 434 L1119 400 L1119 391 Q1105 372 1096 346 C1057 325 1029 264 1068 244 '+wristRight;
+const closedPalm=wristLeft+
+ 'Q825 414 839 390 C831 359 843 348 859 351 Q856 321 885 324 Q909 281 966 274 L977 272 Q1017 263 1051 281 Q1047 250 1069 244 '+wristRight;
+const hangingFruit='M878 369 Q880 290 966 278 L977 275 Q1032 267 1065 305 C1104 349 1093 412 1052 443 C990 493 877 454 878 369Z';
+function prepareOrchard(f){
+ f.branch=makeLayer(f.scene,'picked','branch cutout');
+ f.reach=makeLayer(f.scene,'orchard-reach','reach cutout');
+ f.fruit=makeLayer(f.scene,'orchard-view','fruit cutout');
+ f.hand=makeLayer(f.scene,'orchard','pick cutout');
+ f.reach.style.clipPath='path("'+openPalm+'")';
+ f.fruit.style.clipPath='path("'+hangingFruit+'")';
+ f.hand.style.clipPath='path("'+closedPalm+'")';
+ for(const el of [f.branch,f.reach,f.fruit,f.hand]){
+   el.hidden=true;
+   el.style.width='1672px';el.style.height='941px';
+ }
 }
-function seated(el,p){
- // The traveller stays seated as the next destination comes up on the phone.
- const w=Math.min(H*.67,W*1.09),h=w*2/3;
- const rise=ease(13.32,13.86,p);
- const x=(W-w)*.5+(portrait?0:W*.055);
- el.style.width=w+'px';el.style.height=h+'px';
- el.style.transform='translate3d('+x+'px,'+(H-h*.908*rise)+'px,0)';
+function pick(f,p){
+ const {branch,reach,fruit,hand}=f;
+ const entering=p>16.19&&p<16.74,gripping=p>=16.74;
+ branch.hidden=hand.hidden=!gripping;
+ reach.hidden=fruit.hidden=!entering;
+ if(!entering&&!gripping)return;
+ const z=Math.max(W/1672,H/941),x=(W-1672*z)*.57,y=(H-941*z)*.5;
+ const pose='translate3d('+x+'px,'+y+'px,0) scale('+z+')';
+ if(entering){
+   // A complete open palm passes behind the still-attached fruit.
+   const away=1-ease(16.19,16.74,p);
+   fruit.style.transform=pose;
+   reach.style.transform=pose+' translate('+(away*162)+'px,'+(away*712)+'px)';
+   return;
+ }
+ branch.style.transform=pose;
+ const turn=ease(16.98,17.28,p),pull=ease(17.14,17.73,p);
+ const dx=pull*(portrait?17:36),dy=turn*14+pull*253;
+ hand.style.transform=pose+' translate('+dx+'px,'+dy+'px) translate(981px,281px) rotate('+(turn*8-pull*6)+'deg) scale('+(1+turn*.145+pull*.055)+') translate(-981px,-281px)';
+}
+
+// The lens tilts down a single photograph. Shoes, shadows and lava rocks
+// stay registered throughout. Use the identical top crop for the phone.
+function coastPlate(){
+ const ratio=W/H;
+ if(ratio<.72)return ['coast-seat-v',941,1672,.661,.691,.69];
+ if(ratio<1.4)return ['coast-seat',1448,1086,.677,.661,.59];
+ return ['coast-bay',1840,855,.690,.772,.69];
+}
+function coastCamera(el,w,h,t,originX=0,originY=0){
+ const [,iw,ih,topView,beacon,screenX]=coastPlate();
+ const scale=Math.max(w/iw,h/(ih*mix(topView,1,t)));
+ const width=iw*scale,height=ih*scale;
+ const x=Math.min(0,Math.max(w-width,w*screenX-width*beacon));
+ const y=-Math.max(0,ih*w/iw-h)*t;
+ el.style.width=width+'px';el.style.height=height+'px';
+ el.style.left=(originX+x)+'px';el.style.top=(originY+y)+'px';
 }
 function perform(f,key,p){
+ if(key==='orchard'){pick(f,p);return}
+ if(key==='coast'){coastCamera(f.image,W,H,ease(13.3,14,p));return}
  const el=f.hand;
  if(!el)return;
  const [rise,contact,release,rest]=beats[key];
  const t=ease(rise,contact,p)*(1-ease(release,rest,p));
- if(f.branch)f.branch.hidden=true;
- el.hidden=t<=0||(key!=='coast'&&(!device.hidden||!portal.hidden));
+ el.hidden=t<=0||!device.hidden||!portal.hidden;
  if(el.hidden)return;
  if(key==='diner'){dip(el,t);return}
- if(key==='coast'){seated(el,p);return}
- if(key==='orchard'){pick(f,p,ease(rise,contact,p));return}
  const w=f.raw.endsWith('-v')?676:1200,h=w===676?1202:676;
  const z=Math.max(W/w,H/h),away=1-t,focus=scenes[now][2];
  el.style.width=w+'px';el.style.height=h+'px';
@@ -230,6 +255,8 @@ function hall(p){
   $('event-name').textContent=last?'':tr(values[2],values[3]);
   sportShots.forEach((el,i)=>el.hidden=i!==slot);
  }
+ const entering=slot===0&&q<=.83;
+ $('passage').hidden=$('wash').hidden=entering;
  const sun=ease(4.35,5.4,p),orange=ease(5.42,6.84,p);
  const light=[47+208*sun,202+17*sun-94*orange,255-114*sun-111*orange].map(Math.round).join(' ');
  walk.style.setProperty('--light',light);
@@ -243,7 +270,7 @@ function hall(p){
  $('passage').style.transform='scale('+z+')';
  // Each event fills the viewport from the corridor, with one opaque photograph at a time.
  if(!last){
-   const k=50*(1-reveal);
+   const k=50*(1-(slot===0?1-ease(.83,1,q):reveal));
    projection.style.clipPath='inset('+k*.84+'% '+k+'% '+k*1.16+'% '+k+'%)';
    sportShots[slot].style.transform='scale('+(1+.066*q)+')';
  }
@@ -373,7 +400,7 @@ function opacity(el,x){
 function phone(p,hero){
  let key,enter=1,travel=0,exit=0,reel=false;
  if(p<1.5){
-   key='bm_rev';travel=ease(.64,1.5,p);
+   key='lacrosse';travel=ease(.64,1.5,p);
  }else if(p>11.80&&p<13.30){
    key='coast';enter=ease(11.80,12.18,p);travel=ease(12.53,13.30,p);
  }else if(p>14.57&&p<16.05){
@@ -389,9 +416,9 @@ function phone(p,hero){
  const idx=destinations[key];
  if(phoneKey!==key){
    phoneKey=key;display.src=file(view(key));
-   $('query').textContent=tr(scenes[idx][3],scenes[idx][4]);
+   $('query').textContent=idx===1?tr('제주 스포츠','Sports in Jeju'):tr(scenes[idx][3],scenes[idx][4]);
    $('geo').textContent=idx===4?tr('서귀포시','Seogwipo'):tr('제주도','Jeju Island');
-   display.style.objectPosition=scenes[idx][2]+'% center';
+   display.style.objectPosition=idx===1?sportShots[0].style.objectPosition:scenes[idx][2]+'% center';
  }
  const sw=mix(portrait?Math.min(H*.277,W*.54):Math.min(W*.355,H*.341),portrait?Math.min(H*.186,W*.397):Math.min(W*.29,H*.309),hero),sh=sw*652/328;
  const cx=W*(.50+(portrait?.19:.284)*hero)+pan*sw*.02;
@@ -409,16 +436,22 @@ function phone(p,hero){
  // The landscape stops expanding at the viewport edges while the physical
  // phone keeps moving past them, giving both sides of the cut the same crop.
  const vw=Math.min(w,W+2*Math.abs(u-W/2)),vh=Math.min(h,H+2*Math.abs(v-H/2));
- const gate=$('gate');
- for(const el of [display,gate]){
-   el.style.width=vw+'px';el.style.height=vh+'px';
-   el.style.left=(w-vw)/2+'px';el.style.top=(h-vh)/2+'px';
+ const dx=(w-vw)/2,dy=(h-vh)/2;
+ if(key==='coast')coastCamera(display,vw,vh,0,dx,dy);
+ else{
+   display.style.width=vw+'px';display.style.height=vh+'px';
+   display.style.left=dx+'px';display.style.top=dy+'px';
  }
  $('hud').style.opacity=reel?0:1-ease(0,.21,travel);
- const open=key==='bm_rev'&&!reel?ease(.27,.86,dive):0;
- gate.hidden=open===0;
- gate.style.clipPath='inset('+(100-100*open)+'% 0 0 0)';
- return enter*(1-exit)*(1-dive);
+ // Match the first photograph and its shade all the way through the glass.
+ const lens=$('lens');
+ lens.hidden=key!=='lacrosse';
+ if(!lens.hidden){
+   lens.style.width=vw+'px';lens.style.height=vh+'px';
+   lens.style.left=dx+'px';lens.style.top=dy+'px';
+   lens.style.opacity=ease(.52,.94,dive);
+ }
+
 }
 
 // A physical occluder covers the cut at t=.5. Only one scene is ever painted.
@@ -502,7 +535,7 @@ function compose(p){
  const i=sceneAt(p);
  mark(i);
  const hero=1-ease(0,.64,p);
- const holding=phone(p,hero);
+ phone(p,hero);
  frames.forEach((f,j)=>{
    const progress=clamp((p-cuts[j])/((cuts[j+1]??max)-cuts[j]));
    f.segment.style.setProperty('--fill',p>=max-.005?1:j<i?1:j===i?Math.max(.08,progress):0);
