@@ -8,16 +8,18 @@ const tr=(ko,en)=>lang==='ko'?ko:en;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const scenes=[
  // asset, scroll position, narrow-screen focal point, location, English location, title
- ['home',0,56,'출발','Departure','',''],
- ['tunnel',1.6,50,'경기장 입구','The tunnel','관중석까지, 몇 걸음.','Just a few steps to the stands.'],
- ['b_rev',2.52,50,'제주월드컵경기장','Jeju World Cup Stadium','눈앞에 펼쳐진 그라운드.','The pitch comes into view.'],
- ['cheer',3.48,78,'골의 순간','Match day','낯선 옆자리도 한 팀이 된다.','Strangers in the stands. Teammates now.'],
- ['coast',5.10,61,'제주 바다','The coast','휘슬이 멎고, 파도가 들린다.','The whistle fades. The waves take over.'],
- ['orchard',6.58,57,'감귤밭','The orchard','손에 남은 귤 향.','A little citrus on your fingers.'],
- ['ridge',7.75,53,'오름','The ridge','바람 따라 오름 위로.','Follow the wind up the ridge.'],
- ['market',8.90,50,'전통시장','The market','저녁 불이 켜지는 골목.','The market lights come on.'],
- ['noodles',9.96,54,'동네 국숫집','The noodle shop','창가에 앉아, 고기국수 한 그릇.','A window seat and a bowl of gogi-guksu.'],
- ['sunset',11.75,55,'다시 바다','Sunset','','']
+ ['lodge',0,52,'경기 날 아침','Match morning','',''],
+ ['world-games',1.88,50,'세계가 제주로 왔다','The world came to Jeju','세계가 제주로 왔다.','The world came to Jeju.'],
+ ['korea-games',5.40,50,'대한민국이 제주에 모였다','Korea gathered in Jeju','대한민국이 제주에 모였다.','Korea gathered in Jeju.'],
+ ['tunnel',8.87,50,'경기장 입구','The tunnel','관중석까지, 몇 걸음.','Just a few steps to the stands.'],
+ ['b_rev',10.10,50,'제주월드컵경기장','Jeju World Cup Stadium','눈앞에 펼쳐진 그라운드.','The pitch comes into view.'],
+ ['cheer',11.16,50,'골의 순간','Match day','낯선 옆자리도 한 팀이 된다.','Strangers in the stands. Teammates now.'],
+ ['coast',14,61,'제주 바다','The coast','휘슬이 멎고, 파도가 들린다.','The whistle fades. The waves take over.'],
+ ['orchard',16.87,57,'감귤밭','The orchard','손에 남은 귤 향.','A little citrus on your fingers.'],
+ ['ridge',18.98,53,'오름','The ridge','바람 따라 오름 위로.','Follow the wind up the ridge.'],
+ ['market',20.48,50,'전통시장','The market','저녁 불이 켜지는 골목.','The market lights come on.'],
+ ['diner',22.64,50,'동네 국숫집','The noodle shop','창가에 앉아, 고기국수 한 그릇.','A window seat and a bowl of gogi-guksu.'],
+ ['sunset',27.15,55,'다시 바다','Sunset','','']
 ];
 const max=scenes.at(-1)[1], num=i=>String(i+1).padStart(2,'0');
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -26,37 +28,238 @@ const mix=(a,b,x)=>a+(b-a)*x;
 const file=k=>'media/'+k+'.webp';
 const world=$('world'),track=$('track'),choices=$('choices'),device=$('device'),portal=$('portal');
 const panel=$('chapters'),display=$('display'),fx=$('atmos'),ctx=fx.getContext('2d');
-const frames=scenes.map(([key,,focus],i)=>{
-  const image=i?new Image():$('home');
-  if(i){
-    image.alt='';image.decoding='async';image.fetchPriority=i>2?'low':'auto';
-    image.style.display='none';world.append(image);
+// This artwork is registered to the unscaled scene in design pixels.
+// Only the visitor's silhouette moves. Each screen and thumbnail uses a clean plate.
+const parts = {
+  cheer: [
+    ['fist', 'M827 676 L837 642 856 612 870 589 Q867 557 886 513 Q887 473 913 455 L928 411 Q920 379 930 352 Q915 315 949 260 L941 218 Q935 201 945 192 L935 175 Q904 167 892 144 Q871 118 891 107 L905 107 Q902 69 926 67 L941 64 Q952 55 964 66 Q982 52 987 74 Q1008 71 1010 88 Q1024 91 1013 151 L1022 168 Q1040 171 1053 229 Q1111 248 1117 301 Q1156 328 1145 394 L1142 427 Q1152 463 1140 520 Q1154 558 1161 576 Q1172 612 1165 639 L1186 676 Z']
+  ],
+  'cheer-v': [
+    ['fist', 'M413 1202 Q419 1128 458 1051 L475 1013 Q476 938 490 896 L504 850 Q487 778 519 721 L515 684 Q507 655 516 645 L505 622 Q478 614 460 580 Q445 546 475 546 Q470 510 495 510 Q514 501 528 510 Q546 499 555 517 Q573 514 578 534 Q593 535 584 603 L593 624 Q608 629 625 686 Q662 710 676 742 V1202 Z']
+  ],
+  coast: [
+    ['shoes', 'M359 676 Q367 644 422 618 Q445 607 475 611 Q452 600 481 597 Q498 519 531 531 Q561 553 538 607 L545 676 Z M578 676 L602 617 Q604 573 635 555 C654 545 668 567 666 615 L669 629 Q691 632 694 641 Q756 635 794 676 Z']
+  ],
+  orchard: [
+    // The opening between the fingers is transparent so the fruit stays on its branch.
+    ['pick', 'M847 676 Q832 635 848 586 Q800 545 793 503 Q707 475 659 402 L636 376 L617 335 Q594 289 602 275 Q596 252 616 252 Q616 232 634 233 L628 256 632 289 Q650 282 656 313 Q657 330 702 333 L720 334 Q759 332 784 292 L800 287 806 282 788 249 Q752 223 755 190 Q754 177 768 175 L790 198 Q818 202 844 240 L875 271 916 370 Q950 366 995 436 Q1051 376 1163 469 L1200 497 V676 Z']
+  ],
+  diner:[['dip',null]],'diner-v':[['dip',null]]
+};
+const beats={
+  cheer:[10.63,11.04,11.29,11.78],
+  coast:[13.44,13.89,14.10,14.53],
+  orchard:[16.19,16.74,17.02,17.58],
+  diner:[21.90,22.45,22.88,23.35]
+};
+// Opaque foreground cut-outs, registered to the same field for the whole stadium sequence.
+const masks={
+  tunnel:[800,450,'M0 0H800V450H0Z M159 75V226L165 227Q163 207 186 204L194 203Q175 171 211 179L219 202L232 212Q241 202 248 215L250 233L264 250L265 267L274 261L284 281L296 275L311 302L341 317V337H453V319L475 313L487 295L500 294L508 284L520 288L521 270L529 274L533 236L544 229Q529 202 558 206L566 226L586 255L595 250L609 238Q600 202 627 222L632 246L641 249V75Z'],
+  'tunnel-v':[405,720,'M0 0H405V720H0Z M70 245V374L78 374L84 359Q81 332 101 346L109 356L121 365L126 378L137 388L150 405L170 420V428H238V417L253 410L267 392L273 389L277 373L285 361Q281 343 296 354L301 361L310 376L318 367Q327 355 335 366V245Z'],
+  crowd:[800,451,'M0 451V308L9 298L24 297Q147 324 225 308L231 303L247 311L245 322L267 376L277 374L276 331Q275 304 289 319L285 344L294 355Q302 324 318 341L316 357L335 373L348 369Q327 333 358 319Q379 300 401 322L410 343L404 371L424 381L444 347L421 324Q425 302 441 315L450 333Q485 366 468 401L481 407L505 378L501 363L511 345L520 373Q505 319 554 319L581 334L588 328Q559 271 590 299L601 315L599 331L627 358Q610 313 648 309L669 314L676 336L676 350L692 364L710 402L720 451Z'],
+  'crowd-v':[405,720,'M0 720V541L11 531L19 530Q76 550 138 538L147 536L154 543L164 575L174 574L175 550L185 544L182 560L189 568L210 580L220 566Q199 535 242 537L258 553L255 572L276 581L283 564L266 543L269 532L294 556L300 592L319 577Q287 523 329 548L348 568L347 589L365 600L392 633L405 633V720Z']
+};
+const vertical={lodge:'lodge-v',tunnel:'tunnel-v',b_rev:'bm_rev',cheer:'cheer-v',diner:'diner-v',crowd:'crowd-v'};
+const asset=key=>portrait&&vertical[key]||key;
+const view=key=>({cheer:'b_rev',coast:'coast-view',orchard:'orchard-view',tunnel:'b_rev'}[key]||key);
+const destinations={bm_rev:4,coast:6,orchard:7,ridge:8,market:9};
+const album=['bm_rev','coast','orchard','ridge','market'];
+function makeLayer(parent,src,cls=''){
+ const el=new Image(); el.alt='';el.decoding='async';el.className=cls;
+ el.src=file(src);parent.append(el);return el;
+}
+function crop(layer,key,focus){
+ const [w,h]=masks[key]||[676,1202];
+ const zoom=Math.max(W/w,H/h);
+ layer.style.width=w+'px';layer.style.height=h+'px';
+ layer.style.left=(W-w)/2+'px';layer.style.transformOrigin='50% 50%';
+ layer.style.top=(H-h)/2+'px';
+ return zoom;
+}
+function setAction(f,key){
+ const raw=asset(key);
+ if(f.raw===raw)return;
+ f.raw=raw;
+ f.hand?.remove();f.hand=null;
+ if(!parts[raw])return;
+ const [part,path]=parts[raw][0];
+ const el=f.hand=makeLayer(f.scene,path?raw:'chopsticks',part+' cutout');
+ if(path)el.style.clipPath='path("'+path+'")';
+ el.hidden=true;
+}
+function perform(f,key,p){
+ const el=f.hand;
+ if(!el)return;
+ const [rise,contact,release,rest]=beats[key];
+ const t=ease(rise,contact,p)*(1-ease(release,rest,p));
+ el.hidden=t<=0||!device.hidden||!portal.hidden;
+ if(el.hidden)return;
+ if(key==='diner'){dip(el,t);return}
+ const w=f.raw.endsWith('-v')?676:1200,h=w===676?1202:676;
+ const z=Math.max(W/w,H/h),away=1-t,focus=scenes[now][2];
+ el.style.width=w+'px';el.style.height=h+'px';
+ let x=0,y=0,r=0;
+ if(key==='cheer'){y=away*(portrait?735:654);x=away*73;r=away*5}
+ if(key==='coast')y=away*167;
+ if(key==='orchard'){x=away*143;y=away*532}
+ el.style.transform='translate3d('+((W-w*z)*focus/100+x*z)+'px,'+((H-h*z)/2+y*z)+'px,0) scale('+z+') rotate('+r+'deg)';
+}
+function stadium(p){
+ const stand=frames[4],wall=frames[3],fan=frames[5];
+ const showDoor=now===3,showFans=now===5;
+ wall.scene.hidden=!showDoor;
+ fan.scene.hidden=!showFans;
+ stand.scene.hidden=false;
+ if(showDoor){
+  const k=crop(wall.image,asset('tunnel'),50),s=1+2.05*ease(8.94,9.85,p);
+  wall.image.style.transform='scale('+k*s+')';
+ }
+ if(showFans){
+  const k=crop(fan.image,asset('crowd'),50);
+  fan.image.style.transform='translateY('+H*.40*(1-ease(10.4,10.98,p))+'px) scale('+k+')';
+  perform(fan,'cheer',p);
+ }
+}
+
+// One calibration per photographed table, in the source image's native coordinates.
+// The same sunset fills the glass and the screen on either side of the window cut.
+function table(){
+ const [w,h,x,y,r,b,tipX,tipY]=portrait?[941,1672,334,523,712,696,425,1117]:[1672,941,648,147,1171,338,728,671];
+ const z=Math.max(W/w,H/h);
+ return {w,h,x,y,r,b,tipX,tipY,z,left:(W-w*z)/2,top:(H-h*z)/2};
+}
+function dip(el,t){
+ const {tipX,tipY,z,left,top}=table();
+ const w=(portrait?864:1150)*z,h=w*941/1672;
+ el.style.width=w+'px';el.style.height=h+'px';
+ const x=left+tipX*z-.071*w,y=top+tipY*z-.836*h;
+ el.style.transform='translate3d('+(x+(1-t)*W*.72)+'px,'+(y-(1-t)*h*.15)+'px,0)';
+}
+function windowView(p){
+ const {w,h,x,y,r,b,z,left,top}=table();
+ const f=frames[10],a=ease(23.43,24.54,p);
+ const cx=left+z*(x+r)*.5,cy=top+z*(y+b)*.5;
+ const ww=(r-x)*z,hh=(b-y)*z;
+ const zoom=Math.pow(Math.max((W+6)/ww,(H+6)/hh),a);
+ const u=mix(cx,W/2,a),v=mix(cy,H/2,a);
+ const tx=u-zoom*cx,ty=v-zoom*cy;
+ f.image.style.width=w*z+'px';f.image.style.height=h*z+'px';
+ f.image.style.transform='translate3d('+(tx+left*zoom)+'px,'+(ty+top*zoom)+'px,0) scale('+zoom+')';
+ // Clamp the aperture at viewport size so its object-fit is identical at handoff.
+ const width=Math.min(ww*zoom,W+2*Math.abs(u-W/2)),height=Math.min(hh*zoom,H+2*Math.abs(v-H/2));
+ const pane=$('sea').style;
+ pane.width=width+'px';pane.height=height+'px';
+ pane.transform='translate3d('+(u-width/2)+'px,'+(v-height/2)+'px,0)';
+}
+
+// A single walk down one corridor. Each record drives both languages and the projection.
+const records=[
+ ["19개 팀 · 57경기","19 teams · 57 games","2025 World Lacrosse Men's U20 Championship","2025 World Lacrosse Men's U20 Championship"],
+ ['이틀간 5,310명','5,310 over two days','2026 한·중·일 여자배구 탑클럽 슈퍼매치 제주대회',"2026 Korea–China–Japan Women's Volleyball Top Club Super Match, Jeju"],
+ ['22,519명','22,519 spectators','아우디 풋볼 써밋 2026','Audi Football Summit 2026'],
+ ['53개국 · 5,300여 명','53 countries · about 5,300 runners','2026 Trans Jeju 국제트레일러닝대회','2026 Trans Jeju International Trail Running Race'],
+ ['33,975명','33,975 participants','2025 서귀포 전지훈련','Training camps in Seogwipo, 2025'],
+ ['9,141명 · 31개 종목','9,141 participants · 31 sports','제46회 전국장애인체육대회','46th National Para Games'],
+ ['3만여 명 · 50개 종목','About 30,000 participants · 50 sports','제107회 전국체육대회','107th National Sports Festival']
+];
+const stops=[1.50,2.24,2.94,3.64,4.34,5.04,5.74,6.44,7.14,7.76,8.34];
+const eventIds=[0,1,2,3,-1,4,5,6,-1,-2];
+const walk=$('walk'),projection=$('projection'),record=$('record');
+let activeEvent='';
+function hall(p){
+ const opening=ease(8.34,8.72,p);
+ const s=stops.slice(1).filter(x=>p>=x).length;
+ const slot=eventIds[s]??-2;
+ const q=clamp((p-stops[s])/(stops[s+1]-stops[s]||1));
+ const reveal=s<10?ease(0,.19,q)*(1-ease(.83,1,q)):0;
+ const last=slot<0;
+ const switchKey=lang+'-'+s;
+ if(activeEvent!==switchKey){
+  activeEvent=switchKey;
+  record.classList.toggle('statement',last);
+  projection.hidden=last;
+  const values=records[slot];
+  const label=slot===-2?tr('그리고 오늘, 당신이 도착했다.','And today, you arrived.'):tr(scenes[now][5],scenes[now][6]);
+  $('figure').textContent=last?label:tr(values[0],values[1]);
+  $('event-name').textContent=last?'':tr(values[2],values[3]);
+  if(!last){
+    const atlas=(slot%2)*100+'% '+Math.floor(slot/2)*100/3+'%';
+    projection.style.backgroundPosition=atlas;
+    projection.dataset.sport=slot;
   }
-  image.style.objectPosition=focus+'% 50%';
+ }
+ const sun=ease(4.35,5.4,p),orange=ease(5.42,6.84,p);
+ const light=[47+208*sun,202+17*sun-94*orange,255-114*sun-111*orange].map(Math.round).join(' ');
+ walk.style.setProperty('--light',light);
+ walk.style.setProperty('--glow',.15+.50*reveal);
+ record.style.opacity=reveal;
+ projection.style.opacity=reveal;
+ const k=1+clamp((p-1.5)/6.6)*.55;
+ const grip=ease(7.94,8.34,p);
+ const w=Math.max(W,H*1672/941);
+ const z=k*Math.pow(Math.max(W/(w*.075),H/(w*.059))*1.02/k,grip);
+ $('passage').style.transform='scale('+z+')';
+ walk.style.clipPath=opening?'polygon(0 0,'+(50-50*opening)+'% 0,'+(50-50*opening)+'% 100%,'+(50+50*opening)+'% 100%,'+(50+50*opening)+'% 0,100% 0,100% 100%,0 100%)':'none';
+ const turn=portrait?0:-17;
+ projection.style.transform='perspective(1300px) rotateY('+turn+'deg) scale('+(1+.085*q)+')';
+ projection.style.clipPath='inset(0 '+(100*(1-ease(0,.28,q)))+'% 0 0)';
+ $('direct').hidden=now!==1&&now!==2;
+}
+
+// Crossing a mark changes the image, title and both navigation states in one frame.
+const cuts=[0,1.5,5.04,8.34,9.85,10.4,13.30,16.05,18.18,19.76,21.235,24.54];
+const sceneAt=p=>cuts.reduce((i,start,j)=>p>=start?j:i,0);
+const thumbnail=['lodge','passage','passage','tunnel','b_rev','cheer-view','coast-view','orchard-view','ridge','market','diner-wide','sunset'];
+const frames=scenes.map(([key,,focus],i)=>{
+  const scene=document.createElement('div');
+  scene.className='scene';scene.hidden=true;
+  let image;
+  if(i<1||i>2){
+    image=i?new Image():$('home');
+    image.alt='';image.decoding='async';image.fetchPriority=i>3?'low':'auto';
+    image.style.objectPosition=focus+'% 50%';
+    scene.append(image);
+  }
+  world.append(scene);
   const segment=document.createElement('button'),choice=document.createElement('button');
-  segment.innerHTML='<span></span>';choice.innerHTML='<img alt="" loading="lazy" src="'+file(key)+'"><span></span>';
+  segment.innerHTML='<span></span>';choice.innerHTML='<img alt="" loading="lazy" src="'+file(thumbnail[i])+'"><span></span>';
   for(const b of [choice,segment])b.onclick=()=>jump(i);
   choices.append(choice);track.append(segment);
-  return {image,choice,segment};
+  return {scene,image,choice,segment};
 });
+frames[10].scene.append($('sea'));
 let W,H,portrait,distance,now=-1,frame=0,phoneKey='',lastY=0,velocity=0,theta=0,speed=0,lastTick=0;
 let mouse=0,pan=0,prevP=-1;
-const vertical={tunnel:'tunnel-v',b_rev:'bm_rev',cheer:'cheer-v',noodles:'noodles-v'};
-const asset=key=>portrait&&vertical[key]||key;
 const loadFrame=i=>{
-  const f=frames[i]; if(!f)return;
-  const k=asset(scenes[i][0]);
-  if(f.image.dataset.key!==k){f.image.dataset.key=k;f.image.src=file(k)}
+ const f=frames[i];if(!f?.image)return;
+ const key=scenes[i][0];
+ const raw=asset(key);
+ if(f.image.dataset.key===raw)return;
+ f.image.dataset.key=raw;
+ if(i===3||i===5){
+   const clip=i===3?raw:asset('crowd');
+   f.image.className='cutout';
+   f.image.style.clipPath='path(evenodd,"'+masks[clip][2]+'")';
+   f.image.src=file(i===3?raw:raw+'-view');
+ }else{
+   f.image.src=file(i===10&&!portrait?'diner-wide':view(raw));
+ }
+ setAction(f,key);
 };
 function size(){
   W=$('film').clientWidth;H=$('film').clientHeight;portrait=H>=W;
   distance=Math.max(1,document.documentElement.scrollHeight-innerHeight);phoneKey='';
   fx.width=W;fx.height=H;prevP=-1;
-  loadFrame(1);loadFrame(2);request();
+  frames.forEach((f,i)=>{if(i<5||f.raw)loadFrame(i)});
+  request();
 }
 function localize(){
  document.documentElement.lang=tr('ko','en');
- $('word').href='../?lang='+lang;
+ $('word').href='./?lang='+lang;
+ $('skip').href='../?tab=home&lang='+lang;
+ $('skip').textContent=tr('건너뛰기','Skip');
+ $('direct').textContent=tr('경기장으로 바로 가기','Go straight to the stadium');
+ $('direct').onclick=()=>{scrollTo({top:distance*scenes[3][1]/max,behavior:'instant'});request()};
  $('word').ariaLabel=tr('PLAY JEJU 홈','PLAY JEJU home');
  $('language').textContent=tr('EN','KO');
  $('language').ariaLabel=tr('English','한국어');
@@ -121,57 +324,102 @@ function mark(i){
 function opacity(el,x){
  el.hidden=x<.001;if(!el.hidden)el.style.opacity=x;
 }
-// The viewport window and the photographed bezel share the same screen corner coordinates.
+// The portal and the destination share object-fit, focus and the final viewport rectangle.
+// Move the grip below the frame before the portal grows. Never scale the visitor's hand.
 function phone(p,hero){
- let key,enter=1,dive=0,exit=0;
- if(p<1.47){
-   key=p<.82?'bm_rev':'tunnel';dive=ease(.70,1.47,p);
- }else if(p>3.57&&p<4.95){
-   key='coast';enter=ease(3.57,4.04,p);dive=ease(4.3,4.95,p);
- }else if(p>5.23&&p<6.45){
-   key='orchard';enter=ease(5.23,5.64,p);dive=ease(5.83,6.45,p);
- }else if(p>10.15&&p<11.63){
-   const reel=['bm_rev','coast','orchard','ridge','market'];
-   key=reel[Math.min(4,Math.floor(clamp((p-10.43)/.90)*5))];
-   enter=ease(10.15,10.46,p);exit=ease(11.30,11.63,p);
+ let key,enter=1,travel=0,exit=0,reel=false;
+ if(p<1.5){
+   key='bm_rev';travel=ease(.64,1.5,p);
+ }else if(p>11.80&&p<13.30){
+   key='coast';enter=ease(11.80,12.18,p);travel=ease(12.53,13.30,p);
+ }else if(p>14.57&&p<16.05){
+   key='orchard';enter=ease(14.57,14.94,p);travel=ease(15.30,16.05,p);
+ }else if(p>24.67&&p<26.58){
+   key=album[Math.min(4,Math.floor(clamp((p-25.02)/1.16)*5))];
+   enter=ease(24.67,25.02,p);exit=ease(26.21,26.58,p);reel=true;
  }
- if(!key){
+ if(!Object.hasOwn(destinations,key)){
    device.hidden=portal.hidden=true;
    return 0;
  }
+ const idx=destinations[key];
  if(phoneKey!==key){
-   phoneKey=key;display.src=file(asset(key));
-   const idx=key==='bm_rev'||key==='tunnel'?2:scenes.findIndex(s=>s[0]===key);
+   phoneKey=key;display.src=file(view(key));
    $('query').textContent=tr(scenes[idx][3],scenes[idx][4]);
-   $('geo').textContent=idx===2?tr('서귀포시','Seogwipo'):tr('제주도','Jeju Island');
+   $('geo').textContent=idx===4?tr('서귀포시','Seogwipo'):tr('제주도','Jeju Island');
    display.style.objectPosition=scenes[idx][2]+'% center';
  }
- 
- const natural=portrait?Math.min(H*.277,W*.54):H*.341;
- const start=portrait?Math.min(H*.215,W*.50):H*.309;
- const sw=mix(natural,start,hero),sh=sw*652/328;
- const cx=W*(.50+(portrait?.01:.195)*hero)+pan*sw*.02*(1-dive);
- const cy=Math.max(H-1.69*sw,H*(portrait?.548+.10*hero:.5-.012*hero))+H*(1.08*(1-enter+exit));
- const zoom=Math.pow(Math.max((W+3)/sw,(H+2*Math.abs(cy-H/2)+3)/sh),dive);
- const w=sw*zoom,h=sh*zoom,k=w/328;
- device.hidden=portal.hidden=false;
- device.style.transform='translate3d('+(cx-782*k)+'px,'+(cy-383*k)+'px,0) scale('+k+')';
- device.style.opacity=1-ease(.9,1,dive);
- const coverW=Math.min(w,W+2*Math.abs(cx-W/2)+2),coverH=Math.min(h,H+2*Math.abs(cy-H/2)+2);
- portal.style.width=coverW+'px';portal.style.height=coverH+'px';
- portal.style.transform='translate3d('+(cx-coverW/2)+'px,'+(cy-coverH/2)+'px,0)';
- portal.style.borderRadius=(w*.122*(1-ease(.40,.94,dive)))+'px';
- $('hud').style.opacity=(1-ease(0,.14,dive))*(p>10?0:1);
+ const sw=mix(portrait?Math.min(H*.277,W*.54):Math.min(W*.355,H*.341),portrait?Math.min(H*.186,W*.397):Math.min(W*.29,H*.309),hero),sh=sw*652/328;
+ const cx=W*(.50+(portrait?.19:.284)*hero)+pan*sw*.02;
+ const cy=Math.max(H-1.69*sw,H*(portrait?.548+.10*hero:.5-.012*hero))+H*(1.14*(1-enter+exit));
+ const k=sw/328,release=ease(0,.29,travel),dive=ease(.24,1,travel);
+ const held=release===0;
+ device.hidden=release>=1;
+ portal.hidden=false;
+ device.style.transform='translate3d('+(cx-782*k)+'px,'+(cy-383*k+release*(H+sh))+'px,0) scale('+k+')';
+ // Keep only the hand below the free-floating view during release.
+ $('grip').style.clipPath=held?'none':'polygon(0 0,36% 0,36% 77%,57.6% 77%,57.6% 0,100% 0,100% 100%,0 100%)';
+ $('pendant').hidden=!held;
+ const w=mix(sw,W,dive),h=mix(sh,H,dive);
+ portal.style.width=w+'px';portal.style.height=h+'px';
+ portal.style.transform='translate3d('+mix(cx-sw/2,0,dive)+'px,'+mix(cy-sh/2,0,dive)+'px,0)';
+ portal.style.borderRadius=(sw*.122*(1-ease(.04,.86,dive)))+'px';
+ portal.style.boxShadow=held?'none':'0 0 0 '+(sw*.022*(1-ease(0,.5,dive)))+'px #141518';
+ $('hud').style.opacity=reel?0:1-ease(0,.21,travel);
+ // The phone enters the same dark gate that starts the exhibition.
+ $('gate').style.transform='translateY('+(-101+101*ease(.43,.98,dive)*(key==='bm_rev'&&!reel?1:0))+'%)';
  return enter*(1-exit)*(1-dive);
 }
+
+// A physical occluder covers the cut at t=.5. Only one scene is ever painted.
+let vapour;
+function mist(){
+ if(vapour)return vapour;
+ const tile=document.createElement('canvas');tile.width=512;tile.height=384;
+ const c=tile.getContext('2d');
+ let seed=31;
+ function noise(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ c.fillStyle='#dfdcd1';c.fillRect(0,0,512,384);
+ for(let i=0;i<260;i++){
+  const x=noise()*512,y=noise()*384,r=8+noise()*85;
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,i%2?'rgba(255,255,255,.4)':'rgba(111,95,85,.17)');
+  g.addColorStop(1,'rgba(240,237,227,0)');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
+ }
+ vapour=tile;return tile;
+}
+function cover(p){
+ const leaf=$('leaf'),reed=$('reed'),cloth=$('cloth');
+ leaf.hidden=reed.hidden=cloth.hidden=true;
+ if(p>=17.64&&p<18.72){
+   const t=(p-17.64)/1.08;leaf.hidden=false;
+   leaf.style.transform='translate3d('+(160-320*t)+'%,0,0) rotate('+(14-28*t)+'deg)';
+ }else if(p>=19.23&&p<20.29){
+   const t=(p-19.23)/1.06;reed.hidden=cloth.hidden=false;
+   reed.style.transform='translate3d('+(-118+268*t)+'%,0,0) rotate('+(-8+18*t)+'deg)';
+   cloth.style.transform='translate3d(0,'+(-106+106*ease(.23,.5,t)-106*ease(.51,1,t))+'%,0)';
+ }else if(p>=20.66&&p<=21.81){
+   const t=(p-20.66)/1.15;
+   const y=H*(1.10-3.2*t);
+   const h=2*H;
+   ctx.save();ctx.drawImage(mist(),0,y,W,h);
+   ctx.globalCompositeOperation='destination-in';
+   const fog=ctx.createLinearGradient(0,y,0,y+h);
+   fog.addColorStop(0,'transparent');fog.addColorStop(.22,'white');
+   fog.addColorStop(.78,'white');fog.addColorStop(1,'transparent');
+   ctx.fillStyle=fog;ctx.fillRect(0,y,W,h);ctx.restore();
+ }
+}
+
 function particles(p){
  ctx.clearRect(0,0,W,H);
  if(reduced.matches)return;
- const goal=ease(2.99,3.37,p)*(1-ease(3.5,3.95,p));
+ const goal=ease(10.40,10.88,p)*(1-ease(11.29,11.77,p));
  if(goal>0){
   ctx.save();ctx.globalAlpha=goal*.88;
   for(let i=1;i<62;i++){
-   const d=(p-2.95)*1.5,sz=(3+(i%5))*Math.min(W/800,1.2);
+   const d=(p-10.4)*1.5,sz=(3+(i%5))*Math.min(W/800,1.2);
    ctx.save();ctx.translate(((i*.618+1+.08*Math.sin(i+d*5))%1)*W,((i*.316+d*d*.58)%1)*H);
    ctx.rotate(i+d*5);ctx.fillStyle=i%3?'#ff8324':'#ffefce';
    ctx.fillRect(0,0,sz*1.45,sz*Math.cos(i+d*8));ctx.restore();
@@ -180,40 +428,45 @@ function particles(p){
  }
 }
 function compose(p){
- let i=0;
- while(i<scenes.length-1 && p>=(scenes[i][1]+scenes[i+1][1])*.5)i++;
- mark(i);
- const start=scenes[i][1], delta=p-start;
  const still=reduced.matches;
- if(still)p=start;
+ if(still){
+  const snap=sceneAt(p);
+  if(snap===1||snap===2){
+    const s=stops.slice(1).filter(x=>p>=x).length;
+    p=(stops[s]+stops[s+1])/2;
+  }else p=scenes[snap][1];
+ }
+ const i=sceneAt(p);
+ mark(i);
  const hero=1-ease(0,.64,p);
  const holding=phone(p,hero);
- const transitions=[[.99,1.41],[1.85,2.39],[2.95,3.29],[4.64,4.93],[6.1,6.42],[6.90,7.53],[8.13,8.72],[9.19,9.75],[10.24,10.55]];
- frames.forEach(({image,segment},j)=>{
-   const a=scenes[j][1],next=scenes[j+1]?.[1]??max;
-   const f=j===i?Math.max(.12,clamp(.5+(p-a)/(next-a||1))):j<i?1:0;
-   segment.style.setProperty('--fill',p>=max-.005?1:f);
+ frames.forEach((f,j)=>{
+   const progress=clamp((p-cuts[j])/((cuts[j+1]??max)-cuts[j]));
+   f.segment.style.setProperty('--fill',p>=max-.005?1:j<i?1:j===i?Math.max(.08,progress):0);
    if(Math.abs(j-i)<3)loadFrame(j);
-   const alpha=j===0?1:ease(...transitions[j-1],p);
-   const covered=j<transitions.length&&p>=transitions[j][1];
-   image.style.display=covered||alpha<.001?'none':'block';
-   if(covered||alpha<.001)return;
-   const travel=still?0:Math.max(-1,Math.min(1,p-a));
-   const push=j===1?.41*ease(1.5,2.39,p):j===6?.045*(1-travel):.055*(1+travel);
-   image.style.transform=still?'none':'scale('+(1+push+holding*.028)+') translateX('+(pan*1.1)+'%)';
-   image.style.opacity=alpha;
+   f.scene.hidden=i!==j;
+   if(f.hand)f.hand.hidden=true;
  });
- const bloom=holding*(1-hero);
- world.style.filter=bloom>.02?'blur('+Math.round(5*bloom)+'px)':'none';
+ const exhibition=p>=1.5&&p<8.72;
+ walk.hidden=!exhibition;
+ $('direct').hidden=true;
+ if(exhibition)hall(p);
+ if(i>=3&&i<=5)stadium(p);
+ if(i===10)windowView(p);
+ if(i!==5)perform(frames[i],scenes[i][0],p);
  $('shade').style.opacity=hero;
- const intro=1-ease(.04,.45,p);
+ const intro=1-ease(.04,.40,p);
  opacity($('intro'),intro);$('intro').inert=intro<.65;
- const title=i>0&&i<9?(still?1:(1-ease(.13,.49,Math.abs(delta)))*(1-holding)):0;
+ const spans={3:[8.73,9.69],4:[9.85,10.4],5:[10.57,11.72],6:[13.36,14.54],7:[16.10,17.59],8:[18.63,19.28],9:[20.20,20.76],10:[21.84,23.42]};
+ const beat=spans[i];
+ const title=beat&&portal.hidden?(still?1:ease(beat[0],beat[0]+.14,p)*(1-ease(beat[1]-.14,beat[1],p))):0;
  opacity($('beat'),title);
  $('beat').style.transform='translateY('+((1-title)*18)+'px)';
- const end=ease(11.41,11.72,p);
+ const end=ease(26.63,27.10,p);
  opacity($('finish'),end);$('finish').inert=end<.68;
  particles(p);
+ if(!still)cover(p);
+ else for(const id of ['leaf','reed','cloth'])$(id).hidden=true;
 }
 function tick(t){
  frame=0;
@@ -239,11 +492,13 @@ addEventListener('resize',size);addEventListener('pageshow',size);
 reduced.addEventListener('change',size);
 size();localize();
 function openFragment(){
- const i=scenes.findIndex(s=>s[0]===location.hash.slice(1));
- if(i>0){
-  loadFrame(i);loadFrame(i-1);
-  scrollTo({top:distance*scenes[i][1]/max,behavior:'instant'});
-  request();
+ const key=(location.hash||'').slice(1);
+ const waypoints={home:0,noodles:22.64,'orchard-preview':15.11,'orchard-arrival':16.11,'coast-preview':12.30,'coast-arrival':13.36,'noodles-arrival':21.86,memories:25.56,'cheer-arrival':10.55};
+ const i=scenes.findIndex(s=>s[0]===key);
+ const p=/^at-\d{1,4}$/.test(key)?Math.min(max,Number(key.slice(3))/100):Object.hasOwn(waypoints,key)?waypoints[key]:scenes[i]?.[1];
+ if(p!=null){
+   loadFrame(sceneAt(p));
+   scrollTo({top:distance*p/max,behavior:'instant'});request();
  }
 }
 addEventListener('hashchange',openFragment);
