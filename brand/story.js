@@ -103,7 +103,7 @@ function pick(f,p,reach){
  const fruit='Q648 198 694 198 L700 194 L710 197 Q732 189 755 201 L755 190 ';
  arm.style.clipPath='path("'+(detached?hand.replace(/L628 256 .*?755 190 /,fruit):hand)+'")';
  const dx=away*139+pull*(portrait?12:26),dy=away*530+turn*10+pull*182;
- arm.style.transform=pose+' translate('+dx+'px,'+dy+'px) translate(705px,202px) rotate('+(turn*12-pull*8)+'deg) scale('+(1+pull*.14)+') translate(-705px,-202px)';
+ arm.style.transform=pose+' translate('+dx+'px,'+dy+'px) translate(705px,202px) rotate('+(turn*8-pull*6)+'deg) scale('+(1+turn*.145+pull*.055)+') translate(-705px,-202px)';
 }
 function seated(el,p){
  // The traveller stays seated as the next destination comes up on the phone.
@@ -111,7 +111,7 @@ function seated(el,p){
  const rise=ease(13.32,13.86,p);
  const x=(W-w)*.5+(portrait?0:W*.055);
  el.style.width=w+'px';el.style.height=h+'px';
- el.style.transform='translate3d('+x+'px,'+(H-(h-1)*rise)+'px,0)';
+ el.style.transform='translate3d('+x+'px,'+(H-h*.908*rise)+'px,0)';
 }
 function perform(f,key,p){
  const el=f.hand;
@@ -153,7 +153,7 @@ function stadium(p){
 function table(){
  const [w,h,x,y,r,b,tipX,tipY]=portrait?[941,1672,334,523,712,696,425,1117]:[1672,941,648,147,1171,338,728,671];
  // Anchor the camera at the bowl, independent of the crop used for the window.
- const z=portrait?Math.max(W/w,H/h,W*.39/217):Math.max(W/w,H/h,Math.min(W*.303/300,H*1.54/h));
+ const z=portrait?Math.max(W/w,H/h,Math.min(W*.39/217,H*.00122)):Math.max(W/w,H/h,Math.min(W*.303/300,H*1.54/h));
  const left=Math.max(W-w*z,Math.min(0,W*(portrait?.465:.486)-tipX*z));
  const top=Math.max(H-h*z,Math.min(0,H*(portrait?.677:.734)-tipY*z));
  return {w,h,x,y,r,b,tipX,tipY,z,left,top};
@@ -161,12 +161,12 @@ function table(){
 function dip(el,t){
  const {tipX,tipY,z,left,top}=table();
  const tip=left+tipX*z, level=top+tipY*z;
- const w=Math.max((W-tip)*1.245,Math.min((portrait?564:620)*z,H*.99)),h=w*941/1672;
+ const w=Math.max((W-tip)*1.245,portrait?W*.84:H*.90,Math.min((portrait?564:620)*z,H*.99)),h=w*941/1672;
  el.style.width=w+'px';el.style.height=h+'px';
  const x=tip-.071*w,y=level-.836*h;
  const angle=portrait?3:Math.min(23,Math.max(12,Math.atan2(H-level,w*.62)*180/Math.PI-5));
  el.style.transformOrigin='7.1% 83.6%';
- el.style.transform='translate3d('+(x+(1-t)*W*.72)+'px,'+(y-(1-t)*h*.15)+'px,0) rotate('+angle+'deg)';
+ el.style.transform='translate3d('+(x+(1-t)*W*.72)+'px,'+(y-(1-t)*h*.09)+'px,0) rotate('+angle+'deg)';
 }
 function windowView(p){
  const {w,h,x,y,r,b,z,left,top}=table();
