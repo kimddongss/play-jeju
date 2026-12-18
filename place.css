@@ -70,8 +70,16 @@
 #root .pv-taxi dl>div{display:grid;grid-template-columns:64px minmax(0,1fr);padding:5px 0;border:0;font-size:16px}.pv-taxi dd{font-weight:750}
 .pv-eta{padding:14px 16px;border-radius:16px;background:var(--p);font-size:15px;color:var(--soft)}.pv-eta b{display:block;font-size:19px;color:var(--ink)}
 .pv-warn{font-size:14px;font-weight:650;color:var(--red)}
-.pv-card{display:grid;gap:8px;margin-top:8px;padding:18px;border:2px solid var(--ink);border-radius:20px}
-.pv-card span{font-size:14px;color:var(--soft)}.pv-card b{font-size:27px;font-weight:800;line-height:1.35;letter-spacing:-.04em}
+#root .pv-link{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;border:0;background:none;color:var(--soft);font-size:15px;font-weight:650}
+#root .pv-link svg{width:18px;height:18px}
+.pv-driver{align-items:stretch;background:var(--f)}
+.pv-driver>div{max-height:none;border-radius:0;grid-template-rows:auto auto minmax(min-content,1fr) auto auto;gap:14px}
+.pv-driver .pv-bar-title span{font-size:16px;font-weight:650;color:var(--soft)}
+.drv-way,.drv-more{display:grid;gap:8px;grid-template-columns:1fr 1fr}.drv-more{grid-template-columns:repeat(3,minmax(0,1fr))}
+#root .pv-driver [data-drv]{min-height:52px;padding:8px 10px;border:0;border-radius:14px;background:var(--w);color:var(--ink);font-size:15px;font-weight:650;line-height:1.3}
+#root .pv-driver [data-drv][aria-pressed=true]{background:var(--ink);color:var(--f)}
+.drv-text{display:grid;place-items:center;text-align:center;font-size:clamp(42px,13vw,64px);font-weight:850;line-height:1.28;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.app .drv-text{font-size:44px}
 .pv :is(a,button):focus-visible{outline:3px solid #0f62d6;outline-offset:2px}
 html[data-theme=dark] .pv :is(a,button):focus-visible{outline-color:#8ec5ff}
 
@@ -108,3 +116,9 @@ html[data-theme=dark] .pv :is(a,button):focus-visible{outline-color:#8ec5ff}
 @media(min-width:901px){.web .pv .leaflet-control-attribution{margin-right:18px}}
 .pv-photos>:first-child{grid-row:1/3}
 @media(min-width:901px) and (max-width:1240px){.web .pv-route{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 20px}.web .pv-go{grid-template-columns:1fr 1fr}}
+@media(min-width:901px){
+ .web .pv-driver{display:block}
+ .web .pv-driver>div{width:100%;height:100%;border-radius:0;padding:32px max(32px,calc(50% - 480px))}
+ .web .drv-text{font-size:clamp(60px,7.5vw,112px)}
+}
+@media(hover:hover) and (pointer:fine){#root .pv-link:hover{background:none;color:var(--ink)}#root .pv-driver [data-drv]:not([aria-pressed=true]):hover{background:#dde2e8;color:#15181d}}

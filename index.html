@@ -263,7 +263,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./structure.css?v=40">
 <link rel="stylesheet" href="./light.css?v=40">
 <link rel="stylesheet" href="./layout.css?v=41">
-<link rel="stylesheet" href="./place.css?v=43">
+<link rel="stylesheet" href="./place.css?v=44">
 <script defer src="./transit/bus.js?v=34"></script>
 <main id="root"></main>
 <script>{
@@ -803,7 +803,7 @@ function shut(pop){closePlace(pop===true);dt=null;S.chat=false;if($('ov')?.inner
 const A={
   demo(){shut();$('demo-panel').showModal()},
   closeDemo(){$('demo-panel').close()},
-  x(){shut()},taxi:taxiSheet,taxiShow(){taxiSheet();document.querySelector('.pv-card').scrollIntoView({block:'end'});document.querySelector('.pv-card .btn').focus({preventScroll:true})},taxiX(){$('pv-taxi')?.remove();document.querySelector('.pv-go .btn,.pv-cab')?.focus({preventScroll:true})},
+  x(){shut()},taxi:taxiSheet,taxiShow:driverSheet,taxiX(){$('pv-taxi')?.remove();document.querySelector('.pv-go .btn,.pv-cab')?.focus({preventScroll:true})},
   savePlace(){const on=!savedPlaces.includes(dt);savedPlaces=on?[...savedPlaces,dt]:savedPlaces.filter(i=>i!==dt);try{localStorage.setItem('pj-saved',JSON.stringify(savedPlaces))}catch{}
    const b=document.querySelector('[data-a="savePlace"]');b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=say4(on?'saved':'save')},
   async sharePlace(){const url=new URL(location.pathname,location.href);url.search=`?tab=jeju&place=${dt}&lang=${L[S.lang]}`;const n=document.querySelector('[data-a="sharePlace"] span');
@@ -877,7 +877,7 @@ const startVenue=()=>{const m=cur();return m&&VXY[m.v]?m.v:'제1경기장'};
 const koName=i=>PL[i][0][0].split(',')[0];
 // Korean particle depends on the last letter: 로 after a vowel or ㄹ, 으로 otherwise.
 const DEST=['감귤 따기 체험장','해녀 이야기방','감귤 엽서 공방','고기국수집','전통시장','오름 입구','승마장','스쿠버다이빙 체험장','카약 체험장'];
-const toPlace=i=>{const n=DEST[i],c=(n.charCodeAt(n.length-1)-0xac00)%28;return n+(c===0||c===8?'로':'으로')+' 가 주세요.'};
+const goTo=n=>{const c=(n.charCodeAt(n.length-1)-0xac00)%28;return n+(c===0||c===8?'로':'으로')+' 가 주세요.'};
 const routeURL=i=>{const v=startVenue();return`https://map.kakao.com/link/from/${encodeURIComponent(v)},${VXY[v]}/to/${encodeURIComponent(koName(i))},${PXY[i]}`};
 const taxiURL=i=>{const a=VXY[startVenue()],b=PXY[i];return`https://t.kakao.com/launch?type=taxi&origin_lat=${a[0]}&origin_lng=${a[1]}&dest_lat=${b[0]}&dest_lng=${b[1]}`};
 const review=(r,i,k)=>{const own=S.lang===r[0],tr=S.lang===0?r[3]:r[0]===1?r[2]:r[4];
@@ -917,7 +917,24 @@ function taxiSheet(){
   <p class="pv-warn">${say4('warn')}</p>
   <a class="btn pv-add" href="${taxiURL(i)}" target="_blank" rel="noopener noreferrer">${ic('taxi')}${say4('app')}</a>
   <a class="btn o" href="https://bus.jeju.go.kr/publicTrafficInformation/taxiInfo" target="_blank" rel="noopener noreferrer">${ic('tel')}${say4('call')}</a>
-  <div class="pv-card"><span>${say4('showT')}</span><b lang="ko">${toPlace(i)}</b><button type="button" class="btn o" data-say="${toPlace(i)}">${ic('snd')}${say4('say')}</button></div></div></div>`);
+  <button type="button" class="pv-link" data-a="taxiShow">${say4('show')}${ic('chevron')}</button></div></div>`);
+ $('pv-taxi').querySelector('.ib').focus({preventScroll:true})
+}
+// For the driver's eyes: one Korean sentence, as large as the screen allows.
+const DRV=[
+ ['여기서 세워 주세요.',['여기서 세워 주세요','Stop here, please','จอดตรงนี้','ここで止めてください','请在这里停车','請在這裡停車','Dừng ở đây','Pare aquí','Arrêtez-vous ici']],
+ ['카드로 결제할게요.',['카드로 결제할게요','I’ll pay by card','จ่ายด้วยบัตร','カードで払います','我用卡支付','我用卡支付','Tôi trả bằng thẻ','Pago con tarjeta','Je paie par carte']],
+ ['영수증 주세요.',['영수증 주세요','Receipt, please','ขอใบเสร็จ','領収書をください','请给我收据','請給我收據','Cho tôi hóa đơn','Un recibo, por favor','Un reçu, s’il vous plaît']]
+];
+function driverSheet(){
+ const i=dt,x=places().find(x=>x.i===i),go=goTo(DEST[i]),home=goTo(startVenue());$('pv-taxi')?.remove();
+ const line=(text,label,on)=>`<button type="button" data-drv="${text}" aria-pressed="${!!on}">${label}</button>`;
+ document.querySelector('.pv').insertAdjacentHTML('beforeend',`<div class="pv-taxi pv-driver" id="pv-taxi"><div role="dialog" aria-modal="true" aria-label="${say4('show')}">
+  <div class="pv-bar-title"><span>${say4('showT')}</span><button class="ib" data-a="taxiX" aria-label="${t('close')}">${ic('x')}</button></div>
+  <div class="drv-way">${line(go,'→ '+p(x.n),true)}${line(home,'→ '+esc(nm(startVenue())))}</div>
+  <p class="drv-text" id="drv-text" lang="ko" aria-live="polite">${go}</p>
+  <button type="button" class="btn pv-add" id="drv-say" data-say="${go}">${ic('snd')}${say4('say')}</button>
+  <div class="drv-more">${DRV.map(([ko,l])=>line(ko,p(l))).join('')}</div></div></div>`);
  $('pv-taxi').querySelector('.ib').focus({preventScroll:true})
 }
 function mountPlaceMap(i){
@@ -994,6 +1011,7 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
   }
   if(x.guide){selectGuide(x.guide);return}
   if(x.pv){$('pv-'+x.pv).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return}
+  if(x.drv){$('drv-text').textContent=$('drv-say').dataset.say=x.drv;$('pv-taxi').querySelectorAll('[data-drv]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));return}
   if(x.orig){const [i,k]=x.orig.split(':').map(Number),r=REV[i][k],on=b.getAttribute('aria-expanded')!=='true',q=b.previousElementSibling;
    q.textContent=on?r[2]:S.lang===0?r[3]:r[4];q.lang=on?L[r[0]]:L[S.lang?1:0];b.setAttribute('aria-expanded',String(on));b.textContent=say4(on?'trans':'orig');return}
   if(x.slide){
