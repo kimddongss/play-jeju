@@ -155,12 +155,26 @@ html[data-handset] [data-a=demo]{display:none!important}
 #root#root.web .quick :is(button,a):lang(ja),#root#root.web:lang(ja) .quick span{word-break:break-all;min-width:0;text-align:center}
 
 /* Harubang, the stone grandfather in a team shirt, answers questions. */
-#root#root.web .haru{display:block;object-fit:contain}
+#root#root.web .haru{display:block;object-fit:contain;pointer-events:none;user-select:none}
+.haru-field{display:none}
+@media(max-width:700px){
+ #root.web .day-hero .match-visual{position:relative;isolation:isolate}
+ #root.web .day-hero .match-visual picture{display:block;height:100%}
+ #root.web .haru-field{
+  position:absolute;display:block;bottom:16.5%;left:72%;transform:translateX(-50%);
+  height:82%;aspect-ratio:4/5;pointer-events:none
+ }
+ #root.web .haru-field::before{
+  content:"";position:absolute;inset:auto 6% -2% 8%;height:9%;
+  background:radial-gradient(ellipse closest-side,#2c400b85,transparent)
+ }
+ #root.web .haru-field .haru{position:relative;width:100%;height:100%}
+}
 #root#root.web .fab::after{content:none}
-#root#root.web .fab .haru{width:36px;height:36px;margin:auto;padding:1px;border-radius:50%;background:#dcefff}
+#root#root.web .fab .haru{width:36px;height:36px;margin:auto}
 #root#root.web .ai-head h1 .haru{flex:none;width:30px;height:30px}
-#root#root.web .haru-ask{order:-1;display:grid;grid-template-columns:52px minmax(0,1fr) 20px;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 18px 10px 14px;border:0;border-radius:var(--r-card);background:var(--wash);color:var(--ink);text-align:start;cursor:pointer}
-#root#root.web .haru-ask .haru{width:52px;height:52px}
+#root#root.web .haru-ask{order:-1;display:grid;grid-template-columns:62px minmax(0,1fr) 20px;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 18px 10px 14px;border:0;border-radius:var(--r-card);background:var(--wash);color:var(--ink);text-align:start;cursor:pointer}
+#root#root.web .haru-ask .haru{width:62px;height:62px}
 #root#root.web .haru-ask b{display:block;font-size:17px;font-weight:760;line-height:1.35;letter-spacing:-.025em}
 #root#root.web .haru-ask small{display:block;margin-top:1px;font-size:14px;line-height:1.4;color:var(--soft)}
 #root#root.web .haru-ask>svg{width:20px;height:20px;color:var(--soft)}

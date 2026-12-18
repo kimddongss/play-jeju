@@ -30,6 +30,11 @@ header{grid-row:1;align-self:start;display:flex;align-items:center;justify-conte
 }
 #lang{min-height:44px;padding:0 18px;border-radius:24px;font-size:15px;font-weight:700}
 main{grid-row:2;justify-self:center;width:100%;padding:34px 0}
+.haru-welcome{
+ display:block;width:clamp(96px,17dvh,164px);height:auto;margin:0 auto 10px;
+ filter:drop-shadow(0 5px 12px #0711273b);user-select:none
+}
+@media(max-height:660px){.haru-welcome{display:none}}
 .kind{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(15px,1.31vw,21px);font-weight:670;text-shadow:0 1px 8px #10141966}
 .kind:before,.kind:after{content:"";height:1px;width:28px;background:#ffffff96}
 h1{margin:14px 0 clamp(30px,4.8vh,50px);font-size:clamp(50px,5.2vw,88px);font-weight:860;line-height:1.13;letter-spacing:-.053em;text-shadow:0 3px 32px #0b182347}
