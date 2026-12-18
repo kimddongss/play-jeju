@@ -263,7 +263,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./structure.css?v=40">
 <link rel="stylesheet" href="./light.css?v=40">
 <link rel="stylesheet" href="./layout.css?v=41">
-<link rel="stylesheet" href="./place.css?v=42">
+<link rel="stylesheet" href="./place.css?v=43">
 <script defer src="./transit/bus.js?v=34"></script>
 <main id="root"></main>
 <script>{
@@ -929,7 +929,7 @@ function mountPlaceMap(i){
  window.L.polyline([from,to],{color:'#d9541e',weight:5,dashArray:'2 11',lineCap:'round'}).addTo(m);
  const pin=(xy,name,cls)=>window.L.marker(xy,{keyboard:false,icon:window.L.divIcon({className:'pinw',iconSize:[0,0],html:`<span class="pin ${cls}">${ic('way')}<b>${name}</b></span>`})}).addTo(m);
  pin(from,esc(nm(v)),'pv-from');pin(to,p(PL[i][0]).split(',')[0],'pv-dest');
- m.fitBounds([from,to],wide?{paddingTopLeft:[110,110],paddingBottomRight:[110,240],maxZoom:15,animate:false}:{padding:[70,44],maxZoom:15,animate:false})
+ m.fitBounds([from,to],wide?{paddingTopLeft:[90,110],paddingBottomRight:[110,240],maxZoom:15,animate:false}:{padding:[70,44],maxZoom:15,animate:false})
 }
 function detail(i){
  const again=pvOpen&&dt===i,keep=again?[$('pv-side').scrollTop,document.querySelector('.pv').scrollTop]:[0,0];
