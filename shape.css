@@ -172,7 +172,6 @@ html[data-handset] [data-a=demo]{display:none!important}
 }
 #root#root.web .fab::after{content:none}
 #root#root.web .fab .haru{width:36px;height:36px;margin:auto}
-#root#root.web .ai-head h1 .haru{flex:none;width:30px;height:30px}
 #root#root.web .haru-ask{order:-1;display:grid;grid-template-columns:62px minmax(0,1fr) 20px;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 18px 10px 14px;border:0;border-radius:var(--r-card);background:var(--wash);color:var(--ink);text-align:start;cursor:pointer}
 #root#root.web .haru-ask .haru{width:62px;height:62px}
 #root#root.web .haru-ask b{display:block;font-size:17px;font-weight:760;line-height:1.35;letter-spacing:-.025em}

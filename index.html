@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="61-mascot"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="61-mascot2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -276,7 +276,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=60-haru">
 <link rel="stylesheet" href="./pickup.css?v=60-haru">
-<link rel="stylesheet" href="./shape.css?v=61-mascot">
+<link rel="stylesheet" href="./shape.css?v=61-mascot2">
 <script defer src="./pickup.js?v=60-haru"></script>
 <script defer src="./transit/bus.js?v=34"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -668,7 +668,7 @@ function nowCard(){const c=SC[S.sc],n=M(),m=cur(),f=places().filter(x=>x.why==='
    const roll=aiRoll();
    if(roll)return `<section class="feature day-hero ai-hero">
      ${visual}
-     <div class="feature-copy"><div class="ai-head"><h1>${haru()}${d('AI 추천 일정','AI picks for you')}</h1><small>${d("시연 일정","Demo")}</small></div>${aiHead()}${roll}</div></section>`;
+     <div class="feature-copy"><div class="ai-head"><h1>${d('AI 추천 일정','AI picks for you')}</h1><small>${d("시연 일정","Demo")}</small></div>${aiHead()}${roll}</div></section>`;
    const fixture=phoneFixture(n);
    return `<section class="feature day-hero">
      ${visual}

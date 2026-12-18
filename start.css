@@ -34,7 +34,18 @@ main{grid-row:2;justify-self:center;width:100%;padding:34px 0}
  display:block;width:clamp(96px,17dvh,164px);height:auto;margin:0 auto 10px;
  filter:drop-shadow(0 5px 12px #0711273b);user-select:none
 }
-@media(max-height:660px){.haru-welcome{display:none}}
+@media(max-height:740px){
+ .haru-welcome{width:clamp(68px,calc(30dvh - 100px),118px);margin-bottom:6px}
+}
+@media(min-width:601px) and (max-height:740px){
+ main{padding-block:16px}
+ h1{font-size:min(5.2vw + 10px,8dvh);margin-block:10px 22px}
+}
+@media(max-height:600px){
+ body main{padding-block:10px}
+ main h1{font-size:min(10vw,7dvh);margin-block:8px 16px}
+}
+@media(max-height:540px){.haru-welcome{display:none}}
 .kind{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(15px,1.31vw,21px);font-weight:670;text-shadow:0 1px 8px #10141966}
 .kind:before,.kind:after{content:"";height:1px;width:28px;background:#ffffff96}
 h1{margin:14px 0 clamp(30px,4.8vh,50px);font-size:clamp(50px,5.2vw,88px);font-weight:860;line-height:1.13;letter-spacing:-.053em;text-shadow:0 3px 32px #0b182347}
