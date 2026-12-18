@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="135 121 384 384" role="img">
+<title>PLAY JEJU</title>
+<defs>
+ <clipPath id="ticket"><path d="M153 213L385 170a21 21 0 0 0 41-7l29-5q21-4 25 17l37 212q4 22-17 26l-29 5a21 21 0 0 0-41 8l-233 42q-19 3-23-17l-36-214q-4-20 15-24Z"/></clipPath>
+ <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="325" y1="167" x2="334" y2="380">
+  <stop stop-color="#007fff"/><stop offset=".52" stop-color="#22bdff"/><stop offset="1" stop-color="#9eefff"/>
+ </linearGradient>
+ <linearGradient id="sun" x1="22%" y1="86%" x2="69%" y2="0%">
+  <stop stop-color="#ffeb46"/><stop offset=".48" stop-color="#ff9d14"/><stop offset="1" stop-color="#ff4c19"/>
+ </linearGradient>
+ <linearGradient id="cliff" x1="4%" y1="60%" x2="97%" y2="72%">
+  <stop stop-color="#00a342"/><stop offset=".65" stop-color="#007d48"/><stop offset="1" stop-color="#00553d"/>
+ </linearGradient>
+ <linearGradient id="grass" x1="15%" y1="35%" x2="98%" y2="75%">
+  <stop stop-color="#7de909"/><stop offset=".6" stop-color="#4cce03"/><stop offset="1" stop-color="#01ac38"/>
+ </linearGradient>
+ <linearGradient id="ocean" x1="14%" y1="90%" x2="81%" y2="20%">
+  <stop stop-color="#0035df"/><stop offset=".52" stop-color="#0076fd"/><stop offset="1" stop-color="#00d2fa"/>
+ </linearGradient>
+</defs>
+<g clip-path="url(#ticket)">
+ <path fill="url(#sky)" d="M125 145H526V385L125 403Z"/>
+ <circle cx="319" cy="316" r="76" fill="url(#sun)"/>
+ <path fill="url(#ocean)" d="M125 390L526 360V480H125Z"/>
+ <path fill="url(#cliff)" d="M125 401V377L212 361L259 322L324 313L363 302L432 298L466 357L526 371Z"/>
+ <path fill="url(#grass)" d="M152 376L210 362L259 322L324 313L363 302L432 298L372 322L317 350L238 371Z"/>
+ <path fill="#ffb11c" d="M200 402L396 387L275 423L321 407Z"/>
+ <path d="M411.5 196L447.5 394" stroke="#071323" stroke-linecap="round" stroke-width="11" stroke-dasharray="19 26"/>
+</g>
+</svg>

@@ -22,9 +22,13 @@
 .pv-tag{font-size:13px;font-weight:600;padding:3px 8px;border-radius:7px;background:var(--w);color:var(--soft);line-height:1.35}
 .pv-acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:18px 0}
 #root .pv-acts :is(a,button){display:grid;justify-items:center;align-content:start;gap:7px;padding:0;border:0;background:none;color:var(--ink);font-size:14px;font-weight:650;line-height:1.25;text-align:center;text-decoration:none}
-.pv-acts i{width:52px;height:52px;display:grid;place-items:center;border-radius:18px;background:var(--w);color:var(--ink)}
-.pv-acts .pv-cta i,#root .pv-acts .pv-cta:hover i{background:var(--brand,#ff8a3d);color:#15181d}
-.pv-acts [aria-pressed=true] svg{fill:currentColor}
+.pv-acts i{width:52px;height:52px;max-width:100%;display:grid;place-items:center;border-radius:18px;background:var(--w);color:var(--ink)}
+#root .pv-acts .pj-action{width:32px;height:32px;display:block}
+.pv-acts .save-on,.pv-acts [aria-pressed=true] .save-off{display:none}
+.pv-acts [aria-pressed=true] .save-on{display:inline}
+#root .pv-acts :is(.pv-cta,[aria-pressed=true]) i{background:color-mix(in srgb,var(--w) 77%,#ff9c26)}
+#root .pv-acts :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:1px;border-radius:10px}
+#root .pv .pv-add svg.pj-action{box-sizing:border-box;width:29px;height:29px;background:#fff;border-radius:9px;padding:3px}
 .pv-fit{padding:16px 18px;border-radius:18px;background:var(--p)}
 .pv-fit>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--soft)}
 .pv-fit>div:first-child b{font-size:17px;font-weight:800;color:var(--ink)}

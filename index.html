@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
+<link rel="apple-touch-icon" href="./assets/identity/ticket-180.png">
 <link rel="preload" as="image" href="./brand/media/match-walk.webp">
 <script>
  // The service opens first. The film lives on its own page as Story mode.
@@ -61,7 +64,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 .tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
 .story-link:hover{background:var(--raised);color:#ffab61}
 @media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
-</style><link rel="stylesheet" href="./navigation.css?v=40"></head><body>
+</style><link rel="stylesheet" href="./navigation.css?v=40-ticket1"></head><body>
 <dialog id="demo-panel" aria-labelledby="demo-name">
  <div class="dialog-title"><h2 id="demo-name">시연 설정</h2><button type="button" data-a="closeDemo" aria-label="닫기">×</button></div>
  <div id="demo"></div>
@@ -262,9 +265,77 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./transit/bus.css?v=34">
 <link rel="stylesheet" href="./structure.css?v=40">
 <link rel="stylesheet" href="./light.css?v=40">
-<link rel="stylesheet" href="./layout.css?v=41">
-<link rel="stylesheet" href="./place.css?v=45">
+<link rel="stylesheet" href="./layout.css?v=41-ticket1">
+<link rel="stylesheet" href="./place.css?v=45-ticket1">
 <script defer src="./transit/bus.js?v=34"></script>
+<!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="pj-mandarin" x1=".25" y1="0" x2=".65" y2="1">
+   <stop stop-color="#ffbf21"/><stop offset="1" stop-color="#ff4b00"/>
+  </linearGradient>
+  <linearGradient id="pj-blue" x1=".2" y1="0" x2=".7" y2="1">
+   <stop stop-color="#00c4ff"/><stop offset=".5" stop-color="#067bff"/><stop offset="1" stop-color="#1037ed"/>
+  </linearGradient>
+  <linearGradient id="pj-glass" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#0063ff"/><stop offset="1" stop-color="#0028a7"/>
+  </linearGradient>
+  <linearGradient id="pj-green" x1=".14" y1="0" x2=".8" y2="1">
+   <stop stop-color="#40df46"/><stop offset="1" stop-color="#008c62"/>
+  </linearGradient>
+  <linearGradient id="pj-aqua" x1="0" y1="0" x2=".7" y2="1">
+   <stop stop-color="#04dec0"/><stop offset="1" stop-color="#0092c1"/>
+  </linearGradient>
+  <g id="pj-taxi" stroke="none">
+   <path fill="#0039b9" d="M4 24h7v3a3.5 3.5 0 0 1-7 0zm17 0h7v3a3.5 3.5 0 0 1-7 0z"/>
+   <rect x="11" y="2" width="10" height="6" rx="2.5" fill="#ff5704"/>
+   <path fill="url(#pj-mandarin)" d="M1 18.5Q1 15.5 4 15L6.6 8Q7.5 5.5 10.5 5.5H21.5Q24.5 5.5 25.4 8L28 15Q31 15.5 31 18.5A2 2 0 0 0 31 22.5V24Q31 27 28 27H4Q1 27 1 24V22.5A2 2 0 0 0 1 18.5Z"/>
+   <path fill="url(#pj-glass)" d="M7 14L9 9.3Q9.5 8 11 8H21Q22.5 8 23 9.3L25 14Q25.3 15 24 15H8Q6.7 15 7 14Z"/>
+   <circle fill="white" cx="7.5" cy="20.5" r="2.35"/><circle fill="white" cx="24.5" cy="20.5" r="2.35"/>
+  </g>
+  <g id="pj-way" stroke="none">
+   <path fill="#45dc61" d="M2 12Q2 9 4.5 10L13 13.5V31L3 27Q2 26.6 2 25V23A2 2 0 0 0 2 19Z"/>
+   <path fill="url(#pj-aqua)" d="M20 13L27.5 9.5Q30 8.5 30 11V19A2 2 0 0 0 30 23V28Q30 30.5 27.5 29.5L20 26Z"/>
+   <path fill="url(#pj-green)" d="M11.4 12.8L20.6 12.8V26.3L11.4 31Z"/>
+   <path fill="url(#pj-mandarin)" d="M16 1A7 7 0 0 0 9 8C9 11.5 12.5 16 15 18.5Q16 19.5 17 18.5C19.5 16 23 11.5 23 8A7 7 0 0 0 16 1Z"/>
+   <circle fill="white" cx="16" cy="8" r="2.7"/>
+  </g>
+  <g id="pj-tel" stroke="none">
+   <path fill="url(#pj-green)" d="M5 6Q7.2 3.8 9.4 6L13 10Q14.5 12 12.7 14L11 15.5Q13 19 17.3 21.3L19.4 19.2Q21 17.6 23 18.9L27.3 22Q30 24 28 26.8C25 31 20.3 31 15 28.4C8 25 2.6 18.4 2 12.2Q1.8 8.9 5 6Z"/>
+   <path d="M18 3Q27.5 4 29 13M18 9Q22 9.6 23 14" fill="none" stroke="#00c9d8" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <path id="pj-ribbon" d="M4 5Q4 2 7 2H25Q28 2 28 5V8A2 2 0 0 0 28 12V28Q28 31 25 29.6L16 24L7 29.6Q4 31 4 28V12A2 2 0 0 0 4 8Z"/>
+  <path id="pj-stub" d="M8.5 10H10M13 10H14.5M17.5 10H19M22 10H23.5" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
+  <g id="pj-save" stroke="none"><use href="#pj-ribbon" fill="url(#pj-blue)"/><use href="#pj-stub"/></g>
+  <g id="pj-saved" stroke="none">
+   <use href="#pj-ribbon" fill="url(#pj-mandarin)"/><use href="#pj-stub"/>
+   <path d="M11 18L14.5 21.5L21 15" fill="none" stroke="white" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="pj-share" stroke="none">
+   <path fill="url(#pj-blue)" d="M2 17Q2 14 5 14Q8 14 8 17V21Q8 23 10 23H22Q24 23 24 21V17Q24 14 27 14Q30 14 30 17V18A2 2 0 0 0 30 22V26Q30 30 26 30H6Q2 30 2 26V22A2 2 0 0 0 2 18Z"/>
+   <path fill="url(#pj-mandarin)" d="M14 2.5Q16 .5 18 2.5L23 8Q24.4 10 22 11L19 10V17A3 3 0 0 1 13 17V10L10 11Q7.6 10 9 8Z"/>
+  </g>
+  <g id="pj-cam" stroke="none">
+   <path fill="url(#pj-blue)" d="M1 11Q1 7 5 7H9L11 4H21L23 7H27Q31 7 31 11V14A2 2 0 0 0 31 18V24Q31 28 27 28H5Q1 28 1 24V18A2 2 0 0 0 1 14Z"/>
+   <circle fill="white" cx="16" cy="17" r="7.6"/><circle fill="url(#pj-glass)" cx="16" cy="17" r="5"/>
+   <circle fill="#4be4ff" cx="14.3" cy="15.2" r="1.5"/><circle fill="#ffbe1f" cx="26" cy="11" r="1.6"/>
+  </g>
+  <g id="pj-live" stroke="none">
+   <path fill="url(#pj-mandarin)" d="M1 9Q1 5 5 5H27Q31 5 31 9V14A2 2 0 0 0 31 18V23Q31 27 27 27H5Q1 27 1 23V18A2 2 0 0 0 1 14Z"/>
+   <path fill="white" d="M12.5 11Q12.5 9.5 14 10.4L22 15.1Q23.5 16 22 16.9L14 21.6Q12.5 22.5 12.5 21Z"/>
+  </g>
+  <g id="pj-chat" stroke="none">
+   <path fill="url(#pj-aqua)" d="M2 9Q2 4 7 4H25Q30 4 30 9V12A2 2 0 0 0 30 16V19Q30 24 25 24H15L9 29Q7 30 7 28V24Q2 24 2 19V16A2 2 0 0 0 2 12Z"/>
+   <path d="M10 12H22M10 17H17" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <g id="pj-bag" stroke="none">
+   <path fill="none" stroke="#003eaa" stroke-width="3" d="M11 9V5Q11 3 13 3H19Q21 3 21 5V9M9 26V30M23 26V30"/>
+   <path fill="url(#pj-blue)" d="M3 11Q3 7 7 7H25Q29 7 29 11V15A2 2 0 0 0 29 19V24Q29 28 25 28H7Q3 28 3 24V19A2 2 0 0 0 3 15Z"/>
+   <path d="M10 12V23M16 12V23" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+   <rect fill="url(#pj-mandarin)" x="20" y="8" width="7" height="10" rx="2" transform="rotate(-14 20 8)"/>
+  </g>
+ </defs>
+</svg>
 <main id="root"></main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -409,8 +480,6 @@ const PLACE_PHOTOS=['tangerine-orchard','haenyeo-story','tangerine-postcard','go
 const placePhoto=i=>{const img=`<img class="place-photo" src="${i<4?'./assets/jeju/':'./brand/media/'}${PLACE_PHOTOS[i]}.webp" width="508" height="508" alt="" loading="lazy" decoding="async">`;return S.view==='web'?`<span class="pic">${img}</span>`:img}
 /* 아이콘: 설정(톱니바퀴), 공지(벨), AI(스파클) 추가 및 교체 */
 const ICO={
-  bag:'M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M8 7v14m8-14v14',
-  taxi:'M3 12l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v6H3zM3 12h18M7 15h1m8 0h1M5 18v2m14-2v2M10 3h4',
   forward:'M4 12h16M13 5l7 7-7 7',chevron:'M9 5l7 7-7 7',
   horse:'M5 21c0-4 4-6 6-9l-6 2-2-3 5-6V2l4 2c6 0 9 8 9 17H5zM10 8h.01M13 4q5 5 4 12',
   mask:'M4 8h12q2 0 2 2v4q0 4-4 4h-1l-3-4-3 4H6q-4 0-4-4v-4q0-2 2-2zM22 3v11q0 8-8 8h-3M7 11l-2 2',
@@ -421,13 +490,10 @@ const ICO={
   game:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4',
   jeju:'M2 19 9 8l4 5 2-3 7 9z',
   home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
-  chat:'M4 5h16v11H11l-5 4v-4H4zM8 10h.01M12 10h.01M16 10h.01',
   ai:'M12 3l2.2 6.2L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-1.8z',
   help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
-  way:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   play:'M4 5h16v14H4zM10 9l5 3-5 3z',
-  tel:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4c-9 1-16-6-15-15z',
-  cam:'M4 7h3l2-3h6l2 3h3v12H4zM12 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
   bell:'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0',
   set:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',
   globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
@@ -440,7 +506,13 @@ const ICO={
   snd:'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11',
   back:'M15 5l-7 7 7 7',
   x:'M6 6l12 12M18 6 6 18'
-},ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
+};
+const actionIcons=new Set(['taxi','way','tel','save','share','cam','live','chat','bag']);
+function ic(k){
+ if(!actionIcons.has(k))return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
+ const drawing=k==='save'?'<use class="save-off" href="#pj-save"/><use class="save-on" href="#pj-saved"/>':`<use href="#pj-${k}"/>`;
+ return `<svg class="i pj-action" viewBox="0 0 32 32" aria-hidden="true" focusable="false">${drawing}</svg>`;
+}
 const nm=s=>TM[s]?p(TM[s]):s,hm=m=>String(m/60|0).padStart(2,0)+':'+String(m%60).padStart(2,0);
 const parse=r=>r.split('\n').filter(l=>l.trim()).map(l=>{const m=l.trim().match(/^(\d{1,2})[\/.](\d{1,2})\s+(\d{1,2}):(\d{2})\s+(\S+)\s+(?:vs\.?\s+)?(\S+)\s+(.+)$/i);return m&&+m[1]&&+m[1]<13&&+m[2]&&+m[2]<32&&+m[3]<24&&+m[4]<60?{d:m[1]+'/'+m[2],h:m[3].padStart(2,0)+':'+m[4],a:m[5],b:m[6],v:m[7]}:{bad:l}});
 const good=()=>parse(S.ev.raw).filter(m=>!m.bad);
@@ -511,7 +583,7 @@ function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d)
  if(S.view==='web'&&past.length)return`<section class="sch day"><h2>${t('today')}</h2>${rest.sort((a,b)=>a.t-b.t||a.o-b.o).map(x=>x.h).join('')}<details class="past" ${rest.length?'':'open'}><summary>${pastName(past.length)}${ic('chevron')}</summary>${past.sort((a,b)=>a.t-b.t).map(x=>x.h).join('')}</details></section>`;
  return`<section class="sch day"><h2>${t('today')}</h2>${L.sort((a,b)=>a.t-b.t||a.o-b.o).map(x=>x.h).join('')}</section>`}
 /* 빠른 버튼 4개 모두 시트(모달)로 통일 */
-const quick=()=>`<div class="quick">${[['data-a="call"','tel','qe'],['data-cam="0"','cam','qm'],['data-a="way"','way','qw'],['data-a="live"','play','qlive']].map(([a,i,k])=>`<button ${a}>${ic(i)}<span>${T[k]?t(k):k}</span></button>`).join('')}</div>`;
+const quick=()=>`<div class="quick">${[['data-a="call"','tel','qe'],['data-cam="0"','cam','qm'],['data-a="way"','way','qw'],['data-a="live"','live','qlive']].map(([a,i,k])=>`<button ${a}>${ic(i)}<span>${T[k]?t(k):k}</span></button>`).join('')}</div>`;
 const answer=l=>l.a==='live'?p(R[rk()]):l.a>=0?p(QA[l.a][1]):t(l.a);
 const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><h2>${t('ask2')}</h2><div class="chat" id="chat"><div class="ai">${t('ask')}</div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${l.a==='er'||l.a===2?emergencyActions():''}</div>`).join('')}<div class="q">${QS[S.sc].filter(i=>!S.log.some(l=>l.q===i)).map(i=>`<button data-q="${i}">${p(QA[i][0])}</button>`).join('')}</div></div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form></div></div>`;
 const currentGuide=()=>isGuide(S.guide)?S.guide:'contacts';
@@ -582,7 +654,7 @@ function topBar(){
  const items=navItems().map(([k,icon,name])=>
    `<a href="${tabURL(k==='help'?'contacts':k)}" data-route="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(icon)}<span>${name}</span></a>`).join('');
  return `<header class="pj-head">
-   <a class="pj-mark" href="${tabURL('home')}" data-route="home">PLAY JEJU</a>
+   <a class="pj-mark" href="${tabURL('home')}" data-route="home" aria-label="PLAY JEJU ${homeLabel()}"><img src="./assets/identity/play-jeju.svg" width="1316" height="318" alt="PLAY JEJU"></a>
    <nav class="pj-nav" aria-label="${d('주 메뉴','Main navigation')}">
     <div class="pj-dock">${items}<a class="to-story" href="${brandURL()}">${ic('play')}<span>${storyName()}</span></a></div>
    </nav>
@@ -766,7 +838,7 @@ function mountMaps(){maps.forEach(dispose=>dispose());maps=[];if(!window.L?.map)
     m.on('resize',({oldSize,newSize})=>{if(el.isConnected&&newSize.x<oldSize.x&&pts.length>1)fit()});
     if(big)experienceMarkers(m,pts);
     else pts.forEach(({xy,v})=>{
-      const html=`<span class="pin sel">${ic('way')}<b>${esc(nm(v))}</b></span>`;
+      const html=`<span class="pin sel">${ic('pin')}<b>${esc(nm(v))}</b></span>`;
       window.L.marker(xy,{icon:window.L.divIcon({className:'pinw',html,iconSize:[0,0]}),keyboard:false}).addTo(m)
     });
     // Leaflet may deliver a delayed moveend after a viewport change.
@@ -784,7 +856,7 @@ function draw(top){
   r.className=v;r.lang=v==='org'?'ko':L[S.lang];const body=`<div class="ab ${S.tab}" id="body">${v==='org'?'':V[S.tab]()}</div>`;
   if(v==='app')r.innerHTML=`<div class="phone"><div class="scr"><div class="ah"><div class="brand"><div><b>${esc(nm(S.ev.name))}</b><span>${meta()}</span></div></div><div class="ah-act"><button class="lgb" data-a="lang" aria-label="${t('lg')}: ${LN[S.lang]}">${ic('globe')}<span>${['KO','EN','TH','JA','简','繁','VI','ES','FR'][S.lang]}</span></button>${bellBtn()}<button class="ib" data-a="set" aria-label="${t('set')}">${ic('set')}</button></div></div>${body}<nav class="tabs" style="grid-template-columns:repeat(${ks.length+1},minmax(0,1fr))">${ks.map(x=>`<button data-tab="${x}" ${x===S.tab?'aria-current="page"':''}>${x==='home'?'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v5m8-5v5M3 11h18"/></svg>':ic(x)}${t(x)}</button>`).join('')}${storyLink}</nav>${fab()}${toastBar()}<div id="ov"></div></div></div>`;
   else if(v==='web')r.innerHTML=drawSite(body);
-  else r.innerHTML=`<nav class="on"><button data-a="demo">시연 설정</button><div class="brand"><b>PLAY JEJU 조직위</b></div>${Object.entries(ON).map(([x,n])=>`<button data-ot="${x}" ${x===S.ot?'aria-current="page"':''}>${n}</button>`).join('')}</nav><div class="om">${O[S.ot]()}</div>`;
+  else r.innerHTML=`<nav class="on"><button data-a="demo">시연 설정</button><div class="brand"><img class="org-logo" src="./assets/identity/play-jeju.svg" width="1316" height="318" alt="PLAY JEJU"><b>조직위</b></div>${Object.entries(ON).map(([x,n])=>`<button data-ot="${x}" ${x===S.ot?'aria-current="page"':''}>${n}</button>`).join('')}</nav><div class="om">${O[S.ot]()}</div>`;
   if(S.chat&&v!=='org')renderChat()
   r.onscroll=()=>r.classList.toggle('scrolled',r.scrollTop>24);
   mountMaps();
@@ -869,7 +941,7 @@ const REV=[
  [[3,5,'サンゴがとてもきれいでした。','산호가 정말 예뻤어요.','The coral was beautiful.'],[1,4,'Allow extra time to change and dry off.','갈아입고 말리는 시간을 넉넉히 잡으세요.']],
  [[5,5,'夕陽倒映在海面上，非常漂亮。','바다에 비친 노을이 정말 아름다웠어요.','The sunset on the water was gorgeous.'],[1,5,'Easy for beginners, and the sea was calm.','초보자도 쉽고 바다가 잔잔했어요.']]
 ];
-ICO.save='M6 4h12v17l-6-4-6 4z';ICO.share='M12 15V3M8 7l4-4 4 4M5 12v8h14v-8';ICO.clock='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2';ICO.won='M4 6l4 12 4-12 4 12 4-12M3 11h18';
+ICO.clock='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2';ICO.won='M4 6l4 12 4-12 4 12 4-12M3 11h18';
 const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.600.800-4.900 4.600 1.300 6.700L12 17.500l-5.900 3.300 1.300-6.700L2.500 9.500l6.600-.800z"/></svg>';
 let savedPlaces=[];try{savedPlaces=JSON.parse(localStorage.getItem('pj-saved'))||[]}catch{}
 let pvOpen=false,pvSkip=false,pvMap=null;
@@ -963,7 +1035,7 @@ function mountPlaceMap(i){
  window.L.control.zoom({position:'topleft'}).addTo(m);
  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
  window.L.polyline([from,to],{color:'#d9541e',weight:5,dashArray:'2 11',lineCap:'round'}).addTo(m);
- const pin=(xy,name,cls)=>window.L.marker(xy,{keyboard:false,icon:window.L.divIcon({className:'pinw',iconSize:[0,0],html:`<span class="pin ${cls}">${ic('way')}<b>${name}</b></span>`})}).addTo(m);
+ const pin=(xy,name,cls)=>window.L.marker(xy,{keyboard:false,icon:window.L.divIcon({className:'pinw',iconSize:[0,0],html:`<span class="pin ${cls}">${ic('pin')}<b>${name}</b></span>`})}).addTo(m);
  pin(from,esc(nm(v)),'pv-from');pin(to,p(PL[i][0]).split(',')[0],'pv-dest');
  m.fitBounds([from,to],wide?{paddingTopLeft:[90,110],paddingBottomRight:[110,240],maxZoom:15,animate:false}:{padding:[70,44],maxZoom:15,animate:false})
 }

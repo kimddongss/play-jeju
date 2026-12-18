@@ -6,7 +6,11 @@
  text-shadow:0 1px 9px #0007;z-index:5
 }
 .pj-head a{color:inherit;text-decoration:none}
-.pj-mark{display:inline-block;justify-self:start;white-space:nowrap;transform:skew(-9deg);font-size:clamp(21px,2.15vw,34px);font-weight:950;letter-spacing:-.058em;line-height:1}
+.pj-mark{display:flex;align-items:center;justify-self:start;min-height:44px;min-width:0;max-width:100%;border-radius:10px}
+.pj-mark img,.org-logo{display:block;width:100%;height:auto;box-sizing:border-box}
+.org-logo{max-width:116px}
+[data-theme=light] :is(.pj-mark img,.org-logo){padding:5px 9px;border-radius:10px;background:#090a0d}
+[data-theme=light] #root .pj-mark:focus-visible{outline:2px solid #0052cb;outline-offset:2px}
 .pj-head .tools{display:flex;align-items:center;justify-self:end}
 .pj-nav{display:flex;align-items:center;gap:clamp(15px,1.8vw,38px)}
 .pj-nav a,.pj-nav #explore{
@@ -51,7 +55,6 @@
  .pj-head .pj-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px 4px}
  .pj-nav a,.pj-nav #explore{font-size:clamp(12.5px,3.5vw,15px);height:auto;min-height:34px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
  .pj-nav a::after{width:23px;margin:auto}
- .pj-mark{font-size:clamp(16px,5vw,23px)}
 }
 @media(max-width:700px) and (orientation:portrait){
  #film #intro{top:max(calc(84px + env(safe-area-inset-top)),15svh)}
@@ -65,7 +68,6 @@
 }
 @media(max-width:1100px) and (orientation:landscape) and (max-height:540px){
  #film .pj-head{top:max(5px,env(safe-area-inset-top))}
- #film .pj-head #word,.pj-mark{font-size:18px}
  #film .pj-head .tools button{height:32px;min-width:32px}
  #film .pj-head #skip{padding-block:6px;font-size:12px}
  .pj-head .pj-nav{display:flex;gap:5px;justify-content:space-between}
@@ -75,4 +77,7 @@
 }
 @media(prefers-reduced-motion:reduce){.pj-nav a,.pj-nav a::after{transition:none}}
 /* Story mode has no service menu: logo, way out, language and chapters only. */
-#film .pj-head{grid-template-columns:1fr auto}
+#film .pj-head{grid-template-columns:minmax(0,1fr) auto}
+#film .pj-mark{width:clamp(144px,14vw,240px);filter:drop-shadow(0 1px 5px #0008)}
+@media(max-width:700px){#film .pj-mark{width:min(37vw,150px)}}
+@media(max-height:540px) and (orientation:landscape){#film .pj-mark{width:136px;min-height:34px}}
