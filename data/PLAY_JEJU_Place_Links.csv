@@ -28,7 +28,7 @@ pj_a10113ff0632,산지천,33.5131712,126.5272515,https://www.ktriptips.com/kor/t
 pj_fbb614a0a0a6,용연계곡,33.5152024,126.5140260,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500472,CONT_000000000500472,,52,38,제주 본섬,ps_47616cfe610d,129,ps_1f80778e5646,521,ps_b8be221a1d6e,557
 pj_015f5adef5ec,무수천,33.4627666,126.4470473,https://www.ktriptips.com/kor/tourspot/126467,,,51,37,제주 본섬,ps_cb256a4986fd,634,ps_be09479f5f74,758,ps_40213153bd2d,803
 pj_18ce81fe3096,안덕계곡,33.2573295,126.3529101,https://www.ktriptips.com/kor/tourspot/126440,,,49,33,제주 본섬,ps_75521bf0c61a,509,ps_5f8385dc526e,1982,ps_386f920ebe66,2034
-pj_0561938cb434,엉덩물계곡,33.2479287,126.4139106,https://www.ktriptips.com/kor/tourspot/2662743,,,51,32,제주 본섬,ps_2a8a6023e54f,341,ps_00f6f88b2beb,487,ps_320aaa837671,540
+pj_0561938cb434,엉덩물계곡,33.2479287,126.4139106,https://www.ktriptips.com/kor/tourspot/2662743,,,51,32,제주 본섬,ps_2a8a6023e54f,341,ps_320aaa837671,487,,
 pj_be08ff5bae78,강정천,33.2325000,126.4890000,https://www.ktriptips.com/kor/tourspot/127050,,,52,32,제주 본섬,ps_4cff60ffdb91,124,ps_12320602c035,425,ps_0b23d1fbe09f,582
 pj_8c88bb7de7ac,전농로 벚꽃거리,33.5066340,126.5224150,https://www.ktriptips.com/kor/tourspot/2778044,,,53,38,제주 본섬,ps_51e03e8613d0,139,ps_c44a86dc52f6,178,ps_2bdb82b0d172,242
 pj_98ebb1347ff2,제주대 벚꽃길,33.4579157,126.5623995,https://www.ktriptips.com/kor/tourspot/2606696,,,53,37,제주 본섬,ps_566b50cca4a4,1685,ps_7a9415a33c35,1943,ps_083371920a52,2246
@@ -49,9 +49,9 @@ pj_a489feb0ba12,자구리공원,33.2443044,126.5690477,https://www.visitjeju.net
 pj_28e76570fb29,제주밭담테마공원,33.5634623,126.7802471,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000008028,CNTS_200000000008028,,57,39,제주 본섬,ps_aca5db5c8718,1240,ps_31e8ca93747b,1287,ps_09452caf8bbc,1424
 pj_8c1523b0faf9,아침미소목장,33.4532852,126.5874207,https://www.ktriptips.com/kor/tourspot/2704412,,,54,37,제주 본섬,ps_566b50cca4a4,2338,ps_e98f1eafc84a,2583,,
 pj_7f3f03cc77c1,제주마방목지,33.4275894,126.6036880,https://www.ktriptips.com/kor/tourspot/637212,,,54,36,제주 본섬,ps_e98f1eafc84a,2944,,,,
-pj_b3460b29ffba,도치돌 알파카목장,33.4097233,126.3667614,https://www.ktriptips.com/kor/tourspot/2751854,,,50,36,제주 본섬,ps_d6e592046385,25,ps_c20de3fefb7e,99,ps_34fd4158f6e5,215
+pj_b3460b29ffba,도치돌 알파카목장,33.4097233,126.3667614,https://www.ktriptips.com/kor/tourspot/2751854,,,50,36,제주 본섬,ps_d6e592046385,25,,,ps_34fd4158f6e5,215
 pj_398371aadf72,새별프렌즈,33.3615543,126.3636618,https://www.ktriptips.com/kor/tourspot/2742344,,,50,35,제주 본섬,ps_075a881b3237,1633,ps_9a1fb330d9dc,2040,ps_7f8a38e54fdb,2521
-pj_e6bd4b83b694,제주양떼목장,33.4112380,126.3653060,https://www.ktriptips.com/kor/tourspot/2791523,,,50,36,제주 본섬,ps_34fd4158f6e5,122,ps_c20de3fefb7e,148,ps_d6e592046385,191
+pj_e6bd4b83b694,제주양떼목장,33.4112380,126.3653060,https://www.ktriptips.com/kor/tourspot/2791523,,,50,36,제주 본섬,ps_34fd4158f6e5,122,ps_d6e592046385,148,,
 pj_5e33d0a0d9e2,성이시돌목장,33.3501688,126.3267464,https://www.ktriptips.com/kor/tourspot/2606298,,,49,35,제주 본섬,ps_25f7fe53e46d,2428,,,,
 pj_8d09b7b7e023,서귀다원,33.3128007,126.5966716,https://www.ktriptips.com/kor/tourspot/2723689,,,54,34,제주 본섬,ps_106453287ea5,1472,ps_0820fff17566,2870,,
 pj_e688b5da5712,제주 노루생태관찰원,33.4444239,126.6266077,https://www.ktriptips.com/kor/tourspot/1672315,,,54,37,제주 본섬,ps_7186ea89e647,1120,ps_e98f1eafc84a,1368,,
@@ -187,7 +187,7 @@ pj_ed57a1a4b5eb,제주아트센터,33.4750797,126.5155201,https://www.ktriptips.
 pj_5b381fa7ce14,서귀포예술의전당,33.2463334,126.5507911,https://www.ktriptips.com/kor/culture/3030351,,,53,32,제주 본섬,ps_da6be12c4ed2,295,ps_1d509ba681b4,398,ps_0ed47004e662,453
 pj_54a795782b62,제주과학탐구체험관,33.4266200,126.5314445,https://www.ktriptips.com/kor/culture/2905116,,,53,36,제주 본섬,ps_6cabb180b67d,2244,ps_083371920a52,2303,ps_7a9415a33c35,2578
 pj_8b16ad092f4f,제주별빛누리공원,33.4446063,126.5491972,https://www.ktriptips.com/kor/tourspot/745313,,,53,37,제주 본섬,ps_7a9415a33c35,141,ps_083371920a52,420,,
-pj_e777d54bd72c,제주안전체험관,33.3978324,126.3668593,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000011435,CNTS_200000000011435,,50,36,제주 본섬,ps_adbf2452e5ed,1190,ps_d6e592046385,1342,ps_c20de3fefb7e,1352
+pj_e777d54bd72c,제주안전체험관,33.3978324,126.3668593,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000011435,CNTS_200000000011435,,50,36,제주 본섬,ps_adbf2452e5ed,1190,ps_d6e592046385,1342,,
 pj_f18fb4459931,서귀포천문과학문화관,33.2888477,126.4603989,https://www.ktriptips.com/kor/culture/988207,,,51,33,제주 본섬,ps_d7243c604d44,372,ps_5a5f437bacd3,1527,ps_51e063c19b65,2853
 pj_b9d23c118acd,주정공장수용소 4·3역사관,33.5181071,126.5348094,https://www.ktriptips.com/kor/culture/3386123,,,53,38,제주 본섬,ps_90ba82eea315,218,ps_605fd1fe46d5,310,ps_068a09da83c1,324
 pj_643cccc7502e,섯알오름,33.2041797,126.2815452,https://www.ktriptips.com/kor/tourspot/2715651,,,48,31,제주 본섬,ps_c4875bb8e6e5,2363,ps_d19d83ee4200,2750,ps_422c3bd6da52,2764
@@ -215,7 +215,7 @@ pj_30d3b2800732,아라리오뮤지엄 동문모텔,33.5135650,126.5285300,https:
 pj_644cca9fdcf7,아라리오뮤지엄 탑동시네마,33.5174342,126.5233983,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020416,CNTS_000000000020416,,53,38,제주 본섬,ps_544ee2d4ae1c,72,ps_ae033c8689da,91,ps_adfaf714217c,92
 pj_1baf6166bbd2,예술공간 이아,33.5108610,126.5219859,https://www.ktriptips.com/kor/culture/2852695,,,53,38,제주 본섬,ps_0b3cdb9d8a2a,69,ps_f0dd6fb8716c,166,ps_6f0d9e6589a9,226
 pj_ee26a7cd511f,제주특별자치도립미술관,33.4525957,126.4896313,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500544,CONT_000000000500544,,52,37,제주 본섬,ps_03adc5cb8899,312,ps_431c65464c6d,1380,ps_6cabb180b67d,2594
-pj_db5ecace196a,아르떼뮤지엄 제주,33.3973766,126.3457218,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000010958,CNTS_200000000010958,,49,36,제주 본섬,ps_09d971d61604,630,ps_34fd4158f6e5,2265,ps_c20de3fefb7e,2325
+pj_db5ecace196a,아르떼뮤지엄 제주,33.3973766,126.3457218,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000010958,CNTS_200000000010958,,49,36,제주 본섬,ps_09d971d61604,630,ps_34fd4158f6e5,2265,ps_d6e592046385,2325
 pj_c5a3a1cddb03,유동룡미술관,33.3403492,126.2709132,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000014628,CNTS_200000000014628,,48,34,제주 본섬,ps_4a011d977a3d,832,ps_0956b8a4fecd,2175,,
 pj_e06e0628fc14,제주도립김창열미술관,33.3389037,126.2682351,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020631,CNTS_000000000020631,,48,34,제주 본섬,ps_4a011d977a3d,1128,ps_0956b8a4fecd,2071,ps_2c135bc62a33,2964
 pj_13aa7c6571a3,제주현대미술관,33.3402600,126.2663000,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500583,CONT_000000000500583,,48,34,제주 본섬,ps_4a011d977a3d,1213,ps_0956b8a4fecd,2270,ps_2c135bc62a33,2794
@@ -245,7 +245,7 @@ pj_3d6af1127c5b,아프리카박물관,33.2398695,126.4290835,https://www.ktripti
 pj_d2b43f4e8763,제주국제평화센터,33.2452000,126.4214000,https://www.ktriptips.com/kor/culture/130872,,,51,32,제주 본섬,ps_22300c836175,271,ps_f2d54e66acd4,387,ps_f1a024537c81,526
 pj_88d6e47b13cb,제주유리박물관,33.2783970,126.3701860,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500567,CONT_000000000500567,,50,33,제주 본섬,ps_271c785d9f60,791,ps_48fb85d41001,1876,ps_ce6dd7d810b5,2249
 pj_6b07cd35282e,조안베어뮤지엄,33.2401551,126.4347575,https://www.ktriptips.com/kor/culture/819583,,,51,32,제주 본섬,ps_2e3792fd67e4,315,ps_5a7b9d778770,320,ps_4fb3df8298d9,366
-pj_2f42e318e9cd,테디베어뮤지엄 제주,33.2500200,126.4121460,https://www.ktriptips.com/kor/culture/130317,,,51,32,제주 본섬,ps_2a8a6023e54f,231,ps_00f6f88b2beb,392,ps_320aaa837671,464
+pj_2f42e318e9cd,테디베어뮤지엄 제주,33.2500200,126.4121460,https://www.ktriptips.com/kor/culture/130317,,,51,32,제주 본섬,ps_2a8a6023e54f,231,ps_320aaa837671,392,,
 pj_054e09843f04,서귀포감귤박물관,33.2712798,126.6076749,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500019,CONT_000000000500019,,54,33,제주 본섬,ps_52bcf77e1ad8,426,ps_daadaf19ecbb,548,ps_c9a36ac7163c,938
 pj_4cf70b6f5263,서복전시관,33.2448641,126.5706551,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500333,CONT_000000000500333,,53,32,제주 본섬,ps_790cdb5f374f,234,ps_ac914dee8960,381,ps_a4df383aa921,386
 pj_e459fc447319,세계조가비박물관,33.2475156,126.5517300,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500356,CONT_000000000500356,,53,32,제주 본섬,ps_da6be12c4ed2,336,ps_6b3d4b0c92c7,431,ps_6f8d474f8ed1,462
@@ -381,7 +381,7 @@ pj_f0cfe83fe44f,송당승마장,33.4355400,126.7413560,https://www.visitjeju.net
 pj_ce5a661cdf1d,뱅듸승마클럽,33.4651501,126.6543529,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000015855,CNTS_300000000015855,,55,37,제주 본섬,ps_fa48a77a6487,960,ps_7773559c138f,1089,ps_38c3eb4d7d44,1348
 pj_46a57c85a416,에코승마아카데미,33.4345074,126.7188688,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000015188,CNTS_200000000015188,,56,37,제주 본섬,ps_8f2d81760846,1559,,,,
 pj_902ebb81185b,제주오름승마랜드,33.4492803,126.7124098,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000021985,CNTS_000000000021985,,56,37,제주 본섬,ps_8f2d81760846,2713,,,,
-pj_0f5713d2d2db,9.81파크 제주,33.3900650,126.3665198,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000008633,CNTS_200000000008633,,50,36,제주 본섬,ps_adbf2452e5ed,1559,ps_d6e592046385,2205,ps_c20de3fefb7e,2212
+pj_0f5713d2d2db,9.81파크 제주,33.3900650,126.3665198,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000008633,CNTS_200000000008633,,50,36,제주 본섬,ps_adbf2452e5ed,1559,ps_d6e592046385,2205,,
 pj_e00e78f86f39,제주도자전거대여 보물섬하이킹,33.5058500,126.5102540,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000021661,CNTS_000000000021661,,52,38,제주 본섬,ps_7efabd8dea5d,223,ps_67670cfdf4df,260,ps_94d922a7e1d3,308
 pj_852b22ef5358,제주도자전거대여 용두암하이킹,33.5156554,126.5215523,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000013856,CNTS_300000000013856,,53,38,제주 본섬,ps_9a6290973c9a,155,ps_c6f3c97ccc9d,155,ps_292825b4522a,162
 pj_0fc1a7128007,제주환상전기자전거,33.3203562,126.1689879,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000015162,CNTS_200000000015162,,46,34,제주 본섬,ps_208fa99d3cac,1300,ps_06f35005ddab,1477,ps_dcca83754cb6,2213
@@ -404,7 +404,7 @@ pj_ce4f833835fb,블랙스톤 제주,33.3386600,126.3124300,https://www.visitjeju
 pj_67a9906a51a6,클럽나인브릿지,33.3420536,126.4046382,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020301,CNTS_000000000020301,,50,34,제주 본섬,ps_beff47b0a295,190,ps_7f8a38e54fdb,1894,,
 pj_6a962ed5c45f,핀크스골프클럽,33.3159979,126.3876430,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500672,CONT_000000000500672,,50,34,제주 본섬,ps_55982ea41b24,489,ps_47a2b74e9047,1309,ps_c97a6ae756a3,1525
 pj_ac8775acd7bd,롯데스카이힐제주CC,33.2845678,126.4049320,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000001511,CNTS_000000000001511,,50,33,제주 본섬,ps_2a56406c9a1d,1092,ps_d20adf851138,2024,ps_bba8402c9c6b,2077
-pj_f2b92caf6f18,중문CC,33.2520260,126.4077400,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000019197,CNTS_000000000019197,,50,33,제주 본섬,ps_583e2f9609f5,247,ps_2a8a6023e54f,451,ps_00f6f88b2beb,454
+pj_f2b92caf6f18,중문CC,33.2520260,126.4077400,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000019197,CNTS_000000000019197,,50,33,제주 본섬,ps_583e2f9609f5,247,ps_2a8a6023e54f,451,ps_320aaa837671,454
 pj_8449e09b473c,부영CC,33.3583530,126.7136500,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500256,CONT_000000000500256,,56,35,제주 본섬,ps_f5ad4d0444fc,2817,,,,
 pj_899016803518,해비치 컨트리클럽 제주,33.3589911,126.7244129,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000018860,CNTS_000000000018860,,56,35,제주 본섬,,,,,,
 pj_49d8fc201701,아난티 제주,33.5199412,126.7412425,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000001530,CNTS_000000000001530,,57,38,제주 본섬,,,,,,
@@ -443,7 +443,7 @@ pj_b6963ba11dc9,서프앤조이,33.5254186,126.5871267,https://www.visitjeju.net
 pj_30b3a972bf28,제주도서핑 범서프,33.5255346,126.5867411,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000015856,CNTS_300000000015856,,54,39,제주 본섬,ps_7adcf2af6779,303,ps_4bfdc97ebcb8,403,ps_791420c2d20d,1960
 pj_fe242011487e,제주도서핑 문서프,33.4500500,126.3084500,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000022941,CNTS_000000000022941,,49,37,제주 본섬,ps_f9e4a1be4210,451,ps_6b43fa19efa6,678,ps_e8b4624651ce,1078
 pj_f6743c2324e4,제주도서핑 서프론트 곽지,33.4491798,126.3056425,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000015861,CNTS_300000000015861,,49,37,제주 본섬,ps_f9e4a1be4210,178,ps_6b43fa19efa6,830,ps_e8b4624651ce,1261
-pj_5c683fe8e031,김서프제주,33.2486522,126.4124374,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000010193,CNTS_200000000010193,,51,32,제주 본섬,ps_2a8a6023e54f,196,ps_00f6f88b2beb,356,ps_320aaa837671,419
+pj_5c683fe8e031,김서프제주,33.2486522,126.4124374,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000010193,CNTS_200000000010193,,51,32,제주 본섬,ps_2a8a6023e54f,196,ps_320aaa837671,356,,
 pj_99fc78001c57,중문서핑스쿨,33.2507278,126.4145161,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000013546,CNTS_300000000013546,,51,32,제주 본섬,ps_2a8a6023e54f,456,ps_065a6787c23e,577,ps_0579a79f9058,579
 pj_72f025f482cd,코코넛서프서핑스쿨 제주,33.2436726,126.4215188,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000013460,CNTS_300000000013460,,51,32,제주 본섬,ps_22300c836175,132,ps_f2d54e66acd4,223,ps_f1a024537c81,387
 pj_a8a10ee5ef88,서프서프,33.5553336,126.7966229,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000015874,CNTS_300000000015874,,58,39,제주 본섬,ps_272128c29acb,174,ps_789a9eabb243,206,ps_f03a2a5a456b,420
@@ -498,7 +498,7 @@ pj_ddb61dcf88bf,곽지해수욕장,33.4512200,126.3058000,https://www.visitjeju.
 pj_3807c752cecd,금능해수욕장,33.3900030,126.2359100,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500079,CONT_000000000500079,,47,36,제주 본섬,ps_4faca99451c7,314,ps_c03afda42d72,327,ps_6a141431f2c4,389
 pj_0845d118b075,협재해수욕장,33.3924809,126.2389861,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500697,CONT_000000000500697,,47,36,제주 본섬,ps_90dd98e0a973,128,ps_38c947449af4,216,ps_4faca99451c7,699
 pj_f3c6d98574b9,화순금모래해수욕장,33.2395795,126.3338399,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500701,CONT_000000000500701,,49,32,제주 본섬,ps_50c7c1dbb3cf,642,ps_5f8385dc526e,861,ps_386f920ebe66,1766
-pj_8f5396ed11d9,중문색달해수욕장,33.2449725,126.4116462,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000007158,CNTS_200000000007158,,51,32,제주 본섬,ps_2a8a6023e54f,421,ps_320aaa837671,436,ps_00f6f88b2beb,437
+pj_8f5396ed11d9,중문색달해수욕장,33.2449725,126.4116462,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000007158,CNTS_200000000007158,,51,32,제주 본섬,ps_2a8a6023e54f,421,ps_320aaa837671,436,,
 pj_0c1c46d482d5,표선해수욕장,33.3272307,126.8381014,https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000001196,CNTS_000000000001196,,58,34,제주 본섬,ps_832823c8cb63,240,ps_2680ac8f6655,399,ps_ace47718e358,406
 pj_d1827c62f58d,신양섭지해수욕장,33.4351929,126.9232266,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500400,CONT_000000000500400,,60,37,제주 본섬,ps_0951142192ed,485,ps_1a4d972c98aa,552,ps_5dae969a9a47,637
 pj_5c5ad59a62c0,김녕해수욕장,33.5570238,126.7598808,https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500083,CONT_000000000500083,,57,39,제주 본섬,ps_2548908fd739,1053,ps_b9d4be32904f,1532,ps_09452caf8bbc,2866
@@ -874,7 +874,7 @@ pj_8d07d25c11c9,커피템플,33.4782117,126.5696276,https://www.ktriptips.com/ko
 pj_241559852e79,컴플리트커피,33.4806173,126.4781790,https://www.ktriptips.com/kor/food/2909982,,사케라토,52,38,제주 본섬,ps_c0b1aabc30ad,417,ps_732965f93ce2,435,ps_21af64b5404c,464
 pj_740e652fcced,고토커피바,33.4809954,126.3808909,https://www.ktriptips.com/kor/food/2863913,,필터커피,50,38,제주 본섬,ps_c60705921406,672,ps_1980c19b436b,711,ps_6c8516a8ec5a,916
 pj_9a05a8f84441,제레미,33.4645504,126.3185168,https://www.ktriptips.com/kor/food/2852155,,핸드드립커피,49,37,제주 본섬,ps_93eaa918fa99,265,ps_3e9f5bfb5b83,587,ps_c5b70e43c9bb,634
-pj_90cd8e578504,카페 어림비,33.4072120,126.3340248,https://www.ktriptips.com/kor/food/4055439,,드립 커피,49,36,제주 본섬,ps_09d971d61604,1321,ps_34fd4158f6e5,2855,ps_c20de3fefb7e,2959
+pj_90cd8e578504,카페 어림비,33.4072120,126.3340248,https://www.ktriptips.com/kor/food/4055439,,드립 커피,49,36,제주 본섬,ps_09d971d61604,1321,ps_34fd4158f6e5,2855,ps_d6e592046385,2959
 pj_b659f341b33b,잔물결,33.3880908,126.2296487,https://www.ktriptips.com/kor/food/2853658,,잔물결블렌드커피,47,35,제주 본섬,ps_1405b54002a1,145,ps_d31a599ea9b1,257,ps_6a141431f2c4,276
 pj_821dcd5d11b3,카페이면,33.3886213,126.2265654,https://www.ktriptips.com/kor/food/2864429,,브루잉커피,47,36,제주 본섬,ps_6785f862d12e,169,ps_44f3687bed3f,348,ps_1405b54002a1,360
 pj_2fe8139483e4,크래커스 대정점,33.2633165,126.2797080,https://www.ktriptips.com/kor/food/2783393,,에스프레소 플라이트,48,33,제주 본섬,ps_edf86f571963,1182,ps_ef198f010efb,1512,ps_138cae55716d,1808
