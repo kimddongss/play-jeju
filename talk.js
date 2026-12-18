@@ -23,15 +23,17 @@ window.PJTalk=(box,{guest,names,word,translate})=>{
   if(!Ear){set('idle','noMic');return}
   // Phones let a page speak later only if it has spoken during a tap.
   if(tapped&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}
-  const r=rec=new Ear();r.lang=VOICE[s];r.interimResults=true;let text='',bad='';
-  r.onresult=e=>{if(me!==turn)return;text=[...e.results].map(x=>x[0].transcript).join('').trim();live=text;draw()};
+  const r=rec=new Ear();r.lang=VOICE[s];r.interimResults=true;let text='',bad='',quiet;
+  // Some phones keep listening after the person stops, or never report the end.
+  const done=()=>{if(me!==turn||rec!==r)return;try{r.stop()}catch{}quiet=setTimeout(()=>r.onend?.(),1500)},rest=ms=>{clearTimeout(quiet);quiet=setTimeout(done,ms)};
+  r.onresult=e=>{if(me!==turn)return;text=[...e.results].map(x=>x[0].transcript).join('').trim();live=text;draw();rest(1800)};
   r.onerror=e=>{bad=e.error};
-  r.onend=()=>{if(me!==turn)return;rec=null;live='';
+  r.onend=()=>{clearTimeout(quiet);if(me!==turn||rec!==r)return;rec=null;live='';
    if(text)return pass(text,s);
    // A quiet turn waits for a tap instead of listening for ever.
    if(bad==='not-allowed'&&tapped||bad==='service-not-allowed'||bad==='audio-capture')set('idle','noMic');
    else if(tapped)set('wait','quiet');else set('wait')};
-  try{r.start();set('hear')}catch{rec=null;set(tapped?'idle':'wait',tapped?'noMic':'')}
+  try{r.start();set('hear');rest(10000)}catch{rec=null;set(tapped?'idle':'wait',tapped?'noMic':'')}
  }
  async function pass(text,from,go=true){
   const me=turn,l={text,from,to:other(from)};log=[...log.slice(-19),l];set('work');
@@ -49,6 +51,7 @@ window.PJTalk=(box,{guest,names,word,translate})=>{
   if(b.dataset.side){if(phase==='hear'&&side===b.dataset.side){try{rec?.stop()}catch{}}else hear(b.dataset.side,true)}
   else if(b.dataset.again){const l=log[+b.dataset.again];if(l?.out){stop(true);say(l,()=>set('idle'))}}
   else if('end' in b.dataset)stop()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&box.isConnected&&phase!=='idle')stop()});
  draw();
  return{stop:()=>stop(true),type(text){stop(true);pass(text,/[가-힣]/.test(text)?'ko':guest,false)}}
 };

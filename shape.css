@@ -213,8 +213,6 @@ html[data-handset] [data-a=demo]{display:none!important}
 /* status */
 .bk{display:inline-block;font-style:normal;font-size:13px;font-weight:750;line-height:1.35;padding:3px 8px;border-radius:8px;background:#fff0d6;color:#7a4300;margin:2px 0}
 .bk.ok{background:#dcf5e6;color:#0b5c31}.bk.no,.bk.cancel{background:#fde4e1;color:#a11c12}
-#root#root .day-line .bk{margin-inline-start:6px}
-#root#root .day-line .visit button:first-child .bk{vertical-align:baseline}
 #root#root .day-line .line-box{border-radius:16px;padding:12px 14px;background:color-mix(in srgb,#ff8b05 14%,var(--surface))}
 #root#root .day-line .line-out{width:auto;background:none;border-radius:10px;color:var(--soft);font-size:14px;font-weight:650;padding:8px 14px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
 #root#root .day-line .ride span{font-weight:600}
@@ -331,3 +329,18 @@ html[data-handset] .push{top:46px;max-height:calc(100dvh - 58px)}
 #root#root.web .sheet:not(.chats) .ib{grid-area:1/1;top:8px;justify-self:end}
 /* Names inside the suggested route are buttons too. */
 #root#root.web .ai-slide li>button[data-pl]{padding-inline:8px;margin-inline:-8px 0;border-radius:10px}
+/* 320px phones: leave air beside the longest labels. */
+@media(max-width:350px){#root#root.web .quick button span{max-width:calc(100% - 6px)}#root#root.web .pj-nav a{letter-spacing:-.06em;padding-inline:2px;overflow-wrap:normal;word-break:keep-all}}
+/* My plan rows: time, name and cancel share the first line; status always sits under the name. */
+#root#root.web .ev.mine{align-items:start;padding:14px 0}
+#root#root.web .ev.mine+.ev.mine{border-top:1px solid var(--weak)}
+#root#root.web .ev.mine>b{line-height:36px}
+#root#root.web .ev.mine>div{display:grid;justify-items:start;gap:4px}
+#root#root.web .ev.mine .plan-name{min-height:36px;line-height:28px;margin:0 -8px}
+#root#root.web .ev.mine b.plan-name{line-height:36px;padding:0;margin:0}
+#root#root.web .ev.mine :is(.bk,small,.plan-cab,.shop-msg){margin:0}
+#root#root.web .ev.mine .plan-cab{margin-top:4px}
+#root#root .day-line .visit button:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
+#root#root .day-line .visit button:first-child :is(b,small,.shop-msg){flex:1 0 100%;min-width:0;margin:0}
+#root#root .day-line .visit .bk{margin:0}
+#root#root .day-line .visit .shop-msg{order:1}
