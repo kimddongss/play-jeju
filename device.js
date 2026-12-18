@@ -152,3 +152,20 @@
     }, {once:true});
   }
 })();
+
+// Extend only the travel app. Its desktop shell uses the same page inside the phone.
+if (!window.pjDevice && typeof REAL !== 'undefined' && typeof AREA !== 'undefined' && document.getElementById('demo')) {
+  // Separate origins prevent a selected lodging from moving the area's venues.
+  // Non-enumerable keys leave the standard area filter and place metadata unchanged.
+  for (const region of Object.keys(AREA)) {
+    for (const slot of [0,1]) Object.defineProperty(AREA, 'lodging_'+region+'_'+slot, {
+      enumerable:false, writable:true, configurable:true, value:AREA[region]
+    });
+  }
+  const style = document.createElement('link');
+  style.rel = 'stylesheet'; style.href = './stays.css?v=st1';
+  document.head.append(style);
+  const script = document.createElement('script');
+  script.src = './stays.js?v=st2';
+  document.head.append(script);
+}

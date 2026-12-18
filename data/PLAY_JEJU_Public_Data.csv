@@ -1,0 +1,24 @@
+﻿source_id,name_ko,provider,official_url,format,update_cycle,base_url,app_use,notes
+15155124,숙박업,행정안전부,https://www.data.go.kr/data/15155124/openapi.do,REST,매일 · 이틀 전 기준,https://apis.data.go.kr/1741000/lodgings,호텔·모텔 등 숙소 후보와 인허가상 영업상태를 확인한다.,주소·상호를 함께 대조하고 숙박업 신고 명칭과 표시명을 분리한다.
+15155090,관광숙박업,행정안전부,https://www.data.go.kr/data/15155090/openapi.do,REST,매일 · 이틀 전 기준,https://apis.data.go.kr/1741000/tourist_accommodations,관광호텔 등 관광숙박시설을 보완한다.,숙박업 자료와 같은 호텔이 겹칠 수 있다. 한 건물의 여러 호텔 브랜드도 구분한다.
+15155113,농어촌민박업,행정안전부,https://www.data.go.kr/data/15155113/openapi.do,REST,매일 · 이틀 전 기준,https://apis.data.go.kr/1741000/rural_homestays,읍·면 지역의 소규모 민박을 발굴한다.,공개 전 운영 여부와 안내용 주소를 확인한다. 주거지 관련 불필요한 정보는 노출하지 않는다.
+15155139,외국인관광도시민박업,행정안전부,https://www.data.go.kr/data/15155139/openapi.do,REST,매일 · 이틀 전 기준,https://apis.data.go.kr/1741000/foreigner_city_homestays,외국인 여행객을 받는 도시민박 후보를 찾는다.,제주 해당 건수와 호스트의 지원 언어를 별도로 확인한다.
+15056279,제주 관광숙박업 현황,제주특별자치도,https://www.data.go.kr/data/15056279/fileData.do,CSV,연간,,관광숙박업 분류와 객실 수를 대조한다.,2024-12-31 기준 CSV다. 총 객실 수로 오늘 남은 방을 계산할 수 없다.
+visitjeju,비짓제주 관광정보,제주관광공사,https://www.visitjeju.net/kr/visitJejuApi,API,승인 후 확인,,기존 원문 URL에서 추출한 contentsid로 관광 콘텐츠를 대조한다.,사이트 자료의 상업 이용 제한과 별도로 API 승인을 받아 사용 목적과 재사용 허용 범위를 확인한다.
+15101578,국문 관광정보,한국관광공사,https://www.data.go.kr/data/15101578/openapi.do,REST,실시간,https://apis.data.go.kr/B551011/KorService2,"지역·좌표·키워드로 관광지, 숙박, 행사 정보를 보완한다.",기관별 ID를 분리하고 명칭·주소·좌표를 함께 비교한다. 사진별 이용 조건을 확인한다.
+15101753,영문 관광정보,한국관광공사,https://www.data.go.kr/data/15101753/openapi.do,REST,실시간,https://apis.data.go.kr/B551011/EngService2,여행자에게 보여줄 영어 표기와 장소 설명을 찾는다.,영문 소개만으로 현장에서 영어 응대가 가능하다고 표시하지 않는다.
+15101760,일문 관광정보,한국관광공사,https://www.data.go.kr/data/15101760/openapi.do,REST,실시간,https://apis.data.go.kr/B551011/JpnService2,일본어 장소명과 행사 정보를 보완한다.,같은 장소인지 확인하고 일문 ID를 따로 저장한다.
+15101764,중문 간체 관광정보,한국관광공사,https://www.data.go.kr/data/15101764/openapi.do,REST,실시간,https://apis.data.go.kr/B551011/ChsService2,중국어 간체 장소명과 관광 안내를 보완한다.,번체와 구분하고 일치하는 장소가 없으면 원문을 남긴다.
+15174840,관광음식 정보,한국관광공사,https://www.data.go.kr/data/15174840/openapi.do,REST,수시,https://apis.data.go.kr/B551011/FoodService,대표 메뉴를 검색해 8개 외국어 표기와 설명을 보완한다.,음식 사전이다. 해당 매장의 가격·판매 여부·알레르기 정보는 운영자가 확인한다.
+15154916,일반음식점,행정안전부,https://www.data.go.kr/data/15154916/openapi.do,REST,매일 · 이틀 전 기준,https://apis.data.go.kr/1741000/general_restaurants,식당의 인허가상 영업상태를 대조한다.,영업 중으로 신고한 가게도 오늘은 휴무일 수 있다.
+15154921,휴게음식점,행정안전부,https://www.data.go.kr/data/15154921/openapi.do,REST,매일 · 이틀 전 기준,https://apis.data.go.kr/1741000/rest_cafes,카페와 간편식 매장을 보완한다.,휴게음식점에는 여러 업종이 있다. 카페 분류에는 상권 업종과 메뉴도 참고한다.
+15155252,제과점영업,행정안전부,https://www.data.go.kr/data/15155252/openapi.do,REST,매일 · 이틀 전 기준,https://apis.data.go.kr/1741000/bakeries,베이커리 카페와 동네 빵집을 찾는다.,여러 인허가가 있는 한 가게를 중복 노출하지 않는다.
+15012005,상가·상권 정보,소상공인시장진흥공단,https://www.data.go.kr/data/15012005/openapi.do,REST,실시간,https://apis.data.go.kr/B553077/api/open/sdsc2,상가업소번호·업종·위경도로 주변 식당과 카페를 보완한다.,상호 일부가 가명 처리될 수 있다. 도보 경로와 영업시간은 별도 확인한다.
+15155045,승마장업,행정안전부,https://www.data.go.kr/data/15155045/openapi.do,REST,매일 · 이틀 전 기준,https://apis.data.go.kr/1741000/horse_riding,승마장 위치와 인허가상 상태를 대조한다.,초보 강습·체험 시간·요금·언어는 매장 확인이 필요하다.
+15057147,서귀포시 공공체육시설,제주특별자치도 서귀포시,https://www.data.go.kr/data/15057147/openapi.do,LINK,실시간,,종목·시설명·위경도로 여행 중 방문할 체육시설을 찾는다.,서귀포시 자료다. 외부인 이용 조건과 대관 가능 시간은 확인 후 표시한다.
+15084084,단기예보,기상청,https://www.data.go.kr/data/15084084/openapi.do,REST,실시간,https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0,장소별 5km 격자와 체험 시간대를 연결해 날씨와 대체 일정을 보여준다.,기상청 출처와 발표·예보 시각을 표시한다. 해상·산악 지점의 국지 상황과 다를 수 있다.
+15000415,기상특보,기상청,https://www.data.go.kr/data/15000415/openapi.do,REST,실시간,https://apis.data.go.kr/1360000/WthrWrnInfoService,강풍·풍랑 등 해당 지역과 해역의 특보를 확인한다.,격자와 특보 구역을 구별한다. 기상청 출처·발효·해제 시각을 표시하고 누락 시 확인을 요청한다.
+15155516,해양관측부이 최신 관측데이터,해양수산부 국립해양조사원,https://www.data.go.kr/data/15155516/openapi.do,REST,실시간,https://apis.data.go.kr/1192136/twRecent,해양 체험 주변 관측소의 파고·풍속·수온을 표시한다.,"국립해양조사원 출처, 관측소와 시각을 명시한다. 관측값으로 출항이나 체험 가능 여부를 확정하지 않는다."
+15010850,제주 버스정류소 현황,제주특별자치도,https://www.data.go.kr/data/15010850/fileData.do,CSV,수시 (1회성 데이터),,시설과 숙소 근처 정류소를 좌표로 찾는다.,일회성 자료다. 승차 방향과 정류소 이전 여부를 최신 노선과 대조한다.
+15058442,제주 버스정보시스템,제주특별자치도,https://www.data.go.kr/data/15058442/openapi.do,LINK,실시간,,"노선과 정류소 ID, 방향, 저상버스 여부와 운행 위치를 연결한다.",실제 연계 기관 접속 조건을 확인한다. 차량 위치만으로 도착·환승·막차를 확정하지 않는다.
+15094892,관광지·상업지구 시간대별 카드 데이터,제주특별자치도,https://www.data.go.kr/data/15094892/openapi.do,LINK,실시간,,지역별 소비 시간대를 참고해 제휴 매장 발굴과 식사 시간대를 검토한다.,지역 단위 집계다. 실제 제공 기간과 구역을 살피고 앱 유입으로 발생한 결제와 구분한다.
