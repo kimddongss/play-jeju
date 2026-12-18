@@ -34,7 +34,7 @@ const PJPickup = (() => {
   }).then(data=>data.filter(s=>inside([s[6],s[7]]))).catch(e=>{catalog=null;throw e});
   return catalog
  }
- function mount({root,lang,initial,venues,to,launch,accept,esc}){
+ function mount({root,lang,initial,venues,to,launch,accept,esc,moved,action}){
   const w=k=>word(lang,k);
   let point=initial, items=venues.slice(), map, watcher, resizing=false, live=true, request=0, pending=true, failed=false, pickList=[];
   const glass='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>';
@@ -55,12 +55,12 @@ const PJPickup = (() => {
    <p class="pick-hint" role="status"></p>
    <div class="pick-name"><b></b><small dir="ltr"></small></div>
    ${to?'<div class="pick-to">'+esc(to)+'</div>':''}
-   ${launch?`<a class="cab-open" target="_blank" rel="noopener noreferrer">${w('set')} · ${esc(launch.text)}</a>`:`<button type="button" class="cab-open">${w('set')}</button>`}
+   ${launch?`<a class="cab-open" target="_blank" rel="noopener noreferrer">${w('set')} · ${esc(launch.text)}</a>`:`<button type="button" class="cab-open">${w('set')}${action?' · '+esc(action):''}</button>`}
   </div>`;
   const get=s=>root.querySelector(s), area=get('.pick-map'), input=get('input'), list=get('#pick-results'), cta=get('.cab-open');
   const gps=get('.pick-locate'), hint=get('.pick-hint'), clear=get('.pick-clear');
   function show(next){
-   point=next;
+   point=next;moved?.(next);
    get('.pick-name b').textContent=point.name;
    get('.pick-name small').textContent=fmt(point.xy);
    if(launch)cta.href=launch.url(point.xy)

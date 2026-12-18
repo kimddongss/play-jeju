@@ -19,3 +19,63 @@
 /* The logo's own orange and vermilion, with its dark ink for the words. White would be too faint here. */
 #root#root.web :is(.btn:not(.o):not(.urgent),.cab-open,.chips button[aria-pressed=true],.free-time .tile:hover .view-place),
 #root#root.web jeju-transit .bis-fields button[type=submit]{color:var(--brand-ink)}
+
+/* One number to read first. Its unit is half the size and sits on the same line. */
+#root#root.web .match-info h1{display:flex;flex-direction:column;gap:2px;margin:12px 0 0;font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--soft)}
+#root#root.web .match-info h1 strong{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#root#root.web .match-info h1 small{font-size:20px;font-weight:750;letter-spacing:-.02em;margin-inline-start:2px}
+#root#root.web .match-info .match-meta{margin-top:8px;font-size:16px;color:var(--ink)}
+/* Activity cards: name, total time, whether you can be back. Same lines in every card. */
+#root#root.web .it .tot{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:var(--soft)}
+#root#root.web .it .tot strong{font-size:17px;font-weight:780;color:var(--ink);margin-inline-end:5px;font-variant-numeric:tabular-nums}
+#root#root.web .it .back{display:block;margin-top:3px;font-size:14px;font-weight:650;line-height:1.4;color:var(--link)}
+#root#root.web .it.no .back{color:var(--soft)}
+#root#root.web :is(button,input,select):disabled{opacity:.45;cursor:default}
+#root#root.web .cab-panel.picking .ib{width:44px;height:44px}
+#root#root.web .pv-tabs button{min-width:44px}
+@media(prefers-reduced-motion:reduce){#root#root.web *{scroll-behavior:auto;animation-duration:.01ms;transition-duration:.01ms}}
+@media(max-width:700px){
+ #root#root.web .it{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto;align-items:start;gap:0 16px;padding:16px;min-height:0;height:auto}
+ #root#root.web .it .pic{grid-area:1/1;width:104px;height:104px;margin:0}
+ #root#root.web .it>div{grid-area:1/2;min-height:104px;margin:0;align-content:center}
+ #root#root.web .it .best{top:22px;left:22px}
+}
+@media(max-width:350px){
+ #root#root.web .it{grid-template-columns:84px minmax(0,1fr);gap:0 12px}
+ #root#root.web .it .pic{width:84px;height:84px}
+ #root#root.web .quick button{font-size:10.5px;letter-spacing:-.05em;padding-inline:0}
+ #root#root.web .quick button span{overflow-wrap:normal;word-break:keep-all}
+}
+
+/* My page */
+#root#root.web .my-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#root#root.web .my-gear{width:48px;height:48px;border:0;background:var(--surface);color:var(--ink);display:grid;place-items:center;flex:none}
+#root#root.web .my-gear svg{width:24px;height:24px}
+#root#root.web .my-add{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#root#root.web .my-add .btn{width:100%;margin:0;min-height:48px;padding-inline:8px;white-space:normal}
+#root#root.web .sch.day h2 small{font-size:15px;font-weight:600;color:var(--soft)}
+#root#root.web .ev>b>small{display:block;font-size:13px}
+#root#root.web .match-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:16px}
+#root#root.web .match-acts .btn{width:100%;margin:0;min-height:52px;padding-inline:8px;white-space:normal}
+#root#root.web .sheet .c span{display:block;margin-top:4px;color:var(--soft)}
+.day-line{list-style:none;margin:8px 0 0;padding:0;display:grid}
+.day-line li{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:30px;padding:6px 0;align-items:start}
+.day-line li::before{content:"";position:absolute;left:68px;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--weak)}
+.day-line li:first-child::before{top:16px}.day-line li:last-child::before{bottom:auto;height:26px}
+.day-line li::after{content:"";position:absolute;left:68px;top:20px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--link);box-shadow:0 0 0 4px var(--surface)}
+.day-line .match::after{background:#ff6a12}
+.day-line .now::after{top:11px;width:10px;height:10px;margin-left:-5px;background:var(--soft)}
+.day-line .free::after{content:none}
+.day-line time{font-size:17px;font-weight:750;font-variant-numeric:tabular-nums;padding-top:13px}
+.day-line .now time,.day-line .now span{font-size:15px;font-weight:600;color:var(--soft);padding:0;line-height:1.5}
+.day-line .free span{grid-column:2;font-size:14px;color:var(--soft);padding:2px 0}
+#root .day-line button{display:block;width:100%;text-align:start;border:0;border-radius:16px;padding:12px 14px;background:var(--wash);color:var(--ink);cursor:pointer}
+#root .day-line .match button{background:color-mix(in srgb,#ff8b05 14%,var(--surface))}
+.day-line em{font-style:normal;font-size:13px;font-weight:700;color:var(--link)}
+.day-line .match em{color:#b03c00}
+html[data-theme=dark] .day-line .match em{color:#ffa45c}
+.day-line b{display:block;font-size:17px;font-weight:750;line-height:1.35;margin-top:1px}
+.day-line small{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+html[data-text] .day-line li{grid-template-columns:66px minmax(0,1fr);column-gap:26px}html[data-text] .day-line li::before,html[data-text] .day-line li::after{left:78px}
+#root#root.web .match-acts .btn:not(.o){background:var(--brand);color:var(--brand-ink)}
+@media(max-width:350px){#root#root.web .vsc>div b{font-size:16px;overflow-wrap:normal}#root#root.web .vsc>div strong{font-size:28px}}
