@@ -361,3 +361,11 @@ html[data-handset] .push{top:46px;max-height:calc(100dvh - 58px)}
 .pv-photos.one{grid-template-columns:1fr}
 #root#root .find input:focus-visible{outline:0;box-shadow:none}
 .pv-photos{position:relative}.photo-tag{position:absolute;left:14px;bottom:12px;padding:4px 9px;border-radius:8px;background:#0b1320b8;color:#fff;font-size:13px;font-weight:650;line-height:1.3}
+
+/* From the 30 user tests: party size when booking, results first on small screens, larger dock words */
+#root#root .pick-n{display:flex;align-items:center;justify-content:space-between;flex:1 0 100%;gap:12px;font-size:16px;font-weight:650;color:var(--ink)}
+#root#root .pick-n span{flex:none;white-space:nowrap}
+#root#root .pick-n select{flex:0 1 auto;min-height:48px;min-width:116px;border:0;border-radius:14px;background:var(--weak);color:var(--ink);padding:0 12px;font:inherit;font-weight:700}
+@media(max-height:700px){#root#root.web:has(.find) .feature:not(.day-hero):not(.compact){display:none}}
+html[data-text] #root#root.web .pj-dock a{font-size:max(12.5px,calc(11px*var(--fs,1)))}
+@media(min-width:380px){html[data-text=max] #root#root.web .pj-dock a{font-size:max(14px,calc(11px*var(--fs,1)))}}

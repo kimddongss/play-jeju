@@ -113,7 +113,7 @@ function freeTimes(b){
 }
 function refuse(id){no={id,why:'',times:new Set()};refuseView()}
 function refuseView(){
- const b=find(no.id),was=b.st==='ok',can=freeTimes(b),times=no.why&&!['closed','weather'].includes(no.why),me=b.lang;
+ const b=find(no.id),was=b.st==='ok',can=freeTimes(b),times=no.why&&no.why!=='closed',me=b.lang;
  const keys=Object.keys(LABEL).filter(k=>k!=='weather'||!PLACES[b.i][5]);
  show(was?'예약 취소하기':'예약 거절하기',`<p class="sub">${hm(b.at)} ${party(b)} · ${langName(me)}</p><p class="lab">이유를 골라 주세요</p><div class="why" role="radiogroup" aria-label="이유">${keys.map(k=>`<button type="button" role="radio" data-why="${k}" aria-checked="${no.why===k}"><i>${no.why===k?ic('ok'):''}</i>${LABEL[k]}</button>`).join('')}</div>
   ${times?`<p class="lab">이 시간은 어떤지 물어볼까요? <span>최대 3개</span></p>${can.length?`<div class="chips slots">${can.map(at=>`<button type="button" data-slot="${at}" aria-pressed="${no.times.has(at)}">${hm(at)}</button>`).join('')}</div>`:'<p class="sub">오늘은 비어 있는 다른 시간이 없어요.</p>'}`:''}
@@ -143,8 +143,9 @@ function draw(top){
  r.scrollTop=top?0:y;r.onscroll=()=>r.classList.toggle('scrolled',r.scrollTop>8);r.onscroll();
  if(f)r.querySelector(`[data-${f[0]}="${CSS.escape(f[1])}"]`)?.focus({preventScroll:true})
 }
-const say=(text,undo)=>{toast={text,undo};draw();clearTimeout(timer);timer=setTimeout(()=>{toast=null;document.querySelector('.toast')?.remove()},undo?7000:3500)};
-const answer=(id,st,more={})=>{const b=find(id),was={st:b.st,msg:b.msg||'',why:b.why||'',times:b.times||[],told:0};put(id,{st,ans:Date.now(),told:0,why:'',times:[],...more});hide();say(st==='ok'?`${hm(b.at)} 예약을 확정했어요`:`${hm(b.at)} 예약을 ${was.st==='ok'?'취소':'거절'}했어요`,()=>put(id,was))};
+const say=(text,undo,id,st)=>{toast={text,undo,id,st};draw();clearTimeout(timer);timer=setTimeout(()=>{toast=null;document.querySelector('.toast')?.remove()},undo?7000:3500)};
+// Stay with the shop that has just answered; otherwise the next waiting one would take its place.
+const answer=(id,st,more={})=>{shop=pick();save();const b=find(id),was={st:b.st,msg:b.msg||'',why:b.why||'',times:b.times||[],told:0};put(id,{st,ans:Date.now(),told:0,why:'',times:[],...more});hide();say(st==='ok'?`${hm(b.at)} 예약을 확정했어요`:`${hm(b.at)} 예약을 ${was.st==='ok'?'취소':'거절'}했어요`,()=>put(id,was),id,st)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
  if('close' in x)hide();
  else if('shops' in x)shops();
@@ -154,7 +155,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(x.open)detail(x.open);
  else if(x.ok)answer(x.ok,'ok');
  else if(x.no)refuse(x.no);
- else if(x.why){no.why=x.why;const b=find(no.id),can=freeTimes(b);no.times=new Set(['closed','weather'].includes(x.why)?[]:can.sort((m,n)=>Math.abs(m-b.at)-Math.abs(n-b.at)).slice(0,2));refuseView();document.querySelector(`[data-why=${x.why}]`)?.focus({preventScroll:true});sheet.scrollTo({top:sheet.scrollHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
+ else if(x.why){no.why=x.why;const b=find(no.id),can=freeTimes(b);no.times=new Set(x.why==='closed'?[]:can.sort((m,n)=>Math.abs(m-b.at)-Math.abs(n-b.at)).slice(0,2));refuseView();document.querySelector(`[data-why=${x.why}]`)?.focus({preventScroll:true});sheet.scrollTo({top:sheet.scrollHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
  else if(x.slot){const at=+x.slot;no.times.has(at)?no.times.delete(at):no.times.size<3&&no.times.add(at);const y=sheet.scrollTop;refuseView();sheet.scrollTop=y;document.querySelector(`[data-slot="${at}"]`)?.focus({preventScroll:true})}
  else if(x.refuse)answer(x.refuse,'no',{why:no.why,times:[...no.times].sort((a,b)=>a-b)});
  else if(x.note){const [id,k]=x.note.split('|');const add=find(id).msg!==k;put(id,{msg:add?k:'',...(add&&{told:0,ans:Date.now()})});draw();detail(id)}
@@ -171,6 +172,6 @@ document.addEventListener('submit',async e=>{e.preventDefault();
  try{a.out=await translate(ko,'ko',L[REV[i][k][0]])}catch{a.err=1}
  if(replies[id]!==a)return;if(a.out){save();say('답글을 올렸어요')}else draw()});
 // The guest may have moved on already, so an old undo is withdrawn.
-PJBook.watch(()=>{if(toast?.undo)toast=null;draw()});
+PJBook.watch(()=>{const b=toast?.undo&&PJBook.get(toast.id);if(b&&(b.st!==toast.st||b.took!==undefined||b.moved))toast=null;draw()});
 draw()
 })();

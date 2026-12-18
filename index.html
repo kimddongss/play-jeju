@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="70-places"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="71-unit"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -70,7 +70,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 .tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
 .story-link:hover{background:var(--raised);color:#ffab61}
 @media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
-</style><link rel="stylesheet" href="./navigation.css?v=70-places"></head><body>
+</style><link rel="stylesheet" href="./navigation.css?v=71-unit"></head><body>
 <dialog id="demo-panel" aria-labelledby="demo-name">
  <div class="dialog-title"><h2 id="demo-name">시연 설정</h2><button type="button" data-a="closeDemo" aria-label="닫기">×</button></div>
  <div id="demo"></div>
@@ -267,19 +267,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=70-places">
-<link rel="stylesheet" href="./transit/bus.css?v=70-places">
-<link rel="stylesheet" href="./structure.css?v=70-places">
-<link rel="stylesheet" href="./light.css?v=70-places">
-<link rel="stylesheet" href="./layout.css?v=70-places">
-<link rel="stylesheet" href="./place.css?v=70-places">
+<link rel="stylesheet" href="./service.css?v=71-unit">
+<link rel="stylesheet" href="./transit/bus.css?v=71-unit">
+<link rel="stylesheet" href="./structure.css?v=71-unit">
+<link rel="stylesheet" href="./light.css?v=71-unit">
+<link rel="stylesheet" href="./layout.css?v=71-unit">
+<link rel="stylesheet" href="./place.css?v=71-unit">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=70-places">
-<link rel="stylesheet" href="./pickup.css?v=70-places">
-<link rel="stylesheet" href="./talk.css?v=70-places">
-<link rel="stylesheet" href="./shape.css?v=70-places">
-<script defer src="./pickup.js?v=70-places"></script>
-<script defer src="./transit/bus.js?v=70-places"></script>
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=71-unit">
+<link rel="stylesheet" href="./pickup.css?v=71-unit">
+<link rel="stylesheet" href="./talk.css?v=71-unit">
+<link rel="stylesheet" href="./shape.css?v=71-unit">
+<script defer src="./pickup.js?v=71-unit"></script>
+<script defer src="./transit/bus.js?v=71-unit"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
  <defs>
@@ -349,11 +349,11 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
  </defs>
 </svg>
 <main id="root"></main>
-<script src="./places.js?v=70-places"></script>
-<script src="./real.js?v=70-places"></script>
-<script src="./book.js?v=70-places"></script>
-<script src="./talk.js?v=70-places"></script>
-<script src="./device.js?v=70-places"></script>
+<script src="./places.js?v=71-unit"></script>
+<script src="./real.js?v=71-unit"></script>
+<script src="./book.js?v=71-unit"></script>
+<script src="./talk.js?v=71-unit"></script>
+<script src="./device.js?v=71-unit"></script>
 <script>if(!window.pjDevice){
 if(window!==window.top&&new URLSearchParams(location.search).has("pjScreen"))document.documentElement.setAttribute("data-handset","");
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -630,7 +630,7 @@ function checkTime(i,at){
  if(k.why==='open')return{block:1,over:[],text:say4('opens',{t:hm(OPEN[i])})};
  if(k.why==='shut')return{block:1,over:[],text:say4('shuts',{t:hm(PL[i][4])})};
  if(k.why==='late')return{warn:1,over:[],text:say4('dueLate',{t:hm(k.next.t)})};
- return{over:[],text:say4('reach',{t:hm(k.home),v:k.next.spot.name})}
+ return{over:[],text:say4('reach',{t:hm(k.home),v:S.lang===1&&k.next.due?k.next.spot.name.replace(/^Your/,'your'):k.next.spot.name})}
 }
 // Harubang's day plans: a meal, something to do and one light stop close by.
 function aiPlans(){
@@ -902,7 +902,7 @@ function feature(){
 function foundList(){
  const all=shown(),n=S.more||30;
  if(!all.length)return `<p class="my-none">${say4('findNone')}</p>`;
- const note=`<p class="sm real-note"><b>${say4('count',{n:all.length})}</b> ${say4('realNote')}</p>`;
+ const note=`<p class="sm real-note"><b>${all.length===1&&S.lang===1?'1 place':say4('count',{n:all.length})}</b> ${say4('realNote')}</p>`;
  return note+(S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div>${all.length>12?`<p class="sm">${say4('mapTop')}</p>`:''}`
   :`<div class="pl">${all.slice(0,n).map((x,k)=>`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${planOf(x.i)?`<i class="best">${t('mine')}</i>`:!k&&x.why==='fit'&&!S.find?`<i class="best">${t('best')}</i>`:''}${placeFacts(x)}</button>`).join('')}</div>${all.length>n?`<button type="button" class="btn o find-more" data-a="findMore">${say4('more30',{n:all.length-n})}</button>`:''}`)
 }
@@ -926,7 +926,7 @@ function eventsPage(){
 }
 const areas=()=>[['all',say4('wAll')],...Object.keys(AREA).map(k=>[k,areaName(k)])];
 // One list of questions about the trip; the demo panel and My page both use it.
-const meFields=()=>[['who',say4('wWho'),Object.entries(WHO).map(([k,n])=>[k,p(n)]),S.who],['n',say4('wN'),[1,2,3,4,5,6,8,10].map(n=>[n,say4('ppl',{n})]),S.n],
+const meFields=()=>[['who',say4('wWho'),Object.entries(WHO).map(([k,n])=>[k,p(n)]),S.who],['n',say4('wN'),[1,2,3,4,5,6,8,10].map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n],
  ['age',t('agel'),[['m',t('am')],['20',t('a20')],['40',t('a40')],['60',t('a60')]],S.age],['area',say4('wArea'),areas(),S.area],['stay',say4('wStay'),areas().slice(1),S.stay]];
 function readMe(v){
  const was=S.who;
@@ -1032,7 +1032,7 @@ function experienceMarkers(map,pts){
   }
   function arrange(){
     // With many places, a pin gives way to a better match under it instead of being pushed aside.
-    if(markers.length>25){
+    if(markers.length>8){
       const kept=[],box=map.getPixelBounds().pad(.3);
       [...markers].sort((a,b)=>(b.id===S.mp)-(a.id===S.mp)).forEach(m=>{const q=map.project(m.xy),ok=box.contains(q)&&!kept.some(k=>Math.abs(k.x-q.x)<46&&Math.abs(k.y-q.y)<46);m.node.style.display=ok?'':'none';if(ok)kept.push(q)});return}
     const offsets=spreadPins(markers.map(({xy})=>map.latLngToLayerPoint(xy)));
@@ -1049,10 +1049,10 @@ function mountMaps(){maps.forEach(dispose=>dispose());maps=[];if(!window.L?.map)
   document.querySelectorAll('[data-map]').forEach(el=>{const k=el.dataset.map,big=k==='*',pts=big?shown().slice(0,300).map(x=>({xy:PXY[x.i],x})):k.split('|').filter(v=>VXY[v]).map(v=>({xy:VXY[v],v}));if(!pts.length)return;
     const m=window.L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true}),id=k+S.tab+S.ty+S.view;m.attributionControl.setPrefix('');
     window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
-    const fit=()=>pts.length>1?m.fitBounds(pts.map(a=>a.xy),{padding:pts.length>25?[12,12]:[56,46],maxZoom:15,animate:false}):m.setView(pts[0].xy,14);
+    const fit=()=>pts.length>1?m.fitBounds(pts.map(a=>a.xy),{padding:pts.length>8?[12,12]:[56,46],maxZoom:15,animate:false}):m.setView(pts[0].xy,14);
     if(mview[id]?.width===el.clientWidth)m.setView(mview[id].center,mview[id].zoom);
     else fit();
-    if(pts.length>25&&m.getZoom()<9)m.setZoom(9,{animate:false});
+    if(pts.length>25&&m.getZoom()<10)m.setView(pts[0].xy,10,{animate:false});
     const remember=()=>{if(el.isConnected)mview[id]={center:m.getCenter(),zoom:m.getZoom(),width:el.clientWidth}};
     m.on('moveend',remember);
     m.on('resize',({oldSize,newSize})=>{if(el.isConnected&&newSize.x<oldSize.x&&pts.length>1)fit()});
@@ -1254,7 +1254,7 @@ Object.assign(PV,{
  iSpeak:['말하는 언어','I speak','ภาษาที่พูด','話す言語','我说的语言','我說的語言','Ngôn ngữ của tôi','Mi idioma','Ma langue']
 });
 Object.assign(PV,{
- reach:['{t} {v} 도착','Arrive at {v} at {t}','ถึง{v} {t}','{t} {v}に到着','{t} 到达{v}','{t} 抵達{v}','Đến {v} lúc {t}','Llegada a {v} a las {t}','Arrivée à {v} à {t}'],
+ reach:['{t} {v} 도착','You reach {v} at {t}','ถึง{v} {t}','{t} {v}に到着','{t} 到达{v}','{t} 抵達{v}','Đến {v} lúc {t}','Llegada a {v} a las {t}','Arrivée à {v} à {t}'],
  outAt:['{t} 출발','Leave at {t}','ออก {t}','{t} 出発','{t}出发','{t}出發','Đi lúc {t}','Sales a las {t}','Départ à {t}'],
  fromAt:['{t}부터 가능','Free from {t}','ว่างตั้งแต่ {t}','{t}から可能','{t}起可去','{t}起可去','Từ {t}','Desde las {t}','Dès {t}'],
  noFit:['오늘은 시간이 안 맞아요','Does not fit today','วันนี้เวลาไม่พอ','今日は時間が合いません','今天时间不合适','今天時間不合適','Hôm nay không kịp','Hoy no da tiempo','Pas possible aujourd’hui'],
@@ -1447,6 +1447,7 @@ function placeFoot(i){
   return `<footer class="pv-foot pv-pick" role="group" aria-labelledby="pv-pick"><p id="pv-pick">${say4('when')}</p>
    ${can.length?`<div class="pick-quick">${can.map(v=>`<button type="button" data-at="${v}" aria-pressed="${v===pickAt}">${hm(v)}</button>`).join('')}</div>`:''}
    <div class="pick-time">${list('pick-h',say4('hour'),Math.floor(nowAt()/60),23,1,h)}<b aria-hidden="true">:</b>${list('pick-m',say4('minute'),0,55,5,m)}</div>
+   ${need?`<label class="pick-n"><span>${say4('wN')}</span><select id="pick-n">${opt([1,2,3,4,5,6,8,10].map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n)}</select></label>`:''}
    <p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need?`<p class="pick-cost">${real(i)?say4('realBook'):money(cost([{i}]))+' · '+say4('payThere')}</p>`:''}
    <button class="btn o" data-a="dropTime">${say4('cancel')}</button>${k.over.length?`<button class="btn pv-add" data-a="swapPlan">${say4('swap')}</button>`:`<button class="btn pv-add" data-a="saveTime" ${k.block?'disabled':''}>${say4(need?'bookAt':'useTime')}</button>`}</footer>`}
  if(q){const b=booking(q);return `<footer class="pv-foot"><p class="pv-done ${b?.st||''}" role="status"><span>${b?say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo'):t('added')}</span><button type="button" data-a="pickTime">${span(q)}<u>${say4('change')}</u></button></p>${b?.st==='wait'?`<p class="pick-cost">${say4('badge')} · ${say4(real(i)?'realBook':'payThere')}</p>`:''}<button class="btn o" data-a="cancelPlace">${b?.st==='no'?say4('out'):outName(q)}</button>${b?.st==='no'?`<button class="btn pv-add" data-offer="${q.b}">${say4('offSee')}</button>`:`<button class="btn pv-add" data-a="goHome">${t('goPlan')}</button>`}</footer>`}
@@ -1827,15 +1828,15 @@ function start(d){scaleText();scrollThumb();aiRolling();try{setText(localStorage
    old.outerHTML=feature();
    $('root').querySelector(`[data-slide="${x.slide}"]`).focus({preventScroll:true});return
   }
-  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw()}else if(x.ty2){S.ty=+x.ty2;S.more=30;draw()}else if(x.fd){S.fd=+x.fd;S.more=30;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;S.push=null;renderPush();if(S.chat)chatBack=true;detail(+x.pl)}else if(x.offer){offerSheet(x.offer)}else if(x.alt){const [id,i,at]=x.alt.split('|');takeAlt(id,+i,+at)}else if(x.take){const [id,at]=x.take.split('|');takeTime(id,+at)}else if(x.set){addSet(x.set.split(',').map(q=>q.split('-').map(Number)))}else if(x.due){S.due={k:x.due,t:{bed:1260,room:960,flight:1200}[x.due]};rememberPlan();draw();A.due()}else if(x.hand){handSheet(x.hand)}else if(x.at){pickAt=+x.at;refreshPick();document.querySelector(`[data-at="${x.at}"]`)?.focus({preventScroll:true})}else if(x.game){const on=S.games.includes(x.game);S.games=on?S.games.filter(k=>k!==x.game):[...S.games,x.game];rememberPlan();draw();document.querySelector(`[data-game="${x.game}"]`)?.focus({preventScroll:true})}else if(x.ungame){const was=keep(),n=gameOf(x.ungame)?.title;S.games=S.games.filter(k=>k!==x.ungame);rememberPlan();showToast(plain(say4('gone',{n})),was)}else if(x.rm){drop(+x.rm)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;if(HARU_API&&i!==2)askHaru(p(QA[i][0]),i);else{S.log.push({q:i,a:i?i:'live'});renderChat()}}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
+  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw();if(x.mode==='map'){const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=f.getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom-8}}else if(x.ty2){S.ty=+x.ty2;S.more=30;draw()}else if(x.fd){S.fd=+x.fd;S.more=30;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;S.push=null;renderPush();if(S.chat)chatBack=true;detail(+x.pl)}else if(x.offer){offerSheet(x.offer)}else if(x.alt){const [id,i,at]=x.alt.split('|');takeAlt(id,+i,+at)}else if(x.take){const [id,at]=x.take.split('|');takeTime(id,+at)}else if(x.set){addSet(x.set.split(',').map(q=>q.split('-').map(Number)))}else if(x.due){S.due={k:x.due,t:{bed:1260,room:960,flight:1200}[x.due]};rememberPlan();draw();A.due()}else if(x.hand){handSheet(x.hand)}else if(x.at){pickAt=+x.at;refreshPick();document.querySelector(`[data-at="${x.at}"]`)?.focus({preventScroll:true})}else if(x.game){const on=S.games.includes(x.game);S.games=on?S.games.filter(k=>k!==x.game):[...S.games,x.game];rememberPlan();draw();document.querySelector(`[data-game="${x.game}"]`)?.focus({preventScroll:true})}else if(x.ungame){const was=keep(),n=gameOf(x.ungame)?.title;S.games=S.games.filter(k=>k!==x.ungame);rememberPlan();showToast(plain(say4('gone',{n})),was)}else if(x.rm){drop(+x.rm)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;if(HARU_API&&i!==2)askHaru(p(QA[i][0]),i);else{S.log.push({q:i,a:i?i:'live'});renderChat()}}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
  document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='sf'){const v=$('draft').value.trim();if(!v)return;S.draft='';askHaru(v)}
   else if(e.target.id==='tf'){const v=$('tText').value.trim();if(v){$('tText').value='';talking?.type(v)}}
   else if(e.target.id==='hf'){const v=$('hText').value.trim();if(!v)return;S.log.push({k:e.target.dataset.hk,x:v,a:'ip'});A.chat()}
   else if(e.target.id==='ef'){const m=parse(S.raw),n=m.filter(x=>!x.bad).length;if(!n||!S.name.trim()){$('evMsg').textContent='대회 이름과 읽을 수 있는 일정이 한 줄 이상 필요합니다.';return}S.ev={name:S.name.trim(),raw:S.raw};S.iced=false;$('evMsg').textContent=`${n}경기를 앱에 반영했습니다.`+(m.length>n?` ${m.length-n}줄은 확인이 필요합니다.`:'')}});
- document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='find'){S.find=v;S.more=30;clearTimeout(refind.t);refind.t=setTimeout(refind,160);return}if(i==='evRaw'){S.raw=v;$('pv').innerHTML=pv()}else if(i==='evName')S.name=v;else if(i==='draft')S.draft=v});
+ document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='find'){S.find=v;S.more=30;clearTimeout(refind.t);refind.t=setTimeout(()=>{refind();const f=document.querySelector('.find'),r=$('root');if(f&&r&&v)r.scrollTop+=f.getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom-8},160);return}if(i==='evRaw'){S.raw=v;$('pv').innerHTML=pv()}else if(i==='evName')S.name=v;else if(i==='draft')S.draft=v});
  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ai]');if(b)aiGo(+b.dataset.ai)});
- document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value,open=e.target.closest('.sheet');if(i==='pick-h'||i==='pick-m'){pickAt=+$('pick-h').value*60+ +$('pick-m').value;refreshPick();return}if(e.target.dataset.me){const k=e.target.dataset.me;readMe({...S,[k]:k==='n'?+v:v});mview={};rememberPlan();draw();const y=document.querySelector(`.my-trip [data-me="${k}"]`);if(e.target.closest('#demo')===null)y?.focus({preventScroll:true});return}if(i==='due-t'){S.due={...S.due,t:+v};rememberPlan();draw();A.due();return}if(i==='tLang'){talkLang=+v;mic?.abort();speakSheet();return}if(i==='lang')S.lang=+v;else if(i==='age')S.age=v;else if(i==='cons')S.consent=e.target.checked;else if(i==='bType'){S.type=v;return}else if(i==='ice'){S.ice=Math.min(500,Math.max(1,+v||40));S.iced=false}else return;draw();if(open){A.set();$(i)?.focus()}});
+ document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value,open=e.target.closest('.sheet');if(i==='pick-n'){S.n=+v;if(S.n===1)S.who='s';else if(S.who==='s'||S.who==='c'&&S.n!==2)S.who='m';rememberPlan();refreshPick();return}if(i==='pick-h'||i==='pick-m'){pickAt=+$('pick-h').value*60+ +$('pick-m').value;refreshPick();return}if(e.target.dataset.me){const k=e.target.dataset.me;readMe({...S,[k]:k==='n'?+v:v});mview={};rememberPlan();draw();const y=document.querySelector(`.my-trip [data-me="${k}"]`);if(e.target.closest('#demo')===null)y?.focus({preventScroll:true});return}if(i==='due-t'){S.due={...S.due,t:+v};rememberPlan();draw();A.due();return}if(i==='tLang'){talkLang=+v;mic?.abort();speakSheet();return}if(i==='lang')S.lang=+v;else if(i==='age')S.age=v;else if(i==='cons')S.consent=e.target.checked;else if(i==='bType'){S.type=v;return}else if(i==='ice'){S.ice=Math.min(500,Math.max(1,+v||40));S.iced=false}else return;draw();if(open){A.set();$(i)?.focus()}});
  addEventListener('keydown',e=>{
    if(document.querySelector('.cab-panel[open]'))return;
    if(e.key==='Escape'){if($('pv-taxi'))A.taxiX();else shut()}

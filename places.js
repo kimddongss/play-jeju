@@ -75,5 +75,5 @@ const WHY={
  full:['그 시간은 자리가 찼어요.','That time is fully booked.','เวลานั้นเต็มแล้ว','その時間は満席です。','该时间已满。','該時段已滿。','Giờ đó đã kín chỗ.','Esa hora está completa.','Ce créneau est complet.'],
  many:['인원이 많아 한 번에 모시기 어려워요.','Your group is too large for us at once.','กลุ่มใหญ่เกินกว่าที่เรารับได้พร้อมกัน','人数が多く、一度にご案内できません。','人数较多，无法同时接待。','人數較多，無法同時接待。','Nhóm quá đông để đón cùng lúc.','El grupo es demasiado grande para una sola vez.','Votre groupe est trop grand pour un seul créneau.'],
  closed:['오늘은 문을 열지 않아요.','We are closed today.','วันนี้ร้านปิด','本日は休業です。','今天不营业。','今天不營業。','Hôm nay chúng tôi đóng cửa.','Hoy está cerrado.','Nous sommes fermés aujourd’hui.'],
- weather:['날씨가 나빠 안전하게 하기 어려워요.','The weather makes it unsafe today.','สภาพอากาศไม่ปลอดภัย','天候が悪く、安全に行えません。','天气不佳，无法保证安全。','天氣不佳，無法確保安全。','Thời tiết xấu, không an toàn.','El tiempo no permite hacerlo con seguridad.','La météo ne permet pas une sortie sûre.']
+ weather:['날씨가 나빠 안전하게 하기 어려워요.','The weather makes it unsafe at that time.','สภาพอากาศไม่ปลอดภัย','天候が悪く、安全に行えません。','天气不佳，无法保证安全。','天氣不佳，無法確保安全。','Thời tiết xấu, không an toàn.','El tiempo no permite hacerlo con seguridad.','La météo ne permet pas une sortie sûre.']
 };
