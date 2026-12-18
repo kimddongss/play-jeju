@@ -217,3 +217,8 @@ html[data-theme] #root.web.scrolled .pj-head{background:var(--surface);box-shado
 @media(prefers-reduced-motion:reduce){
  #root.web :is(.pj-head,.pj-dock a,.tile img,.fab,.it .pic img,.poster img,button){transition:none}
 }
+
+/* Four places in the app. The story has its own page. */
+#root.web .pj-head .pj-dock{grid-template-columns:repeat(4,minmax(0,1fr))}
+#demo-panel #demo .v{grid-template-columns:1fr 1fr}
+#root.web .pv-foot .pv-cab{white-space:nowrap;padding-inline:8px}

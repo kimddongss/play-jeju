@@ -1,0 +1,36 @@
+/* Start page: one photo, one line, two choices. */
+@font-face{font-family:"SUIT Variable";src:url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-845/variable-845/SUIT-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}html{height:100%}h1,p{margin:0}
+body{margin:0;min-height:100%;min-height:100dvh;font-family:"SUIT Variable",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.5;word-break:keep-all;color:#fff;background:#15181d;display:grid;grid-template-rows:auto 1fr auto;padding:26px clamp(24px,7vw,120px);position:relative;isolation:isolate}
+picture{position:absolute;width:0;height:0}
+header{grid-row:1}main{grid-row:2}footer{grid-row:3}
+.back{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#000c,#0008 45%,#0001 82%),linear-gradient(0deg,#0008,transparent 40%,#0005)}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:block;width:190px;height:auto}
+#lang{min-height:46px;padding:0 18px;border:0;border-radius:14px;background:#000a;color:#fff;font-family:inherit;font-size:16px;font-weight:650;cursor:pointer}
+main{align-self:center;padding:32px 0;width:min(760px,100%)}
+.kind{font-size:clamp(16px,1.4vw,20px);font-weight:650}
+h1{margin:10px 0 36px;font-size:clamp(40px,5.6vw,84px);font-weight:850;line-height:1.16;letter-spacing:-.055em}
+h1 span{display:block;white-space:nowrap}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav a{display:flex;align-items:center;gap:16px;min-height:100px;padding:18px 22px;border-radius:22px;background:#fff;color:#15181d;text-decoration:none;transition:transform .15s}
+nav .go{background:#1768e8;color:#fff}
+nav svg{width:34px;height:34px}
+nav b{display:block;font-size:21px;font-weight:800;line-height:1.35}
+nav small{display:block;font-size:15px;font-weight:550}
+nav a:active{transform:scale(.98)}
+footer{font-size:14px}
+@media(hover:hover){nav a:hover{transform:translateY(-3px)}}
+@media(max-width:700px){
+ body{padding:calc(16px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom))}
+ body::before{background:linear-gradient(0deg,#000d,#0009 48%,#0002 74%,#0006)}
+ .logo{width:150px}#lang{min-height:44px;padding:0 15px;font-size:15px}
+ main{align-self:end;padding:24px 0 18px}
+ h1{margin:6px 0 22px;font-size:clamp(32px,10.5vw,50px)}
+ nav{grid-template-columns:1fr;gap:10px}
+ nav a{min-height:78px;padding:14px 18px}nav b{font-size:18px}nav small{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}}

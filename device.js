@@ -13,12 +13,12 @@
   const base = new URL('.', document.currentScript.src);
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = new URL('device.css?v=1', base);
+  style.href = new URL('device.css?v=2', base);
   document.head.append(style);
 
   const scene = document.createElement('main');
   scene.id = 'pj-device';
-  scene.innerHTML = `<div class="pj-handset">
+  scene.innerHTML = `<nav class="pj-out"><a data-to="start.html"></a><a data-to="brand/"></a></nav><div class="pj-handset">
     <img class="pj-hand" alt="" draggable="false" width="360" height="360">
     <div class="pj-glass"><div class="pj-camera" aria-hidden="true"></div>
       <div class="pj-display"><iframe title="PLAY JEJU" allow="web-share; clipboard-write; geolocation"></iframe></div>
@@ -49,6 +49,12 @@
     if (location.href !== url.href) history.replaceState(null, '', url);
     document.title = doc.title;
     document.documentElement.lang = doc.documentElement.lang;
+    // Ways out sit beside the handset, in the language chosen on its screen.
+    const lang = doc.documentElement.lang || 'ko', ko = lang === 'ko';
+    scene.querySelectorAll('.pj-out a').forEach((a, i) => {
+      a.href = new URL(a.dataset.to, base).href + '?lang=' + lang;
+      a.textContent = [ko ? '← 처음으로' : '← Start', ko ? '스토리 보기' : 'Watch the story'][i];
+    });
     scene.dataset.mode = doc.documentElement.dataset.theme || 'light';
     const header = doc.querySelector('#root.web .pj-head');
     scene.style.setProperty('--cap', header ? frame.contentWindow.getComputedStyle(header).backgroundColor : '#12171f');

@@ -6,7 +6,8 @@
 <link rel="apple-touch-icon" href="./assets/identity/ticket-180.png">
 
 <script>
- // The service opens first. The film lives on its own page as Story mode.
+ // The bare address shows the start page with two choices. Links with a tab open the app.
+ if(!new URLSearchParams(location.search).has('tab'))location.replace('./start.html'+location.search);
  // Light is the default look; a saved choice of dark is applied before first paint.
  let savedTheme;try{savedTheme=localStorage.getItem('pj-theme')}catch{}
  document.documentElement.dataset.theme=savedTheme==='dark'?'dark':'light';
@@ -268,7 +269,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./layout.css?v=41-ticket1">
 <link rel="stylesheet" href="./place.css?v=45-ticket1">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=2">
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=3">
 <script defer src="./transit/bus.js?v=34"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
@@ -339,7 +340,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
  </defs>
 </svg>
 <main id="root"></main>
-<script src="./device.js?v=1"></script>
+<script src="./device.js?v=2"></script>
 <script>if(!window.pjDevice){
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L=['ko','en','th','ja','zh-Hans','zh-Hant','vi','es','fr'],LN=['한국어','English','ไทย','日本語','简体中文','繁體中文','Tiếng Việt','Español','Français'];
@@ -587,8 +588,6 @@ function freeTime(){
  return `<section class="free-time"><div class="section-head"><div><h2><span class="wide-label">${t('gap',{n:M().m-SC[S.sc].now})}</span><span class="phone-only">${p(['지금 떠날 수 있는 체험','Explore nearby','กิจกรรมใกล้ ๆ','今から楽しめる体験','现在可体验','現在可體驗','Trải nghiệm gần đây','Planes para ahora','À faire maintenant'])}</span></h2><p class="sm"><span class="wide-label">${t('gapS')}</span><span class="phone-only">${p(['왕복 이동 시간을 포함했어요','Includes round-trip travel','รวมเวลาเดินทางไปกลับ','往復の移動時間を含みます','含往返时间','含往返時間','Gồm thời gian đi và về','Incluye el viaje de ida y vuelta','Trajet aller-retour compris'])}</span></p></div>
   <button class="btn o" data-tab="jeju">${t('more')}${ic('forward')}</button></div><div class="tiles">${fit.map(x=>tile(x,true)).join('')}</div></section>`
 }
-const storyName=()=>p(['스토리 모드','Story mode','โหมดเรื่องราว','ストーリー','故事模式','故事模式','Câu chuyện','Modo historia','Mode récit']);
-const storyCard=()=>`<a class="story-card" href="${brandURL()}">${art('lacrosse-day','cover')}<span><b>${p(['스토리 모드 보기','Watch Story mode','ดูโหมดเรื่องราว','ストーリーを見る','观看故事模式','觀看故事模式','Xem chế độ câu chuyện','Ver el modo historia','Voir le mode récit'])}${ic('forward')}</b><small>${p(['스크롤하며 제주의 하루를 미리 체험해 보세요.','Scroll through a day in Jeju, from the match to the sea.','เลื่อนเพื่อสัมผัสหนึ่งวันในเชจู','スクロールで済州の一日を体験できます。','滚动浏览，体验济州的一天。','捲動瀏覽，體驗濟州的一天。','Cuộn để trải nghiệm một ngày ở Jeju.','Desplázate y vive un día en Jeju.','Faites défiler une journée à Jeju.'])}</small></span></a>`;
 function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d);return{t:m.t,o:0,past:s==='done',h:evRow(m,0)}});
  if(S.loc==='kr'){const x=S.plan<0?0:places().find(x=>x.i===S.plan);
   if(x)L.push({t:c.now,o:1,h:`<div class="ev mine"><b>${hm(c.now)}</b><div><span>${p(x.n)}</span><small>${t('pl4')} ${hm(c.now+x.tot)}</small></div><button class="btn o" data-a="rm">${t('rm')}</button></div>`});
@@ -622,7 +621,7 @@ const callGrid=(guide=false)=>`<div class="call">${[[112,'police'],[119,'fire'],
 
 const V={
   home(){const c=SC[S.sc],ab=S.loc==='ab',msg=S.nt<0?(S.sc==='last'?0:c.msg):NT[S.nt];
-    return`${S.view==="app"?nowCard():freeTime()}<div class="main">${ab?'':quick()}${line()}</div><div class="side">${msg&&!ab?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}${ab?`<section class="sch"><h2>${t('awayJ')}</h2><p>${p(CU)}</p><div class="tiles">${places().slice(0,3).map(x=>tile(x)).join('')}</div><button class="btn o" data-tab="jeju">${t('more')}</button></section>`:`<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>`}${adCard()}</div>${S.view==='web'?storyCard():''}`},
+    return`${S.view==="app"?nowCard():freeTime()}<div class="main">${ab?'':quick()}${line()}</div><div class="side">${msg&&!ab?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}${ab?`<section class="sch"><h2>${t('awayJ')}</h2><p>${p(CU)}</p><div class="tiles">${places().slice(0,3).map(x=>tile(x)).join('')}</div><button class="btn o" data-tab="jeju">${t('more')}</button></section>`:`<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>`}${adCard()}</div>`},
   game(){const T0=S.gt<0?0:tour(S.gt),m=T0&&T0.g.find(m=>m.i===S.gm);
     if(!T0)return listings();
     if(!m){const D=[...new Set(T0.g.map(m=>m.d))];return`<div class="main">${crumb([[t('game'),-1],[T0.n]])}${D.map((d,k)=>`<section class="sch day"><h2>${t('day',{n:k+1})} <small>${esc(d)}</small></h2>${T0.g.filter(m=>m.d===d).sort((a,b)=>a.t-b.t).map(m=>evRow(m,S.gt)).join('')}</section>`).join('')}</div><div class="side"><section class="c"><b>${t('iB')}</b>${p(R[rk(T0.type)])}${S.gt||rk()==='none'?'':`<button class="btn" data-a="live">${t('live')}</button>`}</section>${S.gt?'':`<section class="c"><b>${t('news')}</b>${noticeList()}</section>`}<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${[...new Set(T0.g.map(m=>m.v))].map(esc).join('|')}"></div><p class="sm">${t('demo')}</p></section></div>`}
@@ -654,7 +653,6 @@ const V={
 
 // Keep the public menu independent of the viewport and demo location.
 const tabs=()=>['game','jeju','home','help'];
-const brandURL=()=>`./brand/?lang=${L[S.lang]}`;
 const homeLabel=()=>p(['홈','Home','หน้าแรก','ホーム','首页','首頁','Trang chủ','Inicio','Accueil']);
 const tabURL=k=>`?tab=${k}&lang=${L[S.lang]}`;
 const code=()=>['KO','EN','TH','JA','简','繁','VI','ES','FR'][S.lang];
@@ -672,7 +670,7 @@ function topBar(){
  return `<header class="pj-head">
    <a class="pj-mark" href="${tabURL('home')}" data-route="home" aria-label="PLAY JEJU ${homeLabel()}"><img src="${wordmarkSrc()}" width="1316" height="318" alt="PLAY JEJU"></a>
    <nav class="pj-nav" aria-label="${d('주 메뉴','Main navigation')}">
-    <div class="pj-dock">${items}<a class="to-story" href="${brandURL()}">${ic('play')}<span>${storyName()}</span></a></div>
+    <div class="pj-dock">${items}</div>
    </nav>
    <div class="tools">
     <button class="lang-code" data-a="lang" aria-label="${t('lg')}, ${LN[S.lang]}">${ic('globe')}<span class="wide-label">${LN[S.lang]}</span><span class="phone-only">${code()}</span></button>
@@ -867,10 +865,9 @@ function draw(top){
   $('demo-name').textContent=demoName();
   $('demo-panel').querySelector('button').ariaLabel=t('close');
   const k=key(document.activeElement),r=$('root'),b=$('body'),y=b?b.scrollTop:0,ry=r.scrollTop,v=S.view,ks=tabs();
-  const storyLink=`<a class="story-link" href="./brand/?lang=${L[S.lang]}">${v==='app'?ic('play'):''}${storyName()}</a>`;
-  $('demo').innerHTML=`<div class="v">${[['app',d('모바일 앱','Mobile app')],['web',d('웹사이트','Website')],['org',d('조직위','Organizer')]].map(([i,n])=>`<button data-vw="${i}" aria-pressed="${i===v}">${n}</button>`).join('')}</div>${v==='org'?'':`<select id="sc" aria-label="${d('상황','Situation')}">${opt(Object.entries(SC).map(([i,x])=>[i,d(...x.n)]),S.sc)}</select><select id="loc" aria-label="${d('접속 위치','Location')}">${opt([['kr',d('한국에서 접속','In Korea')],['ab',d('해외에서 접속','Outside Korea')]],S.loc)}</select>`}${v==='app'?`<button class="btn o" data-a="splash">${d('입장 광고','Opening ad')}</button>`:''}<span>${d('시연용 예시, 공식 서비스 아님','Demo only, not an official service')}</span>`;
+  $('demo').innerHTML=`<div class="v">${[['web',d('여행자 앱','Traveller app')],['org',d('조직위','Organizer')]].map(([i,n])=>`<button data-vw="${i}" aria-pressed="${i===v}">${n}</button>`).join('')}</div>${v==='org'?'':`<select id="sc" aria-label="${d('상황','Situation')}">${opt(Object.entries(SC).map(([i,x])=>[i,d(...x.n)]),S.sc)}</select><select id="loc" aria-label="${d('접속 위치','Location')}">${opt([['kr',d('한국에서 접속','In Korea')],['ab',d('해외에서 접속','Outside Korea')]],S.loc)}</select>`}${v==='app'?`<button class="btn o" data-a="splash">${d('입장 광고','Opening ad')}</button>`:''}<span>${d('시연용 예시, 공식 서비스 아님','Demo only, not an official service')}</span>`;
   r.className=v;r.lang=v==='org'?'ko':L[S.lang];const body=`<div class="ab ${S.tab}" id="body">${v==='org'?'':V[S.tab]()}</div>`;
-  if(v==='app')r.innerHTML=`<div class="phone"><div class="scr"><div class="ah"><div class="brand"><div><b>${esc(nm(S.ev.name))}</b><span>${meta()}</span></div></div><div class="ah-act"><button class="lgb" data-a="lang" aria-label="${t('lg')}: ${LN[S.lang]}">${ic('globe')}<span>${['KO','EN','TH','JA','简','繁','VI','ES','FR'][S.lang]}</span></button>${bellBtn()}<button class="ib" data-a="set" aria-label="${t('set')}">${ic('set')}</button></div></div>${body}<nav class="tabs" style="grid-template-columns:repeat(${ks.length+1},minmax(0,1fr))">${ks.map(x=>`<button data-tab="${x}" ${x===S.tab?'aria-current="page"':''}>${x==='home'?'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v5m8-5v5M3 11h18"/></svg>':ic(x)}${t(x)}</button>`).join('')}${storyLink}</nav>${fab()}${toastBar()}<div id="ov"></div></div></div>`;
+  if(v==='app')r.innerHTML=`<div class="phone"><div class="scr"><div class="ah"><div class="brand"><div><b>${esc(nm(S.ev.name))}</b><span>${meta()}</span></div></div><div class="ah-act"><button class="lgb" data-a="lang" aria-label="${t('lg')}: ${LN[S.lang]}">${ic('globe')}<span>${['KO','EN','TH','JA','简','繁','VI','ES','FR'][S.lang]}</span></button>${bellBtn()}<button class="ib" data-a="set" aria-label="${t('set')}">${ic('set')}</button></div></div>${body}<nav class="tabs" style="grid-template-columns:repeat(${ks.length},minmax(0,1fr))">${ks.map(x=>`<button data-tab="${x}" ${x===S.tab?'aria-current="page"':''}>${x==='home'?'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v5m8-5v5M3 11h18"/></svg>':ic(x)}${t(x)}</button>`).join('')}</nav>${fab()}${toastBar()}<div id="ov"></div></div></div>`;
   else if(v==='web')r.innerHTML=drawSite(body);
   else r.innerHTML=`<nav class="on"><button data-a="demo">시연 설정</button><div class="brand"><img class="org-logo" src="${wordmarkSrc()}" width="1316" height="318" alt="PLAY JEJU"><b>조직위</b></div>${Object.entries(ON).map(([x,n])=>`<button data-ot="${x}" ${x===S.ot?'aria-current="page"':''}>${n}</button>`).join('')}</nav><div class="om">${O[S.ot]()}</div>`;
   if(S.chat&&v!=='org')renderChat()
