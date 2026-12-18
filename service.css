@@ -245,8 +245,6 @@ body{display:block;overflow:hidden;background:#080808}
 @media(prefers-reduced-motion:reduce){.web *{transition:none!important}}
 
 .kicker small{display:inline-flex;align-items:center;line-height:1.3;border:1px solid #ffffff65;border-radius:5px;padding:3px 7px;font-size:12px;font-weight:650;letter-spacing:0}
-.web .help .emergency-actions{margin:0}
-.web .help .emergency-actions a{width:100%}
 .web .day-hero .kicker{flex-wrap:wrap}
 .web .tile .pic img{border-radius:0}
 .web .place-detail .pic{display:block}
@@ -274,3 +272,79 @@ body{display:block;overflow:hidden;background:#080808}
  .web .chips:lang(ko){display:flex;gap:5px}
  .web .chips:lang(ko) button{flex:1 auto;padding-inline:6px}
 }
+
+/* The guide has its own topic selector, independent of the site menu. */
+#root #body.help{grid-template-columns:minmax(0,1fr);gap:24px}
+.guide-tabs{display:flex;gap:5px;border-radius:40px;padding:5px;background:#19191b;justify-self:start;max-width:100%}
+.guide-tabs button{background:transparent;color:var(--soft);border:0;padding:10px clamp(17px,1.9vw,40px);min-height:44px;border-radius:32px;font-size:16px;font-weight:650;line-height:1.32}
+.guide-tabs [aria-selected=true]{background:#fff;color:#111;font-weight:800}
+.guide-panel:not([hidden]){display:grid;gap:14px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+#panel-contacts:not([hidden]){grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:12px;align-items:stretch}
+#panel-contacts .call{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:stretch}
+#panel-contacts .call div{padding:0;background:#151516;border-radius:18px}
+#panel-contacts .call a{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:128px;height:100%;padding:22px clamp(18px,2vw,36px);text-align:left;font-size:16px;font-weight:580;color:var(--soft);border-radius:inherit}
+#panel-contacts .call b{font-size:clamp(32px,2.8vw,54px);line-height:1.2;letter-spacing:-.04em;color:white;font-weight:820}
+#panel-contacts .call svg{position:absolute;right:20px;top:24px;width:20px;height:20px;stroke-width:1.65}
+#panel-contacts .emergency-actions{margin:0}
+#panel-contacts .btn{width:100%;min-height:56px;border-radius:18px;display:flex;flex-direction:column;gap:10px;border:1px solid #ffffff50;line-height:1.35;font-size:17px;letter-spacing:-.025em}
+#panel-contacts .btn svg{height:30px;width:30px;stroke-width:1.65}
+.guide-tool,.guide-more{background:#161617;border:0;border-radius:16px;color:#fff}
+.guide-tool,.guide-more>summary{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;padding:18px 24px;font-size:18px;font-weight:710;text-align:left;line-height:1.4;cursor:pointer;text-decoration:none}
+.guide-tool small{display:block;margin-top:4px;color:var(--soft);font-size:14px;font-weight:510}
+.guide-tool bdi{display:inline-block}
+.guide-more>summary{border-radius:inherit;list-style:none}
+.guide-more>summary::-webkit-details-marker{display:none}
+.guide-tool svg,.guide-more>summary svg{stroke-width:1.7}
+.guide-tool svg:last-child,.guide-more>summary svg:last-child{margin-left:auto;color:var(--soft);width:20px;height:20px}
+.guide-more>summary svg:last-child{transform:rotate(90deg)}
+.guide-more[open]>summary svg:last-child{transform:rotate(-90deg)}
+.guide-more{grid-column:1/-1}
+#panel-support:not([hidden]){align-items:stretch}
+.guide-answer{margin:0 24px;padding:0 0 22px;color:#dadadc;line-height:1.65;font-size:16px}
+.guide-answer .phr{margin-top:14px;color:#fff}
+.guide-answer :is(ol,ul){margin:0;padding-left:22px}
+.guide-answer li+li{margin-top:8px}
+.guide-answer .guide-tool{padding:12px 16px;min-height:48px;margin-top:18px;background:#29292c;font-size:15px}
+#root .guide-answer .src{font-size:13px}
+@media(hover:hover) and (pointer:fine){
+ #root .guide-tabs button:hover,#root .guide-tool:hover,#panel-contacts .call a:hover,#root #panel-contacts .btn:hover{background:#80dfff;color:#111;border-color:transparent}
+ #panel-contacts .call a:hover b,#root .guide-tool:hover :is(svg,small){color:inherit}
+ .guide-more>summary:hover{background:#222224}
+}
+@media(max-width:900px){
+ #panel-contacts:not([hidden]){grid-template-columns:1fr}
+ #panel-contacts .btn{flex-direction:row;font-size:16px}
+ #panel-contacts .btn svg{width:22px;height:22px}
+ #panel-contacts .call a{min-height:96px;padding:14px 19px}
+ #panel-contacts .call svg{width:17px;height:17px;top:20px;right:16px}
+}
+@media(max-width:700px){
+ #root #body.help{gap:18px}
+ .guide-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:2px;padding:4px}
+ .guide-tabs button{padding:6px 3px;min-height:40px;font-size:clamp(12px,3.4vw,15px)}
+ .guide-panel:not([hidden]){grid-template-columns:1fr;gap:10px}
+ .guide-tool,.guide-more>summary{min-height:64px;padding:15px 18px;font-size:16px;gap:12px}
+ .guide-tool svg,.guide-more>summary svg{width:20px;height:20px}
+ .guide-answer{margin:0 18px;padding-bottom:18px;font-size:15px}
+ #panel-contacts .call{gap:8px}
+ #panel-contacts .call svg{display:none}
+ #panel-contacts .call a{align-items:center;text-align:center;padding:14px 4px;min-height:88px;font-size:13px}
+ #panel-contacts .call b{font-size:28px}
+ #panel-contacts .btn{min-height:50px;border-radius:50px;font-size:15px}
+}
+@media(max-width:499px){
+ .guide-tabs:not(:lang(ko),:lang(en),:lang(zh),:lang(ja)){grid-template-columns:repeat(2,minmax(0,1fr));border-radius:24px}
+}
+@media(max-width:359px){
+ .guide-tabs{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:24px}
+}
+.app #body.help{gap:16px}
+.app .guide-tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;width:100%;border-radius:23px}
+.app .guide-tabs button{font-size:14px;padding:5px;min-height:40px}
+.app #body .guide-panel:not([hidden]){grid-template-columns:1fr;gap:10px}
+.app #panel-contacts .call{gap:6px}
+.app #panel-contacts .call a{align-items:center;text-align:center;min-height:84px;font-size:13px;padding:8px 3px}
+.app #panel-contacts .call svg{display:none}
+.app #panel-contacts .call b{font-size:26px}
+.app #panel-contacts .btn{flex-direction:row;font-size:15px}
+.app .guide-tool,.app .guide-more>summary{padding:14px;min-height:60px;font-size:15px;gap:10px}

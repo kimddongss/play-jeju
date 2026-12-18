@@ -258,7 +258,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=27">
+<link rel="stylesheet" href="./service.css?v=29">
 <main id="root"></main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -347,6 +347,10 @@ walk:["길 건너기와 담배", "Crossing and smoking", "ข้ามถนน�
 walkS:["횡단보도로 건너고, 담배는 흡연 구역에서만 피워요. 무단횡단, 금연구역 흡연, 쓰레기 투기는 범칙금을 낼 수 있어요. 다시 적발되면 최대 20만 원이에요.", "Use crosswalks and smoke only in smoking areas. Jaywalking, smoking in no-smoking areas and littering can lead to a fine, up to 200,000 won if caught again.", "ข้ามที่ทางม้าลาย และสูบบุหรี่เฉพาะเขตที่กำหนด การข้ามถนนผิดที่ สูบในเขตห้าม หรือทิ้งขยะอาจถูกปรับ หากทำซ้ำสูงสุด 200,000 วอน", "横断歩道を渡り、たばこは喫煙所だけで吸います。違反横断、禁煙区域での喫煙、ポイ捨ては罰金の対象です。再び摘発されると最大20万ウォンです。", "请走人行横道，只在吸烟区吸烟。乱穿马路、在禁烟区吸烟、乱扔垃圾可能被罚款，再次被查最高20万韩元。", "請走行人穿越道，只在吸菸區吸菸。任意穿越馬路、在禁菸區吸菸、亂丟垃圾可能被罰款，再次被查最高20萬韓元。", "Sang đường ở vạch kẻ và chỉ hút thuốc ở khu cho phép. Sang đường sai, hút thuốc nơi cấm và xả rác có thể bị phạt, tái phạm tối đa 200.000 won.", "Cruza por el paso de peatones y fuma solo en zonas permitidas. Cruzar mal, fumar donde está prohibido o tirar basura puede acarrear multa, hasta 200.000 wones si se repite.", "Traversez aux passages piétons et fumez dans les zones prévues. Traverser hors passage, fumer en zone interdite ou jeter des déchets peut coûter une amende, jusqu’à 200 000 wons en cas de récidive."],
 src:["자료", "Source", "ที่มา", "出典", "来源", "來源", "Nguồn", "Fuente", "Source"],
 home:['내 일정', 'My day', 'ตารางของฉัน', '予定', '我的行程', '我的行程', 'Lịch của tôi', 'Mi día', 'Ma journée'],game:['경기', 'Games', 'แข่งขัน', '試合', '比赛', '比賽', 'Trận đấu', 'Partidos', 'Matchs'],jeju:['제주 체험','Explore','ท่องเที่ยว','観光','旅游','旅遊','Du lịch','Turismo','Visites'],help:['이용 안내','Info','ข้อมูล','案内','指南','指南','Thông tin','Info','Infos'],
+gPhones:['주요 연락처','Contacts','เบอร์ติดต่อ','連絡先','常用电话','常用電話','Liên hệ','Contactos','Contacts'],
+gLang:['통역·번역','Language','แปลภาษา','通訳・翻訳','口译与翻译','口譯與翻譯','Ngôn ngữ','Idiomas','Langues'],
+gContact:['분실물·문의','Help desk','สอบถาม','忘れ物・案内','失物与咨询','失物與諮詢','Hỗ trợ','Consultas','Accueil'],
+gTrip:['교통·여행','Travel tips','การเดินทาง','交通・旅行','交通与旅行','交通與旅遊','Đi lại','Transporte','Transport'],
 ty4:['액티비티','Activities','กิจกรรม','アクティビティ','户外活动','戶外活動','Hoạt động','Actividades','Activités'],
 quote:['요금 문의','Enquire for rates','สอบถามราคา','料金は要問合せ','咨询价格','查詢價格','Hỏi giá','Consultar tarifa','Tarif sur demande'],
 day:['{n}일차', 'Day {n}', 'วันที่ {n}', '{n}日目', '第{n}天', '第{n}天', 'Ngày {n}', 'Día {n}', 'Jour {n}'],sun:['맑음', 'Sunny', 'แดดออก', '晴れ', '晴', '晴', 'Nắng', 'Soleado', 'Ensoleillé'],wet:['비', 'Rain', 'ฝนตก', '雨', '雨', '雨', 'Mưa', 'Lluvia', 'Pluie'],today:['오늘의 일정', 'Your day', 'วันนี้ของคุณ', '今日の予定', '今日行程', '今日行程', 'Lịch hôm nay', 'Tu día', 'Votre journée'],done:['종료', 'Ended', 'จบแล้ว', '終了', '已结束', '已結束', 'Đã kết thúc', 'Terminado', 'Terminé'],onair:['진행 중', 'Live now', 'กำลังแข่ง', '試合中', '进行中', '進行中', 'Đang diễn ra', 'En juego', 'En cours'],delay:['지연', 'Delayed', 'ล่าช้า', '遅延', '延迟', '延遲', 'Bị hoãn', 'Retrasado', 'Retardé'],soon:['예정', 'Upcoming', 'กำลังจะมา', '予定', '即将开始', '即將开始', 'Sắp tới', 'Próximo', 'À venir'],back:['숙소로 돌아갈 시간', 'Time to head back', 'เวลากลับที่พัก', '宿に戻る時間', '返回住处的时间', '返回住處的時間', 'Giờ về chỗ nghỉ', 'Hora de volver', 'Heure du retour'],gap:['비는 시간 {n}분', '{n} min free', 'เวลาว่าง {n} นาที', '空き時間 {n}分', '空闲{n}分钟', '空閒{n}分鐘', 'Rảnh {n} phút', '{n} min libres', '{n} min libres'],gapS:['시간 안에 다녀올 수 있는 곳이에요', 'You can be back in time from these', 'ไปแล้วกลับมาทันเวลา', '時間内に戻れる場所です', '这些地方来得及往返', '這些地方來得及往返', 'Những nơi đi về kịp giờ', 'Lugares de los que vuelves a tiempo', 'Des lieux d’où vous revenez à temps'],use:['자유시간 쓰기', 'Use my free time', 'ใช้เวลาว่าง', '自由時間を使う', '安排空闲时间', '安排空閒時間', 'Dùng giờ rảnh', 'Usar mi tiempo libre', 'Utiliser mon temps libre'],more:['더 보기', 'See more', 'ดูเพิ่ม', 'もっと見る', '查看更多', '查看更多', 'Xem thêm', 'Ver más', 'Voir plus'],way:['경기장 길찾기', 'Get to the stadium', 'ไปสนาม', '競技場への行き方', '前往赛场', '前往賽場', 'Đường đến sân', 'Cómo llegar', 'Aller au stade'],shut:['셔틀버스 출발', 'Shuttle leaves', 'รถรับส่งออก', 'シャトル出発', '班车出发', '接駁車出發', 'Xe đưa đón khởi hành', 'Sale el autobús', 'Départ de la navette'],shutA:['경기장 도착', 'Arrive at the stadium', 'ถึงสนาม', '競技場に到着', '到达赛场', '抵達賽場', 'Đến sân', 'Llegada al estadio', 'Arrivée au stade'],dine:['저녁 식당 보기', 'See dinner spot', 'ดูร้านมื้อเย็น', '夕食の店を見る', '查看晚餐餐厅', '查看晚餐餐廳', 'Xem quán ăn tối', 'Ver dónde cenar', 'Voir où dîner'],okb:['확인했어요', 'Got it', 'รับทราบ', '確認しました', '我知道了', '我知道了', 'Đã hiểu', 'Entendido', 'C’est noté'],okd:['고마워요. 이웃에게도 좋은 밤이 될 거예요.', 'Thank you. Your neighbors will sleep well too.', 'ขอบคุณ เพื่อนบ้านก็จะหลับสบายเช่นกัน', 'ありがとう。ご近所もよい夜になります。', '谢谢。邻居们也会有个安静的夜晚。', '謝謝。鄰居們也會有個安靜的夜晚。', 'Cảm ơn bạn. Hàng xóm cũng sẽ ngủ ngon.', 'Gracias. Tus vecinos también descansarán.', 'Merci. Vos voisins dormiront bien aussi.'],qm:['메뉴 번역', 'Menu', 'แปลเมนู', 'メニュー翻訳', '菜单翻译', '菜單翻譯', 'Dịch menu', 'Menú', 'Menu'],qw:['길찾기', 'Route', 'เส้นทาง', '行き方', '路线', '路線', 'Đường đi', 'Ruta', 'Trajet'],qe:['긴급 전화', 'Emergency', 'ฉุกเฉิน', '緊急電話', '紧急电话', '緊急電話', 'Khẩn cấp', 'Urgencias', 'Urgences'],map:['경기장에서 가는 시간', 'Travel time from the stadium', 'เวลาเดินทางจากสนาม', '競技場からの移動時間', '从赛场出发的时间', '從賽場出發的時間', 'Thời gian đi từ sân', 'Tiempo desde el estadio', 'Temps depuis le stade'],min:['{n}분', '{n} min', '{n} นาที', '{n}分', '{n}分钟', '{n}分鐘', '{n} phút', '{n} min', '{n} min'],ven:['경기장', 'Stadium', 'สนาม', '競技場', '赛场', '賽場', 'Sân đấu', 'Estadio', 'Stade'],ask2:['AI에게 물어보기', 'Ask AI', 'ถาม AI', 'AIに聞く', '问AI', '問AI', 'Hỏi AI', 'Preguntar a la IA', 'Demander à l’IA'],ip:["통역 담당자와 안내 데스크에 전달했어요. 곧 연락드릴게요.", "We told an interpreter and the help desk. They will contact you soon.", "แจ้งล่ามและจุดบริการแล้ว จะติดต่อกลับเร็วๆ นี้", "通訳担当と案内デスクに伝えました。まもなく連絡します。", "已转告翻译人员和服务台，很快会联系您。", "已轉告翻譯人員和服務台，很快會聯絡您。", "Đã báo cho phiên dịch và quầy hỗ trợ. Họ sẽ sớm liên hệ bạn.", "Avisamos a un intérprete y al mostrador. Te contactarán pronto.", "Un interprète et l’accueil sont prévenus. Ils vous contacteront bientôt."],itp:['통역 연결', 'Reach an interpreter', 'ติดต่อล่าม', '通訳につなぐ', '联系翻译', '聯絡翻譯', 'Gặp phiên dịch', 'Hablar con un intérprete', 'Joindre un interprète'],itpS:['AI로 해결되지 않을 때 사람에게 전달해요', 'When AI is not enough, we pass it to a person', 'เมื่อ AI ช่วยไม่ได้ เราจะส่งต่อให้เจ้าหน้าที่', 'AIで解決しないときは人につなぎます', 'AI无法解决时转给工作人员', 'AI無法解決時轉給工作人員', 'Khi AI chưa đủ, chúng tôi chuyển cho người thật', 'Si la IA no basta, te atiende una persona', 'Si l’IA ne suffit pas, une personne prend le relais'],lost:['분실물 신고', 'Report a lost item', 'แจ้งของหาย', '忘れ物の届け出', '登记失物', '登記失物', 'Báo mất đồ', 'Avisar de un objeto perdido', 'Signaler un objet perdu'],lostS:['안내 데스크에 바로 전달해요', 'Sent straight to the help desk', 'ส่งถึงจุดบริการทันที', '案内デスクにすぐ伝えます', '直接转给服务台', '直接轉給服務台', 'Gửi thẳng đến quầy hỗ trợ', 'Llega directo al mostrador', 'Transmis directement à l’accueil'],handH:['내용을 간단히 적어주세요 (예: 물건/위치 또는 필요한 도움)', 'Briefly describe what you need (item/place or help)', 'ระบุรายละเอียดสั้นๆ', '内容を簡単に入力してください','请简单填写（物品、地点或需要的帮助）','請簡單填寫（物品、地點或需要的協助）','Ghi ngắn gọn (đồ vật, địa điểm hoặc việc cần giúp)','Descríbelo brevemente (objeto, lugar o ayuda)','Décrivez brièvement (objet, lieu ou aide)'],rule:['제주에서 지켜주세요', 'Good to know in Jeju', 'ข้อควรรู้ในเชจู', '済州でのお願い', '在济州请遵守', '在濟州請遵守', 'Cần biết ở Jeju', 'Conviene saber en Jeju', 'Bon à savoir à Jeju'],night:['밤에는 조용히', 'Quiet at night', 'กลางคืนโปรดเงียบ', '夜は静かに', '夜间请安静', '夜間請安靜', 'Giữ yên lặng ban đêm', 'Silencio por la noche', 'Calme la nuit'],drink:['술과 나이', 'Alcohol and age', 'แอลกอฮอล์และอายุ', 'お酒と年齢', '饮酒与年龄', '飲酒與年齡', 'Rượu và độ tuổi', 'Alcohol y edad', 'Alcool et âge'],trash:['쓰레기 버리기', 'Throwing away trash', 'การทิ้งขยะ', 'ゴミの捨て方', '垃圾投放', '垃圾投放', 'Vứt rác', 'Dónde tirar la basura', 'Jeter ses déchets'],news:['대회 공지', 'Notices', 'ประกาศ', 'お知らせ', '赛事通知', '賽事通知', 'Thông báo', 'Avisos', 'Annonces'],away:['제주에서 열리는 경기를 어디서든 보세요', 'Watch Jeju’s games from anywhere', 'ดูการแข่งขันที่เชจูได้จากทุกที่', '済州の試合をどこからでも', '随时随地观看济州的比赛', '隨時隨地觀看濟州的比賽', 'Xem các trận đấu ở Jeju từ mọi nơi', 'Mira los partidos de Jeju desde cualquier lugar', 'Suivez les matchs de Jeju où que vous soyez'],awayJ:['이 경기가 열리는 제주', 'Jeju, where it is played', 'เชจู สถานที่จัดการแข่งขัน', 'この試合が開かれる済州', '比赛举办地济州', '比賽舉辦地濟州', 'Jeju, nơi diễn ra trận đấu', 'Jeju, donde se juega', 'Jeju, où se joue le match'],preH:["곧 경기가 시작돼요", "The next game starts soon", "การแข่งขันใกล้เริ่มแล้ว", "まもなく試合開始です", "比赛即将开始", "比賽即將開始", "Trận đấu sắp bắt đầu", "El próximo partido empieza pronto", "Le prochain match commence bientôt"],onH:['지금 경기 중이에요', 'The game is on', 'กำลังแข่งขัน', '試合中です', '比赛进行中', '比賽進行中', 'Trận đấu đang diễn ra', 'El partido está en juego', 'Le match est en cours'],tools:['현장 도움 도구', 'Field tools', 'เครื่องมือช่วยเหลือ', '現場サポートツール','现场帮助工具','現場協助工具','Công cụ hỗ trợ','Herramientas de ayuda','Outils d’aide']};
@@ -379,6 +383,8 @@ const PLACE_PHOTOS=['tangerine-orchard','haenyeo-story','tangerine-postcard','go
 const placePhoto=i=>{const img=`<img class="place-photo" src="${i<4?'./assets/jeju/':'./brand/media/'}${PLACE_PHOTOS[i]}.webp" width="508" height="508" alt="" loading="lazy" decoding="async">`;return S.view==='web'?`<span class="pic">${img}</span>`:img}
 /* 아이콘: 설정(톱니바퀴), 공지(벨), AI(스파클) 추가 및 교체 */
 const ICO={
+  bag:'M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M8 7v14m8-14v14',
+  taxi:'M3 12l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v6H3zM3 12h18M7 15h1m8 0h1M5 18v2m14-2v2M10 3h4',
   forward:'M4 12h16M13 5l7 7-7 7',chevron:'M9 5l7 7-7 7',
   horse:'M5 21c0-4 4-6 6-9l-6 2-2-3 5-6V2l4 2c6 0 9 8 9 17H5zM10 8h.01M13 4q5 5 4 12',
   mask:'M4 8h12q2 0 2 2v4q0 4-4 4h-1l-3-4-3 4H6q-4 0-4-4v-4q0-2 2-2zM22 3v11q0 8-8 8h-3M7 11l-2 2',
@@ -424,7 +430,7 @@ const adv=()=>p(AD[S.sc][S.consent?S.age:'20']),adCard=()=>S.age==='m'?`<div cla
 const emergencyActions=(withCall=true)=>{
  const call=['119 전화','Call 119','โทร 119','119に電話','拨打119','撥打119','Gọi 119','Llamar al 119','Appeler le 119'];
  const nearby=['가까운 응급실 찾기','Find a nearby emergency department','ค้นหาห้องฉุกเฉินใกล้คุณ','近くの救急外来を探す','查找附近的急诊室','尋找附近的急診室','Tìm khoa cấp cứu gần bạn','Buscar urgencias cercanas','Trouver les urgences à proximité'];
- return `<div class="emergency-actions">${withCall?`<a class="btn urgent" href="tel:119">${call[S.lang]}</a>`:""}<a class="btn o" href="https://www.e-gen.or.kr/egen/search_emergency_room.do" target="_blank" rel="noopener noreferrer">${nearby[S.lang]}</a></div>`;
+ return `<div class="emergency-actions">${withCall?`<a class="btn urgent" href="tel:119">${call[S.lang]}</a>`:""}<a class="btn o" href="https://www.e-gen.or.kr/egen/search_emergency_room.do" target="_blank" rel="noopener noreferrer">${withCall?'':ic('way')}${nearby[S.lang]}</a></div>`;
 };
 const vs=m=>`${esc(nm(m.a))} : ${esc(nm(m.b))}`,sc=m=>SCORE[m.i%4].join(' : ');
 const NBP={0:2,3:0},NBS={pre:0,on:0,gap:2,rain:0,end:0,last:1},QS={pre:[0,3,2],on:[0,2,3],gap:[2,0,3],rain:[0,3,2],end:[1,2,3],last:[1,3,0]};
@@ -468,7 +474,27 @@ function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d)
 const quick=()=>`<div class="quick">${[['data-a="call"','tel','qe'],['data-cam="0"','cam','qm'],['data-a="way"','way','qw'],['data-a="live"','play','LIVE']].map(([a,i,k])=>`<button ${a}>${ic(i)}<span>${T[k]?t(k):k}</span></button>`).join('')}</div>`;
 const answer=l=>l.a==='live'?p(R[rk()]):l.a>=0?p(QA[l.a][1]):t(l.a);
 const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><h2>${t('ask2')}</h2><div class="chat" id="chat"><div class="ai">${t('ask')}</div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${l.a==='er'||l.a===2?emergencyActions():''}</div>`).join('')}<div class="q">${QS[S.sc].filter(i=>!S.log.some(l=>l.q===i)).map(i=>`<button data-q="${i}">${p(QA[i][0])}</button>`).join('')}</div></div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form></div></div>`;
-const callGrid=()=>`<div class="call">${[[112,'police'],[119,'fire'],[1330,'tour']].map(([n,k])=>`<div><a href="tel:${n}"><b>${n}</b>${t(k)}</a></div>`).join('')}</div>`;
+const guideTabs={contacts:'gPhones',language:'gLang',support:'gContact',travel:'gTrip'};
+function currentGuide(){
+  const key=new URLSearchParams(location.search).get('guide');
+  return Object.hasOwn(guideTabs,key)?key:'contacts'
+}
+function selectGuide(key,keyboard=false){
+  const keys=Object.keys(guideTabs);
+  if(!keys.includes(key))return;
+  const url=new URL(location.href);
+  if(key==='contacts')url.searchParams.delete('guide');
+  else url.searchParams.set('guide',key);
+  if(url.href!==location.href)history[keyboard?'replaceState':'pushState'](null,'',url);
+  for(const k of keys){
+    const tab=$('guide-'+k),active=k===key;
+    tab.setAttribute('aria-selected',String(active));
+    tab.tabIndex=active?0:-1;
+    $('panel-'+k).hidden=!active;
+  }
+  if(keyboard)$('guide-'+key).focus()
+}
+const callGrid=(guide=false)=>`<div class="call">${[[112,'police'],[119,'fire'],[1330,'tour']].map(([n,k])=>`<div><a href="tel:${n}"><b>${n}</b>${t(k)}${guide?ic('tel'):''}</a></div>`).join('')}</div>`;
 
 const V={
   home(){const c=SC[S.sc],ab=S.loc==='ab',msg=S.nt<0?(S.sc==='last'?0:c.msg):NT[S.nt];
@@ -478,8 +504,28 @@ const V={
     if(!m){const D=[...new Set(T0.g.map(m=>m.d))];return`<div class="main">${crumb([[t('game'),-1],[T0.n]])}${D.map((d,k)=>`<section class="sch day"><h2>${t('day',{n:k+1})} <small>${esc(d)}</small></h2>${T0.g.filter(m=>m.d===d).sort((a,b)=>a.t-b.t).map(m=>evRow(m,S.gt)).join('')}</section>`).join('')}</div><div class="side"><section class="c"><b>${t('iB')}</b>${p(R[rk(T0.type)])}${S.gt||rk()==='none'?'':`<button class="btn" data-a="live">${t('live')}</button>`}</section>${S.gt?'':`<section class="c"><b>${t('news')}</b>${noticeList()}</section>`}<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${[...new Set(T0.g.map(m=>m.v))].map(esc).join('|')}"></div><p class="sm">${t('demo')}</p></section></div>`}
     const s=gst(m,S.gt),xy=VXY[m.v];return`<div class="main">${crumb([[t('game'),-1],[T0.n,S.gt],[vs(m)]])}<section class="c vsc"><em class="${s}">${t(s)}</em><div><b>${esc(nm(m.a))}</b><strong>${['soon','delay'].includes(s)?esc(m.h):sc(m)}</strong><b>${esc(nm(m.b))}</b></div>${s==='onair'?`<button class="btn" data-a="live">${t('live')}</button>`:''}</section><section class="sch"><h2>${t('info')}</h2><dl>${[['iT',T0.n],['iS',t(T0.sp)],['iD',`${esc(m.d)} ${esc(m.h)}`],['iG',hm(Math.max(0,m.t-60))],['ven',esc(nm(m.v))],['iB',p(R[rk(T0.type)])]].map(([k,v])=>`<div><dt>${t(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></section></div><div class="side">${xy?`<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${esc(m.v)}"></div><p class="sm">${t('demo')}</p><a class="btn o" href="https://map.kakao.com/link/to/${encodeURIComponent(nm(m.v))},${xy}" target="_blank" rel="noopener noreferrer">${t('kmap')}</a></section>`:`<section class="c"><b>${t('ven')}</b>${esc(nm(m.v))}</section>`}</div>`},
   jeju(){const L2=shown();return`<div class="full"><div class="jh"><div><h2>${t('free')}</h2><p class="sm">${t('freeS',{t:hm(M().m)})} · ${d('시연용 일정','Sample itinerary')}</p></div><div class="seg">${[['list','vList'],['map','vMap']].map(([m,k])=>`<button data-mode="${m}" aria-pressed="${S.mode===m}">${ic(m)}${t(k)}</button>`).join('')}</div></div><div class="chips">${[-1,4,0,1,2,3].map(i=>`<button class="${i<0?'':'k'+i}" data-ty2="${i}" aria-pressed="${S.ty===i}">${i<0?'':ic('ty'+i)}${t(i<0?'all':'ty'+i)}</button>`).join('')}</div>${S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div><p class="sm">${t('demo')}</p>`:`<div class="pl">${L2.map((x,k)=>`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${!k&&x.why==='fit'?`<i class="best">${t('best')}</i>`:''}<div>${tyTag(x.i)}<b>${p(x.n)}</b><span class="s">${t(x.why,{n:x.tot})}</span><span class="sm">${won(x)}</span></div></button>`).join('')}</div>`}<section class="nbs"><h2>${t('nbT')}</h2><div class="pl">${NB.map((_,i)=>`<div class="c">${say(i)}</div>`).join('')}</div></section></div>`},
-  help(){const o=S.view==='web'?'open':'',top=(k,h)=>`<details class="sch topic" ${o}><summary><h2>${t(k)}</h2></summary>${h}</details>`;
-    return`<div class="main">${callGrid()}${emergencyActions(false)}<dl class="c cdl">${[112,119,1330].map(n=>`<div><dt>${n}</dt><dd>${t('cd'+n)}</dd></div>`).join('')}</dl>${top('tx',`<ol><li>${t('tx1')}</li><li>${t('tx2')}</li><li>${t('tx3')}</li></ol><h3>${t('txF')}</h3><dl>${[['txA','4,300 '],['txB','+100 '],['txC','+20%'],['txD','+1,000 ']].map(([k,v])=>`<div><dt>${t(k)}</dt><dd>${S.lang?v:v.trim()}${v.endsWith('%')?'':t('won')}</dd></div>`).join('')}</dl>${src([[d('제주버스정보시스템 (2024.7.1 요금)','Jeju Bus Information System (fares from 1 July 2024)'),'https://bus.jeju.go.kr/publicTrafficInformation/taxiInfo'],VJ])}`)}${top('kr',`<p class="sm">${t('krS')}</p>${say2(KR,'k')}${src([VJ])}`)}${top('jj',`<p>${t('jjS')}</p>${say2(JJ,'j')}${src([[d('제주특별자치도 발표 보도','Jeju Province, news report'),'https://www.fnnews.com/news/202610091121551769'],VJ])}`)}</div><div class="side"><h3 style="margin-bottom:-4px">${t('tools')}</h3><button class="mc" data-cam="0">${ic('cam')}<div><b>${t('mT')}</b><span>${t('mS')}</span></div></button>${[['itp','chat'],['lost','help']].map(([k,i])=>`<button class="mc" data-hand="${k}">${ic(i)}<div><b>${t(k)}</b><span>${t(k+'S')}</span></div></button>`).join('')}<a class="mc" href="tel:064-740-6000">${ic('tel')}<div><b>${t('jto')} 064-740-6000</b><span>${t('jtoS')}</span></div></a><section class="sch rule"><h2>${t('rule')}</h2>${[['eti',t('etiS')],['night',p(SC.last.msg)],['drink',p(QA[1][1])],['trash',p(QA[3][1])],['walk',t('walkS')]].map(([k,x],i)=>`<details ${i?'':'open'}><summary>${t(k)}</summary><p>${x}</p></details>`).join('')}${src([VJ,[d('제주경찰청 안내 보도','Jeju Police notice, news report'),'https://www.scmp.com/news/asia/east-asia/article/3322443/south-koreas-jeju-issues-multilingual-dos-and-donts-list-unruly-tourists']])}</section></div>`}
+  help(){
+    const current=currentGuide(),keys=Object.keys(guideTabs);
+    const tab=k=>`<button role="tab" id="guide-${k}" data-guide="${k}" aria-selected="${k===current}" tabindex="${k===current?0:-1}" aria-controls="panel-${k}">${t(guideTabs[k])}</button>`;
+    const panel=(k,content)=>`<div id="panel-${k}" class="guide-panel" role="tabpanel" aria-labelledby="guide-${k}" ${k===current?'':'hidden'}>${content}</div>`;
+    const more=(key,body,icon='')=>`<details class="guide-more" name="guide-details"><summary>${icon?ic(icon):''}<span>${t(key)}</span>${ic('chevron')}</summary><div class="guide-answer">${body}</div></details>`;
+    const tool=(key,icon,attrs)=>`<button class="guide-tool" ${attrs}>${ic(icon)}<span>${t(key)}</span>${ic('forward')}</button>`;
+    const language=tool('mT','cam','data-cam="0"')+tool('itp','chat','data-hand="itp"')
+      +more('kr',`<p class="sm">${t('krS')}</p>${say2(KR,'k')}${src([VJ])}`,'snd')
+      +more('jj',`<p class="sm">${t('jjS')}</p>${say2(JJ,'j')}${src([[d('제주특별자치도 발표 보도','Jeju Province, news report'),'https://www.fnnews.com/news/202610091121551769'],VJ])}`,'ty1');
+    const contact=tool('lost','bag','data-hand="lost"')
+      +`<a class="guide-tool" href="tel:064-740-6000">${ic('tel')}<span>${t('jto')} <bdi>064-740-6000</bdi><small>${t('jtoS')}</small></span>${ic('forward')}</a>`;
+    const taxi=`<ol>${['tx1','tx2','tx3'].map(k=>`<li>${t(k)}</li>`).join('')}</ol>
+      <a class="guide-tool" href="https://bus.jeju.go.kr/publicTrafficInformation/taxiInfo" target="_blank" rel="noopener noreferrer">${ic('map')}<span>${t('txF')}</span>${ic('forward')}</a>`;
+    const tips=[t('etiS'),p(SC.last.msg),p(QA[1][1]),p(QA[3][1]),t('walkS')]
+      .map(x=>`<li>${x}</li>`).join('');
+    const rules=`<ul>${tips}</ul>`+src([VJ,[d('제주경찰청 안내 보도','Jeju Police notice, news report'),'https://www.scmp.com/news/asia/east-asia/article/3322443/south-koreas-jeju-issues-multilingual-dos-and-donts-list-unruly-tourists']]);
+    return `<div class="guide-tabs" role="tablist" aria-label="${t('help')}">${keys.map(tab).join('')}</div>
+      ${panel('contacts',callGrid(true)+emergencyActions(false))}
+      ${panel('language',language)}
+      ${panel('support',contact)}
+      ${panel('travel',more('tx',taxi,'taxi')+more('rule',rules,'ty1'))}`
+  }
 };
 
 
@@ -523,7 +569,7 @@ function feature(){
  let image,title,copy,kicker,action='',controls='';
  if(guide){
   image='coast-bay';kicker='Travel guide';title=t('help');
-  copy=S.lang>1?t('tools'):d('택시 타는 법부터 통역까지, 제주에서 필요한 정보를 모았어요.','Getting around, speaking the language and finding help in Jeju.');
+  copy='';
  }else if(game){
   const i=detail?S.gt:reels.game[featured.game],x=tour(i);
   image=['lacrosse-day','beach-volleyball',detail?'strike':'b_rev'][i];
@@ -547,7 +593,7 @@ function feature(){
  return `<section class="feature ${guide||detail?'compact':''}" data-photo="${image}">
   ${art(image,'cover')}
   <div class="feature-copy" aria-live="polite" aria-atomic="true">
-   <div class="kicker">${kicker}${game?`<small>${d("시연 일정","Demo")}</small>`:""}</div><h1>${title}</h1><p>${copy}</p>${action}
+   <div class="kicker">${kicker}${game?`<small>${d("시연 일정","Demo")}</small>`:""}</div><h1>${title}</h1>${copy?`<p>${copy}</p>`:''}${action}
   </div>${controls}</section>`
 }
 function listings(){
@@ -564,13 +610,14 @@ function listings(){
 }
 function drawSite(body){
  return `${topBar()}${feature()}${body}
-   <footer class="public-foot"><div><strong>${esc(nm(S.ev.name))}</strong> · ${meta()}<small>${demoNote()}</small></div>
+   <footer class="public-foot"><div>${S.tab==='help'?'':`<strong>${esc(nm(S.ev.name))}</strong> · ${meta()}`}<small>${demoNote()}</small></div>
    <button class="btn o" data-a="demo">${ic('set')}${demoName()}</button></footer>
    ${fab()}${toastBar()}<div id="ov"></div>`
 }
 function syncLocation(){
  const url=new URL(location.href);
  const changed=url.searchParams.get('tab')!==S.tab;
+ if(S.tab!=='help')url.searchParams.delete('guide');
  url.searchParams.set('tab',S.tab);url.searchParams.set('lang',L[S.lang]);
  if(url.href!==location.href)history[changed?'pushState':'replaceState'](null,'',url);
  document.documentElement.lang=L[S.lang];
@@ -739,6 +786,7 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
   if(e.target.classList?.contains('sheet'))return shut();
   const b=e.target.closest('button');if(!b)return;
   const x=b.dataset;
+  if(x.guide){selectGuide(x.guide);return}
   if(x.slide){
    const k=S.tab,n=reels[k].length;
    featured[k]=(featured[k]+Number(x.slide)+n)%n;
@@ -753,6 +801,13 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
   else if(e.target.id==='ef'){const m=parse(S.raw),n=m.filter(x=>!x.bad).length;if(!n||!S.name.trim()){$('evMsg').textContent='대회 이름과 읽을 수 있는 일정이 한 줄 이상 필요합니다.';return}S.ev={name:S.name.trim(),raw:S.raw};S.iced=false;$('evMsg').textContent=`${n}경기를 앱에 반영했습니다.`+(m.length>n?` ${m.length-n}줄은 확인이 필요합니다.`:'')}});
  document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='evRaw'){S.raw=v;$('pv').innerHTML=pv()}else if(i==='evName')S.name=v;else if(i==='draft')S.draft=v});
  document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value,open=e.target.closest('.sheet');if(i==='sc'){S.sc=v;S.plan=-1;rememberPlan();S.ok=false;mview={}}else if(i==='loc')S.loc=v;else if(i==='lang')S.lang=+v;else if(i==='age')S.age=v;else if(i==='cons')S.consent=e.target.checked;else if(i==='bType'){S.type=v;return}else if(i==='ice'){S.ice=Math.min(500,Math.max(1,+v||40));S.iced=false}else return;draw();if(open){A.set();$(i)?.focus()}});
- addEventListener('keydown',e=>{if(e.key==='Escape')shut()})}
+ addEventListener('keydown',e=>{
+   if(e.key==='Escape')shut();
+   if(!e.target.dataset?.guide||e.altKey||e.ctrlKey||e.metaKey)return;
+   const keys=Object.keys(guideTabs),i=keys.indexOf(e.target.dataset.guide),n=keys.length;
+   const to={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+   if(to!==undefined){e.preventDefault();selectGuide(keys[to],true)}
+ })
+}
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
