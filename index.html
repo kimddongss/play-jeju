@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="72-sky"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="73-price"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -70,7 +70,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 .tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
 .story-link:hover{background:var(--raised);color:#ffab61}
 @media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
-</style><link rel="stylesheet" href="./navigation.css?v=72-sky"></head><body>
+</style><link rel="stylesheet" href="./navigation.css?v=73-price"></head><body>
 <dialog id="demo-panel" aria-labelledby="demo-name">
  <div class="dialog-title"><h2 id="demo-name">시연 설정</h2><button type="button" data-a="closeDemo" aria-label="닫기">×</button></div>
  <div id="demo"></div>
@@ -267,19 +267,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=72-sky">
-<link rel="stylesheet" href="./transit/bus.css?v=72-sky">
-<link rel="stylesheet" href="./structure.css?v=72-sky">
-<link rel="stylesheet" href="./light.css?v=72-sky">
-<link rel="stylesheet" href="./layout.css?v=72-sky">
-<link rel="stylesheet" href="./place.css?v=72-sky">
+<link rel="stylesheet" href="./service.css?v=73-price">
+<link rel="stylesheet" href="./transit/bus.css?v=73-price">
+<link rel="stylesheet" href="./structure.css?v=73-price">
+<link rel="stylesheet" href="./light.css?v=73-price">
+<link rel="stylesheet" href="./layout.css?v=73-price">
+<link rel="stylesheet" href="./place.css?v=73-price">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=72-sky">
-<link rel="stylesheet" href="./pickup.css?v=72-sky">
-<link rel="stylesheet" href="./talk.css?v=72-sky">
-<link rel="stylesheet" href="./shape.css?v=72-sky">
-<script defer src="./pickup.js?v=72-sky"></script>
-<script defer src="./transit/bus.js?v=72-sky"></script>
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=73-price">
+<link rel="stylesheet" href="./pickup.css?v=73-price">
+<link rel="stylesheet" href="./talk.css?v=73-price">
+<link rel="stylesheet" href="./shape.css?v=73-price">
+<script defer src="./pickup.js?v=73-price"></script>
+<script defer src="./transit/bus.js?v=73-price"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
  <defs>
@@ -349,11 +349,11 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
  </defs>
 </svg>
 <main id="root"></main>
-<script src="./places.js?v=72-sky"></script>
-<script src="./real.js?v=72-sky"></script>
-<script src="./book.js?v=72-sky"></script>
-<script src="./talk.js?v=72-sky"></script>
-<script src="./device.js?v=72-sky"></script>
+<script src="./places.js?v=73-price"></script>
+<script src="./real.js?v=73-price"></script>
+<script src="./book.js?v=73-price"></script>
+<script src="./talk.js?v=73-price"></script>
+<script src="./device.js?v=73-price"></script>
 <script>if(!window.pjDevice){
 if(window!==window.top&&new URLSearchParams(location.search).has("pjScreen"))document.documentElement.setAttribute("data-handset","");
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -480,6 +480,12 @@ const areaName=k=>p(AREA[k][0]);
 // The people on this trip. Suggestions follow them.
 const FITS={s:['혼자 가기 좋아요','Good on your own','เหมาะกับไปคนเดียว','ひとりでも楽しめます','适合一个人','適合一個人','Hợp đi một mình','Ideal para ir solo','Idéal en solo'],f:['가족과 하기 좋아요','Good for families','เหมาะกับครอบครัว','家族で楽しめます','适合全家','適合全家','Hợp cho gia đình','Ideal en familia','Idéal en famille'],c:['둘이 하기 좋아요','Good for two','เหมาะกับคู่รัก','二人で楽しめます','适合两个人','適合兩個人','Hợp cho hai người','Ideal para dos','Idéal à deux'],m:['친구와 하기 좋아요','Good with friends','เหมาะกับเพื่อน','友だちと楽しめます','适合和朋友一起','適合和朋友一起','Hợp đi cùng bạn bè','Ideal con amigos','Idéal entre amis']};
 const PL=PLACES.map(a=>[a[0],0,a[1],a[2],a[4],a[5],a[6]]),PT=PLACES.map(a=>a[7]),PXY=PLACES.map(a=>a[9]),OPEN=PLACES.map(a=>a[3]),PA=PLACES.map(a=>a[8]);
+// Prices and hours come from the shop app. They are laid over the list whenever a shop saves them.
+const LISTED=PLACES.map(a=>[a[6],a[3],a[4]]);
+function linkShops(){
+ const all=PJBook.infos();LISTED.forEach(([pr,o,c],i)=>{const v=all[i],w=v?.items?.[0]?.won;PL[i][6]=w===undefined?pr:w?w.toLocaleString('en-US'):'0';OPEN[i]=v?.open??o;PL[i][4]=v?.close??c;PLACES[i][3]=OPEN[i];PLACES[i][4]=PL[i][4]});placeMemo.key=''
+}
+const linked=i=>PJBook.infos()[i];
 const STAY='숙소';
 // Minutes by car: straight line × 1.3 at about 45 km/h, plus three to park.
 const ride=(a,b)=>{const y=(a[0]-b[0])*111,x=(a[1]-b[1])*93;return Math.max(4,Math.round(Math.hypot(x,y)*1.3/45*60)+3)+(islet(a)===islet(b)?0:45)};
@@ -670,15 +676,17 @@ function aiPlans(){
  return out
 }
 // Null means that at least one price is unknown, so no total is shown.
-const cost=set=>set.some(q=>PL[q.i][6]==null)?null:set.reduce((a,q)=>a+(+PL[q.i][6].replace(',','')),0)*S.n;
-const money=w=>w===null?say4('askPay'):w?say4('total',{n:S.n,w:w.toLocaleString('en-US')}):t('zero');
+// Walks, beaches and markets have no price list to link.
+const pricing=i=>!RM[i]||RM[i].ask||PL[i][6]!=null||/문화관광|스포츠시설|카페/.test(RM[i].cat);
+const cost=all=>{const set=all.filter(q=>pricing(q.i));if(!set.length)return;const ok=set.filter(q=>PL[q.i][6]!=null),sum=ok.reduce((a,q)=>a+(+PL[q.i][6].replace(/,/g,'')),0)*S.n;return ok.length===set.length?sum:ok.length&&sum?{part:sum}:null};
+const money=w=>w===undefined?'':w===null?say4('payLink'):w.part?say4('payPart',{n:S.n,w:w.part.toLocaleString('en-US')}):w?say4('total',{n:S.n,w:w.toLocaleString('en-US')}):t('zero');
 const setBtn=(set,cls='btn')=>`<button type="button" class="${cls}" data-set="${set.map(q=>q.i+'-'+q.at).join(',')}">${say4(set.length<2?(bookable(set[0].i)?'book':'joinAdd'):set.some(q=>bookable(q.i))?'allBook':'all')}</button>`;
 const setRows=set=>`<ol class="set">${set.map(q=>`<li><time>${hm(q.at)}</time><button type="button" data-pl="${q.i}">${p(PL[q.i][0])}</button><small>${areaName(PA[q.i])}</small></li>`).join('')}</ol>`;
 function aiSlide(q,k,n,copy){
  const {a,set}=q,fit=real(a)?p(RM[a].sub)+' · '+areaName(PA[a]):PLACES[a][10].includes(S.who)?p(FITS[S.who]):areaName(PA[a]);
  return `<article class="ai-slide" role="group" aria-label="${k+1} / ${n}" ${copy?'aria-hidden="true" inert':''}>
-  <div class="ai-top">${placePhoto(a)}<div><b>${p(PL[a][0])}</b><span>${fit}<br>${money(cost(set))}</span></div></div>
-  ${setRows(set)}${setBtn(set)}</article>`
+  <div class="ai-mid"><div class="ai-top">${placePhoto(a)}<div><b>${p(PL[a][0])}</b><span>${fit}<br>${money(cost(set))}</span></div></div>
+  ${setRows(set)}</div>${setBtn(set)}</article>`
 }
 const adv=()=>p(AD[S.sc][S.consent?({60:'40'}[S.age]||S.age):'20']),adCard=()=>S.age==='m'?`<div class="ad"><i>${t('cur')}</i>${p(CU)}</div>`:`<div class="ad"><i>${t('ad')}</i><b>${adv()}</b></div>`;
 const emergencyActions=(withCall=true)=>{
@@ -707,7 +715,7 @@ function aiRolling(){
  let wait=0,held=false,hover=false,drag=null,rest;const calm=matchMedia('(prefers-reduced-motion:reduce)');
  const inside=e=>e.target.closest?.('.ai-roll');
  setInterval(()=>{
-  const e=aiTrack();if(!e||aiStop||held||hover||drag||calm.matches||document.hidden||$('ov')?.innerHTML||document.querySelector('dialog[open]')||e.parentNode.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')||e.parentNode.dataset.n<2)return;
+  const e=aiTrack();if(!e||e.getBoundingClientRect().bottom<90||aiStop||held||hover||drag||calm.matches||document.hidden||$('ov')?.innerHTML||document.querySelector('dialog[open]')||e.parentNode.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')||e.parentNode.dataset.n<2)return;
   if(++wait<5)return;wait=0;aiGo(aiAt+1)
  },1000);
  document.addEventListener('scroll',ev=>{
@@ -730,17 +738,26 @@ function aiRolling(){
 // What comes next in the plan, and how long the day is free.
 function aiHead(){
  const n=stops()[0],due=`<button type="button" class="ai-due" data-a="due">${hm(S.due.t)} ${say4(S.due.k)}<u>${say4('change2')}</u></button>`;
- return `<button type="button" class="ai-sky" data-a="sky">${ic('wx'+skyNow())}<span><b>${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}</b> ${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span>${ic('chevron')}</button><div class="ai-now"><p>${n.due?`<b>${d('{n} 비어 있어요','{n} free').replace('{n}',span60(n.t-n.pad-nowAt()))}</b>`:`<b>${say4('nextUp')}</b><strong>${hm(n.t)}</strong><b>${n.name}</b>`}</p>${due}</div>`
+ return `<div class="ai-now"><p>${n.due?`<b>${d('{n} 비어 있어요','{n} free').replace('{n}',span60(n.t-n.pad-nowAt()))}</b>`:`<b>${say4('nextUp')}</b><strong>${hm(n.t)}</strong><b>${n.name}</b>`}</p>${due}</div>`
+}
+// Weather pictures are optional files. haru-coast-rain.webp (1440x542) and haru-travel-rain.webp (416x520, clear background)
+// replace the usual ones in rain; the same goes for cold, wind, cloud. Until a file exists the usual picture stays.
+const SKYART={},skyKey=()=>skyNow()==='rain'?'rain':coldNow()?'cold':skyNow();
+function skyArt(base){
+ const k=skyKey(),n=base+'-'+k;if(k==='sun')return base;
+ if(!(n in SKYART)){SKYART[n]=false;const im=new Image();im.onload=()=>{SKYART[n]=true;if(S.tab==='home'&&!$('ov')?.innerHTML)draw()};im.src=`./assets/identity/${n}.webp?v=${appRelease}`}
+ return SKYART[n]?n:base
 }
 function nowCard(){
- const visual=`<div class="match-visual" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="./assets/identity/haru-coast.webp">${art('coast-view','cover')}</picture><span class="haru-field">${haru('travel')}</span></div>`,roll=aiRoll();
- return `<section class="feature day-hero ai-hero">${visual}${S.tip?`<button type="button" class="haru-tip" data-a="chat">${say4('tip')}</button>`:''}<div class="feature-copy"><div class="ai-head"><h1>${say4('plan')}</h1><small>${d("시연 일정","Demo")}</small></div>${aiHead()}
+ const coast=skyArt('haru-coast'),pose=skyArt('haru-travel');
+ const visual=`<div class="match-visual ${coast==='haru-coast'?'sky-'+skyNow():''}" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="./assets/identity/${coast}.webp?v=${appRelease}">${art('coast-view','cover')}</picture><span class="haru-field">${haru(pose.slice(5))}</span></div>`,roll=aiRoll();
+ return `<section class="feature day-hero ai-hero">${visual}<button type="button" class="haru-tip" data-a="sky" aria-label="${say4('skyT')}: ${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}"><b>${ic('wx'+skyNow())}${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}</b><span>${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span></button><div class="feature-copy"><div class="ai-head"><h1>${say4('plan')}</h1><small>${d("시연 일정","Demo")}</small></div>${aiHead()}
   ${roll||`<div class="ai-full"><p>${say4('full')}</p><button class="btn" data-tab="jeju">${say4('acts')}${ic('forward')}</button></div>`}</div></section>`
 }
 const tour=i=>i?{n:p(TN[i].n),sp:TN[i].sp,type:TN[i].type,g:parse(TN[i].raw).map((m,k)=>({...m,i:k,t:mi(m.h)}))}:{n:esc(nm(S.ev.name)),sp:'lax',type:S.type,g:good().map((m,k)=>({...m,i:k,t:mi(m.h)}))};
 const gst=(m,i)=>i?'soon':stat(m);
 const evRow=(m,i)=>{const s=gst(m,i);return`<button class="ev ${s}" data-gm="${i}:${m.i}"><b>${esc(m.h)}</b><div><span>${vs(m)}</span><small>${esc(nm(m.v))}${['soon','delay'].includes(s)?'':', '+sc(m)}</small></div><em>${s==='onair'?'LIVE':t(s)}</em></button>`};
-const tyTag=i=>`<span class="tyt k${PT[i]}">${ic('ty'+PT[i])}${t('ty'+PT[i])}</span>`,won=x=>x.i!==undefined&&real(x.i)?p(RM[x.i].sub):x.pr==null?t('quote'):x.pr==='0'?t('zero'):x.pr+(S.lang?' ':'')+t('won');
+const tyTag=i=>`<span class="tyt k${PT[i]}">${ic('ty'+PT[i])}${t('ty'+PT[i])}</span>`,won=x=>x.i!==undefined&&real(x.i)?p(RM[x.i].sub)+(PL[x.i][6]==null?'':' · '+(PL[x.i][6]==='0'?t('zero'):PL[x.i][6]+(S.lang?' ':'')+t('won'))):x.pr==null?t('quote'):x.pr==='0'?t('zero'):x.pr+(S.lang?' ':'')+t('won');
 const placeFacts=x=>`<div>${tyTag(x.i)}<b>${p(x.n)}</b><span class="tot"><strong>${t('min',{n:x.tot})}</strong> · ${won(x)}</span><span class="back">${areaName(PA[x.i])} · ${x.why==='fit'?say4('fromAt',{t:hm(x.at)}):say4('noFit')}</span></div>`;
 const inTab=i=>S.tab==='food'?PT[i]===3:PT[i]!==3;
 // Words typed in the search box must all be found in the name, kind, menu or address.
@@ -798,7 +815,7 @@ function dayLine(){
 }
 /* Shortcuts stay in one row. A taxi does not require a trip in the plan. */
 const quick=()=>`<div class="quick">${[['data-a="speak"','chat',say4('tr1')],['data-cam="0"','cam',t('qm')],['data-tab="game"','live',say4('ev1')],['data-a="call"','tel',t('qe')]].map(([a,i,n])=>`<button ${a}>${ic(i)}<span>${n}</span></button>`).join('')}${taxiLink(null,'quick-cab',ic('taxi')+'<span>'+say4('taxi')+'</span>')}</div>`;
-const haru=(pose='face')=>`<img class="haru" src="./assets/identity/haru-${pose}.webp" width="${pose==='face'?160:pose==='wave'?272:416}" height="${pose==='face'?160:pose==='wave'?272:520}" alt="" draggable="false">`;
+const haru=(pose='face')=>`<img class="haru" src="./assets/identity/haru-${pose}.webp?v=${appRelease}" width="${pose==='face'?160:pose==='wave'?272:416}" height="${pose==='face'?160:pose==='wave'?272:520}" alt="" draggable="false">`;
 const answer=l=>l.a==='ai'?(l.wait?`<span class="haru-wait" role="status">${d('생각하고 있어요','Thinking')}<i></i><i></i><i></i></span>`:esc(l.r).replace(/\n/g,'<br>')):l.a==='live'?p(R[rk()]):l.a>=0?p(QA[l.a][1]):t(l.a);
 const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><div class="haru-top">${haru('wave')}<h2>${t('ask2')} <em class="ai-tag">AI</em></h2></div><div class="chat" id="chat" aria-live="polite"><div class="ai">${t('ask')}</div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${l.a==='er'||l.a===2?emergencyActions():''}</div>${l.wait?'':chatCards(l)}`).join('')}</div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form>${HARU_API?`<p class="haru-note">${d('AI 답변은 틀릴 수 있어요. 개인정보는 적지 마세요.','AI can make mistakes. Please do not share personal details.')}</p>`:''}</div></div>`;
 const currentGuide=()=>isGuide(S.guide)?S.guide:'contacts';
@@ -1140,7 +1157,7 @@ const A={
   findMore(){const n=S.more||30;S.more=n+30;const at=document.querySelectorAll('#found .it').length;refind();document.querySelectorAll('#found .it')[at]?.focus({preventScroll:true})},
   async sharePlace(){const url=new URL(location.pathname,location.href);url.search=`?tab=jeju&place=${dt}&lang=${L[S.lang]}&v=${appRelease}`;const n=document.querySelector('[data-a="sharePlace"] span');
    try{if(navigator.share)await navigator.share({title:'PLAY JEJU · '+p(PL[dt][0]),url:url.href});else{await navigator.clipboard.writeText(url.href);n.textContent=say4('copied')}}catch{}},
-  ok(){S.ok=true;draw()},chat(){S.chat=true;S.tip=false;document.querySelector('.haru-tip')?.remove();back='[data-a="chat"]';renderChat()},
+  ok(){S.ok=true;draw()},chat(){S.chat=true;back='[data-a="chat"]';renderChat()},
   lang(){over(`<h2>${t('lg')}</h2><div class="lgs">${[0,1,4,5,3,2,6,7,8].map(i=>`<button data-lg="${i}" lang="${L[i]}" aria-pressed="${i===S.lang}">${LN[i]}</button>`).join('')}</div>`)},
   pushX(){const b=booking(byBook(S.push)||{});if(b?.st==='ok')PJBook.set(b.id,{heard:1});nextPush()},
   pushPlan(){const b=booking(byBook(S.push)||{});if(b)PJBook.set(b.id,{heard:1});nextPush();A.goHome()},
@@ -1357,6 +1374,7 @@ T.ty1=['이색 체험','Only in Jeju','ประสบการณ์แปล�
 T.ty5=['바다','Sea','ทะเล','海','海上','海上','Biển','Mar','Mer'];
 T.game=PV.events;T.a60=PV.a60;
 ICO.ty5='M2 8c3-3 5-3 8 0s5 3 8 0l4-2M2 14c3-3 5-3 8 0s5 3 8 0l4-2M2 20c3-3 5-3 8 0s5 3 8 0l4-2';ICO.food=ICO.ty3;
+Object.assign(PV,{"payLink": ["요금 연동 준비 중", "Price not linked yet", "ยังไม่ได้เชื่อมราคา", "料金は連携準備中", "价格尚未接入", "價格尚未串接", "Chưa liên kết giá", "Precio aún sin vincular", "Tarif pas encore relié"], "payPart": ["{n}명 {w}원부터", "From {w} won for {n}", "เริ่มต้น {w} วอน สำหรับ {n} คน", "{n}名 {w}ウォンから", "{n}人 {w}韩元起", "{n}人 {w}韓元起", "Từ {w} won cho {n} người", "Desde {w} wones para {n}", "Dès {w} wons pour {n}"], "payWait": ["매장이 요금과 영업시간을 연동하면 바로 보여요", "Price and hours appear as soon as the shop links them", "ราคาและเวลาเปิดจะแสดงทันทีที่ร้านเชื่อมข้อมูล", "お店が連携すると料金と営業時間がすぐ表示されます", "店家接入后会立即显示价格和营业时间", "店家串接後會立即顯示價格和營業時間", "Giá và giờ mở cửa hiện ngay khi quán liên kết", "El precio y el horario aparecen cuando el local los vincula", "Tarifs et horaires s’affichent dès que le lieu les relie"], "openAt": ["영업 {a}~{b}", "Open {a}–{b}", "เปิด {a}–{b}", "営業 {a}〜{b}", "营业 {a}–{b}", "營業 {a}–{b}", "Mở cửa {a}–{b}", "Abierto {a}–{b}", "Ouvert {a}–{b}"]});
 Object.assign(PV,{
  find:['이름, 메뉴, 동네로 찾기','Search by name or kind','ค้นหาชื่อหรือประเภท','名前や種類で探す','搜索名称或种类','搜尋名稱或種類','Tìm theo tên, loại','Busca por nombre o tipo','Chercher un nom, un type'],
  findNone:['찾는 곳이 없어요. 다른 말로 찾아보세요.','Nothing found. Try another word.','ไม่พบ ลองคำอื่น','見つかりません。別の言葉でお試しください。','没有找到，请换个词。','沒有找到，請換個詞。','Không tìm thấy. Thử từ khác.','Sin resultados. Prueba otra palabra.','Aucun résultat. Essayez un autre mot.'],
@@ -1368,10 +1386,8 @@ Object.assign(PV,{
  fdrest:['음식점','Restaurants','ร้านอาหาร','食事','餐厅','餐廳','Quán ăn','Restaurantes','Restaurants'],fdcafe:['카페','Cafés','คาเฟ่','カフェ','咖啡馆','咖啡館','Cà phê','Cafés','Cafés'],fdmkt:['시장','Markets','ตลาด','市場','市场','市場','Chợ','Mercados','Marchés'],
  seePlace:['자세히 보기','See details','ดูรายละเอียด','詳しく見る','查看详情','查看詳情','Xem chi tiết','Ver detalles','Voir le détail'],
  ring:['전화','Call','โทร','電話','电话','電話','Gọi','Llamar','Appeler'],
- askPay:['요금은 매장에 문의','Ask the shop for prices','สอบถามราคาที่ร้าน','料金はお店に確認','价格请咨询店家','價格請洽店家','Hỏi giá tại quán','Precio: consulta al local','Tarif : demandez sur place'],
- askAll:['요금과 영업시간은 매장에 확인하세요','Check prices and hours with the shop','ตรวจสอบราคาและเวลาเปิดกับร้าน','料金と営業時間はお店に確認してください','价格和营业时间请向店家确认','價格和營業時間請向店家確認','Hỏi quán về giá và giờ mở cửa','Confirma precio y horario con el local','Vérifiez tarifs et horaires sur place'],
  aboutStay:['머무는 시간 약 {n}분 (예상)','About {n} min there (estimate)','อยู่ประมาณ {n} นาที (คาดการณ์)','滞在は約{n}分（目安）','停留约{n}分钟（预计）','停留約{n}分鐘（預計）','Ở lại khoảng {n} phút (ước tính)','Unos {n} min allí (estimado)','Environ {n} min sur place (estimation)'],
- span:['{a}~{b} 사이로 골라 주세요. 영업시간은 매장에 확인하세요.','Pick a time from {a} to {b}. Check the hours with the shop.','เลือกเวลา {a}–{b} และตรวจสอบเวลาเปิดกับร้าน','{a}〜{b}で選んでください。営業時間はお店に確認してください。','请选择{a}至{b}，营业时间请向店家确认。','請選擇{a}至{b}，營業時間請向店家確認。','Chọn giờ từ {a} đến {b}. Hãy hỏi quán giờ mở cửa.','Elige entre {a} y {b}. Confirma el horario con el local.','Choisissez entre {a} et {b}. Vérifiez les horaires sur place.'],
+ span:['{a}~{b} 사이로 골라 주세요. 영업시간은 가기 전에 확인하세요.','Pick a time from {a} to {b}. Check the hours before you go.','เลือกเวลา {a}–{b} และตรวจสอบเวลาเปิดกับร้าน','{a}〜{b}で選んでください。営業時間はお店に確認してください。','请选择{a}至{b}，营业时间请向店家确认。','請選擇{a}至{b}，營業時間請向店家確認。','Chọn giờ từ {a} đến {b}. Hãy hỏi quán giờ mở cửa.','Elige entre {a} y {b}. Confirma el horario con el local.','Choisissez entre {a} et {b}. Vérifiez les horaires sur place.'],
  realBook:['시연이라 실제 매장에는 예약이 전달되지 않아요','Demo: the booking is not sent to the real shop','เดโม: การจองไม่ได้ส่งถึงร้านจริง','デモのため実際のお店に予約は送られません','演示：预约不会发送给真实店家','示範：預約不會傳送給真實店家','Bản demo: không gửi đặt chỗ đến quán thật','Demo: la reserva no llega al local real','Démo : la réservation n’est pas envoyée au vrai lieu'],
  realOnly:['예약 없이 내 일정에 넣는 곳이에요','No booking here, just add it to your plan','ไม่ต้องจอง เพิ่มในแผนได้เลย','予約なしで予定に入れる場所です','无需预约，直接加入行程','無需預約，直接加入行程','Không cần đặt chỗ, chỉ thêm vào lịch','Sin reserva: añádelo a tu plan','Sans réservation : ajoutez-le au programme'],
  ferry:['섬이라 배를 타고 가요. 배 시간을 먼저 확인하세요.','On an island. Check the ferry times first.','อยู่บนเกาะ ตรวจสอบเวลาเรือก่อน','島なので船で行きます。先に船の時間を確認してください。','位于小岛，请先确认船班。','位於小島，請先確認船班。','Trên đảo. Hãy xem giờ phà trước.','Está en una isla. Mira antes el ferry.','Sur une île. Vérifiez d’abord les bateaux.']
@@ -1457,7 +1473,7 @@ async function findAlt(id){
  if(!a.set.length)a.set=can.slice(0,3);
  a.wait=false;renderPush();if($('offer-alt')?.dataset.id===id)$('offer-alt').innerHTML=altList(id,3)
 }
-const altCard=(id,x)=>`<article class="pick-card"><button type="button" class="pick-open" data-pl="${x.i}">${placePhoto(x.i)}<span><b>${p(PL[x.i][0])}</b><small>${areaName(PA[x.i])} · ${won(x)}</small><small>${hm(x.at)} · ${money(cost([x]))}</small></span></button><button type="button" class="btn" data-alt="${id}|${x.i}|${x.at}">${say4(bookable(x.i)?'offBook':'offAdd',{t:hm(x.at)})}</button></article>`;
+const altCard=(id,x)=>`<article class="pick-card"><button type="button" class="pick-open" data-pl="${x.i}">${placePhoto(x.i)}<span><b>${p(PL[x.i][0])}</b><small>${areaName(PA[x.i])} · ${won(x)}</small><small>${[hm(x.at),money(cost([x]))].filter(Boolean).join(' · ')}</small></span></button><button type="button" class="btn" data-alt="${id}|${x.i}|${x.at}">${say4(bookable(x.i)?'offBook':'offAdd',{t:hm(x.at)})}</button></article>`;
 const altList=(id,n)=>{const a=ALT[id];if(!a||a.wait)return `<div class="alt-wait" role="status">${haru()}<span class="haru-wait">${say4('offFind')}<i></i><i></i><i></i></span></div>`;
  return a.set.length?`${n>1&&a.text?`<p class="alt-say">${esc(a.text)}</p>`:''}${a.set.slice(0,n).map(x=>altCard(id,x)).join('')}`:`<p class="sm">${say4('offNone')}</p>`};
 const timeList=(id,q,b)=>(b.times||[]).length?`<div class="offer-times"><b>${say4('offTimes')}</b><div>${b.times.map(at=>{const k=trip(q.i,at);return `<button type="button" data-take="${id}|${at}" ${k.why?'disabled':''}>${hm(at)}${k.why?`<small>${say4('offClash')}</small>`:''}</button>`}).join('')}</div></div>`:'';
@@ -1514,6 +1530,7 @@ function addSet(set){
 }
 // The shop answered on its own screen.
 function answered(){
+ linkShops();if(pvOpen&&pickAt===null&&!document.activeElement?.closest?.('.pv-pick'))detail(dt);
  const news=S.plans.map(q=>({q,b:booking(q)})).filter(x=>x.b);
  if(S.push&&!['no','ok'].includes(booking(byBook(S.push)||{})?.st))S.push=null;
  const fresh=news.filter(x=>x.b.st!=='wait'&&!x.b.told).sort((a,b)=>(b.b.st==='no')-(a.b.st==='no'));
@@ -1533,7 +1550,7 @@ function placeFoot(i){
    ${can.length?`<div class="pick-quick">${can.map(v=>`<button type="button" data-at="${v}" aria-pressed="${v===pickAt}">${hm(v)}</button>`).join('')}</div>`:''}
    <div class="pick-time">${list('pick-h',say4('hour'),Math.floor(nowAt()/60),23,1,h)}<b aria-hidden="true">:</b>${list('pick-m',say4('minute'),0,55,5,m)}</div>
    ${need?`<label class="pick-n"><span>${say4('wN')}</span><select id="pick-n">${opt([1,2,3,4,5,6,8,10].map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n)}</select></label>`:''}
-   <p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need?`<p class="pick-cost">${real(i)?say4('realBook'):money(cost([{i}]))+' · '+say4('payThere')}</p>`:''}
+   <p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need?`<p class="pick-cost">${PL[i][6]==null?'':money(cost([{i}]))+' · '+say4('payThere')}${real(i)?`${PL[i][6]==null?'':'<br>'}${say4('realBook')}`:''}</p>`:''}
    <button class="btn o" data-a="dropTime">${say4('cancel')}</button>${k.over.length?`<button class="btn pv-add" data-a="swapPlan">${say4('swap')}</button>`:`<button class="btn pv-add" data-a="saveTime" ${k.block?'disabled':''}>${say4(need?'bookAt':'useTime')}</button>`}</footer>`}
  if(q){const b=booking(q);return `<footer class="pv-foot"><p class="pv-done ${b?.st||''}" role="status"><span>${b?say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo'):t('added')}</span><button type="button" data-a="pickTime">${span(q)}<u>${say4('change')}</u></button></p>${b?.st==='wait'?`<p class="pick-cost">${say4('badge')} · ${say4(real(i)?'realBook':'payThere')}</p>`:''}<button class="btn o" data-a="cancelPlace">${b?.st==='no'?say4('out'):outName(q)}</button>${b?.st==='no'?`<button class="btn pv-add" data-offer="${q.b}">${say4('offSee')}</button>`:`<button class="btn pv-add" data-a="goHome">${t('goPlan')}</button>`}</footer>`}
  return `<footer class="pv-foot">${cab}<button class="btn pv-add" data-a="pickTime">${need?say4('book'):t('add')}</button></footer>`
@@ -1663,6 +1680,15 @@ function placeFit(i){
 }
 const sampleRev=i=>`<section class="pv-rev" id="pv-rev"><h3>${say4('rev')} ${REV[i].length}</h3><ul>${REV[i].map((r,k)=>review(r,i,k)).join('')}</ul></section>`;
 const sampleInfo=(i,x)=>`<section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span>${S.lang?`<span>${roadName(i)}</span>`:''}<span lang="ko" class="${S.lang?'addr-ko':''}">${ADDR[i]}</span> <span class="pv-tag">${say4('demo')}</span></span></li><li>${ic('clock')}<span>${t('min',{n:dur(i)})} · ${hm(OPEN[i])}–${hm(PL[i][4])}</span></li><li>${ic('won')}<span>${won(x)}${bookable(i)?` · ${money(cost([x]))}`:''}</span></li></ul></section>`;
+// A shop writes its menu in Korean; each name is translated once and kept.
+let names={};try{names=JSON.parse(localStorage.getItem('pj-menu-names'))||{}}catch{}
+const nameKey=n=>L[S.lang]+':'+n,itemName=n=>names[nameKey(n)]||n;
+async function nameItems(i){
+ if(!S.lang||!linked(i))return;const lang=S.lang;let fresh=0;
+ for(const m of linked(i).items){const k=nameKey(m.name);if(names[k]||!/[가-힣]/.test(m.name))continue;try{names[k]=(await translateText(m.name,'ko',L[lang])).replace(/[.。]$/,'');fresh++}catch{break}}
+ if(!fresh)return;try{localStorage.setItem('pj-menu-names',JSON.stringify(names))}catch{}
+ if(dt===i&&S.lang===lang)document.querySelectorAll('[data-item]').forEach(e=>{e.firstChild.textContent=itemName(linked(i).items[+e.dataset.item].name)})
+}
 function placeView(i){
  const x=placeOf(i),v=visit(i),from=v.prev.spot.name,to=v.next.spot.name;
  const act=(attr,icon,name,cls='')=>`<button type="button" class="${cls}" ${attr}><i>${ic(icon)}</i><span>${name}</span></button>`;
@@ -1679,7 +1705,7 @@ function placeView(i){
     ${m_&&islet(PXY[i])?`<p class="real-say">${ic('jeju')}<span>${say4('ferry')}</span></p>`:''}${m_&&skyBad(i)?`<p class="real-say warn">${ic('wx'+skyNow())}<span>${say4('skyWarn')}</span></p>`:''}${placeFit(i)}
    </header>
    <nav class="pv-tabs" aria-label="${p(x.n)}">${(m_?['info','map','near']:['info','map','rev','near']).map(tab).join('')}</nav>
-   ${m_?`<section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span lang="ko">${m_.addr}</span></li>${m_.tel?`<li>${ic('tel')}<a href="tel:${m_.tel.replace(/[^0-9]/g,'')}">${m_.tel}</a></li>`:''}${m_.menu?`<li>${ic('ty3')}<span lang="ko">${esc(m_.menu)}</span></li>`:''}<li>${ic(inside(i)?'home':'wxsun')}<span>${say4(inside(i)?'indoor':'outdoor')}</span></li><li>${ic('clock')}<span>${say4('aboutStay',{n:dur(i)})}</span></li><li>${ic('won')}<span>${say4('askAll')}</span></li></ul>
+   ${m_?`<section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span lang="ko">${m_.addr}</span></li>${m_.tel?`<li>${ic('tel')}<a href="tel:${m_.tel.replace(/[^0-9]/g,'')}">${m_.tel}</a></li>`:''}${m_.menu?`<li>${ic('ty3')}<span lang="ko">${esc(m_.menu)}</span></li>`:''}<li>${ic(inside(i)?'home':'wxsun')}<span>${say4(inside(i)?'indoor':'outdoor')}</span></li><li>${ic('clock')}<span>${say4('aboutStay',{n:dur(i)})}</span></li>${linked(i)?`<li>${ic('clock')}<span>${say4('openAt',{a:hm(OPEN[i]),b:hm(PL[i][4])})}</span></li><li class="menu-li">${ic('won')}<dl>${linked(i).items.map((m,k)=>`<div><dt data-item="${k}">${esc(S.lang?itemName(m.name):m.name)}${S.lang?`<small lang="ko">${esc(m.name)}</small>`:''}</dt><dd>${m.won?m.won.toLocaleString('en-US')+(S.lang?' ':'')+t('won'):t('zero')}</dd></div>`).join('')}</dl></li>`:pricing(i)?`<li>${ic('won')}<span>${say4('payWait')}</span></li>`:''}</ul>
     ${S.lang||S.diet?`<details class="ask-more"><summary>${ic('chat')}${say4('s_ask')}${ic('chevron')}</summary>${askRows(PT[i]===3)}</details>`:''}
     <p class="real-say">${ic('ok')}<span>${say4(m_.ask?'realBook':'realOnly')}</span></p><p class="sm">${say4('photoNote')} · ${t('src')}: <a href="${esc(m_.url)}" target="_blank" rel="noopener noreferrer">${esc(m_.src)}</a> ${REAL_ON}</p></section>`:sampleInfo(i,x)}
    ${m_?'':sampleRev(i)}
@@ -1750,7 +1776,7 @@ function detail(i,at){
  if(!pvOpen){pvOpen=true;history.pushState(null,'',location.href)}
  const box=document.querySelector('.pv'),side=$('pv-side');side.scrollTop=keep[0];box.scrollTop=keep[1];
  if(!again)$('ov').querySelector('.pv-x').focus({preventScroll:true});
- mountPlaceMap(i);
+ mountPlaceMap(i);nameItems(i);
  const mark=()=>{box.classList.toggle('deep',box.scrollTop>box.querySelector('.pv-photos').offsetHeight-70);let on=null;box.querySelectorAll('.pv-tabs button').forEach(b=>{const r=$('pv-'+b.dataset.pv).getBoundingClientRect();if(b.offsetParent&&r.top<box.getBoundingClientRect().top+150&&(!on||r.top>on.top))on={b,top:r.top}});
   const roll=getComputedStyle(side).display==='contents'?box:side,end=roll.scrollTop>20&&roll.scrollTop+roll.clientHeight>roll.scrollHeight-4;
   if(end)on={b:box.querySelector('.pv-to-near')};
@@ -1772,7 +1798,7 @@ function haruPlaces(ask='',L=stops()){
  for(const k of [0,1,2,3,4,5])all.filter(x=>PT[x.i]===k&&canEat(x.i)&&!RM[x.i].plain&&!isCafe(x.i)).slice(0,5).forEach(x=>pick.add(x));
  all.filter(x=>isCafe(x.i)).slice(0,4).forEach(x=>pick.add(x));
  const out=[];let n=0;
- for(const x of pick){if(!x)continue;const i=x.i,r=[i,S.lang?x.n[1]:x.n[0],kind[PT[i]],(S.lang?RM[i].sub[1]:RM[i].sub[0]+(RM[i].menu?' '+RM[i].menu:''))+(inside(i)?' (indoor)':'')+(islet(PXY[i])?' (ferry)':''),AREA[PA[i]][0][S.lang?1:0],dur(i),planOf(i)?'already in plan':x.why==='fit'?hm(x.at):'no',PLACES[i][11]].join('|').slice(0,150);
+ for(const x of pick){if(!x)continue;const i=x.i,r=[i,S.lang?x.n[1]:x.n[0],kind[PT[i]],(S.lang?RM[i].sub[1]:RM[i].sub[0]+(RM[i].menu?' '+RM[i].menu:''))+(inside(i)?' (indoor)':'')+(islet(PXY[i])?' (ferry)':''),AREA[PA[i]][0][S.lang?1:0],dur(i),planOf(i)?'already in plan':x.why==='fit'?hm(x.at):'no',PLACES[i][11],PL[i][6]??'?'].join('|').slice(0,160);
   n+=r.length+3;if(n>6600)break;out.push(r)}
  return out
 }
@@ -1783,7 +1809,7 @@ function haruFacts(ask){
   traveller:{with:who[S.who],people:S.n,age:{m:'under 19',20:'20s-30s',40:'40s-50s',60:'60 or over'}[S.age],wantsArea:S.area==='all'?'anywhere':en(S.area),staysIn:en(S.stay)},
   mustBe:`${PV[S.due.k][1]} at ${hm(S.due.t)}`,
   myPlan:L.filter(s=>!s.due).map(s=>`${hm(s.t)}-${hm(s.e)} ${s.q?PL[s.q.i][0][1]:plain(s.name)}`),
-  placeColumns:'id|name|kind|what|area|minutes there|first free start|effort 0-2',prices:'not known, tell them to ask the shop',hours:'not known, tell them to check before going',
+  placeColumns:'id|name|kind|what|area|minutes there|first free start|effort 0-2|won per person',prices:'a question mark means the shop has not linked its price yet; say so',hours:'not known unless stated, tell them to check before going',
   places:haruPlaces(ask,L),
   eventsToJoin:JOIN.map(x=>`${x.d} ${x.h} ${x.n[1]}, ${en(x.area)}`),eventsToWatch:tour(0).g.map(m=>`${m.d} ${m.h} ${plain(vs(m))}`)})
 }
@@ -1853,7 +1879,7 @@ function scrollThumb(){
   clearTimeout(timer);timer=setTimeout(()=>bar.classList.remove('on'),800)
  },{capture:true,passive:true})
 }
-function start(d){scaleText();scrollThumb();aiRolling();try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(me)}catch{}PJBook.watch(answered);readSky();try{
+function start(d){scaleText();scrollThumb();aiRolling();try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(me)}catch{}linkShops();PJBook.watch(answered);readSky();try{
   const saved=JSON.parse(sessionStorage.getItem('pj-plan'));
   if(saved&&saved.sc===S.sc&&Array.isArray(saved.games))S.games=saved.games.filter(k=>/^(\d+|j):\d+$/.test(k)&&gameOf(k));
   if(saved&&saved.sc===S.sc&&Array.isArray(saved.plans))S.plans=saved.plans.filter(q=>PL[q?.i]&&Number.isInteger(q.at));

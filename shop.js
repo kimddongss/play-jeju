@@ -13,11 +13,15 @@ const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC
 const real=i=>i>=REAL_FROM,samplesOpen=PLACES.map((x,i)=>i).filter(i=>!real(i)&&PLACES[i][6]!=='0'),openNow=()=>[...new Set([...PJBook.all().map(b=>b.i).filter(i=>real(i)&&PLACES[i]),...samplesOpen])];
 let store={};try{store=JSON.parse(localStorage.getItem('pj-shop'))||{}}catch{}
 const asked=new URLSearchParams(location.search).get('tab');
-let shop=openNow().includes(store.shop)?store.shop:null,tab=['guests','reviews','report'].includes(asked)?asked:'home',replies=store.replies||{},samples=store.samples||{},toast=null,timer,talking=null;
+// A shop's own prices and hours replace the sample ones here too.
+const LISTED=PLACES.map(a=>[a[6],a[3],a[4]]);
+function link(){const all=PJBook.infos();LISTED.forEach(([p,o,c],i)=>{const v=all[i],w=v?.items?.[0]?.won;PLACES[i][6]=w===undefined?p:w.toLocaleString('en-US');PLACES[i][3]=v?.open??o;PLACES[i][4]=v?.close??c})}
+link();
+let shop=Number.isInteger(store.shop)&&(real(store.shop)&&PLACES[store.shop]||openNow().includes(store.shop))?store.shop:null,tab=['guests','reviews','report'].includes(asked)?asked:'home',replies=store.replies||{},samples=store.samples||{},toast=null,timer,talking=null;
 const save=()=>{try{localStorage.setItem('pj-shop',JSON.stringify({shop,replies,samples}))}catch{}};
 // With no choice made yet, open the shop that has just been booked.
 const pick=()=>shop??PJBook.all().filter(b=>b.st==='wait').pop()?.i??9;
-const name=i=>PLACES[i][0][0],price=b=>PLACES[b.i][6]==null?null:+PLACES[b.i][6].replace(',','')*b.n,won=n=>n===null?'매장 요금표대로':n.toLocaleString('ko-KR')+'원',area=i=>AREA[PLACES[i][8]][0][0];
+const name=i=>PLACES[i][0][0],price=b=>PLACES[b.i][6]==null?null:+PLACES[b.i][6].replace(/,/g,'')*b.n,won=n=>n===null?'요금 입력 전':n.toLocaleString('ko-KR')+'원',area=i=>AREA[PLACES[i][8]][0][0];
 const whoName=k=>({s:'혼자',f:'가족',c:'연인',m:'친구'}[k]||'개인'),party=b=>`${whoName(b.who)} ${b.n}명`,ends=b=>b.at+PLACES[b.i][1]+PLACES[b.i][2];
 // Three sample bookings so that the screen is never empty. They carry a label.
 const seed=i=>real(i)?[]:[['ja','c',2,150,'ok'],['zh-Hant','f',4,300,'wait'],['en','m',3,30,'ok']].map(([lang,who,n,off,st],k)=>{const id=`s${i}-${k}`,len=PLACES[i][1]+PLACES[i][2],at=Math.floor(Math.min(PLACES[i][4]-len,Math.max(PLACES[i][3],780)+off)/10)*10;return{id,i,lang,who,n,at,sample:1,st,again:k===1,...samples[id]}});
@@ -45,7 +49,7 @@ const V={
    :next?`<section class="lead"><p class="eyebrow"><span>답할 예약이 없어요. 다음 손님</span></p><h1><strong>${hm(next.at)}</strong><small>~ ${hm(ends(next))}</small></h1><p class="what"><b>${party(next)}</b> · ${langName(next.lang)}</p><div class="acts"><button type="button" class="btn main" data-open="${next.id}">손님 정보 보기</button></div></section>`
    :`<section class="lead"><p class="eyebrow"><span>오늘</span></p><h1 class="say">아직 예약이 없어요</h1><p class="what">여행자용 앱에서 이 매장을 예약하면 바로 여기에 떠요.</p></section>`;
   return `${lead}<dl class="sum"><div><dt>예약</dt><dd>${live.length}<small>건</small></dd></div><div><dt>손님</dt><dd>${live.reduce((a,b)=>a+b.n,0)}<small>명</small></dd></div>${real(i)?'':`<div><dt>매장 결제 예정</dt><dd>${Math.round(live.reduce((a,b)=>a+price(b),0)/1000)/10}<small>만원</small></dd></div>`}</dl>
-   ${all.length?`<section class="group"><h2>오늘 일정</h2><div class="rows">${all.map(b=>row(b,`data-open="${b.id}"`,langName(b.lang)+(b.moved?' · 제안한 시간으로 옮김':b.took!==undefined?' · 다른 액티비티로 바꿈':'')+(b.sample?' · 예시':''))).join('')}</div></section>`:''}`},
+   ${infoCard(i)}${all.length?`<section class="group"><h2>오늘 일정</h2><div class="rows">${all.map(b=>row(b,`data-open="${b.id}"`,langName(b.lang)+(b.moved?' · 제안한 시간으로 옮김':b.took!==undefined?' · 다른 액티비티로 바꿈':'')+(b.sample?' · 예시':''))).join('')}</div></section>`:''}`},
  // Question: who is coming, and how do I talk with them?
  guests(i){
   const all=list(i).filter(b=>b.st==='ok'||b.st==='wait'),by={};all.forEach(b=>by[b.lang]=(by[b.lang]||0)+b.n);
@@ -86,6 +90,18 @@ function stats(i){
   ['자주 묻는 질문에 먼저 답해 두기',`"${top[0]}"의 답을 매장 소개에 적어 보세요.`,`이번 분기에 ${top[1]}번 들어온 질문`],
   [`${low[0]} 시간에 2인 할인 시험하기`,'비어 있는 시간을 먼저 채워 보세요.',`${high[0]} ${high[1]}건, ${low[0]} ${low[1]}건`],
   [sea?'탈의실 안내 사진 올리기':food?'메뉴판에 재료 그림 넣기':'안내문을 네 언어로 준비하기',sea?'미리 보면 불편을 덜 느껴요.':food?'글을 몰라도 고를 수 있어요.':'영어, 일본어, 중국어 손님이 많아요.',`후기에 "${word[2][0]}" ${word[2][1]}번`]]}
+}
+/* ---- prices and hours, shown in the traveller app as soon as they are saved ---- */
+const infoOf=i=>PJBook.infos()[i]||(real(i)?null:{items:[{name:'1인 이용',won:+LISTED[i][0].replace(/,/g,'')}],open:LISTED[i][1],close:LISTED[i][2]});
+const infoCard=i=>{const v=infoOf(i);return v?`<section class="card info"><div class="line"><h3>요금과 영업시간</h3><button type="button" class="link" data-info>고치기</button></div><dl>${v.items.map(m=>`<div><dt>${esc(m.name)}</dt><dd>${won(m.won)}</dd></div>`).join('')}<div><dt>영업시간</dt><dd>${hm(v.open)}~${hm(v.close)}</dd></div></dl>${PJBook.infos()[i]?`<p class="on">${ic('ok')}여행자용 앱과 연동됐어요</p>`:''}</section>`
+ :`<section class="card info"><h3>요금을 연동해 주세요</h3><p class="sub">여기에 넣으면 여행자용 앱에 9개 언어로 바로 보여요.</p><button type="button" class="btn main" data-info>요금과 영업시간 넣기</button></section>`};
+const itemRow=(m={name:'',won:''},k=0)=>`<div class="item"><input name="name" maxlength="24" aria-label="${k+1}번째 이름" placeholder="${k?'메뉴나 체험 이름':PLACES[pick()][7]===3?'대표 메뉴':'1인 체험'}" value="${esc(m.name)}" ${k?'':'required'}><input name="won" inputmode="numeric" maxlength="9" aria-label="${k+1}번째 요금" placeholder="요금" value="${m.won===''?'':(+m.won).toLocaleString('ko-KR')}" ${k?'':'required'}><span>원</span></div>`;
+function infoSheet(){
+ const i=pick(),v=infoOf(i)||{items:[],open:LISTED[i][1],close:LISTED[i][2]},times=n=>Array.from({length:48},(_,k)=>k*30).map(m=>`<option value="${m}" ${m===n?'selected':''}>${hm(m)}</option>`).join('');
+ const rows=[...v.items];while(rows.length<3)rows.push({name:rows.length?'':RM[i]?.menu?.slice(0,24)||'',won:''});
+ show('요금과 영업시간',`<form id="info"><p class="lab">첫 줄이 1인 대표 요금이 돼요. 무료면 0을 적으세요.</p><div id="items">${rows.map(itemRow).join('')}</div><button type="button" class="link" data-additem>한 줄 더하기</button>
+  <div class="hours"><label class="field"><span>여는 시간</span><select name="open">${times(v.open)}</select></label><label class="field"><span>닫는 시간</span><select name="close">${times(v.close)}</select></label></div><p class="no" id="info-no" role="alert" hidden></p>
+  <div class="acts stick"><button type="button" class="btn quiet" data-close>닫기</button><button class="btn main">여행자용 앱에 보내기</button></div></form>`)
 }
 /* ---- bottom sheets ---- */
 const sheet=$('sheet');let origin=null;
@@ -128,7 +144,8 @@ function talk(lang){
  show('손님과 통역',`<label class="field"><span>손님의 언어</span><select id="tl">${L.slice(1).map(c=>`<option value="${c}" ${c===lang?'selected':''}>${langName(c)}</option>`).join('')}</select></label><div class="talk" id="talk"></div><form id="tf"><label class="sr" for="tt">글로 적기</label><input id="tt" maxlength="200" autocomplete="off" placeholder="글로 적어도 돼요"><button class="btn quiet">번역</button></form>`);
  talking=PJTalk($('talk'),{guest:lang,names:{[lang]:OWN[li(lang)],ko:'한국어'},word:k=>TALK[k],translate})
 }
-function shops(){show('매장 고르기',`<p class="sub">시연에서는 매장을 바꿔 볼 수 있어요.</p><div class="rows shops">${openNow().sort((a,b)=>waiting(b)-waiting(a)).map(k=>{const n=PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;return `<button type="button" class="row" data-shop="${k}" aria-current="${k===pick()}"><span><b>${name(k)}</b><small>${area(k)}</small></span>${n?`<em class="st wait">새 예약 ${n}</em>`:''}${k===pick()?ic('ok'):''}</button>`}).join('')}</div>`)}
+const shopFound=w=>{const k=w.trim().toLowerCase();return k?PLACES.map((x,i)=>i).filter(i=>real(i)&&RM[i].hay.includes(k)).slice(0,12).map(i=>`<button type="button" class="row" data-shop="${i}"><span><b>${name(i)}</b><small>${area(i)} · ${RM[i].sub[0]}</small></span>${ic('go')}</button>`).join('')||'<p class="sub">찾는 매장이 없어요.</p>':''};
+function shops(){show('매장 고르기',`<label class="field"><span>실제 매장 900곳에서 찾기</span><input id="find-shop" type="search" autocomplete="off" placeholder="매장 이름이나 동네"></label><div class="rows shops" id="shops-found"></div><p class="lab">시연용 매장</p><div class="rows shops">${openNow().sort((a,b)=>waiting(b)-waiting(a)).map(k=>{const n=PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;return `<button type="button" class="row" data-shop="${k}" aria-current="${k===pick()}"><span><b>${name(k)}</b><small>${area(k)}</small></span>${n?`<em class="st wait">새 예약 ${n}</em>`:''}${k===pick()?ic('ok'):''}</button>`}).join('')}</div>`)}
 /* ---- page ---- */
 const waiting=k=>PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;
 // The demo has many shops on one screen, so a booking for another one is pointed out.
@@ -153,6 +170,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if('undo' in x){const u=toast?.undo;toast=null;u?.();draw()}
  else if(x.shop){shop=+x.shop;save();if(b.classList.contains('other'))tab='home';hide();draw(1)}
  else if(x.tab){tab=x.tab;if(!toast?.undo)toast=null;draw(1)}
+ else if('info' in x)infoSheet();
+ else if('additem' in x){const g=$('items');if(g.children.length<8){g.insertAdjacentHTML('beforeend',itemRow(undefined,g.children.length));g.lastElementChild.querySelector('input').focus()}}
  else if(x.open)detail(x.open);
  else if(x.ok)answer(x.ok,'ok');
  else if(x.no)refuse(x.no);
@@ -166,13 +185,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(x.fill){$('rt').value=x.fill;$('rt').focus()}
  else if(x.orig){const r=REV[pick()][+x.orig],p=$('rv'+x.orig),on=b.getAttribute('aria-expanded')!=='true';p.textContent=on?r[2]:r[3];p.lang=on?L[r[0]]:'ko';b.setAttribute('aria-expanded',on);b.textContent=on?'번역 보기':'원문 보기'}});
 document.addEventListener('change',e=>{if(e.target.id==='tl')talk(e.target.value)});
+document.addEventListener('input',e=>{
+ if(e.target.id==='find-shop')$('shops-found').innerHTML=shopFound(e.target.value);
+ if(e.target.name==='won'){const n=e.target.value.replace(/[^0-9]/g,'');e.target.value=n?(+n).toLocaleString('ko-KR'):''}});
 document.addEventListener('submit',async e=>{e.preventDefault();
+ if(e.target.id==='info'){
+  const items=[...document.querySelectorAll('#items .item')].map(r=>({name:r.children[0].value.trim(),won:r.children[1].value.replace(/[^0-9]/g,'')})).filter(m=>m.name||m.won),open=+e.target.elements.open.value,close=+e.target.elements.close.value;
+  const bad=!items.length||items.some(m=>!m.name||m.won==='')?'이름과 요금을 모두 적어 주세요.':close<=open?'닫는 시간이 여는 시간보다 늦어야 해요.':'';
+  if(bad){$('info-no').textContent=bad;$('info-no').hidden=false;return}
+  shop=pick();save();PJBook.setInfo(shop,{items:items.map(m=>({name:m.name,won:+m.won})),open,close,ts:Date.now()});link();hide();say('여행자용 앱에 바로 보여요');return}
  if(e.target.id==='tf'){const v=$('tt').value.trim();if(v){$('tt').value='';talking?.type(v)}return}
  if(e.target.id!=='reply')return;const id=e.target.dataset.id,ko=$('rt').value.trim();if(!ko)return;
  const [i,k]=id.split(':').map(Number),a=replies[id]={ko};hide();draw();
  try{a.out=await translate(ko,'ko',L[REV[i][k][0]])}catch{a.err=1}
  if(replies[id]!==a)return;if(a.out){save();say('답글을 올렸어요')}else draw()});
 // The guest may have moved on already, so an old undo is withdrawn.
-PJBook.watch(()=>{const b=toast?.undo&&PJBook.get(toast.id);if(b&&(b.st!==toast.st||b.took!==undefined||b.moved))toast=null;draw()});
+PJBook.watch(()=>{link();const b=toast?.undo&&PJBook.get(toast.id);if(b&&(b.st!==toast.st||b.took!==undefined||b.moved))toast=null;draw()});
 draw()
 })();

@@ -306,7 +306,10 @@ html[data-handset] .push{top:46px;max-height:calc(100dvh - 58px)}
 #root#root .ai-full{padding:8px 20px 10px}
 #root#root .ai-full p{margin:0;font-size:18px;font-weight:700;line-height:1.4;color:var(--ink)}
 #root#root.web .ai-full .btn{width:100%;margin:14px 0 0;min-height:52px}
-#root#root .haru-tip{position:absolute;z-index:2;left:var(--gutter);top:calc(var(--head) + 6px);max-width:min(46vw,210px);min-height:44px;border:0;border-radius:16px 16px 4px 16px;padding:8px 12px;background:#0b5cff;color:#fff;font:inherit;font-size:14px;--fs:1;font-weight:700;line-height:1.35;text-align:start;word-break:keep-all;text-wrap:balance;cursor:pointer}
+#root#root .haru-tip{position:absolute;z-index:2;left:var(--gutter);top:calc(var(--head) + 6px);max-width:min(48vw,220px);min-height:44px;display:grid;gap:1px;border:0;border-radius:16px 16px 4px 16px;padding:8px 13px 9px 10px;background:#0b5cff;color:#fff;font:inherit;--fs:1;line-height:1.3;text-align:start;word-break:keep-all;cursor:pointer}
+#root#root .haru-tip b{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+#root#root .haru-tip .i{flex:none;width:22px;height:22px}
+#root#root .haru-tip span{font-size:13.5px;font-weight:600;padding-inline-start:2px;text-wrap:balance}
 #root#root.web .feature.day-hero{position:relative}
 #root#root button.plan-cab{padding:0 14px 0 10px;margin:6px 0 2px;background:var(--wash,#eaf3ff);border-radius:14px}
 #root#root .plan-name{padding:4px 8px;margin:0 -8px;border-radius:10px}
@@ -371,10 +374,6 @@ html[data-text] #root#root.web .pj-dock a{font-size:max(12.5px,calc(11px*var(--f
 @media(min-width:380px){html[data-text=max] #root#root.web .pj-dock a{font-size:max(14px,calc(11px*var(--fs,1)))}}
 
 /* Weather and situations */
-#root#root .ai-sky{display:flex;align-items:center;gap:8px;width:calc(100% - 40px);margin:10px 20px 2px;padding:8px 10px 8px 12px;min-height:44px;border:0;border-radius:14px;background:var(--wash);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.35;text-align:start;cursor:pointer}
-#root#root .ai-sky .i:first-child{flex:none;width:22px;height:22px;color:var(--link)}
-#root#root .ai-sky span{flex:1;min-width:0}#root#root .ai-sky b{margin-inline-end:2px;font-weight:780}
-#root#root .ai-sky .i:last-child{flex:none;width:16px;height:16px;color:var(--soft)}
 #root#root .sits>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 #root#root .sits button{display:flex;align-items:center;gap:10px;min-height:60px;min-width:0;padding:8px 10px;border:0;border-radius:16px;background:var(--wash);color:var(--ink);font:inherit;font-size:15px;font-weight:680;line-height:1.3;text-align:start;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer}
 #root#root .sits i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--surface);color:var(--link)}#root#root .sits .i{width:20px;height:20px}
@@ -392,3 +391,30 @@ html[data-text=max] #root#root .sits>div{grid-template-columns:1fr}
 #root#root .ask-more{margin-top:12px}#root#root .ask-more summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;border-radius:14px;background:var(--weak);font-size:16px;font-weight:700;cursor:pointer;list-style:none}#root#root .ask-more summary::-webkit-details-marker{display:none}#root#root .ask-more summary .i:last-child{margin-inline-start:auto;width:17px;height:17px}#root#root .ask-more[open] summary .i:last-child{transform:rotate(90deg)}#root#root .ask-more .phr{margin-top:8px}
 #root#root .filters{display:grid;gap:8px;min-width:0}#root#root .filters>*{margin-block:0!important}
 @media(max-width:350px){#root#root .sits button{font-size:13.5px;gap:7px;padding:8px}#root#root .sits i{width:30px;height:30px;border-radius:10px}#root#root.web .jh-tools .seg span{display:none}}
+/* The scene follows the weather. */
+#root#root .sky-cloud .cover{filter:saturate(.75) brightness(.95)}
+#root#root .sky-rain .cover{filter:saturate(.5) brightness(.78)}
+#root#root .sky-rain::after{content:"";position:absolute;inset:-60px 0 14%;pointer-events:none;background:repeating-linear-gradient(102deg,transparent 0 13px,#ffffff59 13px 14px,transparent 14px 27px);-webkit-mask-image:repeating-linear-gradient(#000 0 14px,transparent 14px 34px);mask-image:repeating-linear-gradient(#000 0 14px,transparent 14px 34px);animation:rain .7s linear infinite}
+#root#root .match-visual{overflow:hidden}
+@keyframes rain{from{transform:translateY(-34px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#root#root .sky-rain::after{animation:none}}
+#root#root .menu-li{align-items:flex-start}#root#root .menu-li dl{flex:1;margin:0;display:grid;gap:8px}#root#root .menu-li dl>div{display:flex;justify-content:space-between;gap:14px}#root#root .menu-li dt{min-width:0}#root#root .menu-li small{display:block;font-size:13px;color:var(--soft)}#root#root .menu-li dd{margin:0;flex:none;font-weight:750;font-variant-numeric:tabular-nums}
+/* Home: the white card always ends above the menu, with its booking button pinned inside. Only the stops scroll when they do not fit. */
+#root#root .ai-now{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}
+#root#root .ai-due{margin-top:0}
+#root#root .ai-slide .set{margin:4px 0 8px}#root#root .set button{min-height:38px;padding:6px 0}
+@media(max-width:700px){
+ #root#root.web .ai-hero .feature-copy:has(.ai-roll){display:flex;flex-direction:column;padding:12px 0 2px;max-height:max(250px,calc(100dvh - var(--head) - .875*var(--scene) - var(--dock) + 4px))}
+ #root#root .ai-hero :is(.ai-head,.ai-now){flex:none}
+ #root#root .ai-hero .ai-roll{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;margin-top:6px}
+ #root#root .ai-hero .ai-track{flex:0 1 auto;min-height:0}
+ #root#root .ai-hero .ai-ctl{flex:none;margin:0}#root#root.web .ai-hero .ai-ctl button{height:34px}
+ #root#root.web .ai-hero .ai-track{margin-top:4px}#root#root.web .ai-hero .ai-top :is(img,.pic){width:54px;height:54px}#root#root.web .ai-hero .ai-top{grid-template-columns:54px minmax(0,1fr)}
+ #root#root.web .ai-hero .ai-slide{min-height:0;max-height:100%}
+ #root#root .ai-mid{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none}
+ #root#root .ai-mid::-webkit-scrollbar{display:none}
+ #root#root.web .ai-hero .ai-slide>.btn{flex:none;margin:6px 0 0;position:relative}
+ #root#root.web .ai-hero .ai-slide>.btn::before{content:"";position:absolute;inset:auto 0 100%;height:18px;pointer-events:none;background:linear-gradient(transparent,var(--surface));border-radius:0}
+}
+@media(max-width:700px){#root#root .ai-now{column-gap:0;font-size:14px}#root#root .ai-now p{margin-inline-end:2px}#root#root .ai-due{font-size:13.5px;gap:0 5px;padding-inline:8px;margin-inline:0 -10px}#root#root .ai-now>p:has(strong)+.ai-due{margin-inline-start:-8px}}
+#root#root.web .ai-hero .ai-slide li{line-height:1.3}
