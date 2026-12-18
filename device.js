@@ -169,3 +169,56 @@ if (!window.pjDevice && typeof REAL !== 'undefined' && typeof AREA !== 'undefine
   script.src = './stays.js?v=st2';
   document.head.append(script);
 }
+
+// The dolphin is a planner illustration. Keep the coast and all weather variants intact.
+function mountScubaMascot() {
+  const root = document.getElementById('root');
+  if (!root || typeof window.chain !== 'function') return;
+  const scuba = [];
+  RM.forEach((meta, i) => {
+    if (meta?.sub[0] === '다이빙' && /스쿠버|scuba/i.test(PLACES[i][0].join(' '))) scuba.push(i);
+  });
+  const ready = new Image();
+  let last, weatherOpen = false;
+  function refresh() {
+    // skyArt postpones its redraw while the picker is open. Apply loaded
+    // images on close too, including the very first selection of each sky.
+    const open = !!root.querySelector('#ov [data-sky]');
+    const closed = weatherOpen && !open;
+    weatherOpen = open;
+    if (closed && root.querySelector('.haru-tip') && !root.querySelector('#ov > *') && typeof window.draw === 'function') {
+      const restore = document.activeElement?.matches('.haru-tip');
+      window.draw();
+      if (restore) root.querySelector('.haru-tip')?.focus({preventScroll:true});
+    }
+    const pose = root.querySelector('.match-visual.sky-sun .haru-field img');
+    if (!pose || pose === last) return;
+    last = pose;
+    // The planner also uses sun while the forecast is pending or unavailable.
+    const temp = root.querySelector('.haru-tip b')?.textContent.match(/(-?\d+)°/);
+    if (temp) {
+      if (Number(temp[1]) < 12) return;
+    } else {
+      try { if (JSON.parse(localStorage.getItem('pj-me'))?.sky !== 'sun') return; }
+      catch { return; }
+    }
+    const area = document.getElementById('me-area')?.value || 'all';
+    // Reuse the itinerary's time, travel, opening hours and duplicate checks.
+    if (!scuba.some(i => (area === 'all' || PLACES[i][8] === area) && window.chain([i]).length)) return;
+    const apply = () => {
+      if (!pose.isConnected || !ready.naturalWidth) return;
+      pose.src = ready.src;
+      // Put the splash on the water, just above the grass.
+      pose.parentElement.style.bottom = '26%';
+      pose.parentElement.style.height = '73%';
+    };
+    if (!ready.getAttribute('src')) ready.src = './assets/identity/haru-travel-scuba.webp?v=1';
+    if (ready.complete) apply();
+    else ready.onload = apply;
+  }
+  new MutationObserver(refresh).observe(root, {childList:true, subtree:true});
+  refresh();
+}
+if (!window.pjDevice && typeof RM !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', mountScubaMascot, {once:true});
+}
