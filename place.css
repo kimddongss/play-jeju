@@ -170,11 +170,35 @@ html[data-theme=dark] .pv :is(a,button):focus-visible{outline-color:#8ec5ff}
 #root .cab-panel .ib{width:44px;height:44px;border:0;border-radius:50%;background:var(--weak,var(--raised));color:var(--ink)}
 #root .cab-panel h2{display:flex;gap:9px;align-items:center;font-size:22px;line-height:1.25;font-weight:800}
 #root .cab-panel h2 svg{width:32px;height:32px}
-.cab-trip{display:grid;gap:3px;text-align:center;font-size:17px}
-.cab-trip span,.cab-scan p{font-size:14px;color:var(--soft);font-weight:550}
-.cab-scan{text-align:center}
-.cab-scan canvas{display:block;width:min(192px,34vh);height:auto;aspect-ratio:1;margin:0 auto 6px;border-radius:10px;image-rendering:pixelated}
-.cab-panel .pv-warn{line-height:1.4;font-size:13px;text-align:center}
+#root .cab-panel h2 small{color:var(--link);background:var(--wash);font-size:13px;line-height:1.3;padding:5px 8px;border-radius:8px;letter-spacing:0}
+#root .cab-panel h3{font-size:19px;margin:4px 0 0;line-height:1.4}
+#root .cab-panel .ib{flex:none;display:grid;place-items:center}
+#root .cab-panel .ib svg{color:var(--ink)}
+#root .cab-main{display:grid;gap:12px;min-width:0}
+#root .cab-trip{display:grid;gap:10px;background:var(--weak);border-radius:18px;padding:16px;line-height:1.35}
+.cab-trip>div{display:flex;gap:14px;align-items:baseline}
+.cab-trip span{color:var(--soft);font-size:14px;min-width:42px;flex:none}
+.cab-trip b{font-size:16px;font-weight:730;overflow-wrap:anywhere}
+.cab-trip small{font-size:14px;color:var(--link);font-weight:650}
+.cab-options{max-height:42vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#root .cab-options button{
+ width:100%;text-align:left;padding:10px 4px;background:none;border:0;color:var(--ink);
+ display:grid;grid-template-columns:44px 1fr 20px;gap:12px;align-items:center;border-radius:12px
+}
+#root .cab-options .pic,#root .cab-options img{display:block;margin:0;width:44px;height:44px;border-radius:13px;object-fit:cover}
+#root .cab-options b{display:block;font-size:16px;font-weight:720;line-height:1.35}
+#root .cab-options small{display:block;color:var(--soft);font-size:14px;font-weight:550;margin-top:2px}
+#root .cab-options svg{width:18px;height:18px;color:var(--soft)}
+#root .cab-options button:hover,#root .cab-options button:focus-visible{background:var(--wash)}
+#root .cab-options button:focus-visible{outline-offset:-2px}
+.cab-status{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--link);font-weight:780;font-size:20px;line-height:1.35;padding:12px 0}
+.cab-status:before{content:"";width:18px;height:18px;flex:none;border:3px solid var(--wash);border-top-color:currentColor;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.cab-status:not(.matched):before{animation:cab-wait .75s linear infinite}}
+@keyframes cab-wait{to{transform:rotate(360deg)}}
+.cab-status.matched:before{height:9px;width:17px;border:solid currentColor;border-width:0 0 3px 3px;border-radius:0;transform:translateY(-2px) rotate(-45deg)}
+.cab-note{font-size:13px;font-weight:570;color:var(--soft);line-height:1.45;text-align:center}
+#root .quick button.quick-cab,#root button.plan-cab{border:0;background:none;box-shadow:none}
+#root button.plan-cab{padding:0}
 #root :is(.cab-driver,.cab-open,.plan-cab,.quick-cab,.cab-phones a):focus-visible{outline:2px solid var(--link,#1769e8);outline-offset:1px}
 @media(hover:hover){
  #root :is(.cab-phones a,.cab-driver,.quick-cab,.plan-cab):hover{background:var(--wash,#eaf3ff);color:var(--link,#1261d6)}

@@ -267,7 +267,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./structure.css?v=40">
 <link rel="stylesheet" href="./light.css?v=40">
 <link rel="stylesheet" href="./layout.css?v=41-ticket1">
-<link rel="stylesheet" href="./place.css?v=47-cab">
+<link rel="stylesheet" href="./place.css?v=48-ride">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=4-cab">
 <script defer src="./transit/bus.js?v=34"></script>
@@ -590,7 +590,7 @@ function freeTime(){
 }
 function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d);return{t:m.t,o:0,past:s==='done',h:evRow(m,0)}});
  if(S.loc==='kr'){const x=S.plan<0?0:places().find(x=>x.i===S.plan);
-  if(x)L.push({t:c.now,o:1,h:`<div class="ev mine"><b>${hm(c.now)}</b><div><span>${p(x.n)}</span><small>${t('pl4')} ${hm(c.now+x.tot)}</small>${taxiLink(x.i,'plan-cab',ic('taxi')+say4('app'))}</div><button class="btn o" data-a="rm">${t('rm')}</button></div>`});
+  if(x)L.push({t:c.now,o:1,h:`<div class="ev mine"><b>${hm(c.now)}</b><div><span>${p(x.n)}</span><small>${t('pl4')} ${hm(c.now+x.tot)}</small>${taxiLink(x.i,'plan-cab',ic('taxi')+cabAction())}</div><button class="btn o" data-a="rm">${t('rm')}</button></div>`});
   else if(S.view!=='web'&&!['pre','on'].includes(S.sc)){const f=places().filter(x=>x.why==='fit').slice(0,3);if(f.length)L.push({t:c.now,o:1,h:`<div class="gap"><div><b>${t('gap',{n:n.m-c.now})}</b><small>${t('gapS')}</small></div><div class="tiles">${f.map(x=>tile(x)).join('')}</div></div>`})}
   if(n.k!=='nextg')L.push({t:n.m,o:2,h:`<div class="ev mine"><b>${hm(n.m)}</b><div><span>${t('back')}</span></div></div>`})}
  const past=S.view==='web'?L.filter(x=>x.past):[],rest=L.filter(x=>!past.includes(x));
@@ -643,7 +643,7 @@ const V={
     const tips=[t('etiS'),p(SC.last.msg),p(QA[1][1]),p(QA[3][1]),t('walkS')]
       .map(x=>`<li>${x}</li>`).join('');
     const rules=`<ul>${tips}</ul>`+src([VJ,[d('제주경찰청 안내 보도','Jeju Police notice, news report'),'https://www.scmp.com/news/asia/east-asia/article/3322443/south-koreas-jeju-issues-multilingual-dos-and-donts-list-unruly-tourists']]);
-    const content={contacts:callGrid(true)+emergencyActions(false),language,support:contact,travel:`<div class="cab-travel">${taxiLink(null,'cab-open',ic('taxi')+say4('app')+ic('forward'))}${cabPhones()}</div><jeju-transit lang="${L[S.lang]}"><a class="guide-tool" href="https://bus.jeju.go.kr/" target="_blank" rel="noopener noreferrer">제주버스정보시스템 ↗</a></jeju-transit>`+more('tx',taxi,'taxi')+more('rule',rules,'ty1')};
+    const content={contacts:callGrid(true)+emergencyActions(false),language,support:contact,travel:`<div class="cab-travel">${taxiLink(null,'cab-open',ic('taxi')+cabAction()+ic('forward'))}${cabPhones()}</div><jeju-transit lang="${L[S.lang]}"><a class="guide-tool" href="https://bus.jeju.go.kr/" target="_blank" rel="noopener noreferrer">제주버스정보시스템 ↗</a></jeju-transit>`+more('tx',taxi,'taxi')+more('rule',rules,'ty1')};
     if(S.view==='web')return `<section class="guide-panel" id="panel-${current}" aria-label="${t(guideTabs[current])}">${content[current]}</section>`;
     return `<div class="guide-tabs" role="tablist" aria-label="${t('help')}">${keys.map(tab).join('')}</div>
       ${keys.map(k=>panel(k,content[k])).join('')}`
@@ -914,7 +914,11 @@ const PV={
  map:['위치','Map','แผนที่','地図','位置','位置','Bản đồ','Mapa','Carte'],
  near:['주변','Nearby','ใกล้เคียง','周辺','周边','周邊','Gần đây','Cerca','À proximité'],
  taxi:['택시 잡기','Taxi','แท็กซี่','タクシー','叫车','叫車','Taxi','Taxi','Taxi'],
- scan:['휴대폰 카메라로 QR을 찍으면 카카오 T가 열려요.','Scan with your phone to open Kakao T.','สแกนด้วยมือถือเพื่อเปิด Kakao T','スマホでQRコードを読み取るとKakao Tが開きます。','用手机扫码打开 Kakao T。','用手機掃碼開啟 Kakao T。','Quét bằng điện thoại để mở Kakao T.','Escanea con tu móvil para abrir Kakao T.','Scannez avec votre téléphone pour ouvrir Kakao T.'],
+ cabPreview:['호출 시연','Taxi demo','สาธิตการเรียกรถ','配車デモ','叫车演示','叫車示範','Gọi xe thử','Simulación','Simulation'],
+ cabNote:['시연 중에는 실제 택시가 오지 않아요.','This is a demo. No taxi will be dispatched.','นี่คือการสาธิต ไม่มีการเรียกรถจริง','デモのため、実際の配車は行われません。','仅为演示，不会实际叫车。','僅供示範，不會實際叫車。','Đây là bản demo. Xe sẽ không đến đón.','Es una simulación. No se enviará ningún taxi.','Ceci est une démonstration. Aucun taxi ne sera envoyé.'],
+ cabChoose:['어디로 갈까요?','Where to?','ไปไหนกันดี?','目的地はどこですか？','去哪里？','要去哪裡？','Bạn muốn đi đâu?','¿Adónde vas?','Où allez-vous ?'],
+ cabSearch:['근처 택시를 찾고 있어요','Finding a nearby taxi','กำลังหารถใกล้คุณ','近くのタクシーを探しています','正在查找附近的出租车','正在尋找附近的計程車','Đang tìm xe gần bạn','Buscando un taxi cercano','Recherche d’un taxi à proximité'],
+ cabFound:['택시가 배정됐어요','Taxi assigned','ได้รถแล้ว','配車が決まりました','已分配车辆','已安排車輛','Đã tìm được xe','Taxi asignado','Taxi attribué'],
  dir:['길찾기','Directions','เส้นทาง','経路','路线','路線','Chỉ đường','Cómo llegar','Itinéraire'],
  help:['통역 1330','Call 1330','โทร 1330','通訳 1330','翻译 1330','翻譯 1330','Gọi 1330','Llamar 1330','Appeler 1330'],
  save:['저장','Save','บันทึก','保存','收藏','收藏','Lưu','Guardar','Garder'],
@@ -972,10 +976,13 @@ const taxiURL=i=>{
  const a=VXY[startVenue()],b=PXY[i];
  return `${taxiLaunch}&origin_lat=${a[0]}&origin_lng=${a[1]}&dest_lat=${b[0]}&dest_lng=${b[1]}`
 };
+const previewCab=window!==window.top&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const cabAction=()=>say4(previewCab?'taxi':'app');
 function taxiLink(i,cls,body){
  const place=Number.isInteger(i)&&PL[i]?p(PL[i][0]):'';
- const label=[say4('taxi'),say4('app'),place].filter(Boolean).join(' · ');
- return `<a class="${cls}" data-cab="${place?i:''}" href="${esc(taxiURL(i))}" aria-label="${esc(label)}" target="_blank" rel="noopener noreferrer">${body}</a>`
+ const label=[say4('taxi'),say4(previewCab?'cabPreview':'app'),place].filter(Boolean).join(' · ');
+ if(previewCab)return `<button type="button" class="${cls}" data-cab="${place?i:''}" aria-haspopup="dialog" aria-label="${esc(label)}">${body}</button>`;
+ return `<a class="${cls}" href="${esc(taxiURL(i))}" aria-label="${esc(label)}" target="_blank" rel="noopener noreferrer">${body}</a>`
 }
 // Public dispatch numbers: data.go.kr/data/15056321 and eticket.seogwipo.go.kr/contents?bmcode=heel.
 function cabPhones(){
@@ -985,50 +992,54 @@ function cabPhones(){
  ];
  return `<div class="cab-phones" role="group" aria-label="${say4('call')}">${areas.map(([area,num])=>`<a href="tel:+82${num.slice(1).replaceAll('-','')}"><span>${ic('tel')}${area}</span><bdi>${num}</bdi></a>`).join('')}</div>`
 }
-// Scan the same link in the desktop mockup. Four white modules on each side.
-let cabCodes;
-async function paintCabCode(canvas,url){
- try{
-  cabCodes??=fetch('./assets/taxi-codes.json?v=1').then(r=>{if(!r.ok)throw Error('QR');return r.json()});
-  const [size,packed]=(await cabCodes)[url];
-  if(!canvas.isConnected)return;
-  const bytes=atob(packed),ctx=canvas.getContext('2d');
-  if(!ctx)throw Error('canvas');
-  canvas.closest('.cab-panel').querySelector('.cab-open').remove();
-  canvas.width=canvas.height=(size+8)*6;
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle='#000';
-  for(let i=0;i<size*size;i++)if(bytes.charCodeAt(i>>3)&(1<<(i%8)))ctx.fillRect((i%size+4)*6,(Math.floor(i/size)+4)*6,6,6)
- }catch{
-  cabCodes=null;
-  if(canvas.isConnected)canvas.closest('.cab-scan').remove()
- }
-}
-function showCabCode(link){
- const i=link.dataset.cab===''?null:Number(link.dataset.cab),x=places().find(x=>x.i===i);
+// The desktop handset demonstrates the ride without contacting a dispatcher.
+function previewRide(button){
+ const origin=esc(nm(startVenue())),options=places();
  const sheet=document.createElement('dialog');
  sheet.className='cab-panel';sheet.setAttribute('aria-labelledby','cab-title');
- sheet.innerHTML=`<div class="pv-bar-title"><h2 id="cab-title">${ic('taxi')}${say4('taxi')}</h2><button class="ib" type="button" aria-label="${t('close')}" autofocus>${ic('x')}</button></div>
-  ${x?`<div class="cab-trip"><b>${esc(nm(startVenue()))} → ${p(x.n)}</b><span>${say4('about',{n:x.mv})} · ${say4('demo')}</span></div>`:''}
-  <div class="cab-scan"><canvas role="img" aria-label="Kakao T QR"></canvas><p>${say4('scan')}</p></div>
-  ${x?`<p class="pv-warn">${say4('warn')}</p>`:''}
-  <a class="cab-open" target="_blank" rel="noopener noreferrer" href="${esc(link.href)}">${say4('app')}${ic('forward')}</a>
-  ${cabPhones()}
-  ${x&&pvOpen&&dt===i?`<button class="cab-driver" type="button">${say4('show')}${ic('chevron')}</button>`:''}`;
+ sheet.innerHTML=`<div class="pv-bar-title"><h2 id="cab-title">${ic('taxi')}${say4('taxi')}<small>${say4('cabPreview')}</small></h2><button class="ib" type="button" aria-label="${t('close')}" autofocus>${ic('x')}</button></div>
+  <div class="cab-main"></div>
+  <p class="cab-note">${say4('cabNote')}</p>`;
+ const main=sheet.querySelector('.cab-main'),close=sheet.querySelector('.ib');
+ const stop=`<div><span>${say4('from')}</span><b>${origin}</b></div>`;
+ let timer;
+ function ride(x){
+  main.innerHTML=`<div class="cab-status" role="status" aria-live="polite">${say4('cabSearch')}</div>
+   <div class="cab-trip">${stop}<div><span>${say4('to')}</span><b>${p(x.n)}</b></div><small>${say4('about',{n:x.mv})}</small></div>
+   ${pvOpen&&dt===x.i?`<button class="cab-driver" type="button">${say4('show')}${ic('chevron')}</button>`:''}`;
+  const status=main.querySelector('.cab-status');
+  timer=setTimeout(()=>{
+   if(!sheet.open||!sheet.isConnected)return;
+   status.classList.add('matched');
+   status.textContent=say4('cabFound')
+  },1400);
+  const driver=main.querySelector('.cab-driver');
+  if(driver)driver.onclick=()=>{sheet.close();driverSheet()};
+  close.focus({preventScroll:true})
+ }
+ const selected=button.dataset.cab;
+ const trip=selected===''?null:options.find(x=>x.i===Number(selected));
+ if(trip)ride(trip);
+ else{
+  if(S.plan>=0)options.sort((a,b)=>Number(b.i===S.plan)-Number(a.i===S.plan));
+  main.innerHTML=`<div class="cab-trip">${stop}</div><h3>${say4('cabChoose')}</h3>
+    <div class="cab-options">${options.map(x=>`<button type="button" data-stop="${x.i}">${placePhoto(x.i)}
+      <span><b>${p(x.n)}</b><small>${say4('about',{n:x.mv})}</small></span>${ic('forward')}</button>`).join('')}</div>`;
+  main.querySelector('.cab-options').onclick=e=>{
+   const item=e.target.closest('[data-stop]');
+   if(item)ride(options.find(x=>x.i===Number(item.dataset.stop)))
+  }
+ }
  $('ov').append(sheet);
- sheet.querySelector('.ib').onclick=()=>sheet.close();
+ close.onclick=()=>sheet.close();
  sheet.onclick=e=>{
   if(e.target!==sheet)return;
   const r=sheet.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()
  };
- sheet.onclose=()=>sheet.remove();
- const driver=sheet.querySelector('.cab-driver');
- if(driver)driver.onclick=()=>{sheet.close();driverSheet()};
- sheet.showModal();
- paintCabCode(sheet.querySelector('canvas'),link.href)
+ sheet.onclose=()=>{clearTimeout(timer);sheet.remove()};
+ sheet.showModal()
 }
-
 const review=(r,i,k)=>{const own=S.lang===r[0],tr=S.lang===0?r[3]:r[0]===1?r[2]:r[4];
  return `<li><div class="pv-by"><b>${STAR}${r[1]}.0</b>${own?'':`<span class="pv-tag">${LN[r[0]]} · ${say4('tr')}</span>`}<span class="pv-tag">${say4('demo')}</span></div><p ${own||tr===r[2]?`lang="${L[r[0]]}"`:''}>${own?r[2]:tr}</p>${own||tr===r[2]?'':`<button type="button" data-orig="${i}:${k}" aria-expanded="false">${say4('orig')}</button>`}</li>`};
 function placeView(i){
@@ -1044,7 +1055,7 @@ function placeView(i){
    <div class="pv-photos">${placePhoto(i)}${MORE[i].map(photo).join('')}</div>
    <header class="pv-head">${tyTag(i)}<h2>${p(x.n)}</h2><p class="pv-rate">${STAR}<b>${RATE[i]}</b> ${say4('rev')} ${REV[i].length} <span class="pv-tag">${say4('demo')}</span></p>
     <div class="pv-acts">${taxiLink(i,'pv-cta','<i>'+ic('taxi')+'</i><span>'+say4('taxi')+'</span>')}<a href="${routeURL(i)}" target="_blank" rel="noopener noreferrer"><i>${ic('way')}</i><span>${say4('dir')}</span></a><a href="tel:1330"><i>${ic('tel')}</i><span>${say4('help')}</span></a>${act(`data-a="savePlace" aria-pressed="${savedPlaces.includes(i)}"`,'save',say4(savedPlaces.includes(i)?'saved':'save'))}${act('data-a="sharePlace"','share',say4('share'))}</div>
-    <p class="cab-disclaimer">${say4('warn')}</p>
+    <p class="cab-disclaimer">${say4(previewCab?'cabNote':'warn')}</p>
     <div class="pv-fit ${ok?'':'no'}"><div><b>${ok?say4('fit',{t:hm(end)}):t(x.why,{n:x.tot})}</b><span>${t('min',{n:x.tot})}</span></div><div class="pv-bar" aria-hidden="true">${bar}</div>
      <ol>${[['pl0',now],['pl1',a],['pl3',e],[null,b],...(ok?[[M().k,end]]:[])].map(([k,m],n)=>`<li class="t${n}"><b>${hm(m)}</b> ${k?t(k):p(['복귀','Back','กลับถึง','戻り','返回','返回','Về','Vuelta','Retour'])}</li>`).join('')}</ol></div>
    </header>
@@ -1052,10 +1063,10 @@ function placeView(i){
    <section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span><span lang="ko">${ADDR[i]}</span> <span class="pv-tag">${say4('demo')}</span></span></li><li>${ic('clock')}<span>${say4('dur',{n:x.d})} · ${say4('till',{t:hm(PL[i][4])})}</span></li><li>${ic('won')}<span>${won(x)}</span></li></ul></section>
    <section class="pv-rev" id="pv-rev"><h3>${say4('rev')} ${REV[i].length}</h3><ul>${REV[i].map((r,k)=>review(r,i,k)).join('')}</ul></section>
    <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(x=>tile(x)).join('')}</div></section>
-   <footer class="pv-foot">${taxiLink(i,'btn o pv-cab',ic('taxi')+'<span>'+d('카카오 T','Kakao T')+'</span>')}${ok?`<button class="btn ${added?'o':'pv-add'}" data-add="${i}">${t(added?'added':'add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>
+   <footer class="pv-foot">${taxiLink(i,'btn o pv-cab',ic('taxi')+'<span>'+(previewCab?say4('taxi'):d('카카오 T','Kakao T'))+'</span>')}${ok?`<button class="btn ${added?'o':'pv-add'}" data-add="${i}">${t(added?'added':'add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>
   </div>
   <section class="pv-map" id="pv-map"><h3>${say4('map')}</h3><div class="pv-canvas" id="pv-canvas"></div>
-   <div class="pv-route"><div><b>${esc(nm(startVenue()))} → ${p(x.n)}</b><span>${say4('about',{n:x.mv})} · ${say4('demo')}</span></div><div class="pv-go">${taxiLink(i,'btn pv-add',ic('taxi')+say4('app'))}<button class="btn o" data-a="taxiShow">${say4('show')}</button>${cabPhones()}</div></div></section>
+   <div class="pv-route"><div><b>${esc(nm(startVenue()))} → ${p(x.n)}</b><span>${say4('about',{n:x.mv})} · ${say4('demo')}</span></div><div class="pv-go">${taxiLink(i,'btn pv-add',ic('taxi')+cabAction())}<button class="btn o" data-a="taxiShow">${say4('show')}</button>${cabPhones()}</div></div></section>
  </div></div>`
 }
 let driverOrigin;
@@ -1153,10 +1164,8 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
  },{passive:true});
 
  document.addEventListener('click',e=>{
-  const cab=e.target.closest('a[data-cab]');
-  if(cab&&window!==window.top&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
-   e.preventDefault();showCabCode(cab);return
-  }
+  const cab=e.target.closest('button[data-cab]');
+  if(cab){previewRide(cab);return}
   const link=e.target.closest('a[data-route]');
   if(link){
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
