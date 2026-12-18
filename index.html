@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="74-veil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="75-fit"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -70,7 +70,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 .tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
 .story-link:hover{background:var(--raised);color:#ffab61}
 @media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
-</style><link rel="stylesheet" href="./navigation.css?v=74-veil"></head><body>
+</style><link rel="stylesheet" href="./navigation.css?v=75-fit"></head><body>
 <dialog id="demo-panel" aria-labelledby="demo-name">
  <div class="dialog-title"><h2 id="demo-name">시연 설정</h2><button type="button" data-a="closeDemo" aria-label="닫기">×</button></div>
  <div id="demo"></div>
@@ -267,19 +267,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=74-veil">
-<link rel="stylesheet" href="./transit/bus.css?v=74-veil">
-<link rel="stylesheet" href="./structure.css?v=74-veil">
-<link rel="stylesheet" href="./light.css?v=74-veil">
-<link rel="stylesheet" href="./layout.css?v=74-veil">
-<link rel="stylesheet" href="./place.css?v=74-veil">
+<link rel="stylesheet" href="./service.css?v=75-fit">
+<link rel="stylesheet" href="./transit/bus.css?v=75-fit">
+<link rel="stylesheet" href="./structure.css?v=75-fit">
+<link rel="stylesheet" href="./light.css?v=75-fit">
+<link rel="stylesheet" href="./layout.css?v=75-fit">
+<link rel="stylesheet" href="./place.css?v=75-fit">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=74-veil">
-<link rel="stylesheet" href="./pickup.css?v=74-veil">
-<link rel="stylesheet" href="./talk.css?v=74-veil">
-<link rel="stylesheet" href="./shape.css?v=74-veil">
-<script defer src="./pickup.js?v=74-veil"></script>
-<script defer src="./transit/bus.js?v=74-veil"></script>
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=75-fit">
+<link rel="stylesheet" href="./pickup.css?v=75-fit">
+<link rel="stylesheet" href="./talk.css?v=75-fit">
+<link rel="stylesheet" href="./shape.css?v=75-fit">
+<script defer src="./pickup.js?v=75-fit"></script>
+<script defer src="./transit/bus.js?v=75-fit"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
  <defs>
@@ -349,11 +349,11 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
  </defs>
 </svg>
 <main id="root"></main>
-<script src="./places.js?v=74-veil"></script>
-<script src="./real.js?v=74-veil"></script>
-<script src="./book.js?v=74-veil"></script>
-<script src="./talk.js?v=74-veil"></script>
-<script src="./device.js?v=74-veil"></script>
+<script src="./places.js?v=75-fit"></script>
+<script src="./real.js?v=75-fit"></script>
+<script src="./book.js?v=75-fit"></script>
+<script src="./talk.js?v=75-fit"></script>
+<script src="./device.js?v=75-fit"></script>
 <script>if(!window.pjDevice){
 if(window!==window.top&&new URLSearchParams(location.search).has("pjScreen"))document.documentElement.setAttribute("data-handset","");
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -710,7 +710,9 @@ const aiTrack=()=>document.querySelector('.ai-track');
 function aiDots(){document.querySelectorAll('[data-ai]').forEach((b,k)=>b.setAttribute('aria-current',String(k===aiAt)))}
 function aiGo(k,smooth=true){const e=aiTrack();if(e)e.scrollTo({left:k*e.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})}
 // After a redraw the same plan stays in view.
-function aiKeep(){const e=aiTrack();if(!e)return;aiAt=Math.min(aiAt,+e.parentNode.dataset.n-1);aiGo(aiAt,false);aiDots()}
+// The whole plan should fit in the card, so it tightens in steps before anything has to scroll.
+function aiFit(){const e=aiTrack(),h=e?.closest('.ai-hero');if(!h)return;for(let k=0;k<4;k++){h.dataset.fit=k;if([...e.querySelectorAll('.ai-mid')].every(m=>m.scrollHeight<=m.clientHeight+1))break}}
+function aiKeep(){const e=aiTrack();if(!e)return;aiFit();aiAt=Math.min(aiAt,+e.parentNode.dataset.n-1);aiGo(aiAt,false);aiDots()}
 function aiRolling(){
  let wait=0,held=false,hover=false,drag=null,rest;const calm=matchMedia('(prefers-reduced-motion:reduce)');
  const inside=e=>e.target.closest?.('.ai-roll');
@@ -1871,7 +1873,7 @@ function scrollThumb(){
  if(!matchMedia('(pointer:fine)').matches&&!document.documentElement.hasAttribute('data-handset'))return;
  const bar=document.createElement('i');bar.className='pj-thumb';bar.setAttribute('aria-hidden','true');let timer;
  document.addEventListener('scroll',e=>{
-  const el=e.target===document?document.scrollingElement:e.target;if(!el?.getBoundingClientRect||el.scrollHeight<=el.clientHeight+2||el.closest('.leaflet-container'))return;
+  const el=e.target===document?document.scrollingElement:e.target;if(!el?.getBoundingClientRect||el.scrollHeight<=el.clientHeight+2||el.closest('.leaflet-container,.ai-roll'))return;
   const b=el.getBoundingClientRect(),root=el.id==='root',css=getComputedStyle(el),top=b.top+(root?parseFloat(css.scrollPaddingTop)||0:8),low=b.bottom-(root?parseFloat(css.paddingBottom)||0:8),room=low-top;
   if(room<60)return;const size=Math.max(36,room*el.clientHeight/el.scrollHeight),y=top+(room-size)*el.scrollTop/(el.scrollHeight-el.clientHeight);
   const home=el.closest('dialog[open]')||document.body;if(bar.parentNode!==home)home.append(bar);
@@ -1879,7 +1881,7 @@ function scrollThumb(){
   clearTimeout(timer);timer=setTimeout(()=>bar.classList.remove('on'),800)
  },{capture:true,passive:true})
 }
-function start(d){scaleText();scrollThumb();aiRolling();try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(me)}catch{}linkShops();PJBook.watch(answered);readSky();try{
+function start(d){scaleText();scrollThumb();aiRolling();addEventListener('resize',aiFit);document.fonts?.ready.then(aiFit);try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(me)}catch{}linkShops();PJBook.watch(answered);readSky();try{
   const saved=JSON.parse(sessionStorage.getItem('pj-plan'));
   if(saved&&saved.sc===S.sc&&Array.isArray(saved.games))S.games=saved.games.filter(k=>/^(\d+|j):\d+$/.test(k)&&gameOf(k));
   if(saved&&saved.sc===S.sc&&Array.isArray(saved.plans))S.plans=saved.plans.filter(q=>PL[q?.i]&&Number.isInteger(q.at));

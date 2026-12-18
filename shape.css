@@ -423,3 +423,12 @@ html[data-text=max] #root#root .sits>div{grid-template-columns:1fr}
  #root#root.web::after{content:"";display:block;position:fixed;z-index:9;inset:auto 0 0;height:calc(var(--dock) + 24px);pointer-events:none;background:linear-gradient(to top,var(--page) 46%,color-mix(in srgb,var(--page) 88%,transparent) 72%,transparent)}
  #root#root.web .pj-head .pj-dock{background:var(--surface)}
 }
+/* Steps that let the whole plan fit in the card without scrolling. */
+@media(max-width:700px){
+ #root#root.web .ai-hero:is([data-fit="1"],[data-fit="2"],[data-fit="3"]) .ai-slide .set{margin:8px 0 4px}
+ #root#root.web .ai-hero:is([data-fit="1"],[data-fit="2"],[data-fit="3"]) .set li{padding:1px 0}
+ #root#root.web .ai-hero:is([data-fit="1"],[data-fit="2"],[data-fit="3"]) .set button{min-height:34px;padding-block:3px}
+ #root#root.web .ai-hero:is([data-fit="2"],[data-fit="3"]){--scene:clamp(96px,28vw,180px)}
+ #root#root.web .ai-hero[data-fit="3"] .ai-top{grid-template-columns:minmax(0,1fr)}
+ #root#root.web .ai-hero[data-fit="3"] .ai-top :is(img,.pic){display:none}
+}
