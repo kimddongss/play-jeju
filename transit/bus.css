@@ -1,0 +1,145 @@
+/* Scoped to Travel on web and in the phone preview. */
+jeju-transit{
+ --surface:#252930;--key:#353b45;--outline:#848d9a;--faint:#d6dce5;--border:#56606d;
+ color:#fff;display:block;grid-column:1/-1;min-width:0;container-type:inline-size;
+ font-size:16px;line-height:1.5;scroll-margin-top:calc(var(--head,0px) + 15px)
+}
+jeju-transit *{min-width:0}
+jeju-transit [hidden]{display:none!important}
+jeju-transit :is(a,button,summary){
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ text-decoration:none;border-radius:12px;min-height:44px;cursor:pointer;
+ font-weight:690;line-height:1.4;text-align:left;color:#fff
+}
+jeju-transit :is(button,a){background:var(--key);border:1px solid var(--outline);padding:10px 16px}
+jeju-transit :is(summary,button)>svg,jeju-transit a>svg{flex-shrink:0;width:21px;height:21px;stroke-width:1.8}
+jeju-transit a>svg:last-child{width:17px;height:17px}
+jeju-transit summary{list-style:none;display:flex;justify-content:space-between}
+jeju-transit summary::-webkit-details-marker{display:none}
+jeju-transit details[open]>summary>svg:last-child{transform:rotate(180deg)}
+jeju-transit :is(button[aria-pressed=true],button[type=submit]){background:#fff;color:#101216;border-color:#fff;font-weight:810}
+jeju-transit :is(small,em){font-size:14px;color:var(--faint);font-weight:550;font-style:normal}
+jeju-transit .bis-main{display:grid;gap:16px;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+.bis-search,.bis-results{
+ padding:clamp(18px,2cqi,34px);border-radius:20px;border:1px solid var(--border);background:var(--surface)
+}
+.bis-heading,.bis-title,.bis-source,.bis-bar,.bis-actions,.bis-quick{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px
+}
+.bis-heading h2{display:flex;align-items:center;gap:9px}
+.bis-heading h2 svg{width:28px;height:28px}
+.bis-switch,.bis-pair,jeju-transit form{display:flex;align-items:center;gap:8px}
+.bis-switch button,.bis-quick button,.bis-bar button,.bis-source a,.bis-actions :is(a,button){
+ min-height:40px;padding:8px 15px;font-size:15px;border-radius:30px
+}
+.bis-switch button{background:#1b1e23}
+.bis-quick,.bis-bar,.bis-actions{justify-content:flex-start;gap:8px}
+.bis-quick button{font-size:14px;font-weight:640}
+.bis-quick svg{width:16px}
+.bis-fields{display:grid;gap:14px;margin-top:19px}
+jeju-transit .bis-fields input{
+ border:none;border-radius:13px;background:#fff;color:#11151a;min-height:56px;flex:1;
+ font-size:17px;font-weight:620;padding:10px 16px;width:100%;color-scheme:light
+}
+.bis-fields input::placeholder{color:#565e69;font-weight:560}
+.bis-fields button[type=submit]{min-height:56px;padding:10px 22px;font-size:17px}
+.bis-pair button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.bis-directions p{color:var(--faint)}
+.bis-links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bis-links a{padding:20px 23px;border-radius:18px;display:grid;grid-template-columns:1fr auto;align-content:space-between;gap:16px;font-size:clamp(17px,1.5cqi,24px);font-weight:750;letter-spacing:-.035em}
+.bis-links a svg:first-child{width:30px;height:30px}
+.bis-links a span{grid-area:2/1/3/3}
+.bis-links a svg:last-child{width:20px;height:20px;align-self:start}
+.bis-results{margin-top:16px;scroll-margin-top:calc(var(--head,0px) + 18px)}
+.bis-results .bis-close{margin-left:auto}
+.bis-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.bis-groups h3{margin-block:20px 12px}
+.bis-list{display:grid;gap:8px}
+.bis-list :is(a,button){justify-content:space-between;min-height:67px;padding:14px 16px;width:100%;gap:12px}
+.bis-list :is(a,button)>span{flex:1}
+.bis-list b{font-size:17px;font-weight:790}
+.bis-list small{display:block;line-height:1.45;margin-top:3px;white-space:pre-line}
+.bis-list a em{max-width:30%;font-weight:690;color:#fff}
+.bis-more{margin-top:10px;width:100%}
+.bis-title,.bis-service,.bis-timetable,.bis-actions{margin-top:18px}
+.bis-title .bis-actions{margin-top:0}
+.bis-title h3{font-size:24px}
+.bis-pickers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+jeju-transit select{background:#15191f;border:1px solid var(--outline);padding-inline:14px;font-weight:650}
+.bis-category{max-width:330px;margin-top:12px}
+.bis-runs{display:grid;align-items:start;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:12px}
+.bis-runs details{border-radius:12px;background:#181c22;border:1px solid var(--border)}
+.bis-runs summary{padding:12px 15px;gap:14px}
+.bis-runs summary span{flex:1;font-size:14px;font-weight:550}
+.bis-runs summary b{font-size:19px;font-variant-numeric:tabular-nums}
+.bis-runs details[open]{border-color:white}
+.bis-runs details[open] summary{background:#fff;color:#13161b}
+.bis-runs details[open] small{color:inherit}
+.bis-runs dl{margin:4px 16px 12px;font-size:15px}
+.bis-runs dl div{display:flex;align-items:center;justify-content:space-between;padding:7px 0;gap:12px}
+.bis-runs dl div+div{border-top:1px solid var(--border)}
+.bis-runs dd{margin:0;text-align:right;font-weight:750}
+.bis-service p,.bis-body p{white-space:pre-line;line-height:1.7;margin:9px 0;color:#e1e5ec}
+.bis-service details,.bis-body details{margin-top:12px;padding:3px 14px;border:1px solid var(--outline);border-radius:12px;background:#191d23}
+.bis-body details[open],.bis-service details[open]{padding-bottom:12px}
+.bis-body a[href^=tel],.bis-service a[href^=tel]{min-height:36px;padding:6px 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bis-info{display:grid;gap:16px}
+.bis-source{font-size:14px;color:var(--faint);margin:9px 0 6px;gap:6px}
+.bis-source a{min-height:38px;padding:4px 0;border:0;background:none;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.bis-folder{border-radius:16px;background:var(--key);border:1px solid var(--outline)}
+.bis-folder>summary{gap:16px;min-height:82px;padding:18px 24px;font-size:18px;border-radius:15px}
+.bis-folder>summary span{flex:1}
+.bis-folder[open]{background:var(--surface);border-color:white}
+.bis-folder[open]>summary{background:#fff;color:#15171a;border-radius:15px 15px 0 0}
+.bis-body{padding:20px 24px}
+.bis-body>details+a,.bis-body article+a{margin-top:16px}
+.bis-body h4{font-size:17px;margin:10px 0}
+.bis-body article+article{margin-top:12px;padding-top:16px;border-top:1px solid var(--border)}
+.bis-body table{border-collapse:collapse;width:100%;font-size:15px}
+.bis-body th,.bis-body td{padding:11px;text-align:right;border-bottom:1px solid var(--border)}
+.bis-body th:first-child{text-align:left}
+.bis-body thead th{background:#353b45}
+@media(hover:hover) and (pointer:fine){
+ #root jeju-transit :is(button,a,summary):hover{color:#101318;background:#95e1ff;border-color:#95e1ff}
+ #root jeju-transit button[type=submit]:hover{background:#ff9c47;border-color:#ff9c47}
+ #root jeju-transit :is(button,a,summary):hover :is(small,em,svg){color:inherit}
+}
+@container(max-width:910px){
+ jeju-transit .bis-main{grid-template-columns:1fr;gap:12px}
+ .bis-links{grid-template-columns:repeat(4,1fr)}
+ .bis-links a{padding:16px}
+}
+@container(max-width:650px){
+ .bis-links{grid-template-columns:1fr 1fr;gap:9px}
+ .bis-links a{padding:14px;border-radius:14px;font-size:16px;gap:12px}
+ .bis-links a svg:first-child{width:24px;height:24px}
+ .bis-links a svg:last-child{width:16px;height:16px}
+ .bis-heading h2{font-size:19px;gap:6px}
+ .bis-heading h2 svg{width:23px;height:23px}
+ .bis-search,.bis-results{padding:14px;border-radius:16px}
+ .bis-switch,.bis-quick,.bis-bar,.bis-actions,.bis-pair,jeju-transit form{gap:6px}
+ .bis-switch button,.bis-quick button,.bis-bar button,.bis-actions :is(a,button){font-size:13px;min-height:38px;padding:7px 11px;gap:5px}
+ .bis-fields{margin-top:13px;gap:10px}
+ jeju-transit .bis-fields input{min-height:49px;font-size:16px;padding:9px 11px}
+ .bis-fields input::placeholder{font-size:14px}
+ .bis-fields button[type=submit]{min-height:49px;padding:8px 14px}
+ .bis-fields button[type=submit] span,.bis-quick svg{display:none}
+ .bis-pair button{padding:8px}
+ .bis-info{gap:12px}
+ .bis-source,.bis-source a{font-size:12px}
+ .bis-source{margin:4px 0 0}
+ .bis-folder>summary{min-height:62px;font-size:16px;padding:14px 18px;gap:12px}
+ .bis-body{padding:14px;font-size:15px}
+ .bis-body :is(th,td){font-size:13px;padding:8px 3px}
+ .bis-body table{table-layout:fixed}
+ .bis-service details,.bis-body details{padding-inline:9px}
+ .bis-pickers{grid-template-columns:1fr}
+ .bis-list :is(a,button){padding:12px;gap:8px}
+ .bis-list b{font-size:16px}
+ .bis-list :is(small,em){font-size:13px}
+ .bis-groups{gap:8px}
+ .bis-runs{grid-template-columns:1fr}
+}
+@container(max-width:355px){
+ .bis-quick button,.bis-bar button{padding-inline:9px}
+}

@@ -258,7 +258,9 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=31">
+<link rel="stylesheet" href="./service.css?v=32">
+<link rel="stylesheet" href="./transit/bus.css?v=32">
+<script defer src="./transit/bus.js?v=32"></script>
 <main id="root"></main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -526,7 +528,7 @@ const V={
     const tips=[t('etiS'),p(SC.last.msg),p(QA[1][1]),p(QA[3][1]),t('walkS')]
       .map(x=>`<li>${x}</li>`).join('');
     const rules=`<ul>${tips}</ul>`+src([VJ,[d('제주경찰청 안내 보도','Jeju Police notice, news report'),'https://www.scmp.com/news/asia/east-asia/article/3322443/south-koreas-jeju-issues-multilingual-dos-and-donts-list-unruly-tourists']]);
-    const content={contacts:callGrid(true)+emergencyActions(false),language,support:contact,travel:more('tx',taxi,'taxi')+more('rule',rules,'ty1')};
+    const content={contacts:callGrid(true)+emergencyActions(false),language,support:contact,travel:`<jeju-transit lang="${L[S.lang]}"><a class="guide-tool" href="https://bus.jeju.go.kr/" target="_blank" rel="noopener noreferrer">제주버스정보시스템 ↗</a></jeju-transit>`+more('tx',taxi,'taxi')+more('rule',rules,'ty1')};
     if(S.view==='web')return `<section class="guide-panel" id="panel-${current}" aria-labelledby="guide-title">${content[current]}</section>`;
     return `<div class="guide-tabs" role="tablist" aria-label="${t('help')}">${keys.map(tab).join('')}</div>
       ${keys.map(k=>panel(k,content[k])).join('')}`

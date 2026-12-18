@@ -354,3 +354,69 @@ body{display:block;overflow:hidden;background:#080808}
 .web #body.help+.public-foot{padding-block:22px max(30px,env(safe-area-inset-bottom));flex-wrap:nowrap}
 .web #body.help+.public-foot small{display:block;margin:0}
 .web .public-foot .fab{position:static;flex:none;transform:none;box-shadow:none}
+
+/* Higher contrast in the seven public service views only. */
+#root.web{
+ --bg:#15171a;--panel:#24272d;--card:#292d33;--line:#717781;--soft:#d7dbe1;
+ --edge:#515761;--ink:#fff;--key:#343942;--keyline:#848c98;
+ background:var(--bg);color:var(--ink)
+}
+.web .feature::after{
+ background:linear-gradient(0deg,var(--bg),rgba(21,23,26,.44) 15%,transparent 49%),
+ linear-gradient(90deg,#0009,rgba(0,0,0,.17) 42%,transparent 70%)
+}
+.web .feature .cover{filter:brightness(1.09)}
+.web .feature-copy{text-shadow:0 2px 6px #0009,0 2px 24px #0006}
+.web .pj-head{background:linear-gradient(#080b10de,#080b1099 65%,transparent);text-shadow:0 1px 4px #000}
+.web.scrolled .pj-head{background-color:#171a1fef}
+.web .pj-nav a[aria-current]::after{height:3px;border-radius:4px}
+.web .tools button,.web .tools .lang-code,.web .reel-controls button{
+ background:#161b22c9;border:1px solid #ffffffae;color:white
+}
+.web .tools .lang-code{padding-inline:10px}
+.web .tools{gap:8px}
+.web :is(.sheet>div,.mc,.gap){background:var(--panel);border:1px solid var(--edge)}
+.web :is(.event-card,.it) :is(.info,.sm,.s,.sport,.tyt){color:var(--soft)}
+.web :is(.poster,.pic){box-shadow:inset 0 0 0 1px #ffffff47}
+.web :is(.it,.event-card,.tile) .pic::after,.web .poster::after{
+ content:"";position:absolute;inset:0;border:1px solid #ffffff54;border-radius:inherit;pointer-events:none
+}
+.web :is(.event-card,.it) b svg{width:28px;height:28px;padding:5px;border-radius:50%;background:var(--key);border:1px solid var(--keyline)}
+.web :is(.btn.o,.chips button,.quick button,.lgs button,.q button,.phr button,.mapl button,.sheet .ib,.crumb button,.guide-answer .guide-tool,.fab){
+ background:var(--key);color:#fff;border:1px solid var(--keyline)
+}
+.web .crumb button{padding:0 15px;border-radius:24px}
+.web .chips button{min-height:42px}
+.web .seg{background:#2d3239;border-color:var(--keyline)}
+.web .seg button{color:#fff}
+.web :is(.chips,.seg,.lgs) [aria-pressed=true]{background:#fff;color:#121519;border-color:#fff;font-weight:800}
+.web .ev{border-color:#ffffff4f}
+.web button.ev{background:#30353d;border:1px solid #737b86;border-radius:14px;padding:15px 12px;margin-block:6px}
+.web .guide-panel{gap:16px}
+.web .guide-tool,.web .guide-more,.web #panel-contacts .call div,.web #panel-contacts .btn,.web .call div{
+ background:var(--key);color:white;border:1px solid var(--keyline)
+}
+.web .guide-more[open]{border-color:#f5f7fb;background:var(--panel)}
+.web .guide-more[open]>summary{background:#f5f7fb;color:#15171a;border-radius:15px 15px 0 0}
+.web .guide-more[open]>summary svg{color:inherit}
+.web .guide-answer{padding-top:18px;color:#f2f4f7}
+.web .guide-tool svg:last-child,.web .guide-more>summary svg:last-child{color:inherit}
+.web .guide-panel .guide-tool>svg:first-child,.web .guide-more>summary>svg:first-child{color:inherit}
+.web #panel-contacts .call a{color:#f1f3f6}
+.web #panel-contacts .btn{background:white;color:#13161a}
+.web :is(.quick,.call){gap:12px}
+.web .call a{color:#ebeef3;border-radius:inherit}
+.web :is(button,a,summary,select,input):focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 3px #111}
+@media (max-width:760px){
+ .web .feature::after{background:linear-gradient(0deg,var(--bg),#14161977 29%,transparent 75%),linear-gradient(90deg,#0005,transparent 95%)}
+ .web .pj-head{background:linear-gradient(#080b10d9,#080b108c 88%,transparent)}
+ .web .tools{gap:6px}
+ .web .guide-panel{gap:12px}
+ .web button.ev{padding:12px 8px;gap:6px}
+ .web #panel-contacts .call{gap:8px}
+}
+@media(hover:hover) and (pointer:fine){
+ #root.web :is(.btn.o,.quick button,.lgs button,.q button,.phr button,.mapl button,.sheet .ib,.crumb button,.call a,.guide-tool,.guide-more:not([open])>summary,button.ev):hover{background:#95e1ff;color:#0a1820;border-color:transparent}
+ #root.web :is(.guide-tool,.call a,button.ev):hover :is(svg,b,small,span){color:inherit}
+ #root.web .fab:hover{color:#121212}
+}
