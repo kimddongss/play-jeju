@@ -222,3 +222,11 @@ html[data-theme] #root.web.scrolled .pj-head{background:var(--surface);box-shado
 #root.web .pj-head .pj-dock{grid-template-columns:repeat(4,minmax(0,1fr))}
 #demo-panel #demo .v{grid-template-columns:1fr 1fr}
 #root.web .pv-foot .pv-cab{white-space:nowrap;padding-inline:8px}
+
+#root.web .quick .quick-cab{min-height:80px}
+#root.web .quick :is(button,.quick-cab){font-size:clamp(12px,3.4vw,13.5px)}
+#root.web .quick:not(:lang(ko)) :is(button,.quick-cab){font-size:12px;align-content:start;overflow-wrap:anywhere}
+@media(max-width:359px){
+ #root.web .quick :is(button,.quick-cab){padding-inline:0;letter-spacing:-.04em}
+ #root.web .quick svg.pj-action{width:42px;height:42px}
+}

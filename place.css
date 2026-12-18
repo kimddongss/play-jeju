@@ -71,11 +71,7 @@
 .app .pv-taxi{position:sticky;bottom:0;inset:auto 0 0;order:10;flex:none;height:100%;margin-top:-100%}
 .pv-taxi>div{max-height:94%;overflow-y:auto;display:grid;gap:10px;padding:20px 20px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--f)}
 .pv-bar-title{display:flex;align-items:center;justify-content:space-between}
-#root .pv-taxi dl>div{display:grid;grid-template-columns:64px minmax(0,1fr);padding:5px 0;border:0;font-size:16px}.pv-taxi dd{font-weight:750}
-.pv-eta{padding:14px 16px;border-radius:16px;background:var(--p);font-size:15px;color:var(--soft)}.pv-eta b{display:block;font-size:19px;color:var(--ink)}
 .pv-warn{font-size:14px;font-weight:650;color:var(--red)}
-#root .pv-link{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;border:0;background:none;color:var(--soft);font-size:15px;font-weight:650}
-#root .pv-link svg{width:18px;height:18px}
 .pv-driver{align-items:stretch;background:var(--f)}
 .pv-driver>div{max-height:none;border-radius:0;grid-template-rows:auto auto minmax(min-content,1fr) auto auto;gap:14px}
 .pv-driver .pv-bar-title span{font-size:16px;font-weight:650;color:var(--soft)}
@@ -88,7 +84,6 @@
 .drv-text span{white-space:nowrap}
 .drv-addr{display:grid;justify-items:center;gap:2px;font-size:20px;font-weight:650;line-height:1.4}
 .drv-addr span{white-space:nowrap}.drv-addr small{margin-top:6px;font-size:14px;font-weight:600;color:var(--soft)}
-.pv-taxi dd small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--soft);word-break:keep-all}
 .pv :is(a,button):focus-visible{outline:3px solid #0f62d6;outline-offset:2px}
 html[data-theme=dark] .pv :is(a,button):focus-visible{outline-color:#8ec5ff}
 
@@ -131,5 +126,57 @@ html[data-theme=dark] .pv :is(a,button):focus-visible{outline-color:#8ec5ff}
  .web .drv-addr{font-size:28px}
  .web .drv-more br{display:none}
 }
-@media(hover:hover) and (pointer:fine){#root .pv-link:hover{background:none;color:var(--ink)}#root .pv-driver [data-drv]:not([aria-pressed=true]):hover{background:#dde2e8;color:#15181d}}
+@media(hover:hover) and (pointer:fine){#root .pv-driver [data-drv]:not([aria-pressed=true]):hover{background:#dde2e8;color:#15181d}}
 @media(hover:hover) and (pointer:fine){#root .pv-driver [data-drv][aria-pressed=true]:hover{background:var(--ink);color:var(--f)}}
+
+/* Taxi actions are reachable without a second ride-method dialog. */
+#root .quick{grid-template-columns:repeat(5,minmax(0,1fr))}
+#root .quick .quick-cab{
+ display:grid;align-content:center;justify-items:center;text-align:center;
+ min-width:0;gap:8px;padding:6px 2px;font-size:13.5px;line-height:1.3;
+ color:var(--ink);font-weight:650;border-radius:16px;text-decoration:none
+}
+#root .quick .quick-cab .pj-action{background:#fff2cc}
+#root .plan-cab{display:flex;align-items:center;gap:6px;min-height:44px;width:fit-content;text-decoration:none;color:var(--link,var(--ink));font-size:14px;font-weight:720}
+#root .plan-cab svg{height:23px;width:23px;flex:none}
+#root .cab-disclaimer{font-size:13px;line-height:1.45;font-weight:600;color:var(--soft);margin:-4px 0 12px}
+#root .cab-travel{display:grid;gap:10px;padding:14px;border-radius:22px;background:var(--surface,var(--bg))}
+#root .cab-open,#root .cab-driver{
+ display:flex;align-items:center;justify-content:center;border:0;gap:7px;width:100%;
+ min-height:48px;padding:8px 10px;text-decoration:none;border-radius:14px;
+ font-weight:700;font-size:16px;background:var(--brand,#246bdf);color:var(--brand-ink,#fff)
+}
+#root .cab-open svg,#root .cab-driver svg{width:18px;height:18px}
+#root .cab-open .pj-action{width:24px;height:24px}
+#root .cab-driver{background:var(--weak,var(--card));color:var(--ink)}
+#root .cab-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#root .cab-phones a{
+ display:grid;justify-items:center;align-content:center;row-gap:3px;min-height:64px;
+ padding:9px 2px;background:var(--weak,var(--raised));color:var(--ink);
+ font-size:14px;font-weight:680;line-height:1.35;text-decoration:none;border-radius:14px
+}
+#root .cab-phones a span{display:flex;align-items:center;gap:4px}
+#root .cab-phones a bdi{font-size:13px;font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+#root .cab-phones svg{width:19px;height:19px}
+#root .cab-panel{
+ position:fixed;box-sizing:border-box;inset:auto 0 0;margin:0 auto;
+ width:min(100%,440px);max-width:none;max-height:96%;overflow:auto;overscroll-behavior:contain;
+ padding:14px 20px max(18px,env(safe-area-inset-bottom));background:var(--surface,var(--bg));
+ color:var(--ink);border:0;border-radius:26px 26px 0 0
+}
+#root .cab-panel[open]{display:grid;gap:12px}
+.cab-panel::backdrop{background:#0a152781}
+#root:has(.cab-panel[open]){overflow:hidden}
+#root .cab-panel .ib{width:44px;height:44px;border:0;border-radius:50%;background:var(--weak,var(--raised));color:var(--ink)}
+#root .cab-panel h2{display:flex;gap:9px;align-items:center;font-size:22px;line-height:1.25;font-weight:800}
+#root .cab-panel h2 svg{width:32px;height:32px}
+.cab-trip{display:grid;gap:3px;text-align:center;font-size:17px}
+.cab-trip span,.cab-scan p{font-size:14px;color:var(--soft);font-weight:550}
+.cab-scan{text-align:center}
+.cab-scan canvas{display:block;width:min(192px,34vh);height:auto;aspect-ratio:1;margin:0 auto 6px;border-radius:10px;image-rendering:pixelated}
+.cab-panel .pv-warn{line-height:1.4;font-size:13px;text-align:center}
+#root :is(.cab-driver,.cab-open,.plan-cab,.quick-cab,.cab-phones a):focus-visible{outline:2px solid var(--link,#1769e8);outline-offset:1px}
+@media(hover:hover){
+ #root :is(.cab-phones a,.cab-driver,.quick-cab,.plan-cab):hover{background:var(--wash,#eaf3ff);color:var(--link,#1261d6)}
+ #root .cab-open:hover{background:#105ccb;color:white}
+}

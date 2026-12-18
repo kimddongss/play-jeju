@@ -267,9 +267,9 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./structure.css?v=40">
 <link rel="stylesheet" href="./light.css?v=40">
 <link rel="stylesheet" href="./layout.css?v=41-ticket1">
-<link rel="stylesheet" href="./place.css?v=45-ticket1">
+<link rel="stylesheet" href="./place.css?v=46-cab">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=3">
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=4-cab">
 <script defer src="./transit/bus.js?v=34"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
@@ -590,14 +590,14 @@ function freeTime(){
 }
 function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d);return{t:m.t,o:0,past:s==='done',h:evRow(m,0)}});
  if(S.loc==='kr'){const x=S.plan<0?0:places().find(x=>x.i===S.plan);
-  if(x)L.push({t:c.now,o:1,h:`<div class="ev mine"><b>${hm(c.now)}</b><div><span>${p(x.n)}</span><small>${t('pl4')} ${hm(c.now+x.tot)}</small></div><button class="btn o" data-a="rm">${t('rm')}</button></div>`});
+  if(x)L.push({t:c.now,o:1,h:`<div class="ev mine"><b>${hm(c.now)}</b><div><span>${p(x.n)}</span><small>${t('pl4')} ${hm(c.now+x.tot)}</small>${taxiLink(x.i,'plan-cab',ic('taxi')+say4('app'))}</div><button class="btn o" data-a="rm">${t('rm')}</button></div>`});
   else if(S.view!=='web'&&!['pre','on'].includes(S.sc)){const f=places().filter(x=>x.why==='fit').slice(0,3);if(f.length)L.push({t:c.now,o:1,h:`<div class="gap"><div><b>${t('gap',{n:n.m-c.now})}</b><small>${t('gapS')}</small></div><div class="tiles">${f.map(x=>tile(x)).join('')}</div></div>`})}
   if(n.k!=='nextg')L.push({t:n.m,o:2,h:`<div class="ev mine"><b>${hm(n.m)}</b><div><span>${t('back')}</span></div></div>`})}
  const past=S.view==='web'?L.filter(x=>x.past):[],rest=L.filter(x=>!past.includes(x));
  if(S.view==='web'&&past.length)return`<section class="sch day"><h2>${t('today')}</h2>${rest.sort((a,b)=>a.t-b.t||a.o-b.o).map(x=>x.h).join('')}<details class="past" ${rest.length?'':'open'}><summary>${pastName(past.length)}${ic('chevron')}</summary>${past.sort((a,b)=>a.t-b.t).map(x=>x.h).join('')}</details></section>`;
  return`<section class="sch day"><h2>${t('today')}</h2>${L.sort((a,b)=>a.t-b.t||a.o-b.o).map(x=>x.h).join('')}</section>`}
-/* 빠른 버튼 4개 모두 시트(모달)로 통일 */
-const quick=()=>`<div class="quick">${[['data-a="call"','tel','qe'],['data-cam="0"','cam','qm'],['data-a="way"','way','qw'],['data-a="live"','live','qlive']].map(([a,i,k])=>`<button ${a}>${ic(i)}<span>${T[k]?t(k):k}</span></button>`).join('')}</div>`;
+/* Shortcuts stay in one row. A taxi does not require a trip in the plan. */
+const quick=()=>`<div class="quick">${[['data-a="call"','tel','qe'],['data-cam="0"','cam','qm'],['data-a="way"','way','qw'],['data-a="live"','live','qlive']].map(([a,i,k])=>`<button ${a}>${ic(i)}<span>${T[k]?t(k):k}</span></button>`).join('')}${taxiLink(null,'quick-cab',ic('taxi')+'<span>'+say4('taxi')+'</span>')}</div>`;
 const answer=l=>l.a==='live'?p(R[rk()]):l.a>=0?p(QA[l.a][1]):t(l.a);
 const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><h2>${t('ask2')}</h2><div class="chat" id="chat"><div class="ai">${t('ask')}</div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${l.a==='er'||l.a===2?emergencyActions():''}</div>`).join('')}<div class="q">${QS[S.sc].filter(i=>!S.log.some(l=>l.q===i)).map(i=>`<button data-q="${i}">${p(QA[i][0])}</button>`).join('')}</div></div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form></div></div>`;
 const currentGuide=()=>isGuide(S.guide)?S.guide:'contacts';
@@ -643,7 +643,7 @@ const V={
     const tips=[t('etiS'),p(SC.last.msg),p(QA[1][1]),p(QA[3][1]),t('walkS')]
       .map(x=>`<li>${x}</li>`).join('');
     const rules=`<ul>${tips}</ul>`+src([VJ,[d('제주경찰청 안내 보도','Jeju Police notice, news report'),'https://www.scmp.com/news/asia/east-asia/article/3322443/south-koreas-jeju-issues-multilingual-dos-and-donts-list-unruly-tourists']]);
-    const content={contacts:callGrid(true)+emergencyActions(false),language,support:contact,travel:`<jeju-transit lang="${L[S.lang]}"><a class="guide-tool" href="https://bus.jeju.go.kr/" target="_blank" rel="noopener noreferrer">제주버스정보시스템 ↗</a></jeju-transit>`+more('tx',taxi,'taxi')+more('rule',rules,'ty1')};
+    const content={contacts:callGrid(true)+emergencyActions(false),language,support:contact,travel:`<div class="cab-travel">${taxiLink(null,'cab-open',ic('taxi')+say4('app')+ic('forward'))}${cabPhones()}</div><jeju-transit lang="${L[S.lang]}"><a class="guide-tool" href="https://bus.jeju.go.kr/" target="_blank" rel="noopener noreferrer">제주버스정보시스템 ↗</a></jeju-transit>`+more('tx',taxi,'taxi')+more('rule',rules,'ty1')};
     if(S.view==='web')return `<section class="guide-panel" id="panel-${current}" aria-label="${t(guideTabs[current])}">${content[current]}</section>`;
     return `<div class="guide-tabs" role="tablist" aria-label="${t('help')}">${keys.map(tab).join('')}</div>
       ${keys.map(k=>panel(k,content[k])).join('')}`
@@ -888,7 +888,7 @@ function shut(pop){closePlace(pop===true);dt=null;S.chat=false;if($('ov')?.inner
 const A={
   demo(){shut();$('demo-panel').showModal()},
   closeDemo(){$('demo-panel').close()},
-  x(){shut()},taxi:taxiSheet,taxiShow:driverSheet,taxiX(){$('pv-taxi')?.remove();document.querySelector('.pv-go .btn,.pv-cab')?.focus({preventScroll:true})},
+  x(){shut()},taxiShow:driverSheet,taxiX(){$('pv-taxi')?.remove();driverOrigin?.focus({preventScroll:true});driverOrigin=null},
   savePlace(){const on=!savedPlaces.includes(dt);savedPlaces=on?[...savedPlaces,dt]:savedPlaces.filter(i=>i!==dt);try{localStorage.setItem('pj-saved',JSON.stringify(savedPlaces))}catch{}
    const b=document.querySelector('[data-a="savePlace"]');b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=say4(on?'saved':'save')},
   async sharePlace(){const url=new URL(location.pathname,location.href);url.search=`?tab=jeju&place=${dt}&lang=${L[S.lang]}`;const n=document.querySelector('[data-a="sharePlace"] span');
@@ -914,7 +914,7 @@ const PV={
  map:['위치','Map','แผนที่','地図','位置','位置','Bản đồ','Mapa','Carte'],
  near:['주변','Nearby','ใกล้เคียง','周辺','周边','周邊','Gần đây','Cerca','À proximité'],
  taxi:['택시 잡기','Taxi','แท็กซี่','タクシー','叫车','叫車','Taxi','Taxi','Taxi'],
- now:['바로 택시 잡기','Get a taxi now','เรียกแท็กซี่เลย','今すぐタクシー','立即叫车','立即叫車','Gọi taxi ngay','Pedir taxi ya','Prendre un taxi'],
+ scan:['휴대폰 카메라로 QR을 찍으면 카카오 T가 열려요.','Scan with your phone to open Kakao T.','สแกนด้วยมือถือเพื่อเปิด Kakao T','スマホでQRコードを読み取るとKakao Tが開きます。','用手机扫码打开 Kakao T。','用手機掃碼開啟 Kakao T。','Quét bằng điện thoại để mở Kakao T.','Escanea con tu móvil para abrir Kakao T.','Scannez avec votre téléphone pour ouvrir Kakao T.'],
  dir:['길찾기','Directions','เส้นทาง','経路','路线','路線','Chỉ đường','Cómo llegar','Itinéraire'],
  help:['통역 1330','Call 1330','โทร 1330','通訳 1330','翻译 1330','翻譯 1330','Gọi 1330','Llamar 1330','Appeler 1330'],
  save:['저장','Save','บันทึก','保存','收藏','收藏','Lưu','Guardar','Garder'],
@@ -925,8 +925,8 @@ const PV={
  show:['기사님께 목적지 보여주기','Show the driver','ให้คนขับดู','運転手に見せる','给司机看目的地','給司機看目的地','Cho tài xế xem','Mostrar al conductor','Montrer au chauffeur'],
  showT:['기사님께 이 화면을 보여주세요','Show this to your driver','ให้คนขับดูหน้าจอนี้','この画面を運転手に見せてください','请给司机看这个画面','請給司機看這個畫面','Cho tài xế xem màn hình này','Muestra esta pantalla al conductor','Montrez cet écran au chauffeur'],
  say:['한국어로 들려주기','Play in Korean','เล่นเสียงภาษาเกาหลี','韓国語で再生','播放韩语','播放韓語','Phát tiếng Hàn','Escuchar en coreano','Écouter en coréen'],
- app:['카카오 T로 부르기','Call with Kakao T','เรียกด้วย Kakao T','Kakao Tで呼ぶ','用Kakao T叫车','用Kakao T叫車','Gọi bằng Kakao T','Pedir con Kakao T','Appeler avec Kakao T'],
- call:['콜택시 전화번호 보기','Taxi phone numbers','เบอร์โทรแท็กซี่','タクシーの電話番号','出租车电话','計程車電話','Số điện thoại taxi','Teléfonos de taxi','Numéros de taxi'],
+ app:['카카오 T 열기','Open Kakao T','เปิด Kakao T','Kakao Tを開く','打开 Kakao T','開啟 Kakao T','Mở Kakao T','Abrir Kakao T','Ouvrir Kakao T'],
+ call:['콜택시 전화번호','Taxi phone numbers','เบอร์โทรแท็กซี่','タクシーの電話番号','出租车电话','計程車電話','Số điện thoại taxi','Teléfonos de taxi','Numéros de taxi'],
  about:['택시로 약 {n}분','About {n} min by taxi','แท็กซี่ราว {n} นาที','タクシーで約{n}分','乘出租车约{n}分钟','搭計程車約{n}分鐘','Khoảng {n} phút taxi','Unos {n} min en taxi','Environ {n} min en taxi'],
  fare:['요금은 택시 앱에서 확인하세요','See the fare in the taxi app','ดูค่าโดยสารในแอป','料金はアプリで確認','车费请在应用中查看','車資請在應用程式中查看','Xem giá trong ứng dụng','Consulta la tarifa en la app','Tarif dans l’application'],
  warn:['시연용 위치예요. 실제로 택시를 부르지 마세요.','Demo location. Please do not book a real taxi.','ตำแหน่งตัวอย่าง อย่าเรียกรถจริง','デモ用の場所です。実際には呼ばないでください。','演示位置，请勿真的叫车。','示範位置，請勿真的叫車。','Vị trí minh họa, đừng gọi xe thật.','Ubicación de muestra. No pidas un taxi real.','Lieu fictif. Ne réservez pas de vrai taxi.'],
@@ -964,7 +964,71 @@ const koName=i=>PL[i][0][0].split(',')[0];
 const DEST=['감귤 따기 체험장','해녀 이야기방','감귤 엽서 공방','고기국수집','전통시장','오름 입구','승마장','스쿠버다이빙 체험장','카약 체험장'];
 const goTo=n=>{const c=(n.charCodeAt(n.length-1)-0xac00)%28;return n+(c===0||c===8?'로':'으로')+'/가 주세요.'};
 const routeURL=i=>{const v=startVenue();return`https://map.kakao.com/link/from/${encodeURIComponent(v)},${VXY[v]}/to/${encodeURIComponent(koName(i))},${PXY[i]}`};
-const taxiURL=i=>{const a=VXY[startVenue()],b=PXY[i];return`https://t.kakao.com/launch?type=taxi&origin_lat=${a[0]}&origin_lng=${a[1]}&dest_lat=${b[0]}&dest_lng=${b[1]}`};
+// Mobile links are real anchors so one tap can hand off to the OS.
+// The demo never confirms a fare or places a ride order.
+const taxiLaunch='https://t.kakao.com/launch?type=taxi';
+const taxiURL=i=>{
+ if(!Number.isInteger(i)||!PXY[i])return taxiLaunch;
+ const a=VXY[startVenue()],b=PXY[i];
+ return `${taxiLaunch}&origin_lat=${a[0]}&origin_lng=${a[1]}&dest_lat=${b[0]}&dest_lng=${b[1]}`
+};
+function taxiLink(i,cls,body){
+ const place=Number.isInteger(i)&&PL[i]?p(PL[i][0]):'';
+ const label=[say4('taxi'),say4('app'),place].filter(Boolean).join(' · ');
+ return `<a class="${cls}" data-cab="${place?i:''}" href="${esc(taxiURL(i))}" aria-label="${esc(label)}" target="_blank" rel="noopener noreferrer">${body}</a>`
+}
+// Public dispatch numbers: data.go.kr/data/15056321 and eticket.seogwipo.go.kr/contents?bmcode=heel.
+function cabPhones(){
+ const areas=[
+   [p(['서귀포시','Seogwipo','ซอกวิโพ','西帰浦市','西归浦市','西歸浦市','Seogwipo','Seogwipo','Seogwipo']),'064-732-4244'],
+   [p(['제주시','Jeju City','เมืองเชจู','済州市','济州市','濟州市','TP. Jeju','Jeju','Jeju']),'064-727-1111']
+ ];
+ return `<div class="cab-phones" role="group" aria-label="${say4('call')}">${areas.map(([area,num])=>`<a href="tel:+82${num.slice(1).replaceAll('-','')}"><span>${ic('tel')}${area}</span><bdi>${num}</bdi></a>`).join('')}</div>`
+}
+// Scan the same link in the desktop mockup. Four white modules on each side.
+let cabCodes;
+async function paintCabCode(canvas,url){
+ try{
+  cabCodes??=fetch('./assets/taxi-codes.json?v=1').then(r=>{if(!r.ok)throw Error('QR');return r.json()});
+  const [size,packed]=(await cabCodes)[url];
+  if(!canvas.isConnected)return;
+  const bytes=atob(packed),ctx=canvas.getContext('2d');
+  if(!ctx)throw Error('canvas');
+  canvas.closest('.cab-panel').querySelector('.cab-open').remove();
+  canvas.width=canvas.height=(size+8)*6;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#000';
+  for(let i=0;i<size*size;i++)if(bytes.charCodeAt(i>>3)&(1<<(i%8)))ctx.fillRect((i%size+4)*6,(Math.floor(i/size)+4)*6,6,6)
+ }catch{
+  cabCodes=null;
+  if(canvas.isConnected)canvas.closest('.cab-scan').remove()
+ }
+}
+function showCabCode(link){
+ const i=link.dataset.cab===''?null:Number(link.dataset.cab),x=places().find(x=>x.i===i);
+ const sheet=document.createElement('dialog');
+ sheet.className='cab-panel';sheet.setAttribute('aria-labelledby','cab-title');
+ sheet.innerHTML=`<div class="pv-bar-title"><h2 id="cab-title">${ic('taxi')}${say4('taxi')}</h2><button class="ib" type="button" aria-label="${t('close')}" autofocus>${ic('x')}</button></div>
+  ${x?`<div class="cab-trip"><b>${esc(nm(startVenue()))} → ${p(x.n)}</b><span>${say4('about',{n:x.mv})} · ${say4('demo')}</span></div>`:''}
+  <div class="cab-scan"><canvas role="img" aria-label="Kakao T QR"></canvas><p>${say4('scan')}</p></div>
+  ${x?`<p class="pv-warn">${say4('warn')}</p>`:''}
+  <a class="cab-open" target="_blank" rel="noopener noreferrer" href="${esc(link.href)}">${say4('app')}${ic('forward')}</a>
+  ${cabPhones()}
+  ${x?`<button class="cab-driver" type="button">${say4('show')}${ic('chevron')}</button>`:''}`;
+ $('ov').append(sheet);
+ sheet.querySelector('.ib').onclick=()=>sheet.close();
+ sheet.onclick=e=>{
+  if(e.target!==sheet)return;
+  const r=sheet.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()
+ };
+ sheet.onclose=()=>sheet.remove();
+ const driver=sheet.querySelector('.cab-driver');
+ if(driver)driver.onclick=()=>{sheet.close();driverSheet()};
+ sheet.showModal();
+ paintCabCode(sheet.querySelector('canvas'),link.href)
+}
+
 const review=(r,i,k)=>{const own=S.lang===r[0],tr=S.lang===0?r[3]:r[0]===1?r[2]:r[4];
  return `<li><div class="pv-by"><b>${STAR}${r[1]}.0</b>${own?'':`<span class="pv-tag">${LN[r[0]]} · ${say4('tr')}</span>`}<span class="pv-tag">${say4('demo')}</span></div><p ${own||tr===r[2]?`lang="${L[r[0]]}"`:''}>${own?r[2]:tr}</p>${own||tr===r[2]?'':`<button type="button" data-orig="${i}:${k}" aria-expanded="false">${say4('orig')}</button>`}</li>`};
 function placeView(i){
@@ -979,7 +1043,8 @@ function placeView(i){
   <div class="pv-side" id="pv-side">
    <div class="pv-photos">${placePhoto(i)}${MORE[i].map(photo).join('')}</div>
    <header class="pv-head">${tyTag(i)}<h2>${p(x.n)}</h2><p class="pv-rate">${STAR}<b>${RATE[i]}</b> ${say4('rev')} ${REV[i].length} <span class="pv-tag">${say4('demo')}</span></p>
-    <div class="pv-acts">${act('data-a="taxi"','taxi',say4('taxi'),'pv-cta')}<a href="${routeURL(i)}" target="_blank" rel="noopener noreferrer"><i>${ic('way')}</i><span>${say4('dir')}</span></a><a href="tel:1330"><i>${ic('tel')}</i><span>${say4('help')}</span></a>${act(`data-a="savePlace" aria-pressed="${savedPlaces.includes(i)}"`,'save',say4(savedPlaces.includes(i)?'saved':'save'))}${act('data-a="sharePlace"','share',say4('share'))}</div>
+    <div class="pv-acts">${taxiLink(i,'pv-cta','<i>'+ic('taxi')+'</i><span>'+say4('taxi')+'</span>')}<a href="${routeURL(i)}" target="_blank" rel="noopener noreferrer"><i>${ic('way')}</i><span>${say4('dir')}</span></a><a href="tel:1330"><i>${ic('tel')}</i><span>${say4('help')}</span></a>${act(`data-a="savePlace" aria-pressed="${savedPlaces.includes(i)}"`,'save',say4(savedPlaces.includes(i)?'saved':'save'))}${act('data-a="sharePlace"','share',say4('share'))}</div>
+    <p class="cab-disclaimer">${say4('warn')}</p>
     <div class="pv-fit ${ok?'':'no'}"><div><b>${ok?say4('fit',{t:hm(end)}):t(x.why,{n:x.tot})}</b><span>${t('min',{n:x.tot})}</span></div><div class="pv-bar" aria-hidden="true">${bar}</div>
      <ol>${[['pl0',now],['pl1',a],['pl3',e],[null,b],...(ok?[[M().k,end]]:[])].map(([k,m],n)=>`<li class="t${n}"><b>${hm(m)}</b> ${k?t(k):p(['복귀','Back','กลับถึง','戻り','返回','返回','Về','Vuelta','Retour'])}</li>`).join('')}</ol></div>
    </header>
@@ -987,24 +1052,13 @@ function placeView(i){
    <section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span><span lang="ko">${ADDR[i]}</span> <span class="pv-tag">${say4('demo')}</span></span></li><li>${ic('clock')}<span>${say4('dur',{n:x.d})} · ${say4('till',{t:hm(PL[i][4])})}</span></li><li>${ic('won')}<span>${won(x)}</span></li></ul></section>
    <section class="pv-rev" id="pv-rev"><h3>${say4('rev')} ${REV[i].length}</h3><ul>${REV[i].map((r,k)=>review(r,i,k)).join('')}</ul></section>
    <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(x=>tile(x)).join('')}</div></section>
-   <footer class="pv-foot"><button class="btn o pv-cab" data-a="taxi">${ic('taxi')}${say4('taxi')}</button>${ok?`<button class="btn ${added?'o':'pv-add'}" data-add="${i}">${t(added?'added':'add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>
+   <footer class="pv-foot">${taxiLink(i,'btn o pv-cab',ic('taxi')+'<span>'+d('카카오 T','Kakao T')+'</span>')}${ok?`<button class="btn ${added?'o':'pv-add'}" data-add="${i}">${t(added?'added':'add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>
   </div>
   <section class="pv-map" id="pv-map"><h3>${say4('map')}</h3><div class="pv-canvas" id="pv-canvas"></div>
-   <div class="pv-route"><div><b>${esc(nm(startVenue()))} → ${p(x.n)}</b><span>${say4('about',{n:x.mv})} · ${say4('demo')}</span></div><div class="pv-go"><button class="btn pv-add" data-a="taxi">${ic('taxi')}${say4('now')}</button><button class="btn o" data-a="taxiShow">${say4('show')}</button></div></div></section>
+   <div class="pv-route"><div><b>${esc(nm(startVenue()))} → ${p(x.n)}</b><span>${say4('about',{n:x.mv})} · ${say4('demo')}</span></div><div class="pv-go">${taxiLink(i,'btn pv-add',ic('taxi')+say4('app'))}<button class="btn o" data-a="taxiShow">${say4('show')}</button>${cabPhones()}</div></div></section>
  </div></div>`
 }
-function taxiSheet(){
- const i=dt,x=places().find(x=>x.i===i);$('pv-taxi')?.remove();
- document.querySelector('.pv').insertAdjacentHTML('beforeend',`<div class="pv-taxi" id="pv-taxi"><div role="dialog" aria-modal="true" aria-label="${say4('taxi')}">
-  <div class="pv-bar-title"><h2>${say4('taxi')}</h2><button class="ib" data-a="taxiX" aria-label="${t('close')}">${ic('x')}</button></div>
-  <dl><div><dt>${say4('from')}</dt><dd>${esc(nm(startVenue()))}<small lang="ko">${VADDR[startVenue()]}</small></dd></div><div><dt>${say4('to')}</dt><dd>${p(x.n)}<small lang="ko">${ADDR[i]}</small></dd></div></dl>
-  <p class="pv-eta"><b>${say4('about',{n:x.mv})}</b>${say4('fare')}</p>
-  <p class="pv-warn">${say4('warn')}</p>
-  <a class="btn pv-add" href="${taxiURL(i)}" target="_blank" rel="noopener noreferrer">${ic('taxi')}${say4('app')}</a>
-  <a class="btn o" href="https://bus.jeju.go.kr/publicTrafficInformation/taxiInfo" target="_blank" rel="noopener noreferrer">${ic('tel')}${say4('call')}</a>
-  <button type="button" class="pv-link" data-a="taxiShow">${say4('show')}${ic('chevron')}</button></div></div>`);
- $('pv-taxi').querySelector('.ib').focus({preventScroll:true})
-}
+let driverOrigin;
 // For the driver's eyes: one Korean sentence, as large as the screen allows.
 const DRV=[
  ['여기서/세워 주세요.',['여기서 <br>세워 주세요','Stop here, please','จอดตรงนี้','ここで止めてください','请在这里停车','請在這裡停車','Dừng ở đây','Pare aquí','Arrêtez-vous ici']],
@@ -1030,6 +1084,7 @@ function setDriver(text,addr){
 }
 addEventListener('resize',fitDriver);
 function driverSheet(){
+ driverOrigin=document.activeElement;
  const i=dt,x=places().find(x=>x.i===i),go=goTo(DEST[i]),home=goTo(startVenue());$('pv-taxi')?.remove();
  const line=(text,label,on,addr='')=>`<button type="button" data-drv="${text}" data-addr="${addr}" aria-pressed="${!!on}">${label}</button>`;
  document.querySelector('.pv').insertAdjacentHTML('beforeend',`<div class="pv-taxi pv-driver" id="pv-taxi"><div role="dialog" aria-modal="true" aria-label="${say4('show')}">
@@ -1098,6 +1153,10 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
  },{passive:true});
 
  document.addEventListener('click',e=>{
+  const cab=e.target.closest('a[data-cab]');
+  if(cab&&window!==window.top&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+   e.preventDefault();showCabCode(cab);return
+  }
   const link=e.target.closest('a[data-route]');
   if(link){
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -1134,6 +1193,7 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
  document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='evRaw'){S.raw=v;$('pv').innerHTML=pv()}else if(i==='evName')S.name=v;else if(i==='draft')S.draft=v});
  document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value,open=e.target.closest('.sheet');if(i==='sc'){S.sc=v;S.plan=-1;rememberPlan();S.ok=false;mview={}}else if(i==='loc')S.loc=v;else if(i==='lang')S.lang=+v;else if(i==='age')S.age=v;else if(i==='cons')S.consent=e.target.checked;else if(i==='bType'){S.type=v;return}else if(i==='ice'){S.ice=Math.min(500,Math.max(1,+v||40));S.iced=false}else return;draw();if(open){A.set();$(i)?.focus()}});
  addEventListener('keydown',e=>{
+   if(document.querySelector('.cab-panel[open]'))return;
    if(e.key==='Escape'){if($('pv-taxi'))A.taxiX();else shut()}
    if(!e.target.dataset?.guide||e.altKey||e.ctrlKey||e.metaKey)return;
    const keys=Object.keys(guideTabs),i=keys.indexOf(e.target.dataset.guide),n=keys.length;
