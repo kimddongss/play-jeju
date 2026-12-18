@@ -11,7 +11,8 @@
   }
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
-  const release = document.documentElement.dataset.release;
+  // Older cached documents can request this script before gaining data-release.
+  const release = document.documentElement.dataset.release || '49-ride';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('device.css?v=3', base);
