@@ -29,7 +29,7 @@ function card(b){
  const sent=b.st==='ok'?`<div class="sent"><b>${langName(b.lang)}로 보낸 안내</b><p lang="${b.lang}">${OK[b.lang]||OK.en}${b.msg?' '+noteText(b.msg,b.lang):''}</p>${b.lang==='ko'?'':`<p class="ko">${OK.ko}${b.msg?' '+SHOPMSG[b.msg][0]:''}</p>`}</div>
   <div class="notes" role="group" aria-label="안내 덧붙이기">${notesFor(b.i).map(k=>`<button type="button" data-note="${b.id}|${k}" aria-pressed="${b.msg===k}">${SHOPMSG[k][0]}</button>`).join('')}</div>`:'';
  return `<article class="bk ${b.st}"><div class="bk-top"><time>${hm(b.at)}<small>–${hm(end)}</small></time><em>${ST[b.st]}</em></div>
-  <p class="who"><b>${b.n}명</b> · ${whoName(b.who)} · ${langName(b.lang)} 사용${b.sample?'<i>예시</i>':'<i class="new">여행자용 앱에서 들어온 예약</i>'}</p><p class="sum">${won(price(b.i)*b.n)}</p>
+  <p class="who"><b>${b.n}명</b> · ${whoName(b.who)} · ${langName(b.lang)} 사용${b.sample?'<i>예시</i>':'<i class="new">여행자용 앱에서 들어온 예약</i>'}</p><p class="sum">${won(price(b.i)*b.n)} · 매장에서 결제</p>
   ${b.st==='wait'?`<div class="acts"><button type="button" class="btn o" data-no="${b.id}">거절</button><button type="button" class="btn" data-ok="${b.id}">예약 확정</button></div>`:sent}</article>`
 }
 const V={
