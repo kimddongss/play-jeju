@@ -454,9 +454,9 @@ function size(){
 }
 function localize(){
  document.documentElement.lang=tr('ko','en');
- $('word').href='../?tab=home&lang='+lang;
+ $('word').href='../start.html?lang='+lang;
  $('skip').href='../?tab=home&lang='+lang;
- $('skip').textContent=tr('서비스로 돌아가기','Exit story');
+ $('skip').textContent=tr('데모 화면 보기','View the demo');
  $('direct').querySelector('span').textContent=tr('경기장으로 바로 가기','To the stadium');
  $('details').querySelector('span').textContent=$('all-events').textContent=tr('대회 기록 보기','Event records');
  renderRecords();
