@@ -1,4 +1,4 @@
-// A real, responsive mobile viewport inside the supplied 360px hand mockup.
+// A real, responsive mobile viewport inside the high-resolution hand mockup.
 (() => {
   if (window !== window.top) return;
   const wide = matchMedia('(min-width: 701px)');
@@ -13,13 +13,13 @@
   const base = new URL('.', document.currentScript.src);
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = new URL('device.css?v=2', base);
+  style.href = new URL('device.css?v=3', base);
   document.head.append(style);
 
   const scene = document.createElement('main');
   scene.id = 'pj-device';
   scene.innerHTML = `<nav class="pj-out"><a data-to="start.html"></a><a data-to="brand/"></a></nav><div class="pj-handset">
-    <img class="pj-hand" alt="" draggable="false" width="360" height="360">
+    <img class="pj-hand" alt="" draggable="false" width="1024" height="1536" fetchpriority="high">
     <div class="pj-glass"><div class="pj-camera" aria-hidden="true"></div>
       <div class="pj-display"><iframe title="PLAY JEJU" allow="web-share; clipboard-write; geolocation"></iframe></div>
     </div>
@@ -27,15 +27,15 @@
   const frame = scene.querySelector('iframe');
   const display = scene.querySelector('.pj-display');
   const hand = scene.querySelector('.pj-hand');
-  hand.src = new URL('assets/identity/hand.png', base);
+  hand.src = new URL('assets/identity/hand-hd.webp', base);
   scene.hidden = true;
   document.body.replaceChildren(scene);
 
-  // Keep the text at a phone's layout width on short laptop screens.
+  // Keep the text at a phone's layout width on both laptops and tall monitors.
   function fit() {
     const {width, height} = display.getBoundingClientRect();
     if (!width || !height) return;
-    const scale = wide.matches ? Math.min(1, width / 350) : 1;
+    const scale = wide.matches ? width / Math.min(438, Math.max(350, width)) : 1;
     frame.style.width = Math.ceil(width / scale) + 'px';
     frame.style.height = Math.ceil(height / scale) + 'px';
     frame.style.transform = 'scale(' + scale + ')';
