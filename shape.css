@@ -198,3 +198,90 @@ html[data-handset] [data-a=demo]{display:none!important}
  #root#root.web .feature:not(.day-hero):not(.compact) .feature-copy>.btn{width:auto;max-width:100%;min-height:44px;margin-top:10px;padding-inline:16px;font-size:15px;text-shadow:none}
  #root#root.web .feature:not(.day-hero):not(.compact)>.reel-controls{grid-area:1/1;z-index:3;align-self:start;justify-self:stretch;width:auto;margin:8px 8px 0 12px;bottom:auto}
 }
+
+/* trip */
+#root#root .ai-tag,.ai-tag{font-style:normal;font-size:12px;font-weight:800;line-height:1;padding:3px 6px;border-radius:8px;background:#0b5cff;color:#fff;letter-spacing:0;vertical-align:middle}
+#root#root.web .fab .ai-tag{position:absolute;right:-5px;top:-5px;box-shadow:0 0 0 2px var(--surface)}
+#root#root.web .fab{overflow:visible}
+.haru-tip{position:fixed;z-index:30;right:14px;top:calc(env(safe-area-inset-top) + var(--head,62px) + 4px);display:flex;align-items:center;max-width:min(320px,calc(100vw - 28px));background:#0b5cff;color:#fff;border-radius:18px;box-shadow:0 10px 26px #0b1a3340}
+.haru-tip::after{content:"";position:absolute;right:54px;top:-5px;width:14px;height:14px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.haru-tip button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;font-size:15px;font-weight:700;line-height:1.4;text-align:start;padding:12px 4px 12px 16px;min-height:48px}
+.haru-tip .tip-x{flex:none;width:44px;padding:0;display:grid;place-items:center;color:#fff}
+.haru-tip .tip-x .i{width:16px;height:16px}
+/* plan cards */
+#root#root .set{list-style:none;margin:12px 0;padding:0;display:grid;gap:2px}
+#root#root .set li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:0;font-size:15px;color:var(--soft)}
+#root#root .set li::before,#root#root .set li::after{content:none}
+#root#root .set time{font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums}
+#root#root .set button{border:0;background:none;padding:8px 0;min-height:40px;font:inherit;font-weight:700;color:var(--ink);text-align:start;cursor:pointer;line-height:1.35}
+#root#root .set small{font-size:13px;margin:0;text-align:end;max-width:8.5em}
+#root#root .ai-slide .set{margin:8px 0 12px}
+#root#root .ai-now{align-items:center;row-gap:0}
+#root#root .ai-due{border:0;background:none;padding:8px 0;min-height:40px;font:inherit;font-size:14px;color:var(--soft);cursor:pointer;margin-inline-start:auto;text-align:start}
+#root#root :is(.ai-due,.txt) u,#root#root .txt{margin-inline-start:6px;color:var(--link);font-weight:700;text-decoration:none}
+#root#root .txt{border:0;background:none;padding:8px 2px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+/* status */
+.bk{display:inline-block;font-style:normal;font-size:13px;font-weight:750;line-height:1.35;padding:3px 8px;border-radius:8px;background:#fff0d6;color:#7a4300;margin:2px 0}
+.bk.ok{background:#dcf5e6;color:#0b5c31}.bk.no,.bk.cancel{background:#fde4e1;color:#a11c12}
+#root#root .day-line .bk{margin-inline-start:6px}
+#root#root .day-line .visit button:first-child .bk{vertical-align:baseline}
+#root#root .day-line .line-box{border-radius:16px;padding:12px 14px;background:color-mix(in srgb,#ff8b05 14%,var(--surface))}
+#root#root .day-line .line-out{width:auto;background:none;border-radius:10px;color:var(--soft);font-size:14px;font-weight:650;padding:8px 14px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+#root#root .day-line .ride span{font-weight:600}
+#root#root .day-line .end button{background:none;padding-block:10px}
+#root#root .day-line .end small{color:var(--link);font-weight:700}
+#root#root .pv-foot .pick-cost{font-size:14px;font-weight:600;color:var(--soft);text-align:center}
+.pv-done.ok span{color:#0b7a3f}.pv-done.no span,.pv-done.cancel span{color:#b3261e}
+/* chat cards */
+.pick-cards{display:grid;gap:10px}
+.pick-card{align-self:stretch;width:100%;box-sizing:border-box;background:var(--surface,#fff);border:1px solid #0b1a331f;border-radius:20px;padding:12px;display:grid;gap:10px}
+.pick-card .pick-row{display:flex;gap:6px}
+.pick-card .pick-row>*{flex:1;min-width:0;height:84px;border-radius:12px;overflow:hidden;margin:0}
+.pick-card img{width:100%;height:100%;object-fit:cover;display:block}
+#root#root .pick-card .set{margin:0}
+.pick-card .pick-cost{margin:0;font-size:14px;color:var(--soft)}
+.pick-open{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;border:0;background:none;padding:0;text-align:start;font:inherit;color:var(--ink);cursor:pointer}
+.pick-open>:first-child{width:72px;height:72px;border-radius:14px;overflow:hidden;margin:0}
+.pick-open b{display:block;font-size:17px;font-weight:760;line-height:1.35}
+.pick-open small{display:block;font-size:14px;line-height:1.45;color:var(--soft)}
+.pick-card>.btn{width:100%;min-height:48px}
+.in-plan{margin:0;font-size:15px;font-weight:700;color:#0b7a3f;text-align:center;padding:8px}
+/* lists and events */
+#root#root .jh-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#root#root .area-pick{flex:1 1 150px;min-width:0}#root#root .area-pick select{width:100%;min-height:44px}
+#root#root .menu-tool{margin:12px 0 4px;width:100%}
+#root#root .ev-strip{margin-top:28px}
+#root#root .ev-strip>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#root#root .ev-strip button{position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;height:128px;cursor:pointer;background:#16202e}
+#root#root .ev-strip img{width:100%;height:100%;object-fit:cover;display:block}
+#root#root .ev-strip b{position:absolute;inset:auto 0 0;padding:34px 14px 12px;text-align:start;font-size:18px;font-weight:780;color:#fff;background:linear-gradient(transparent,#000a)}
+#root#root .ev-head p{margin:6px 4px 0;font-size:16px;color:var(--soft)}
+#root#root .joins{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0 30px}
+#root#root .join-card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px;border-radius:20px;background:var(--wash);align-items:center}
+#root#root .join-card .poster{width:92px;height:92px;border-radius:14px;overflow:hidden;margin:0}
+#root#root .join-card img{width:100%;height:100%;object-fit:cover;display:block}
+#root#root .join-card b{display:block;font-size:17px;font-weight:760;line-height:1.35}
+#root#root .join-card div span{display:block;font-size:14px;line-height:1.5;color:var(--soft)}
+#root#root .join-card .btn{grid-column:1/-1;width:100%;min-height:46px}
+.k5{--k:#6fd3e8;--kd:#086b86}.k4{--k:#b7d56a;--kd:#4d6b00}
+#root#root .my-trip>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px}
+#root#root .my-trip label{display:grid;gap:6px;min-width:0}#root#root .my-trip label span{font-size:14px;font-weight:650;color:var(--soft)}
+#root#root .my-trip select{width:100%;min-width:0;min-height:48px}
+/* sheets */
+.due-pick,.tr-go{display:flex;flex-wrap:wrap;gap:8px}
+.due-pick .btn{flex:1 1 max-content;width:auto;min-height:48px;padding-inline:14px}
+.due-pick .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--link);color:var(--link)}
+.tr-go .btn{flex:1 1 100%;min-height:60px;font-size:17px;gap:8px}
+.tr-go .btn[aria-pressed=true]{outline:3px solid #ff8b05;outline-offset:2px}
+.tr-out{min-height:24px;display:grid;gap:10px}
+.tr-out p{margin:0;color:var(--soft);font-size:16px}.tr-out .is-no{color:#b3261e;font-weight:650}
+.tr-out b{font-size:26px;line-height:1.4;font-weight:780;word-break:keep-all;overflow-wrap:anywhere}
+#root#root .tr-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#root#root .tr-form .btn{width:auto;padding-inline:18px}
+.tr-call{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;color:var(--soft);font-size:15px;font-weight:650}
+html[data-text] #root#root .set li{grid-template-columns:3.2em minmax(0,1fr)}
+html[data-text] #root#root .set small{grid-column:2;text-align:start;margin-top:-8px}
+#root#root .join-card .btn:not(.o){background:linear-gradient(100deg,#ff8b05,#ff5a1a);color:#15181d;border:0}
+.pv-fit>div:first-child span{white-space:nowrap;flex:none}
+.shop-msg{display:block;quotes:none;font-size:14px;font-weight:600;line-height:1.45;margin:4px 0;color:var(--ink)}
+@media(max-width:345px){#root#root.web .quick button{padding-inline:0}#root#root.web .quick button span{font-size:11.5px;letter-spacing:-.05em}}

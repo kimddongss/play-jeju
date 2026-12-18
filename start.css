@@ -117,3 +117,5 @@ li:before{counter-increment:step;content:counter(step);display:grid;place-items:
 @media(prefers-reduced-motion:reduce){
  nav :is(button,a),.continue{transition:none;transform:none!important}
 }
+
+dialog h3{margin:26px 0 12px;font-size:19px;line-height:1.4;font-weight:780;letter-spacing:-.03em;text-align:center;word-break:keep-all}

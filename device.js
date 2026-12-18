@@ -20,10 +20,10 @@
 
   const scene = document.createElement('main');
   scene.id = 'pj-device';
-  scene.innerHTML = `<nav class="pj-out"><a data-to="start.html"></a><a data-to="brand/"></a></nav><details class="pj-demo"><summary></summary><div></div></details><div class="pj-handset">
+  scene.innerHTML = `<nav class="pj-out"><a data-to="start.html"></a><a data-to="brand/"></a></nav><nav class="pj-apps"><a data-app="index.html"></a><a data-app="shop.html"></a></nav><details class="pj-demo"><summary></summary><div></div></details><div class="pj-handset">
     <img class="pj-hand" alt="" draggable="false" width="1024" height="1536" fetchpriority="high">
     <div class="pj-glass"><div class="pj-camera" aria-hidden="true"></div>
-      <div class="pj-display"><iframe title="PLAY JEJU" allow="web-share; clipboard-write; geolocation"></iframe></div>
+      <div class="pj-display"><iframe title="PLAY JEJU" allow="web-share; clipboard-write; geolocation; microphone; autoplay"></iframe></div>
     </div>
   </div>`;
   const frame = scene.querySelector('iframe');
@@ -57,13 +57,13 @@
     const id = document.activeElement?.dataset.key;
     panel.dataset.from = html;
     panel.innerHTML = html;
-    panel.querySelectorAll('select').forEach(el => {
+    panel.querySelectorAll('select').forEach((el, i) => {
       const label = document.createElement('label');
       label.append(el.getAttribute('aria-label'));
       el.before(label);
       label.append(el);
       el.removeAttribute('aria-label');
-      el.value = source.querySelector('#' + el.id).value;
+      el.value = source.querySelectorAll('select')[i].value;
     });
     panel.querySelectorAll('button,select').forEach((el, i) => { el.dataset.key = i; el.removeAttribute('id'); });
     if (id) panel.querySelector('[data-key="' + id + '"]')?.focus();
@@ -89,6 +89,13 @@
     scene.querySelectorAll('.pj-out a').forEach((a, i) => {
       a.href = new URL(a.dataset.to, base).href + '?lang=' + lang + '&v=' + release;
       a.textContent = [ko ? '← 처음으로' : '← Start', ko ? '스토리 보기' : 'Watch the story'][i];
+    });
+    // The same demo has two sides: the traveller's app and the shop's app.
+    const shop = /shop\.html$/.test(doc.location.pathname);
+    scene.querySelectorAll('.pj-apps a').forEach((a, i) => {
+      a.href = new URL(i ? 'shop.html?tab=home' : './?tab=home', base).href + '&lang=' + lang + '&v=' + release;
+      a.textContent = [ko ? '여행자용' : 'Traveller app', ko ? '매장용' : 'Shop app'][i];
+      if (shop === !!i) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     mirror();
     scene.dataset.mode = doc.documentElement.dataset.theme || 'light';

@@ -1,33 +1,33 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PLAY JEJU</title>
-<meta name="description" content="경기 관람과 제주 여행을 잇는 스포츠 연계 관광 플랫폼. 기획자와 서비스 소개, 데모 앱, 3D 스토리를 만나 보세요.">
+<meta name="description" content="제주의 액티비티와 먹거리를 내 언어로 찾고, 내 일정에 맞춰 예약하는 플랫폼. 여행자용과 매장용 데모 앱을 만나 보세요.">
 <meta property="og:title" content="PLAY JEJU"><meta property="og:image" content="https://kimddongss.github.io/play-jeju/brand/media/match-walk.webp">
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
 <link rel="apple-touch-icon" href="./assets/identity/ticket-180.png">
-<link rel="stylesheet" href="./start.css?v=entry-6"></head>
+<link rel="stylesheet" href="./start.css?v=entry-7"></head>
 <body>
 <picture><source media="(orientation:portrait)" srcset="./brand/media/match-walk-v.webp"><img class="back" src="./brand/media/match-walk.webp" alt=""></picture>
 <header><img class="logo" src="./assets/identity/play-jeju.svg" width="1316" height="318" alt="PLAY JEJU"><button id="lang" type="button">English</button></header>
 <main>
  <img class="haru-welcome" src="./assets/identity/haru-wave.webp" width="272" height="272" alt="" draggable="false">
- <p class="kind" data-ko="스포츠 연계 관광 플랫폼" data-en="Sports tourism platform">스포츠 연계 관광 플랫폼</p>
+ <p class="kind" data-ko="제주 액티비티·먹거리 예약 플랫폼" data-en="Book Jeju activities and food">제주 액티비티·먹거리 예약 플랫폼</p>
  <h1><span data-ko="짜릿하게!" data-en="Feel the thrill!">짜릿하게!</span><span data-ko="지금, 제주를 플레이!" data-en="Play Jeju now!">지금, 제주를 플레이!</span></h1>
  <nav aria-label="PLAY JEJU">
-  <button type="button" data-panel="creator" aria-haspopup="dialog" aria-controls="creator">
-   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.1"/><path d="M4 21v-1.3c0-3 3.6-5.3 8-5.3s8 2.3 8 5.3V21"/></svg>
-   <span data-ko="내 소개" data-en="About me">내 소개</span>
-  </button>
   <button type="button" data-panel="service" aria-haspopup="dialog" aria-controls="service">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C9.3 3.6 5.9 3.4 2 4.7v14c3.9-1.3 7.3-1.1 10 .8 2.7-1.9 6.1-2.1 10-.8v-14c-3.9-1.3-7.3-1.1-10 .8v14"/></svg>
    <span data-ko="서비스 소개" data-en="About PLAY JEJU">서비스 소개</span>
   </button>
-  <a class="go" id="demo" href="./?tab=home&amp;v=61-mascot2">
+  <a class="go" id="demo" href="./?tab=home&amp;v=62-trip">
    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg>
-   <span data-ko="데모 앱" data-en="Demo app">데모 앱</span>
+   <span data-ko="여행자용 앱" data-en="Traveller app">여행자용 앱</span>
   </a>
-  <a id="story" href="./brand/?v=60-haru">
+  <a id="shop" href="./shop.html?tab=home&amp;v=62-trip">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M10 20v-5h4v5"/></svg>
+   <span data-ko="매장용 앱" data-en="Shop app">매장용 앱</span>
+  </a>
+  <a id="story" href="./brand/?v=62-trip">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/></svg>
    <span data-ko="3D 스토리 보기" data-en="View 3D story">3D 스토리 보기</span>
   </a>
@@ -35,28 +35,21 @@
 </main>
 <footer data-ko="시연용 예시, 공식 서비스 아님" data-en="Demo only, not an official service">시연용 예시, 공식 서비스 아님</footer>
 
-<dialog id="creator" aria-labelledby="creator-title">
- <article>
-  <button type="button" class="close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-  <p class="label" data-ko="내 소개" data-en="About me"></p>
-  <h2 id="creator-title"><span data-ko="다음 경기까지 두 시간," data-en="Two hours until the next match."></span> <span data-ko="어디까지 다녀올 수 있을까?" data-en="How far could I go?"></span></h2>
-  <p data-ko="2025년 제주에서 열린 U20 남자 라크로스 세계선수권대회 조직위원회에서 마케팅과 홍보를 맡았습니다. 티켓 운영과 경기 중계도 함께 준비했습니다." data-en="I led marketing and communications for the 2025 World Lacrosse Men’s U20 Championship in Jeju. I also worked on ticketing and the live broadcast."></p>
-  <p data-ko="경기를 보러 제주까지 왔는데, 돌아올 시간이 걱정돼 경기장 근처에서만 기다린다면 아쉽잖아요. 경기 사이 짧은 시간에도 제주를 즐길 수 있도록 PLAY JEJU를 기획했습니다." data-en="If you’ve come all the way to Jeju, it’s a shame to spend the break waiting outside the stadium. I created PLAY JEJU to help fans explore the island and still make it back for the next match."></p>
-  <button type="button" data-panel="service" class="continue" data-ko="서비스 소개 보기" data-en="Explore PLAY JEJU"></button>
- </article>
-</dialog>
 <dialog id="service" aria-labelledby="service-title">
  <article>
   <button type="button" class="close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
   <p class="label" data-ko="서비스 소개" data-en="About PLAY JEJU"></p>
-  <h2 id="service-title"><span data-ko="경기 일정에 맞춰" data-en="Explore Jeju"></span> <span data-ko="제주를 둘러보세요" data-en="between matches"></span></h2>
-  <p data-ko="PLAY JEJU는 다음 경기까지 남은 시간에 맞춰 다녀올 수 있는 제주 체험을 추천해요." data-en="PLAY JEJU suggests things to do on the island that fit the time you have before your next match."></p>
+  <h2 id="service-title"><span data-ko="즐길 건 이렇게 많은데," data-en="So much to enjoy."></span> <span data-ko="왜 일일이 찾아야 할까?" data-en="Why is it so hard to find?"></span></h2>
+  <p data-ko="2025년 제주에서 열린 U20 남자 라크로스 세계선수권대회 조직위원회에서 마케팅과 홍보를 맡았습니다. 세계 여러 나라에서 온 사람들을 제주에서 맞았습니다." data-en="I led marketing and communications for the 2025 World Lacrosse Men’s U20 Championship in Jeju. We welcomed people from around the world to the island."></p>
+  <p data-ko="제주에는 승마, 카약, 스쿠버다이빙, 오름, 해녀 체험처럼 즐길 거리가 많습니다. 하지만 정보는 흩어져 있고, 예약과 이동은 한국어를 모르면 더 어렵습니다." data-en="Jeju has horse riding, kayaking, scuba diving, volcanic hills and haenyeo dives. Yet the details are scattered, and booking or getting around is harder without Korean."></p>
+  <p data-ko="그래서 액티비티와 먹거리를 한곳에 모으고, 외국인도 한국인도 자기 언어로 찾고 예약할 수 있는 PLAY JEJU를 기획했습니다." data-en="So I planned PLAY JEJU: activities and food in one place, found and booked in your own language."></p>
+  <h3 data-ko="하고 싶은 것만 말하면, 하루가 짜입니다" data-en="Say what you feel like. Your day falls into place."></h3>
   <ol>
-   <li data-ko="보고 싶은 경기를 내 일정에 담아요." data-en="Add matches to your schedule."></li>
-   <li data-ko="왕복 이동 시간까지 포함해 승마, 카약 등 가능한 체험을 비교해요." data-en="Compare activities like horseback riding and kayaking, including travel time both ways."></li>
-   <li data-ko="체험을 일정에 추가하고 경기장에 돌아올 시간을 확인해요." data-en="Add an activity and check when you’ll be back at the stadium."></li>
+   <li data-ko="AI 하루방에게 하고 싶은 것을 말하면 여행 인원과 숙소, 남은 시간에 맞는 곳을 골라 줘요." data-en="Tell Harubang, the AI guide, what you feel like. It picks places that fit your group, your stay and your free time."></li>
+   <li data-ko="마음에 드는 일정을 한 번에 예약하고, 매장이 확정하면 바로 알 수 있어요." data-en="Book the whole plan at once and see it when the shop confirms."></li>
+   <li data-ko="매장은 예약과 외국어 후기를 한국어로 관리하고, 분기마다 손님 데이터로 만든 운영 제안을 받아요." data-en="Shops manage bookings and foreign-language reviews in Korean, and get advice each quarter based on visitor data."></li>
   </ol>
-  <a class="continue" id="try" href="./?tab=home&amp;v=61-mascot2" data-ko="데모 앱 열기" data-en="Open the demo app">데모 앱 열기</a>
+  <a class="continue" id="try" href="./?tab=home&amp;v=62-trip" data-ko="여행자용 앱 열기" data-en="Open the traveller app">여행자용 앱 열기</a>
  </article>
 </dialog>
 <script>
@@ -71,7 +64,7 @@
   document.querySelectorAll('.close').forEach(n=>n.setAttribute('aria-label',k==='ko'?'닫기':'Close'));
   $('lang').textContent=k==='ko'?'English':'한국어';
   $('lang').lang=k==='ko'?'en':'ko';
-  for(const link of [$('demo'),$('try'),$('story')]){
+  for(const link of [$('demo'),$('try'),$('shop'),$('story')]){
    const url=new URL(link.href);
    if(code)url.searchParams.set('lang',code);
    link.href=url.href;
