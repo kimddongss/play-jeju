@@ -14,6 +14,7 @@ h1,h2,p{margin:0}
 #film{position:fixed;overflow:hidden;isolation:isolate;pointer-events:auto}
 #world img,#portal img{object-fit:cover;user-select:none}
 #world{background:#211c17;overflow:hidden;isolation:isolate}
+.match-camera{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #world img{transform-origin:50% 48%}
 #shade{background:linear-gradient(90deg,#110d0ace 0%,#0f0e0b90 31%,#1009031a 68%,transparent)}
 #vignette{background:linear-gradient(180deg,#0009 0%,#0001 17%,transparent 30%,transparent 52%,#0002 68%,#000a 100%)}

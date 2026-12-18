@@ -39,7 +39,7 @@ const parts = {
   ],
 };
 const beats={
-  cheer:[10.89,11.13,11.29,11.78],
+  cheer:[10.917,11.13,11.29,11.78],
 };
 // Opaque foreground cut-outs, registered to the same field for the whole stadium sequence.
 const masks={
@@ -194,63 +194,127 @@ function row(p){
  paddleStroke(oar,t-.99);oar.restore();
 }
 
-// Register each focal length on the striker, and cut only when the
-// incoming photograph covers the entire viewport at the current scale.
+// Both the entrance and the seats look through this same camera. Positions
+// are in native stadium pixels relative to the striker, including pitch lines.
+const pitchViews={
+ b_rev: {w:1672,h:941,x:951,y:500,corner:[-15.6,21.95],slope:.846,net:[402,564]},
+ bm_rev:{w:941,h:1672,x:641,y:1010,corner:[-10,23.4],slope:.692,net:[232,1107]}
+};
 function prepareShot(stand){
- const key=W/H<1.48?'strike-v':'strike';
- if(!stand.mid){
-  stand.mid=makeLayer(stand.scene,'strike-mid','cutout');
-  stand.detail=makeLayer(stand.scene,key,'cutout');
-  stand.field=makeLayer(stand.scene,'strike-approach','cutout');
-  for(const img of [stand.mid,stand.detail,stand.field]){
-   img.hidden=true;
-   img.onload=()=>{prevP=-1;request()};
-  }
- }else if(stand.shot!==key){
-  stand.detail.src=file(key);
+ if(stand.camera)return;
+ const canvas=stand.camera=document.createElement('canvas');
+ canvas.className='match-camera';canvas.hidden=true;
+ stand.scene.append(canvas);
+ const refresh=()=>{prevP=-1;request()};
+ stand.image.onload=refresh;
+ for(const [key,src] of [['player','match-striker'],['grass','match-turf']]){
+  const img=stand[key]=new Image();
+  img.onload=refresh;
+  img.src=file(src);
  }
- stand.shot=key;
+}
+
+// A single daylight patch replaces the original dribbler and ball. Only its
+// grass edges are feathered and all marks follow the existing pitch geometry.
+function penaltyArea(grass,view){
+ const patch=document.createElement('canvas');
+ const left=-108,right=view===pitchViews.bm_rev?66:87,top=-33,bottom=78;
+ const density=12,w=right-left,h=bottom-top;
+ patch.width=w*density;patch.height=h*density;
+ const c=patch.getContext('2d');
+ c.setTransform(density,0,0,density,-left*density,-top*density);
+ c.drawImage(grass,left,top,w,h);
+ const light=c.createLinearGradient(0,top,0,bottom);
+ light.addColorStop(0,'rgba(137,139,69,.50)');
+ light.addColorStop(.51,'rgba(110,121,57,.53)');
+ light.addColorStop(1,'rgba(69,85,32,.55)');
+ c.fillStyle=light;c.fillRect(left,top,w,h);
+ const strips=c.createLinearGradient(-48,23,52,-15);
+ for(const [stop,shade] of [[0,'#fbf1a228'],[.27,'#fbf1a228'],[.33,'#34520b10'],[.94,'#34520b10'],[1,'#fbf1a228']])strips.addColorStop(stop,shade);
+ c.fillStyle=strips;c.fillRect(left,top,w,h);
+ const [x,y]=view.corner,end=x+view.slope*(bottom-y);
+ // Short irregular strokes preserve the texture of the painted white lines.
+ c.lineJoin='miter';c.lineCap='round';
+ c.strokeStyle='rgba(242,245,214,.72)';
+ c.lineWidth=.91;c.beginPath();c.moveTo(left,y);c.lineTo(x,y);c.stroke();
+ c.beginPath();c.moveTo(x-1,y+.45);c.lineTo(x+.75,y-.45);
+ c.lineTo(end+1.39,bottom);c.lineTo(end-1.38,bottom);c.closePath();
+ c.fillStyle='rgba(237,241,224,.82)';c.fill();
+ let seed=701;
+ const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ for(let i=0;i<4500;i++){
+  const across=i%2,dy=rnd()*(bottom-y);
+  const px=across?mix(left,x,rnd()):x+dy*view.slope+(rnd()-.5)*(2.8+dy*.018);
+  const py=across?y+(rnd()-.5)*1.4:y+dy;
+  c.fillStyle=rnd()<.58?'#fffdea82':'#56721966';
+  c.fillRect(px,py,.05+rnd()*.13,.06+rnd()*.19);
+ }
+ c.globalCompositeOperation='destination-in';
+ for(const [a,b,f,g] of [[left,top,right,top],[left,top,left,bottom]]){
+  const fade=c.createLinearGradient(a,b,f,g);
+  fade.addColorStop(0,'transparent');fade.addColorStop(.118,'black');
+  fade.addColorStop(.84,'black');fade.addColorStop(1,'transparent');
+  c.fillStyle=fade;c.fillRect(left,top,w,h);
+ }
+ return {patch,left,top,w,h,view};
+}
+function matchProjection(view,p){
+ const base=Math.max(W/view.w,H/view.h);
+ const approach=ease(10.18,10.51,p)*(1-ease(10.625,10.88,p));
+ // Match 60% of the previous on-screen player height at contact, on each device.
+ const tall=W/H<1.48;
+ const former=tall?459*Math.max(W/941,H/1672)*(W/H<.44?1.025:1.14)
+                  :764*Math.max(W/1672,H/941)*1.045;
+ const peak=Math.min(.78*H,.6*former)/35;
+ const k=mix(base,peak,approach*approach);
+ const travel=ease(0,.86,approach);
+ const aim=(mid,anchor,extent,center)=>{
+  const desired=mix(mid+(anchor-extent/2)*base,center,travel);
+  return Math.max(mid*2-(extent-anchor)*k,Math.min(anchor*k,desired));
+ };
+ return {k,cx:aim(W/2,view.x,view.w,W*.518),cy:aim(H/2,view.y,view.h,H*.486)};
 }
 function closeUp(stand,p){
- const {image:wide,mid,detail,field}=stand;
- const approach=ease(10.18,10.51,p)*(1-ease(10.625,10.88,p));
- mid.hidden=detail.hidden=field.hidden=true;
- wide.hidden=false;
- wide.style.transform='none';
- if(!approach||reduced.matches)return;
- // Each source is described by width, height, subject centre and height.
- const [sw,sh,sx,sy,player]=portrait?[941,1672,641,1010,35]:[1672,941,951,500,35];
- const base=Math.max(W/sw,H/sh);
- const lenses=[
-  [field,1254,1254,642,627,86],
-  [mid,1672,941,833,495,261],
-  stand.shot==='strike-v'?[detail,941,1672,483,811,459]:[detail,1672,941,848,467,764]
- ].filter(([img])=>img.naturalWidth&&(img!==mid||W/H>.70||!detail.naturalWidth));
- if(!lenses.length)return;
- const [,dw,dh,dx,dy,body]=lenses.at(-1);
- const end=Math.max(W/dw,H/dh)*(W/H<.44?1.025:W/H<1.48?1.14:1.045);
- const startSize=player*base;
- const size=startSize*Math.pow(body*end/startSize,approach);
- const travel=ease(.01,.49,approach);
- const ox=(sx-sw/2)*base,oy=(sy-sh/2)*base;
- const cx=W/2+mix(ox,(dx-dw/2)*end,travel);
- const cy=H/2+mix(oy,(dy-dh/2)*end,travel);
- const bound=(pos,extent,full)=>Math.max(extent-full,Math.min(0,pos));
- for(const [img,w,h,x,y,height] of lenses.reverse()){
-  const k=size/height;
-  if(k*w<W||k*h<H)continue;
-  const left=bound(cx-x*k,W,w*k),top=bound(cy-y*k,H,h*k);
-  wide.hidden=true;
-  img.hidden=false;
-  img.style.width=w+'px';img.style.height=h+'px';
-  img.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+k+')';
-  return;
- }
- const z=size/startSize;
- const tx=bound(cx-(W/2+ox)*z,W,W*z);
- const ty=bound(cy-(H/2+oy)*z,H,H*z);
- wide.style.transformOrigin='0 0';
- wide.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+z+')';
+ const {image,player,grass,camera}=stand;
+ const view=pitchViews[image.dataset.key];
+ camera.hidden=![image,player,grass].every(img=>img.complete&&img.naturalWidth>0);
+ if(camera.hidden)return;
+ const {k,cx,cy}=matchProjection(view,p);
+ const dpi=Math.min(2,window.devicePixelRatio||1,3200/Math.max(W,H));
+ const width=Math.round(W*dpi),height=Math.round(H*dpi);
+ if(camera.width!==width||camera.height!==height){camera.width=width;camera.height=height}
+ const c=camera.getContext('2d');
+ c.setTransform(k*width/W,0,0,k*height/H,cx*width/W,cy*height/H);
+ c.imageSmoothingEnabled=true;
+ c.imageSmoothingQuality='high';
+ c.drawImage(image,-view.x,-view.y,view.w,view.h);
+ if(stand.ground?.view!==view)stand.ground=penaltyArea(grass,view);
+ const {patch,left,top,w,h}=stand.ground;
+ c.drawImage(patch,left,top,w,h);
+
+ // One sharp transparent source from the first sight of the field to the
+ // return to the seats. The gap between ball and boot is at source x=239.
+ const unit=35/996;
+ const drawPlayer=()=>c.drawImage(player,239,0,1297,1024,(239-750)*unit,-518*unit,1297*unit,1024*unit);
+ c.save();
+ const foot=495*unit;
+ c.transform(.85,.015,.94,.134,0,foot*(1-.134));
+ c.globalAlpha=.55;c.filter='brightness(0)';
+ drawPlayer();c.restore();
+ c.save();c.fillStyle='rgba(21,30,9,.32)';
+ c.beginPath();c.ellipse(-2,foot,3.25,.54,0,0,Math.PI*2);c.fill();c.restore();
+ drawPlayer();
+ // The ball travels only towards the near left goal. Perspective makes it
+ // accelerate across the frame on its way to the net.
+ const u=clamp((p-10.73)/.18),flight=u/(2.25-1.25*u);
+ const bx=mix((172-750)*unit,view.net[0]-view.x,flight);
+ const by=mix((739-518)*unit,view.net[1]-view.y,flight)-38*flight*(1-flight);
+ const radius=unit*65*(1+1.47*flight);
+ c.save();c.fillStyle='rgba(17,27,8,.44)';
+ c.beginPath();c.ellipse(bx-5-10*flight,mix(foot,view.net[1]-view.y+37,flight),radius*1.15,radius*.22,0,0,Math.PI*2);c.fill();
+ c.translate(bx,by);c.rotate(-7*flight);
+ c.drawImage(player,102,669,137,140,-70*radius/65,-70*radius/65,137*radius/65,140*radius/65);
+ c.restore();
 }
 
 function celebrate(f,p){
@@ -267,7 +331,7 @@ function celebrate(f,p){
 }
 function stadium(p){
  const stand=frames[4],wall=frames[3],fan=frames[5];
- const showDoor=now===3,showFans=now===5&&p>=10.88;
+ const showDoor=now===3,showFans=now===5&&p>=10.91;
  closeUp(stand,p);
  wall.scene.hidden=!showDoor;
  fan.scene.hidden=!showFans;
@@ -278,7 +342,7 @@ function stadium(p){
  }
  if(showFans){
   const k=crop(fan.image,asset('crowd'),50);
-  fan.image.style.transform='translateY('+H*.40*(1-ease(10.88,11.12,p))+'px) scale('+k+')';
+  fan.image.style.transform='translateY('+H*.40*(1-ease(10.91,11.12,p))+'px) scale('+k+')';
   celebrate(fan,p);
  }
 }
@@ -598,11 +662,11 @@ function particles(p){
   }
   ctx.restore();
  }
- const goal=ease(10.88,11.11,p)*(1-ease(11.29,11.77,p));
+ const goal=ease(10.91,11.11,p)*(1-ease(11.29,11.77,p));
  if(goal>0){
   ctx.save();ctx.globalAlpha=goal*.88;
   for(let i=1;i<62;i++){
-   const d=(p-10.88)*1.68,sz=(3+(i%5))*Math.min(W/800,1.2);
+   const d=(p-10.91)*1.68,sz=(3+(i%5))*Math.min(W/800,1.2);
    ctx.save();ctx.translate(((i*.618+1+.08*Math.sin(i+d*5))%1)*W,((i*.316+d*d*.58)%1)*H);
    ctx.rotate(i+d*5);ctx.fillStyle=i%3?'#ff8324':'#ffefce';
    ctx.fillRect(0,0,sz*1.45,sz*Math.cos(i+d*8));ctx.restore();
@@ -638,7 +702,7 @@ function compose(p){
  $('shade').style.opacity=hero;
  const intro=1-ease(.04,.40,p);
  opacity($('intro'),intro);$('intro').inert=intro<.65;
- const spans={1:[1.50,5.04],2:[5.04,8.11],3:[8.73,9.69],4:[9.85,10.25],5:[10.89,11.72],6:[13.36,14.54],7:[16.10,17.59],8:[18.63,19.28],9:[20.20,20.76],10:[21.84,23.42]};
+ const spans={1:[1.50,5.04],2:[5.04,8.11],3:[8.73,9.69],4:[9.85,10.25],5:[10.91,11.72],6:[13.36,14.54],7:[16.10,17.59],8:[18.63,19.28],9:[20.20,20.76],10:[21.84,23.42]};
  const beat=spans[i];
  const fade=preview ? .46 : .14;
  const title=beat&&portal.hidden?(still?1:ease(beat[0],beat[0]+fade,p)*(1-ease(beat[1]-fade,beat[1],p))):0;
