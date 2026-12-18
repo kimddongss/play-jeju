@@ -464,8 +464,8 @@ function localize(){
  $('word').ariaLabel=tr('PLAY JEJU 홈','PLAY JEJU home');
  $('language').textContent=tr('EN','KO');
  $('language').ariaLabel=tr('English','한국어');
- $('tagline').innerHTML=tr('경기가 끝나도,<br><strong>제주는 계속된다.</strong>','The game ends.<br><strong>Jeju continues.</strong>');
- $('last').textContent=tr('경기가 끝나도, 제주는 계속된다.','The game ends. Jeju continues.');
+ $('tagline').innerHTML=tr('짜릿하게!<br><strong>지금, 제주를 플레이!</strong>','Feel the thrill!<br><strong>Play Jeju now!</strong>');
+ $('last').textContent=tr('짜릿하게! 지금, 제주를 플레이!','Feel the thrill! Play Jeju now!');
  for(const [id,ko,en,tab] of [
    ['visit','제주 체험 둘러보기','Explore Jeju','jeju'],
    ['matches','경기 일정','Fixtures','game'],['begin','여행 시작하기','Start the journey']
