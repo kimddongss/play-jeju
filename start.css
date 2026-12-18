@@ -24,7 +24,7 @@ svg{width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:1.85;s
 :focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 5px #182635}
 header{grid-row:1;align-self:start;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:block;width:clamp(155px,11vw,194px);height:auto}
-#lang,nav button{
+#lang,nav button,#story{
  background:rgba(12,20,29,.59);border:1px solid #ffffff50;
  -webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%)
 }
@@ -58,6 +58,7 @@ nav :is(button,a),.continue{
  transition:transform .18s,background-color .18s,filter .18s
 }
 nav a{background:white;color:#141b22}
+#story{background:rgba(12,20,29,.59);color:white}
 nav .go,.continue{background:linear-gradient(105deg,#ffab39,#ff712f);color:#1a1714}
 footer{grid-row:3;align-self:end;font-size:14px;line-height:1.45;color:#fffe;text-shadow:0 1px 6px #0009}
 body:has(dialog[open]){overflow:hidden}
@@ -81,7 +82,7 @@ li:before{counter-increment:step;content:counter(step);display:grid;place-items:
 .continue{width:100%;min-height:52px;margin-top:24px;border-radius:15px;font-size:17px}
 @media(hover:hover) and (pointer:fine){
  nav :is(button,a):hover,.continue:hover{transform:translateY(-2px);filter:brightness(1.05)}
- nav button:hover,#lang:hover{background:rgba(9,17,25,.83)}
+ nav button:hover,#story:hover,#lang:hover{background:rgba(9,17,25,.83)}
  .close:hover{background:#e5e8ec}
 }
 @media(max-width:600px){
