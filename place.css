@@ -130,7 +130,7 @@ html[data-theme=dark] .pv :is(a,button):focus-visible{outline-color:#8ec5ff}
 @media(hover:hover) and (pointer:fine){#root .pv-driver [data-drv][aria-pressed=true]:hover{background:var(--ink);color:var(--f)}}
 
 /* Taxi actions are reachable without a second ride-method dialog. */
-#root .quick{grid-template-columns:repeat(5,minmax(0,1fr))}
+#root .quick,#root.web .quick{grid-template-columns:repeat(5,minmax(0,1fr))}
 #root .quick .quick-cab{
  display:grid;align-content:center;justify-items:center;text-align:center;
  min-width:0;gap:8px;padding:6px 2px;font-size:13.5px;line-height:1.3;

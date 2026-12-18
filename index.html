@@ -267,7 +267,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./structure.css?v=40">
 <link rel="stylesheet" href="./light.css?v=40">
 <link rel="stylesheet" href="./layout.css?v=41-ticket1">
-<link rel="stylesheet" href="./place.css?v=46-cab">
+<link rel="stylesheet" href="./place.css?v=47-cab">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=4-cab">
 <script defer src="./transit/bus.js?v=34"></script>
@@ -1014,7 +1014,7 @@ function showCabCode(link){
   ${x?`<p class="pv-warn">${say4('warn')}</p>`:''}
   <a class="cab-open" target="_blank" rel="noopener noreferrer" href="${esc(link.href)}">${say4('app')}${ic('forward')}</a>
   ${cabPhones()}
-  ${x?`<button class="cab-driver" type="button">${say4('show')}${ic('chevron')}</button>`:''}`;
+  ${x&&pvOpen&&dt===i?`<button class="cab-driver" type="button">${say4('show')}${ic('chevron')}</button>`:''}`;
  $('ov').append(sheet);
  sheet.querySelector('.ib').onclick=()=>sheet.close();
  sheet.onclick=e=>{
