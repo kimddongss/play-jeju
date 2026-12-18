@@ -12,10 +12,10 @@
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
   // Older cached documents can request this script before gaining data-release.
-  const release = document.documentElement.dataset.release || '49-ride';
+  const release = document.documentElement.dataset.release || '50-map';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = new URL('device.css?v=3', base);
+  style.href = new URL('device.css?v=50-map', base);
   document.head.append(style);
 
   const scene = document.createElement('main');
@@ -59,6 +59,7 @@
     });
     scene.dataset.mode = doc.documentElement.dataset.theme || 'light';
     const header = doc.querySelector('#root.web .pj-head');
+    scene.classList.toggle('edge-display', !!header && doc.documentElement.hasAttribute('data-handset'));
     scene.style.setProperty('--cap', header ? frame.contentWindow.getComputedStyle(header).backgroundColor : '#12171f');
   }
   frame.addEventListener('load', () => {

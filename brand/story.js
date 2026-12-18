@@ -456,7 +456,7 @@ function localize(){
  document.documentElement.lang=tr('ko','en');
  const languageLink=id=>{
   const url=new URL($(id).href);
-  if(!url.searchParams.has('v'))url.searchParams.set('v','49-ride');
+  if(!url.searchParams.has('v'))url.searchParams.set('v','50-map');
   url.searchParams.set('lang',lang);
   $(id).href=url.href;
  };

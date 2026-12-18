@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="49-ride"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="50-map"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -274,7 +274,9 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./layout.css?v=41-ticket1">
 <link rel="stylesheet" href="./place.css?v=48-ride">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=4-cab">
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=50-map">
+<link rel="stylesheet" href="./pickup.css?v=50-map">
+<script defer src="./pickup.js?v=50-map"></script>
 <script defer src="./transit/bus.js?v=34"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
@@ -345,8 +347,9 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
  </defs>
 </svg>
 <main id="root"></main>
-<script src="./device.js?v=49-ride"></script>
+<script src="./device.js?v=50-map"></script>
 <script>if(!window.pjDevice){
+if(window!==window.top&&new URLSearchParams(location.search).has("pjScreen"))document.documentElement.setAttribute("data-handset","");
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L=['ko','en','th','ja','zh-Hans','zh-Hant','vi','es','fr'],LN=['한국어','English','ไทย','日本語','简体中文','繁體中文','Tiếng Việt','Español','Français'];
 const X={"Games":["赛程","賽程","Trận đấu","Partidos","Matchs"],"Jeju":["济州","濟州","Jeju","Jeju","Jeju"],"Neighbors":["邻居","鄰居","Hàng xóm","Vecinos","Voisins"],"Help":["帮助","幫助","Trợ giúp","Ayuda","Aide"],"Team":["运动队","運動隊","Đội thi đấu","Equipo","Équipe"],"Spectator":["观众","觀眾","Khán giả","Público","Public"],"Next team call":["下次集合","下次集合","Giờ tập trung tiếp theo","Próxima reunión","Prochain rassemblement"],"Next game":["下一场比赛","下一場比賽","Trận tiếp theo","Próximo partido","Prochain match"],"{n} min left":["还剩{n}分钟","還剩{n}分鐘","Còn {n} phút","Quedan {n} min","Encore {n} min"],"Schedule":["比赛日程","比賽日程","Lịch thi đấu","Calendario","Programme"],"Best fit":["推荐","推薦","Gợi ý","Ideal","Conseillé"],"Translate a menu photo":["拍照翻译菜单","拍照翻譯選單","Dịch ảnh thực đơn","Traducir foto del menú","Traduire une photo du menu"],"Take a photo to read it in your language, with things to check":["拍照即可用您的语言阅读，并提示注意事项","拍照即可用您的語言閱讀，並提示注意事項","Chụp ảnh để đọc bằng ngôn ngữ của bạn, kèm điều cần lưu ý","Haz una foto y léelo en tu idioma, con avisos útiles","Prenez une photo pour le lire dans votre langue, avec les points à vérifier"],"Fit the menu in the frame":["请将菜单对准画面","請將選單對準畫面","Đặt thực đơn vừa khung hình","Encuadra el menú","Placez le menu dans le cadre"],"Take photo":["拍照","拍照","Chụp ảnh","Hacer foto","Prendre la photo"],"5 dishes translated":["已翻译5道菜","已翻譯5道菜","Đã dịch 5 món","5 platos traducidos","5 plats traduits"],"Retake":["重拍","重拍","Chụp lại","Repetir foto","Reprendre la photo"],"If you have an allergy, always check with the staff before ordering.":["如有过敏，点餐前请务必向店员确认。","如有過敏，點餐前請務必向店員確認。","Nếu bị dị ứng, hãy luôn hỏi nhân viên trước khi gọi món.","Si tienes alergia, consulta siempre al personal antes de pedir.","En cas d’allergie, vérifiez toujours auprès du personnel avant de commander."],"Places that fit your free time":["空闲时间可以去的地方","空閒時間可以去的地方","Nơi hợp với thời gian rảnh","Lugares para tu tiempo libre","Lieux adaptés à votre temps libre"],"Back before {t}, with a 10-minute buffer":["预留10分钟，{t}前可以返回","預留10分鐘，{t}前可以返回","Về trước {t}, có dư 10 phút","Regreso antes de las {t}, con 10 min de margen","Retour avant {t}, avec 10 min de marge"],"{n} min in total. It fits":["含往返共{n}分钟，来得及","含往返共{n}分鐘，來得及","Tổng {n} phút cả đi về, kịp giờ","{n} min en total. Da tiempo","{n} min au total. C’est faisable"],"{n} min in total. Not enough time":["含往返共{n}分钟，时间不够","含往返共{n}分鐘，時間不夠","Tổng {n} phút cả đi về, không kịp","{n} min en total. No da tiempo","{n} min au total. Pas assez de temps"],"Not advised in the rain":["下雨，不推荐","下雨，不推薦","Trời mưa, không nên đi","No recomendable con lluvia","Déconseillé sous la pluie"],"Closes before you finish":["结束前就会关门","結束前就會關門","Đóng cửa trước khi bạn xong","Cierra antes de que termines","Ferme avant la fin"],"Show this to the staff":["请把这句话给店员看","請把這句話給店員看","Cho nhân viên xem câu này","Muestra esto al personal","Montrez ceci au personnel"],"From your neighbors":["邻居的话","鄰居的話","Lời nhắn từ hàng xóm","De tus vecinos","Un mot de vos voisins"],"Send your thanks":["发送感谢","傳送感謝","Gửi lời cảm ơn","Da las gracias","Dire merci"],"Your neighbor will read":["居民将会看到","居民將會看到","Người dân sẽ đọc được","Tu vecino leerá","Votre voisin lira"],"How can we help?":["需要什么帮助？","需要什麼幫助？","Chúng tôi có thể giúp gì?","¿En qué podemos ayudarte?","Comment pouvons-nous vous aider ?"],"Type your question":["请输入您的问题","請輸入您的問題","Nhập câu hỏi của bạn","Escribe tu pregunta","Écrivez votre question"],"Send":["发送","傳送","Gửi","Enviar","Envoyer"],"I could not find a sure answer, so I sent this to your interpreter and the help desk. If you are hurt or in danger, call 119 or 112 now.":["没有找到确定的答案，已转给翻译和服务台。如果您受伤或有危险，请立即拨打119或112。","沒有找到確定的答案，已轉給翻譯和服務檯。如果您受傷或有危險，請立即撥打119或112。","Tôi chưa tìm được câu trả lời chắc chắn nên đã chuyển cho phiên dịch và quầy hỗ trợ. Nếu bị thương hoặc gặp nguy hiểm, hãy gọi 119 hoặc 112 ngay.","No encontré una respuesta segura, así que la envié a tu intérprete y al mostrador de ayuda. Si estás herido o en peligro, llama ya al 119 o al 112.","Je n’ai pas trouvé de réponse sûre et j’ai transmis votre question à l’interprète et à l’accueil. En cas de blessure ou de danger, appelez tout de suite le 119 ou le 112."],"This may be an emergency. Call 119 now and tell someone near you.":["这可能是紧急情况。请立即拨打119并告诉身边的人。","這可能是緊急情況。請立即撥打119並告訴身邊的人。","Đây có thể là trường hợp khẩn cấp. Gọi 119 ngay và báo cho người bên cạnh.","Puede ser una emergencia. Llama ya al 119 y avisa a alguien cercano.","C’est peut-être une urgence. Appelez tout de suite le 119 et prévenez quelqu’un."],"Ad":["广告","廣告","Quảng cáo","Anuncio","Publicité"],"Notice":["赛事通知","賽事通知","Thông báo","Aviso","Info"],"About Jeju":["济州故事","濟州故事","Chuyện Jeju","Sobre Jeju","À propos de Jeju"],"Skip":["跳过","跳過","Bỏ qua","Saltar","Passer"],"Get coupon":["领取优惠券","領取優惠券","Nhận phiếu giảm giá","Obtener cupón","Obtenir le coupon"],"Police":["警察","警察","Cảnh sát","Policía","Police"],"Ambulance, fire":["急救、火警","急救、火警","Cấp cứu, cứu hỏa","Ambulancia, bomberos","Secours, pompiers"],"Travel helpline":["旅游咨询","旅遊諮詢","Hỗ trợ du lịch","Ayuda al turista","Aide aux voyageurs"],"Watch LIVE":["观看LIVE直播","觀看LIVE直播","Xem LIVE","Ver en vivo","Voir en direct"],"Watch on {p}":["在{p}观看","在{p}觀看","Xem trên {p}","Ver en {p}","Regarder sur {p}"],"Open installed app":["打开已安装的应用","開啟已安裝的應用","Mở ứng dụng đã cài","Abrir la app instalada","Ouvrir l’app installée"],"Get the app on {p}":["在{p}下载应用","在{p}下載應用","Tải ứng dụng trên {p}","Descargar la app en {p}","Télécharger l’app sur {p}"],"Go to the broadcast site":["前往转播网站","前往轉播網站","Đến trang phát sóng","Ir al sitio de la emisión","Aller au site de diffusion"],"My settings":["我的设置","我的設定","Cài đặt của tôi","Mis ajustes","Mes réglages"],"Close":["关闭","關閉","Đóng","Cerrar","Fermer"],"Language":["语言","語言","Ngôn ngữ","Idioma","Langue"],"I am":["我是","我是","Tôi là","Soy","Je suis"],"Age group":["年龄段","年齡段","Nhóm tuổi","Grupo de edad","Tranche d’âge"],"20s and 30s":["20至39岁","20至39歲","20 đến 39 tuổi","De 20 a 39 años","20 à 39 ans"],"40 and over":["40岁以上","40歲以上","Từ 40 tuổi","40 años o más","40 ans et plus"],"Under 19":["未成年","未成年","Dưới 19 tuổi","Menor de 19","Moins de 19 ans"],"Use my age and gender for ads (optional)":["同意将年龄和性别用于个性化广告（可选）","同意將年齡和性別用於個性化廣告（可選）","Dùng tuổi và giới tính của tôi cho quảng cáo (không bắt buộc)","Usar mi edad y género para anuncios (opcional)","Utiliser mon âge et mon genre pour la publicité (facultatif)"],"Leave":["出发","出發","Xuất phát","Salida","Départ"],"Arrive":["到达","到達","Đến nơi","Llegada","Arrivée"],"Start":["开始体验","開始體驗","Bắt đầu","Comienzo","Début"],"Head back":["返程","返程","Quay về","Vuelta","Retour"],"Back with time to spare":["回到集合点","回到集合點","Về tới nơi","De regreso con tiempo","Revenu en avance"],"Add to my plan":["加入我的行程","加入我的行程","Thêm vào kế hoạch","Añadir a mi plan","Ajouter à mon plan"],"My plan":["我的行程","我的行程","Kế hoạch của tôi","Mi plan","Mon plan"],"Remove":["移除","移除","Xóa","Quitar","Retirer"],"won":["韩元","韓元","won","wones","wons"],"Free":["免费","免費","Miễn phí","Gratis","Gratuit"],"You have time between games":["现在是比赛间的空闲时间","現在是比賽間的空閒時間","Bạn có thời gian giữa các trận","Tienes tiempo entre partidos","Vous avez du temps entre les matchs"],"We will remind you 30 minutes before.":["集合前30分钟会再次提醒您。","集合前30分鐘會再次提醒您。","Chúng tôi sẽ nhắc bạn trước 30 phút.","Te avisaremos 30 minutos antes.","Nous vous le rappellerons 30 minutes avant."],"Rain delay":["比赛因雨推迟","比賽因雨推遲","Trận đấu hoãn vì mưa","Retraso por lluvia","Retard dû à la pluie"],"We picked indoor places only.":["只为您挑选了室内体验。","只為您挑選了室內體驗。","Chúng tôi chỉ chọn nơi trong nhà.","Solo elegimos lugares cubiertos.","Nous n’avons choisi que des lieux cubiertos."],"Well played! Time for dinner?":["辛苦了！去吃晚饭吧？","辛苦了！去吃晚飯吧？","Chơi hay lắm! Đi ăn tối nhé?","¡Buen partido! ¿Vamos a cenar?","Bien joué ! On va dîner ?"],"We found a place that seats your team.":["找到了能让全队坐下的餐厅。","找到了能讓全隊坐下的餐廳。","Đã tìm được quán đủ chỗ cho cả đội.","Encontramos un lugar para todo el equipo.","Nous avons trouvé un lieu pour toute l’équipe."],"Congratulations! Three things for tonight":["恭喜！今晚请记住这三点","恭喜！今晚請記住這三點","Chúc mừng! Ba điều cần nhớ tối nay","¡Felicidades! Tres cosas para esta noche","Félicitations ! Trois choses pour ce soir"],"Keep quiet in the streets after 10 p.m. No driving or scooters after drinking. Return what you borrow.":["晚上10点后在巷子里请保持安静。饮酒后禁止驾车或骑滑板车。借用的物品请放回原处。","晚上10點後在巷子裡請保持安靜。飲酒後禁止駕車或騎滑板車。借用的物品請放回原處。","Sau 22 giờ hãy giữ yên lặng ngoài đường. Đã uống rượu thì không lái xe hay đi scooter. Mượn đồ xong hãy trả lại chỗ cũ.","Guarda silencio en la calle después de las 22:00. No conduzcas ni uses patinete si has bebido. Devuelve lo que tomes prestado.","Pas de bruit dans la rue après 22 h. Ni voiture ni trottinette après avoir bu. Rendez ce que vous empruntez."],"Tangerine picking":["采摘橘子","採摘橘子","Hái quýt","Recoger mandarinas","Cueillette de mandarines"],"Haenyeo story room":["海女故事屋","海女故事屋","Phòng kể chuyện haenyeo","Sala de historias haenyeo","Salle des récits haenyeo"],"Tangerine postcard craft":["制作橘子明信片","製作橘子明信片","Làm bưu thiếp quýt","Taller de postales de mandarina","Atelier de cartes mandarine"],"Pork noodle house, seats 12":["猪肉面馆，12人座","豬肉麵館，12人座","Quán mì thịt heo, 12 chỗ","Casa de fideos con cerdo, 12 plazas","Nouilles au porc, 12 places"],"Evening market walk":["逛傍晚的市场","逛傍晚的市場","Dạo chợ buổi tối","Paseo por el mercado al atardecer","Balade au marché du soir"],"Oreum hill walk":["漫步小火山丘","漫步小火山丘","Đi bộ trên đồi oreum","Paseo por un oreum","Balade sur un oreum"],"Noodle shop owner":["面馆老板","麵館老闆","Chủ quán mì","Dueño del local de fideos","Patron du restaurant de nouilles"],"We can seat twelve. Tell us before you come and we will save the table.":["最多可以坐12人。来之前告诉我们，会为您留位。","最多可以坐12人。來之前告訴我們，會為您留位。","Quán ngồi được 12 người. Báo trước khi đến, chúng tôi sẽ giữ bàn.","Cabemos doce. Avísanos antes de venir y guardamos la mesa.","Nous avons douze places. Prévenez-nous et nous gardons la table."],"Resident near the stadium":["赛场附近的居民","賽場附近的居民","Người dân gần sân","Vecino del estadio","Habitant près du stade"],"Children sleep after 10 p.m. Please keep your voices low in the alley.":["晚上10点后孩子们都睡了。在巷子里请小声说话。","晚上10點後孩子們都睡了。在巷子裡請小聲說話。","Sau 22 giờ trẻ em đã ngủ. Xin nói nhỏ trong ngõ.","Los niños duermen después de las 22:00. Habla bajo en el callejón, por favor.","Les enfants dorment après 22 h. Merci de parler doucement dans la ruelle."],"Tangerine farm grandmother":["橘园奶奶","橘園奶奶","Bà chủ vườn quýt","Abuela de la huerta de mandarinas","Grand-mère du verger"],"The slightly ugly tangerines are sweeter. Try one.":["皮不太好看的橘子更甜，尝尝看吧。","皮不太好看的橘子更甜，嚐嚐看吧。","Quýt vỏ hơi xấu lại ngọt hơn. Nếm thử nhé.","Las mandarinas un poco feas son más dulces. Prueba una.","Les mandarinas un peu moches sont plus sucrées. Goûtez-en une."],"It was delicious. We will come back.":["非常好吃，下次还会再来。","非常好吃，下次還會再來。","Ngon lắm. Chúng tôi sẽ quay lại.","Estaba delicioso. Volveremos.","C’était délicieux. Nous reviendrons."],"Thank you for cheering for us.":["谢谢您为我们加油。","謝謝您為我們加油。","Cảm ơn đã cổ vũ chúng tôi.","Gracias por animarnos.","Merci de nous avoir encouragés."],"Where can I watch the game?":["在哪里可以看比赛转播？","在哪裡可以看比賽轉播？","Tôi xem trận đấu ở đâu?","¿Dónde puedo ver el partido?","Où puis-je regarder le match ?"],"I am 18. Can I drink here?":["我18岁，可以喝酒吗？","我18歲，可以喝酒嗎？","Tôi 18 tuổi, có được uống rượu không?","Tengo 18 años. ¿Puedo beber alcohol?","J’ai 18 ans. Puis-je boire de l’alcool ?"],"In Korea you can buy alcohol from January 1 of the year you turn 19. If you turn 18 this year, not yet.":["在韩国，从年满19岁那一年的1月1日起才能买酒。如果您今年满18岁，还不可以。","在韓國，從年滿19歲那一年的1月1日起才能買酒。如果您今年滿18歲，還不可以。","Ở Hàn Quốc, bạn được mua rượu từ ngày 1 tháng 1 của năm bạn tròn 19 tuổi. Nếu năm nay bạn tròn 18 thì chưa được.","En Corea puedes comprar alcohol desde el 1 de enero del año en que cumples 19. Si este año cumples 18, todavía no.","En Corée, l’achat d’alcool est permis dès le 1er janvier de l’année de vos 19 ans. Si vous avez 18 ans cette année, pas encore."],"My throat feels tight after eating shrimp":["吃了虾后喉咙发紧","吃了蝦後喉嚨發緊","Ăn tôm xong tôi thấy nghẹn cổ","Siento la garganta cerrada tras comer gambas","J’ai la gorge serrée après avoir mangé des crevettes"],"This may be a serious allergic reaction. Call 119 now and tell someone near you.":["这可能是严重的过敏反应。请立即拨打119并告诉身边的人。","這可能是嚴重的過敏反應。請立即撥打119並告訴身邊的人。","Đây có thể là phản ứng dị ứng nặng. Gọi 119 ngay và báo cho người bên cạnh.","Puede ser una reacción alérgica grave. Llama ya al 119 y avisa a alguien cercano.","C’est peut-être une réaction allergique grave. Appelez tout de suite le 119 et prévenez quelqu’un."],"Where do I throw away trash?":["垃圾扔在哪里？","垃圾扔在哪裡？","Tôi vứt rác ở đâu?","¿Dónde tiro la basura?","Où jeter mes déchets ?"],"Use the sorting bins at your hotel or the stadium. Do not leave trash on the street. If unsure, ask the hotel staff.":["请投入住处或赛场的分类垃圾桶，不要放在路边。不确定时请问住处工作人员。","請投入住處或賽場的分類垃圾桶，不要放在路邊。不確定時請問住處工作人員。","Hãy dùng thùng phân loại ở nơi lưu trú hoặc sân đấu. Đừng để rác ngoài đường. Nếu không chắc, hãy hỏi nhân viên.","Usa los contenedores de reciclaje del hotel o del estadio. No dejes basura en la calle. Si dudas, pregunta en el hotel.","Utilisez les bacs de tri de l’hôtel ou du stade. Ne laissez rien dans la rue. En cas de doute, demandez à l’hôtel."],"Tangerine picking, 2,000 won off":["采摘橘子优惠2,000韩元","採摘橘子優惠2,000韓元","Hái quýt, giảm 2.000 won","Mandarinas: 2.000 wones menos","Cueillette : 2 000 wons de remise"],"Tangerine gift box, free delivery":["橘子礼盒免运费","橘子禮盒免運費","Hộp quà quýt, miễn phí giao hàng","Caja regalo de mandarinas, envío gratis","Coffret de mandarines, livraison offerte"],"Postcard craft, two for one":["制作明信片买一送一","製作明信片買一送一","Làm bưu thiếp, mua 1 tặng 1","Taller de postales, 2 por 1","Atelier de cartes, 2 pour 1"],"Free cup of hot tangerine tea":["免费热橘子茶一杯","免費熱橘子茶一杯","Tặng một ly trà quýt nóng","Té caliente de mandarina gratis","Un thé chaud à la mandarine offert"],"Free drinks for groups of 10+":["10人以上团体饮料免费","10人以上團體飲料免費","Nhóm từ 10 người, miễn phí đồ uống","Bebidas gratis para grupos de 10 o más","Boissons offertes dès 10 personnes"],"Family dinner, 10% off":["家庭晚餐九折","家庭晚餐九折","Bữa tối gia đình, giảm 10%","Cena familiar, 10 % menos","Dîner en famille, 10 % de remise"],"Market souvenirs, 3,000 won off":["市场纪念品优惠3,000韩元","市場紀念品優惠3,000韓元","Quà ở chợ, giảm 3.000 won","Recuerdos del mercado: 3.000 wones menos","Souvenirs du marché : 3 000 wons de remise"],"Local gifts sent to the airport":["济州特产送到机场","濟州特產送到機場","Gửi đặc sản Jeju ra sân bay","Regalos locales enviados al aeropuerto","Produits locaux livrés à l’aéroport"],"Haenyeo are Jeju women who dive for seafood without oxygen tanks.":["海女是不带氧气瓶潜入海中采集海产的济州女性。","海女是不帶氧氣瓶潛入海中採集海產的濟州女性。","Haenyeo là những phụ nữ Jeju lặn bắt hải sản không cần bình dưỡng khí.","Las haenyeo son mujeres de Jeju que bucean sin oxígeno para recoger marisco.","Les haenyeo sont des femmes de Jeju qui plongent sans bouteille pour récolter des fruits de mer."],"Thailand":["泰国","泰國","Thái Lan","Tailandia","Thaïlande"],"Korea":["韩国","韓國","Hàn Quốc","Corea","Corée"],"Japan":["日本","日本","Nhật Bản","Japón","Japon"],"Australia":["澳大利亚","澳大利亞","Úc","Australia","Australie"],"USA":["美国","美國","Mỹ","EE. UU.","États-Unis"],"Canada":["加拿大","加拿大","Canada","Canadá","Canada"],"Field 1":["第1赛场","第1賽場","Sân 1","Campo 1","Terrain 1"],"Field 2":["第2赛场","第2賽場","Sân 2","Campo 2","Terrain 2"],"Braised cutlassfish":["炖带鱼","燉帶魚","Cá hố kho","Pez sable guisado","Sabre mijoté"],"Ask how many it serves":["请先问是几人份","請先問是幾人份","Hãy hỏi phần này cho mấy người","Pregunta para cuántas personas es","Demandez pour combien de personnes"],"Pork noodle soup":["猪肉汤面","豬肉湯麵","Mì thịt heo","Sopa de fideos con cerdo","Soupe de nouilles au porc"],"Contains pork":["含猪肉","含豬肉","Có thịt heo","Contiene cerdo","Contient du porc"],"Spicy seafood stew":["辣海鲜锅","辣海鮮鍋","Lẩu hải sản cay","Guiso picante de marisco","Ragoût épicé de fruits de mer"],"May contain shellfish and shrimp":["可能含有贝类和虾","可能含有貝類和蝦","Có thể có nghêu sò và tôm","Puede contener moluscos y gambas","Peut contenir coquillages et crevettes"],"Cold raw squid soup":["凉拌生鱿鱼汤","涼拌生魷魚湯","Canh mực sống lạnh","Sopa fría de calamar crudo","Soupe froide de calamar cru"],"Price changes daily. Ask first":["价格每天不同，请先询问","價格每天不同，請先詢問","Giá đổi mỗi ngày, hãy hỏi trước","El precio cambia cada día. Pregunta antes","Le prix change chaque jour. Demandez d’abord"],"Grilled black pork, 200 g":["烤黑猪肉200克","烤黑豬肉200克","Thịt heo đen nướng 200 g","Cerdo negro a la parrilla, 200 g","Porc noir grillé, 200 g"],"May require two servings":["可能需要两人份起点","可能需要兩人份起點","Có thể phải gọi từ 2 phần","Puede exigir dos raciones","Deux portions minimum possibles"],"Market price":["时价","時價","Theo thời giá","Según mercado","Prix du jour"],"The shuttle is 10 minutes late. Please wait at the main gate.":["班车晚点10分钟，请在正门等候。","班車晚點10分鐘，請在正門等候。","Xe đưa đón trễ 10 phút. Vui lòng chờ ở cổng chính.","El autobús lleva 10 minutos de retraso. Espera en la puerta principal.","La navette a 10 minutes de retard. Attendez à l’entrée principale."],"The next game moves to Field 2.":["下一场比赛改在第2赛场。","下一場比賽改在第2賽場。","Trận tiếp theo chuyển sang Sân 2.","El próximo partido pasa al Campo 2.","Le prochain match passe au Terrain 2."],"It is hot today. Pick up water at the help desk.":["今天很热，请到服务台领水。","今天很熱，請到服務檯領水。","Hôm nay trời nóng. Hãy nhận nước ở quầy hỗ trợ.","Hoy hace calor. Recoge agua en el mostrador de ayuda.","Il fait chaud. Prenez de l’eau à l’accueil."],"Free to watch.":["免费观看。","免費觀看。","Xem miễn phí.","Se puede ver gratis.","Visionnage gratuit."],"No broadcast for this game. Follow the live score.":["本场没有转播，请看实时比分。","本場沒有轉播，請看實時比分。","Trận này không phát sóng. Hãy theo dõi tỉ số trực tiếp.","Este partido no se emite. Sigue el marcador en vivo.","Ce match n’est pas diffusé. Suivez le score en direct."],"You are in Korea, so this game is on SOOP.":["您现在在韩国，本场可在SOOP观看。","您現在在韓國，本場可在SOOP觀看。","Bạn đang ở Hàn Quốc nên trận này có trên SOOP.","Estás en Corea, así que este partido se ve en SOOP.","Vous êtes en Corée : ce match est sur SOOP."],"Outside Korea, watch on World Lacrosse TV.":["在韩国以外，请在World Lacrosse TV观看。","在韓國以外，請在World Lacrosse TV觀看。","Ngoài Hàn Quốc, hãy xem trên World Lacrosse TV.","Fuera de Corea, míralo en World Lacrosse TV.","Hors de Corée, regardez sur World Lacrosse TV."],"This is a paid broadcast. You pay the broadcaster directly.":["这是付费转播，请直接向转播平台付款。","這是付費轉播，請直接向轉播平臺付款。","Đây là chương trình trả phí. Bạn thanh toán trực tiếp cho đơn vị phát sóng.","Es una emisión de pago. Pagas directamente a la emisora.","Cette diffusion est payante. Vous payez directement le diffuseur."]};
@@ -974,21 +977,20 @@ const koName=i=>PL[i][0][0].split(',')[0];
 const DEST=['감귤 따기 체험장','해녀 이야기방','감귤 엽서 공방','고기국수집','전통시장','오름 입구','승마장','스쿠버다이빙 체험장','카약 체험장'];
 const goTo=n=>{const c=(n.charCodeAt(n.length-1)-0xac00)%28;return n+(c===0||c===8?'로':'으로')+'/가 주세요.'};
 const routeURL=i=>{const v=startVenue();return`https://map.kakao.com/link/from/${encodeURIComponent(v)},${VXY[v]}/to/${encodeURIComponent(koName(i))},${PXY[i]}`};
-// Mobile links are real anchors so one tap can hand off to the OS.
-// The demo never confirms a fare or places a ride order.
+// The mobile handoff only opens Kakao T. A ride is never ordered here.
 const taxiLaunch='https://t.kakao.com/launch?type=taxi';
-const taxiURL=i=>{
- if(!Number.isInteger(i)||!PXY[i])return taxiLaunch;
- const a=VXY[startVenue()],b=PXY[i];
- return `${taxiLaunch}&origin_lat=${a[0]}&origin_lng=${a[1]}&dest_lat=${b[0]}&dest_lng=${b[1]}`
+const taxiURL=(i,a)=>{
+ const b=Number.isInteger(i)&&PXY[i];
+ const from=a?`&origin_lat=${a[0]}&origin_lng=${a[1]}`:'';
+ const to=b?`&dest_lat=${b[0]}&dest_lng=${b[1]}`:'';
+ return taxiLaunch+from+to
 };
 const previewCab=window!==window.top&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const cabAction=()=>say4(previewCab?'taxi':'app');
+const cabAction=()=>say4('taxi');
 function taxiLink(i,cls,body){
  const place=Number.isInteger(i)&&PL[i]?p(PL[i][0]):'';
- const label=[say4('taxi'),say4(previewCab?'cabPreview':'app'),place].filter(Boolean).join(' · ');
- if(previewCab)return `<button type="button" class="${cls}" data-cab="${place?i:''}" aria-haspopup="dialog" aria-label="${esc(label)}">${body}</button>`;
- return `<a class="${cls}" href="${esc(taxiURL(i))}" aria-label="${esc(label)}" target="_blank" rel="noopener noreferrer">${body}</a>`
+ const label=[say4('taxi'),previewCab?say4('cabPreview'):'',place].filter(Boolean).join(' · ');
+ return `<button type="button" class="${cls}" data-cab="${place?i:''}" aria-haspopup="dialog" aria-label="${esc(label)}">${body}</button>`
 }
 // Public dispatch numbers: data.go.kr/data/15056321 and eticket.seogwipo.go.kr/contents?bmcode=heel.
 function cabPhones(){
@@ -998,20 +1000,27 @@ function cabPhones(){
  ];
  return `<div class="cab-phones" role="group" aria-label="${say4('call')}">${areas.map(([area,num])=>`<a href="tel:+82${num.slice(1).replaceAll('-','')}"><span>${ic('tel')}${area}</span><bdi>${num}</bdi></a>`).join('')}</div>`
 }
-// The desktop handset demonstrates the ride without contacting a dispatcher.
-function previewRide(button){
- const origin=esc(nm(startVenue())),options=places();
+// Pick a location before either the simulated ride or the explicit phone handoff.
+function openTaxi(button){
+ const options=places(),venue=startVenue();
+ const selected=button.dataset.cab;
+ const trip=selected===''?null:options.find(x=>x.i===Number(selected));
+ const venues=Object.entries(VXY).map(([ko,xy])=>({name:nm(ko),xy,alias:[ko,TM[ko]?.[1]||ko]}));
+ options.forEach(x=>venues.push({name:p(x.n),xy:PXY[x.i],alias:[koName(x.i),x.n[1]]}));
+ let origin={name:nm(venue),xy:VXY[venue],original:true};
  const sheet=document.createElement('dialog');
  sheet.className='cab-panel';sheet.setAttribute('aria-labelledby','cab-title');
- sheet.innerHTML=`<div class="pv-bar-title"><h2 id="cab-title">${ic('taxi')}${say4('taxi')}<small>${say4('cabPreview')}</small></h2><button class="ib" type="button" aria-label="${t('close')}" autofocus>${ic('x')}</button></div>
+ sheet.innerHTML=`<div class="pv-bar-title"><h2 id="cab-title"><span></span>${previewCab?'<small>'+say4('cabPreview')+'</small>':''}</h2><button class="ib" type="button" aria-label="${t('close')}" autofocus>${ic('x')}</button></div>
   <div class="cab-main"></div>
-  <p class="cab-note">${say4('cabNote')}</p>`;
- const main=sheet.querySelector('.cab-main'),close=sheet.querySelector('.ib');
- const stop=`<div><span>${say4('from')}</span><b>${origin}</b></div>`;
- let timer;
+  <p class="cab-note">${say4(previewCab?'cabNote':'warn')}</p>`;
+ const main=sheet.querySelector('.cab-main'),close=sheet.querySelector('.ib'),title=sheet.querySelector('h2 span');
+ let timer,dispose;
+ const word=k=>PJPickup.word(S.lang,k);
+ const stop=()=>`<div><span>${say4('from')}</span><b>${esc(origin.name)}${origin.original?'':'<small dir="ltr">'+origin.xy.map(n=>n.toFixed(6)).join(', ')+'</small>'}</b></div>`;
+ const travelTime=x=>origin.original?`<small>${say4('about',{n:x.mv})}</small>`:'';
  function ride(x){
   main.innerHTML=`<div class="cab-status" role="status" aria-live="polite">${say4('cabSearch')}</div>
-   <div class="cab-trip">${stop}<div><span>${say4('to')}</span><b>${p(x.n)}</b></div><small>${say4('about',{n:x.mv})}</small></div>
+   <div class="cab-trip">${stop()}<div><span>${say4('to')}</span><b>${p(x.n)}</b></div>${travelTime(x)}</div>
    ${pvOpen&&dt===x.i?`<button class="cab-driver" type="button">${say4('show')}${ic('chevron')}</button>`:''}`;
   const status=main.querySelector('.cab-status');
   timer=setTimeout(()=>{
@@ -1023,18 +1032,27 @@ function previewRide(button){
   if(driver)driver.onclick=()=>{sheet.close();driverSheet()};
   close.focus({preventScroll:true})
  }
- const selected=button.dataset.cab;
- const trip=selected===''?null:options.find(x=>x.i===Number(selected));
- if(trip)ride(trip);
- else{
+ function fromHere(point){
+  dispose?.();dispose=null;origin=point;
+  sheet.classList.remove('picking');title.textContent=say4('taxi');
+  if(trip)return ride(trip);
   if(S.plan>=0)options.sort((a,b)=>Number(b.i===S.plan)-Number(a.i===S.plan));
-  main.innerHTML=`<div class="cab-trip">${stop}</div><h3>${say4('cabChoose')}</h3>
+  main.innerHTML=`<div class="cab-trip cab-edit">${stop()}<button type="button">${word('change')}</button></div><h3>${say4('cabChoose')}</h3>
     <div class="cab-options">${options.map(x=>`<button type="button" data-stop="${x.i}">${placePhoto(x.i)}
-      <span><b>${p(x.n)}</b><small>${say4('about',{n:x.mv})}</small></span>${ic('forward')}</button>`).join('')}</div>`;
+      <span><b>${p(x.n)}</b>${travelTime(x)}</span>${ic('forward')}</button>`).join('')}</div>`;
+  main.querySelector('.cab-edit button').onclick=pick;
   main.querySelector('.cab-options').onclick=e=>{
    const item=e.target.closest('[data-stop]');
    if(item)ride(options.find(x=>x.i===Number(item.dataset.stop)))
-  }
+  };
+  close.focus({preventScroll:true})
+ }
+ function pick(){
+  sheet.classList.add('picking');title.textContent=word('title');
+  dispose=PJPickup.mount({root:main,lang:S.lang,initial:origin,venues,esc,
+    to:trip?say4('to')+' · '+p(trip.n):'',
+    launch:previewCab?null:{text:say4('app'),url:xy=>taxiURL(trip?.i,xy)},accept:fromHere});
+  close.focus({preventScroll:true})
  }
  $('ov').append(sheet);
  close.onclick=()=>sheet.close();
@@ -1043,8 +1061,8 @@ function previewRide(button){
   const r=sheet.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()
  };
- sheet.onclose=()=>{clearTimeout(timer);sheet.remove()};
- sheet.showModal()
+ sheet.onclose=()=>{clearTimeout(timer);dispose?.();sheet.remove()};
+ sheet.showModal();pick()
 }
 const review=(r,i,k)=>{const own=S.lang===r[0],tr=S.lang===0?r[3]:r[0]===1?r[2]:r[4];
  return `<li><div class="pv-by"><b>${STAR}${r[1]}.0</b>${own?'':`<span class="pv-tag">${LN[r[0]]} · ${say4('tr')}</span>`}<span class="pv-tag">${say4('demo')}</span></div><p ${own||tr===r[2]?`lang="${L[r[0]]}"`:''}>${own?r[2]:tr}</p>${own||tr===r[2]?'':`<button type="button" data-orig="${i}:${k}" aria-expanded="false">${say4('orig')}</button>`}</li>`};
@@ -1069,7 +1087,7 @@ function placeView(i){
    <section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span><span lang="ko">${ADDR[i]}</span> <span class="pv-tag">${say4('demo')}</span></span></li><li>${ic('clock')}<span>${say4('dur',{n:x.d})} · ${say4('till',{t:hm(PL[i][4])})}</span></li><li>${ic('won')}<span>${won(x)}</span></li></ul></section>
    <section class="pv-rev" id="pv-rev"><h3>${say4('rev')} ${REV[i].length}</h3><ul>${REV[i].map((r,k)=>review(r,i,k)).join('')}</ul></section>
    <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(x=>tile(x)).join('')}</div></section>
-   <footer class="pv-foot">${taxiLink(i,'btn o pv-cab',ic('taxi')+'<span>'+(previewCab?say4('taxi'):d('카카오 T','Kakao T'))+'</span>')}${ok?`<button class="btn ${added?'o':'pv-add'}" data-add="${i}">${t(added?'added':'add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>
+   <footer class="pv-foot">${taxiLink(i,'btn o pv-cab',ic('taxi')+'<span>'+say4('taxi')+'</span>')}${ok?`<button class="btn ${added?'o':'pv-add'}" data-add="${i}">${t(added?'added':'add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>
   </div>
   <section class="pv-map" id="pv-map"><h3>${say4('map')}</h3><div class="pv-canvas" id="pv-canvas"></div>
    <div class="pv-route"><div><b>${esc(nm(startVenue()))} → ${p(x.n)}</b><span>${say4('about',{n:x.mv})} · ${say4('demo')}</span></div><div class="pv-go">${taxiLink(i,'btn pv-add',ic('taxi')+cabAction())}<button class="btn o" data-a="taxiShow">${say4('show')}</button>${cabPhones()}</div></div></section>
@@ -1171,7 +1189,7 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
 
  document.addEventListener('click',e=>{
   const cab=e.target.closest('button[data-cab]');
-  if(cab){previewRide(cab);return}
+  if(cab){openTaxi(cab);return}
   const link=e.target.closest('a[data-route]');
   if(link){
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;

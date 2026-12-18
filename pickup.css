@@ -1,0 +1,84 @@
+/* A map with a fixed centre pin. Use the same picker in the demo and on a phone. */
+#root .cab-panel.picking{
+ --pick-bg:var(--surface,var(--bg));--pick-blue:var(--link,#1769e8);
+ width:min(100%,480px);max-height:calc(100dvh - var(--pj-top,env(safe-area-inset-top)) - 6px);
+ height:min(92dvh,825px);padding:0 0 max(12px,env(safe-area-inset-bottom));
+ grid-template-rows:auto minmax(0,1fr) auto;gap:0;isolation:isolate;
+ background:var(--pick-bg);box-shadow:0 -6px 36px #0e223318
+}
+#root .cab-panel.picking>.pv-bar-title{padding:10px 14px 6px 20px}
+#root .cab-panel.picking .ib{width:40px;height:40px}
+#root .cab-panel.picking h2{font-size:20px;letter-spacing:-.03em;flex-wrap:wrap;gap:6px}
+#root .cab-panel.picking h2 small{font-size:12px}
+#root .cab-panel.picking .cab-main{
+ grid-template-rows:auto minmax(148px,1fr) auto;grid-template-columns:minmax(0,1fr);
+ min-height:0;gap:0
+}
+#root .cab-panel .pick-search{position:relative;margin:4px 16px 12px;z-index:3}
+#root .pick-search form{
+ display:flex;align-items:center;background:var(--weak,var(--raised));gap:10px;
+ border-radius:15px;padding:0 0 0 14px;min-height:46px;box-shadow:none
+}
+#root .pick-search form:focus-within{box-shadow:0 0 0 2px var(--pick-blue)}
+#root .pick-search svg{width:20px;height:20px;color:var(--soft);flex:none;stroke-width:2.1}
+#root .pick-search form input{
+ background:none;color:var(--ink);border:none;outline:none;box-shadow:none;
+ padding:0;flex:1;width:100%;min-width:0;height:46px;font-size:16px;letter-spacing:-.02em
+}
+#root .pick-search input::placeholder{color:var(--soft);opacity:1}
+#root .pick-search input::-webkit-search-cancel-button{display:none}
+#root .pick-search button.pick-clear{border:0;background:none;width:44px;height:44px;font:400 24px/1 system-ui;color:var(--soft)}
+#root .picking [hidden]{display:none!important}
+#root #pick-results{
+ position:absolute;inset:calc(100% + 6px) 0 auto;overflow:auto;overscroll-behavior:contain;
+ max-height:min(40dvh,296px);padding:4px;border-radius:16px;background:var(--pick-bg);
+ box-shadow:0 6px 32px #13264526,0 0 0 1px #7e8a991c
+}
+#root #pick-results p{font-size:14px;padding:12px;margin:0}
+#root #pick-results button{
+ width:100%;display:grid;gap:3px;background:none;border:none;color:var(--ink);text-align:left;
+ min-height:52px;padding:10px 12px;border-radius:12px;line-height:1.3;overflow-wrap:anywhere
+}
+#root #pick-results button:is(:hover,:focus-visible){background:var(--weak);outline-offset:-2px}
+#root #pick-results b{font-size:15px;font-weight:700}
+#root #pick-results small{font-size:13px;color:var(--soft)}
+#root .pick-area{position:relative;isolation:isolate;overflow:hidden;background:var(--weak);min-height:0}
+#root .pick-map{width:100%;height:100%;z-index:0;background:#e7ebed;cursor:grab}
+#root .pick-map.leaflet-dragging{cursor:grabbing}
+#root .pick-map .leaflet-tile{border-radius:0;max-width:none!important}
+#root .pick-map .leaflet-control-zoom{margin:12px 14px;overflow:hidden;border:none;border-radius:15px;box-shadow:0 3px 12px #0b1f3530}
+#root .pick-map .leaflet-bar a{width:42px!important;height:42px!important;line-height:41px!important;background:var(--pick-bg)!important;border-color:var(--weak)!important}
+#root .pick-map .leaflet-control-attribution{font-size:10px;background:#ffffffe0!important;color:#30415a!important}
+#root .pick-map .leaflet-control-attribution a{color:#165a9a!important}
+#root .pick-marker{position:absolute;left:50%;top:50%;width:38px;height:46px;transform:translate(-50%,-100%);pointer-events:none;z-index:1}
+#root .pick-marker:after{content:"";position:absolute;left:50%;top:100%;width:10px;height:5px;border-radius:50%;transform:translate(-50%,-50%);background:#1023415c;box-shadow:0 0 4px #15264236;z-index:-1}
+#root .pick-marker svg{display:block;width:100%;height:100%;color:#1167ec;filter:drop-shadow(0 3px 3px #0a305247)}
+@media(prefers-reduced-motion:no-preference){
+ #root .pick-marker svg{transition:transform .14s}
+ #root .panning .pick-marker svg{transform:translateY(-7px)}
+}
+#root button.pick-locate{
+ position:absolute;right:14px;bottom:26px;width:46px;height:46px;border-radius:50%;
+ display:grid;place-items:center;color:var(--pick-blue);background:var(--pick-bg);
+ border:0;box-shadow:0 2px 14px #213d582e;z-index:2
+}
+#root button.pick-locate svg{width:24px;height:24px;stroke-width:2}
+#root .pick-fail{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;line-height:1.4;background:var(--pick-bg);font-size:14px;padding:12px;border-radius:12px}
+#root .pick-info{padding:14px 18px 0;display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+#root .pick-info .pick-hint{color:var(--soft);font-weight:550;font-size:14px;line-height:1.35;margin:0;text-align:left}
+#root .pick-name{display:grid;gap:3px;line-height:1.28;overflow-wrap:anywhere}
+#root .pick-name b{font-size:20px;font-weight:780;letter-spacing:-.035em}
+#root .pick-name small,#root .cab-trip b small{display:block;font-size:13px;font-weight:550;font-variant-numeric:tabular-nums;color:var(--soft)}
+#root .pick-to{color:var(--pick-blue);font-size:14px;font-weight:700}
+#root .pick-info .cab-open{margin-top:4px;min-height:52px;border-radius:16px;background:#1765df;color:white;line-height:1.35;text-align:center}
+#root .cab-panel.picking .cab-note{font-size:12px;margin:9px 14px 0}
+#root .cab-panel .cab-edit{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 10px 10px 14px}
+#root .cab-edit>div{min-width:0;gap:9px}
+#root .cab-edit button{border:none;background:var(--surface,var(--bg));padding:0 13px;border-radius:14px;min-height:44px;color:var(--link);font-size:14px;font-weight:700}
+@media(max-height:540px){
+ #root .cab-panel.picking{grid-template-rows:auto auto auto;overflow:auto}
+ #root .cab-panel.picking>.pv-bar-title{padding-block:4px}
+ #root .cab-panel.picking .cab-main{grid-template-rows:auto 38dvh auto}
+ #root .pick-info{padding-top:8px;gap:4px}
+ #root .pick-info .cab-open{min-height:44px}
+}
