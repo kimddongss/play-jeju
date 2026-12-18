@@ -1351,8 +1351,9 @@ function detail(i,at){
 }
 function closePlace(pop){pickAt=null;if(!pvOpen)return;pvOpen=false;pvMap?.remove();pvMap=null;if(!pop){pvSkip=true;history.back()}}
 function reply(x){return/목이 (조|막|부)|숨|호흡|다쳤|다침|피가|쓰러|알레르|throat|breath|hurt|injur|bleed|allerg|collaps|faint|unconscious|แพ้|หายใจ|เจ็บ|เลือด|หมดสติ|แน่นคอ|息が|息苦|喉|怪我|けが|血|倒れ|アレルギー|呼吸|受伤|受傷|过敏|過敏|晕|暈|昏|khó thở|bị thương|chảy máu|dị ứng|ngất|nghẹn|respir|herid|sangr|alergi|desmay|bless|saign|évanoui/i.test(x)?'er':/중계|라이브|watch|stream|live|ถ่ายทอด|中継|配信|直播|转播|轉播|trực tiếp|phát sóng|en vivo|transmisi|en direct|diffus/i.test(x)?'live':/술|맥주|소주|음주|beer|alcohol|soju|เหล้า|เบียร์|酒|ビール|啤|rượu|\bbia\b|alcool|cerveza|bière/i.test(x)?1:/쓰레기|trash|garbage|rubbish|ขยะ|ゴミ|ごみ|垃圾|\brác\b|basura|poubelle|déchet/i.test(x)?3:'fw'}
-// Harubang's answers come from a small server that keeps the API key. Empty means the prepared answers only.
-const HARU_API='';
+// Harubang's answers come from a small server that keeps the model's API key. HARU_PASS is the project's public key, made for browsers.
+const HARU_API='https://cesupqashxjjhsjcjhzn.supabase.co/functions/v1/harubang';
+const HARU_PASS='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlc3VwcWFzaHhqamhzamNqaHpuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDk2ODQsImV4cCI6MjExMzE4NTY4NH0.zTwAsY6D3rb2WpyYtqxiE1b9-QgUnxRQwvyt9miRPa8';
 function haruFacts(){
  const c=SC[S.sc],n=M(),T0=tour(0),say=m=>`${m.d} ${m.h} ${vs(m)} (${nm(m.v)})`.replace(/<[^>]*>/g,'');
  return JSON.stringify({now:hm(c.now),day:dayI()+1,weather:c.wet?'rain':'sunny',event:nm(S.ev.name),situation:c.n[1],inKorea:S.loc!=='ab',
@@ -1367,7 +1368,7 @@ async function askHaru(text,q){
  const l={x:text,q:q??-1,a:'ai',wait:true},show=()=>{if(!S.chat)return;const f=document.activeElement?.id==='draft';renderChat();if(f)$('draft').focus({preventScroll:true})};
  S.log.push(l);renderChat();$('draft')?.focus({preventScroll:true});
  try{
-  const r=await fetch(HARU_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify({question:text,lang:L[S.lang],past,facts:haruFacts()})});
+  const r=await fetch(HARU_API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+HARU_PASS},signal:AbortSignal.timeout(25000),body:JSON.stringify({question:text,lang:L[S.lang],past,facts:haruFacts()})});
   const out=await r.json();if(!r.ok||!out.answer)throw 0;l.r=String(out.answer)
  }catch{l.a=q===0?'live':q>0?q:safe}
  l.wait=false;show()
