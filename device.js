@@ -11,6 +11,7 @@
   }
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
+  const release = document.documentElement.dataset.release;
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('device.css?v=3', base);
@@ -52,7 +53,7 @@
     // Ways out sit beside the handset, in the language chosen on its screen.
     const lang = doc.documentElement.lang || 'ko', ko = lang === 'ko';
     scene.querySelectorAll('.pj-out a').forEach((a, i) => {
-      a.href = new URL(a.dataset.to, base).href + '?lang=' + lang;
+      a.href = new URL(a.dataset.to, base).href + '?lang=' + lang + '&v=' + release;
       a.textContent = [ko ? '← 처음으로' : '← Start', ko ? '스토리 보기' : 'Watch the story'][i];
     });
     scene.dataset.mode = doc.documentElement.dataset.theme || 'light';
@@ -88,7 +89,9 @@
     fit();
     new ResizeObserver(fit).observe(display);
     const url = new URL(location.href);
-    url.searchParams.set('pjScreen', '1');
+    // The handset caches its HTML separately. Tie it to the shell's deployment.
+    url.searchParams.set('v', release);
+    url.searchParams.set('pjScreen', String(Date.parse(document.lastModified) || Date.now()));
     frame.src = url.href;
   }
   if (style.sheet) mount();

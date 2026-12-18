@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="49-ride"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -7,7 +7,12 @@
 
 <script>
  // The bare address shows the start page with two choices. Links with a tab open the app.
- if(!new URLSearchParams(location.search).has('tab'))location.replace('./start.html'+location.search);
+ if(!new URLSearchParams(location.search).has('tab')){
+  const start=new URL('./start.html',location.href);
+  start.search=location.search;
+  start.searchParams.set('v',document.documentElement.dataset.release);
+  location.replace(start.href);
+ }
  // Light is the default look; a saved choice of dark is applied before first paint.
  let savedTheme;try{savedTheme=localStorage.getItem('pj-theme')}catch{}
  document.documentElement.dataset.theme=savedTheme==='dark'?'dark':'light';
@@ -340,7 +345,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
  </defs>
 </svg>
 <main id="root"></main>
-<script src="./device.js?v=3"></script>
+<script src="./device.js?v=49-ride"></script>
 <script>if(!window.pjDevice){
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L=['ko','en','th','ja','zh-Hans','zh-Hant','vi','es','fr'],LN=['한국어','English','ไทย','日本語','简体中文','繁體中文','Tiếng Việt','Español','Français'];
@@ -654,7 +659,8 @@ const V={
 // Keep the public menu independent of the viewport and demo location.
 const tabs=()=>['game','jeju','home','help'];
 const homeLabel=()=>p(['홈','Home','หน้าแรก','ホーム','首页','首頁','Trang chủ','Inicio','Accueil']);
-const tabURL=k=>`?tab=${k}&lang=${L[S.lang]}`;
+const appRelease=document.documentElement.dataset.release;
+const tabURL=k=>`?tab=${k}&lang=${L[S.lang]}&v=${appRelease}`;
 const code=()=>['KO','EN','TH','JA','简','繁','VI','ES','FR'][S.lang];
 const images=['lacrosse-day','beach-volleyball','strike'];
 const art=(name,cls='')=>`<img class="${cls}" src="./brand/media/${name}.webp" alt="" decoding="async">`;
@@ -750,7 +756,7 @@ function syncLocation(replace=false){
  const url=new URL(location.href),page=currentPage();
  const changed=url.searchParams.has('tab')&&url.searchParams.get('tab')!==page&&url.searchParams.get('tab')!=='help';
  url.searchParams.delete('guide');
- url.searchParams.set('tab',page);url.searchParams.set('lang',L[S.lang]);
+ url.searchParams.set('tab',page);url.searchParams.set('lang',L[S.lang]);url.searchParams.set('v',appRelease);
  if(url.href!==location.href)history[changed&&!replace?'pushState':'replaceState'](null,'',url);
  document.documentElement.lang=L[S.lang];
  document.title=(S.view==='org'?'조직위':pageTitle())+' — PLAY JEJU';
@@ -891,7 +897,7 @@ const A={
   x(){shut()},taxiShow:driverSheet,taxiX(){$('pv-taxi')?.remove();driverOrigin?.focus({preventScroll:true});driverOrigin=null},
   savePlace(){const on=!savedPlaces.includes(dt);savedPlaces=on?[...savedPlaces,dt]:savedPlaces.filter(i=>i!==dt);try{localStorage.setItem('pj-saved',JSON.stringify(savedPlaces))}catch{}
    const b=document.querySelector('[data-a="savePlace"]');b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=say4(on?'saved':'save')},
-  async sharePlace(){const url=new URL(location.pathname,location.href);url.search=`?tab=jeju&place=${dt}&lang=${L[S.lang]}`;const n=document.querySelector('[data-a="sharePlace"] span');
+  async sharePlace(){const url=new URL(location.pathname,location.href);url.search=`?tab=jeju&place=${dt}&lang=${L[S.lang]}&v=${appRelease}`;const n=document.querySelector('[data-a="sharePlace"] span');
    try{if(navigator.share)await navigator.share({title:'PLAY JEJU · '+p(PL[dt][0]),url:url.href});else{await navigator.clipboard.writeText(url.href);n.textContent=say4('copied')}}catch{}},
   ok(){S.ok=true;draw()},chat(){S.chat=true;back='[data-a="chat"]';renderChat()},
   lang(){over(`<h2>${t('lg')}</h2><div class="lgs">${[0,1,4,5,3,2,6,7,8].map(i=>`<button data-lg="${i}" lang="${L[i]}" aria-pressed="${i===S.lang}">${LN[i]}</button>`).join('')}</div>`)},
