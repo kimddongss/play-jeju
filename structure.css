@@ -1,0 +1,71 @@
+/* Page structure shared by the light and dark looks: five-item menu,
+   Help topics, free-time block and the Story entrance. No colour themes here. */
+.web .pj-dock{display:contents}
+.web .pj-dock a svg{display:none}
+.web .pj-nav a:nth-child(5)::before{background:currentColor;opacity:.35}
+.web .pj-nav{gap:clamp(20px,2.4vw,44px)}
+.web .pj-nav a{font-size:clamp(16px,1.15vw,19px)}
+.web .tools .lang-code{white-space:nowrap}
+
+.web #body.ab.home{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);padding-top:32px}
+.free-time,.story-card{grid-column:1/-1}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.section-head p{margin-top:6px;font-size:16px}
+.section-head .btn{flex:none;gap:8px}
+.web .free-time .tiles{gap:clamp(12px,1.6vw,28px)}
+.web .free-time .tile b{font-size:clamp(16px,1.4vw,24px)}
+.web .free-time .tile span{font-size:15px}
+.past{margin-top:10px}
+.past summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;list-style:none;font-weight:650}
+.past summary::-webkit-details-marker{display:none}
+.past summary svg{width:20px;height:20px;transform:rotate(90deg)}
+.past[open] summary svg{transform:rotate(-90deg)}
+
+.story-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;min-height:220px;padding:28px;border-radius:20px;color:#fff;text-decoration:none}
+.story-card .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.story-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#000c,#0003 75%)}
+.story-card b{display:flex;align-items:center;gap:10px;font-size:clamp(22px,2vw,32px);line-height:1.3}
+.story-card small{display:block;margin-top:6px;font-size:16px}
+
+.guide-head{padding:calc(var(--head) + 36px) var(--gutter) 8px}
+.guide-head h1{font-size:clamp(30px,3vw,52px);font-weight:820;letter-spacing:-.045em;line-height:1.2}
+.guide-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.guide-nav a{display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 20px;border:1px solid var(--keyline);border-radius:16px;background:var(--key);color:var(--ink);font-size:18px;font-weight:700;line-height:1.25;text-decoration:none}
+.guide-nav a svg{width:28px;height:28px}
+.guide-nav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.theme-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme-pick [aria-pressed=true]{outline:3px solid currentColor;outline-offset:-3px}
+
+@media(max-width:1100px){
+ #root.web{--head:calc(68px + env(safe-area-inset-top))}
+ #root.web .pj-head{grid-template-columns:auto minmax(0,1fr) auto;gap:14px}
+ .web .pj-head .pj-nav{grid-column:auto;grid-row:auto;justify-content:center;gap:18px}
+ .web .pj-nav a{font-size:15px}
+}
+@media(max-width:900px){.web #body.ab.home{grid-template-columns:minmax(0,1fr)}.guide-nav{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ #root.web{--head:calc(56px + env(safe-area-inset-top))}
+ #root.web .pj-head{top:0;min-height:var(--head);height:var(--head);grid-template:auto/minmax(0,1fr) auto;padding:env(safe-area-inset-top) var(--gutter) 0}
+ .web .pj-head .pj-nav{display:contents}
+ .web .pj-dock{display:grid}
+ .web .pj-dock a svg{display:block}
+ .web .pj-nav a:nth-child(5)::before{display:none}
+ .web .pj-dock a{font-size:clamp(11.5px,3.2vw,13px);min-height:0}
+ #root.web .fab{inset:auto var(--gutter) calc(var(--dock) + 12px) auto;width:auto;height:48px;min-width:48px;padding:0 16px;flex-direction:row;gap:6px;border-radius:24px;border:1px solid var(--keyline);background:var(--ink);color:var(--bg);box-shadow:0 4px 16px #0004}
+ .web .toast{bottom:calc(var(--dock) + 70px)}
+ .web #body.ab.home{padding-top:20px;gap:24px}
+ .section-head{align-items:center;margin-bottom:12px}
+ .section-head p{font-size:14px}
+ .section-head .btn{padding-inline:14px;font-size:14px}
+ .guide-head{padding:20px var(--gutter) 4px}
+ .guide-head h1{font-size:26px}
+ .guide-nav{gap:8px;margin-top:14px}
+ .guide-nav a{min-height:56px;padding:10px 14px;gap:9px;font-size:15px}
+ .guide-nav a svg{width:24px;height:24px}
+ .story-card{min-height:170px;padding:20px}
+ .story-card small{font-size:14px}
+ .web.jeju .feature,.web .feature:not(.compact){min-height:clamp(230px,32svh,320px)}
+ .web .public-foot{padding-bottom:76px}
+}
+.web .tools .lang-code svg{display:block!important}
+@media(max-width:340px){.web .tools .lang-code svg{display:none!important}.web .pj-head .pj-mark{font-size:16px}.web .tools{gap:4px}}

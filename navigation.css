@@ -44,8 +44,8 @@
  :is(#film,:root) .pj-head .tools{gap:8px}
 }
 @media(max-width:1100px) and (orientation:portrait){
- #film #intro{top:max(calc(118px + env(safe-area-inset-top)),14svh)}
- #film #beat{top:max(calc(118px + env(safe-area-inset-top)),16svh)}
+ #film #intro{top:max(calc(78px + env(safe-area-inset-top)),14svh)}
+ #film #beat{top:max(calc(78px + env(safe-area-inset-top)),16svh)}
 }
 @media(max-width:700px){
  .pj-head .pj-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px 4px}
@@ -54,12 +54,12 @@
  .pj-mark{font-size:clamp(16px,5vw,23px)}
 }
 @media(max-width:700px) and (orientation:portrait){
- #film #intro{top:max(calc(138px + env(safe-area-inset-top)),15svh)}
- #film #beat{top:max(calc(135px + env(safe-area-inset-top)),16svh)}
+ #film #intro{top:max(calc(84px + env(safe-area-inset-top)),15svh)}
+ #film #beat{top:max(calc(84px + env(safe-area-inset-top)),16svh)}
  #film #intro .eyebrow{display:none}
 }
 @media(max-width:700px) and (max-height:720px) and (orientation:portrait){
- #film #intro{top:calc(124px + env(safe-area-inset-top))}
+ #film #intro{top:calc(76px + env(safe-area-inset-top))}
  #film #intro h1{font-size:min(9.2vw,4.8svh)}
  #film #begin{height:38px;margin-top:9px}
 }
@@ -74,3 +74,5 @@
  #film #beat{top:auto}
 }
 @media(prefers-reduced-motion:reduce){.pj-nav a,.pj-nav a::after{transition:none}}
+/* Story mode has no service menu: logo, way out, language and chapters only. */
+#film .pj-head{grid-template-columns:1fr auto}

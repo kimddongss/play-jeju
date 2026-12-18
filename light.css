@@ -1,0 +1,101 @@
+/* Light look, the default. Everything here is scoped to data-theme=light, so
+   Settings can still switch back to the dark look defined in the other files. */
+html[data-theme=light]{
+ color-scheme:light;--bg:#fff;--ink:#15181d;--soft:#535b66;--line:#d5dae1;--card:#f3f5f7;--raised:#e8ebef;
+ --nav:#f3f5f7;--red:#b9231a;--action-bg:#15181d;--action-ink:#fff;--glass:#fffffff5;--edge:#dfe3e8;--shadow:0 2px 10px #10182812
+}
+[data-theme=light] body{background:#fff}
+[data-theme=light] #root.web{
+ --bg:#fff;--panel:#f3f5f7;--card:#f3f5f7;--line:#d5dae1;--soft:#535b66;--edge:#dfe3e8;--ink:#15181d;--key:#fff;--keyline:#9aa3af
+}
+/* header sits above the photo, never on it */
+[data-theme=light] .web .pj-head,[data-theme=light] #root.web .pj-head{background:#fff;color:var(--ink);text-shadow:none;margin-bottom:0;border-bottom:1px solid var(--edge);backdrop-filter:none;box-shadow:none}
+[data-theme=light] .web .pj-nav a{color:#3c434d}
+[data-theme=light] .web .pj-nav a[aria-current],[data-theme=light] .web .pj-nav a:hover{color:var(--ink)}
+[data-theme=light] .web .tools button,[data-theme=light] .web .tools .lang-code{background:#fff;color:var(--ink);border:1px solid var(--keyline);backdrop-filter:none}
+[data-theme=light] .web .feature{padding-top:40px;background:#15181d;color:#fff;--ink:#fff}
+[data-theme=light] .web .feature::after{background:linear-gradient(0deg,#000a,#0005 45%,transparent 80%),linear-gradient(90deg,#0009,#0003 45%,transparent 72%)}
+[data-theme=light] .web .guide-head{padding-top:36px}
+/* content */
+[data-theme=light] .web :is(.event-card,.it,.it .sm,.public-foot strong,.call b,.guide-answer,.guide-answer .phr,.seg button,.quick button svg){color:var(--ink)}
+[data-theme=light] .web :is(.poster em,.best){color:#fff;background:#000b}
+[data-theme=light] .web .tile span{color:var(--soft)}
+[data-theme=light] .web :is(.event-card,.it) :is(.info,.s,.sport,.tyt){color:var(--soft)}
+[data-theme=light] .web :is(.btn.o,.chips button,.quick button,.lgs button,.q button,.phr button,.mapl button,.sheet .ib,.crumb button,.guide-answer .guide-tool){background:#fff;color:var(--ink);border-color:var(--keyline)}
+[data-theme=light] .web .seg{background:#e8ebef;border-color:#e8ebef}
+[data-theme=light] .web :is(.chips,.seg,.lgs) [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none}
+[data-theme=light] .web .ev{border-color:var(--line)}
+[data-theme=light] .web button.ev{background:#fff;border-color:var(--line);color:var(--ink)}
+[data-theme=light] .web .gap{background:var(--panel)}
+[data-theme=light] .web .ad{background:linear-gradient(110deg,#151514ec,#0008),url("./brand/media/orchard-view.webp") center 46%/cover;color:#fff}
+[data-theme=light] .web .ad i{color:#fff}
+[data-theme=light] .web .nbs,[data-theme=light] .web .public-foot{border-color:var(--edge)}
+[data-theme=light] .web .mc{background:var(--panel)}
+[data-theme=light] .web :is(.event-card,.it) b svg{background:#fff;border-color:var(--keyline)}
+[data-theme=light] .web button.tile b::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315181d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center/13px no-repeat}
+[data-theme=light] .web .fab{background:var(--ink);color:#fff;border-color:var(--ink);backdrop-filter:none}
+/* help */
+[data-theme=light] .web :is(.guide-tool,.guide-more),[data-theme=light] .web #panel-contacts .call div,[data-theme=light] .web .call div{background:#fff;color:var(--ink);border-color:var(--keyline)}
+[data-theme=light] .web #panel-contacts .call :is(a,b),[data-theme=light] .web .call a{color:var(--ink)}
+[data-theme=light] .web #panel-contacts .btn{background:#fff;color:var(--ink);border-color:var(--keyline)}
+[data-theme=light] .web .guide-more[open]{border-color:var(--ink);background:#fff}
+[data-theme=light] .web .guide-more[open]>summary{background:var(--ink);color:#fff}
+[data-theme=light] .web .guide-more>summary:hover{background:var(--panel);color:var(--ink)}
+[data-theme=light] .web .guide-tool small{color:var(--soft)}
+/* sheets */
+[data-theme=light] .web .sheet{background:#15181d8c}
+[data-theme=light] .web .sheet>div{background:#fff;color:var(--ink);border-color:var(--edge)}
+[data-theme=light] #root.web .sheet .ib{background:#eef0f3}
+[data-theme=light] .web .sheet :is(input,textarea)::placeholder{color:#626a75}
+[data-theme=light] .web .sheet .send button{background:var(--ink);color:#fff;border-color:var(--ink)}
+[data-theme=light] .web .sheet :is(input,textarea,select):focus{outline-color:var(--ink)}
+[data-theme=light] .web .emergency-actions .btn.o{background:#fff;color:var(--ink)}
+[data-theme=light] .web .ai.warn .btn.o{background:transparent;color:#fff;border-color:#fff}
+[data-theme=light] .web .vf .sh{background:#fff}
+[data-theme=light] .web .toast{background:var(--ink);color:#fff}
+[data-theme=light] .web :is(button,a,summary,select,input):focus-visible{outline-color:#0f62d6}
+[data-theme=light] #demo-panel{background:#fff;color:var(--ink);border-color:var(--edge)}
+[data-theme=light] .dialog-title button{background:#eef0f3}
+[data-theme=light] #demo-panel #demo select{background:#fff}
+[data-theme=light] #demo-panel #demo>span{color:var(--soft)}
+[data-theme=light] #demo-panel #demo .v [aria-pressed=true]{background:var(--ink);color:#fff}
+/* phone preview */
+[data-theme=light] .app .next{background:var(--card)}
+[data-theme=light] .app .next-panel{background:#fff}
+[data-theme=light] .app .guide-tabs{background:#e8ebef}
+[data-theme=light] .app .guide-tabs [aria-selected=true]{background:var(--ink);color:#fff}
+[data-theme=light] .app :is(.guide-tool,.guide-more,#panel-contacts .call div){background:var(--card);color:var(--ink)}
+[data-theme=light] .app :is(.guide-answer,.guide-answer .phr,#panel-contacts .call b,.event-card){color:var(--ink)}
+[data-theme=light] .app #panel-contacts .btn{background:#fff;color:var(--ink);border-color:var(--line)}
+[data-theme=light] .app .guide-answer .guide-tool{background:#fff}
+/* bus */
+[data-theme=light] jeju-transit{--surface:#f3f5f7;--key:#fff;--outline:#9aa3af;--faint:#535b66;--border:#d5dae1;color:var(--ink)}
+[data-theme=light] jeju-transit :is(a,button,summary){color:var(--ink)}
+[data-theme=light] jeju-transit .bis-switch button{background:#fff}
+[data-theme=light] jeju-transit :is(button[aria-pressed=true],button[type=submit],.bis-switch button[aria-pressed=true]){background:#15181d;color:#fff;border-color:#15181d}
+[data-theme=light] jeju-transit .bis-fields input{border:1px solid var(--outline)}
+[data-theme=light] jeju-transit .bis-list a em{color:var(--ink)}
+[data-theme=light] jeju-transit select{background:#fff;color:var(--ink)}
+[data-theme=light] jeju-transit :is(.bis-runs details,.bis-service details,.bis-body details){background:#fff}
+[data-theme=light] jeju-transit :is(.bis-service p,.bis-body p){color:#333a44}
+[data-theme=light] jeju-transit :is(.bis-folder[open],.bis-runs details[open]){border-color:#15181d}
+[data-theme=light] jeju-transit :is(.bis-folder[open]>summary,.bis-runs details[open] summary){background:#15181d;color:#fff}
+[data-theme=light] jeju-transit :is(.bis-body details[open]>summary,.bis-service details[open]>summary){color:var(--ink)}
+[data-theme=light] jeju-transit .bis-body thead th{background:#e8ebef}
+[data-theme=light] jeju-transit .bis-source a{background:none}
+
+@media(hover:hover) and (pointer:fine){
+ [data-theme=light] #root.web :is(.event-card,.it,.tile):hover{color:var(--ink)}
+ [data-theme=light] #root.web button.ev:hover{background:var(--panel);color:var(--ink)}
+ [data-theme=light] #root.web .fab:hover{color:#15181d}
+ [data-theme=light] .web .call a:hover b{color:inherit}
+}
+@media(max-width:700px){
+ [data-theme=light] .web .pj-dock{background:#fff;border-top:1px solid var(--edge);box-shadow:0 -2px 12px #10182814}
+ [data-theme=light] .web .pj-dock a{color:#535b66}
+ [data-theme=light] .web .pj-dock a[aria-current]{background:#e8ebef;color:var(--ink)}
+ [data-theme=light] .web .feature{padding-top:32px}
+ [data-theme=light] .web .feature::after{background:linear-gradient(0deg,#000c,#0006 50%,#0001)}
+ [data-theme=light] .web .guide-head{padding-top:20px}
+ [data-theme=light] .web .bis-directions a{background:#15181d;color:#fff}
+}

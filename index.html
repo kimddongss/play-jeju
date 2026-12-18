@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
+<link rel="preload" as="image" href="./brand/media/match-walk.webp">
 <script>
- // The story is the public entrance. Explicit service routes stay bookmarkable.
- const entrance=new URL(location.href);
- if(!entrance.searchParams.has('tab')){
-   location.replace('./brand/'+entrance.search+entrance.hash);
- }
+ // The service opens first. The film lives on its own page as Story mode.
+ // Light is the default look; a saved choice of dark is applied before first paint.
+ let savedTheme;try{savedTheme=localStorage.getItem('pj-theme')}catch{}
+ document.documentElement.dataset.theme=savedTheme==='dark'?'dark':'light';
 </script>
 <meta name="claude:search" content="제주 스포츠 관광 서비스의 시연용 화면. 대회별 경기 일정과 경기장 위치, 체험 장소를 목록이나 지도로 보고, 택시 타는 방법, 한국어와 제주어 인사말을 안내한다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&amp;display=swap">
@@ -57,11 +57,11 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .story-link{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;color:var(--ink);font-weight:var(--weight-secondary)}
 .wh nav .story-link{padding:0 14px;border-radius:12px}
-.wh nav .story-link,.tabs .story-link{order:-1}
+.tabs .story-link{order:1}
 .tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
 .story-link:hover{background:var(--raised);color:#ffab61}
 @media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
-</style><link rel="stylesheet" href="./navigation.css?v=31"></head><body>
+</style><link rel="stylesheet" href="./navigation.css?v=40"></head><body>
 <dialog id="demo-panel" aria-labelledby="demo-name">
  <div class="dialog-title"><h2 id="demo-name">시연 설정</h2><button type="button" data-a="closeDemo" aria-label="닫기">×</button></div>
  <div id="demo"></div>
@@ -258,8 +258,10 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=34">
+<link rel="stylesheet" href="./service.css?v=40">
 <link rel="stylesheet" href="./transit/bus.css?v=34">
+<link rel="stylesheet" href="./structure.css?v=40">
+<link rel="stylesheet" href="./light.css?v=40">
 <script defer src="./transit/bus.js?v=34"></script>
 <main id="root"></main>
 <script>{
@@ -283,7 +285,17 @@ function parsePage(q){
   if(page==='help'||isGuide(page))return {tab:'help',guide:isGuide(topic)?topic:'contacts'};
   return {tab:['game','jeju'].includes(page)?page:'home',guide:'contacts'}
 }
-const DEFAULT_LANG=0,QL=L.indexOf(new URLSearchParams(location.search).get('lang'));
+const browserLang=()=>{
+  let saved;try{saved=localStorage.getItem('pj-lang')}catch{}
+  if(L.includes(saved))return L.indexOf(saved);
+  for(const tag of navigator.languages||[navigator.language||'']){
+    const zh=/^zh/i.test(tag)&&(/hant|tw|hk|mo/i.test(tag)?'zh-Hant':'zh-Hans');
+    const i=L.indexOf(zh||tag.slice(0,2).toLowerCase());
+    if(i>=0)return i;
+  }
+  return 1;
+};
+const QL=L.indexOf(launch.get('lang')),DEFAULT_LANG=browserLang();
 let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'gap',...parsePage(launch),age:'20',consent:true,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plan:-1,thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1};
 const T={
 nb:['이웃','Neighbors','เพื่อนบ้าน','ご近所'],
@@ -357,14 +369,15 @@ etiS:["가볍게 고개를 숙여 인사해요. 집이나 바닥에 앉는 식�
 walk:["길 건너기와 담배", "Crossing and smoking", "ข้ามถนนและสูบบุหรี่", "道路の横断とたばこ", "过马路与吸烟", "過馬路與吸菸", "Sang đường và hút thuốc", "Cruzar y fumar", "Traverser et fumer"],
 walkS:["횡단보도로 건너고, 담배는 흡연 구역에서만 피워요. 무단횡단, 금연구역 흡연, 쓰레기 투기는 범칙금을 낼 수 있어요. 다시 적발되면 최대 20만 원이에요.", "Use crosswalks and smoke only in smoking areas. Jaywalking, smoking in no-smoking areas and littering can lead to a fine, up to 200,000 won if caught again.", "ข้ามที่ทางม้าลาย และสูบบุหรี่เฉพาะเขตที่กำหนด การข้ามถนนผิดที่ สูบในเขตห้าม หรือทิ้งขยะอาจถูกปรับ หากทำซ้ำสูงสุด 200,000 วอน", "横断歩道を渡り、たばこは喫煙所だけで吸います。違反横断、禁煙区域での喫煙、ポイ捨ては罰金の対象です。再び摘発されると最大20万ウォンです。", "请走人行横道，只在吸烟区吸烟。乱穿马路、在禁烟区吸烟、乱扔垃圾可能被罚款，再次被查最高20万韩元。", "請走行人穿越道，只在吸菸區吸菸。任意穿越馬路、在禁菸區吸菸、亂丟垃圾可能被罰款，再次被查最高20萬韓元。", "Sang đường ở vạch kẻ và chỉ hút thuốc ở khu cho phép. Sang đường sai, hút thuốc nơi cấm và xả rác có thể bị phạt, tái phạm tối đa 200.000 won.", "Cruza por el paso de peatones y fuma solo en zonas permitidas. Cruzar mal, fumar donde está prohibido o tirar basura puede acarrear multa, hasta 200.000 wones si se repite.", "Traversez aux passages piétons et fumez dans les zones prévues. Traverser hors passage, fumer en zone interdite ou jeter des déchets peut coûter une amende, jusqu’à 200 000 wons en cas de récidive."],
 src:["자료", "Source", "ที่มา", "出典", "来源", "來源", "Nguồn", "Fuente", "Source"],
-home:['내 일정', 'My day', 'ตารางของฉัน', '予定', '我的行程', '我的行程', 'Lịch của tôi', 'Mi día', 'Ma journée'],game:['경기', 'Games', 'แข่งขัน', '試合', '比赛', '比賽', 'Trận đấu', 'Partidos', 'Matchs'],jeju:['제주 체험','Explore','ท่องเที่ยว','観光','旅游','旅遊','Du lịch','Turismo','Visites'],help:['이용 안내','Info','ข้อมูล','案内','指南','指南','Thông tin','Info','Infos'],
-gPhones:['주요 연락처','Contacts','เบอร์ติดต่อ','連絡先','常用电话','常用電話','Liên hệ','Contactos','Contacts'],
-gLang:['통역·번역','Language','แปลภาษา','通訳・翻訳','口译与翻译','口譯與翻譯','Ngôn ngữ','Idiomas','Langues'],
-gContact:['분실물·문의','Help desk','สอบถาม','忘れ物・案内','失物与咨询','失物與諮詢','Hỗ trợ','Consultas','Accueil'],
-gTrip:['교통·여행','Travel tips','การเดินทาง','交通・旅行','交通与旅行','交通與旅遊','Đi lại','Transporte','Transport'],
+qlive:['경기 중계','Watch live','ดูสด','試合中継','比赛直播','比賽直播','Xem trực tiếp','Ver en vivo','Voir en direct'],
+home:['내 일정', 'My day', 'ตารางของฉัน', '予定', '我的行程', '我的行程', 'Lịch của tôi', 'Mi día', 'Ma journée'],game:['경기', 'Matches', 'แข่งขัน', '試合', '比赛', '比賽', 'Trận đấu', 'Partidos', 'Matchs'],jeju:['제주 체험', 'Things to do', 'ที่เที่ยว', '体験・観光', '游玩体验', '遊玩體驗', 'Trải nghiệm', 'Qué hacer', 'Activités'],help:['안내', 'Help', 'ช่วยเหลือ', '案内', '帮助', '幫助', 'Trợ giúp', 'Ayuda', 'Aide'],
+gPhones:['긴급 연락처', 'Emergency', 'เบอร์ฉุกเฉิน', '緊急連絡先', '紧急电话', '緊急電話', 'Khẩn cấp', 'Emergencias', 'Urgences'],
+gLang:['통역·번역', 'Translate', 'แปลภาษา', '通訳・翻訳', '口译与翻译', '口譯與翻譯', 'Dịch', 'Traducir', 'Traduire'],
+gContact:['분실물·문의', 'Lost & found', 'ของหาย', '忘れ物・案内', '失物与咨询', '失物與諮詢', 'Đồ thất lạc', 'Objetos perdidos', 'Objets trouvés'],
+gTrip:['교통·여행', 'Getting around', 'การเดินทาง', '交通・旅行', '交通与旅行', '交通與旅遊', 'Đi lại', 'Transporte', 'Transport'],
 ty4:['액티비티','Activities','กิจกรรม','アクティビティ','户外活动','戶外活動','Hoạt động','Actividades','Activités'],
 quote:['요금 문의','Enquire for rates','สอบถามราคา','料金は要問合せ','咨询价格','查詢價格','Hỏi giá','Consultar tarifa','Tarif sur demande'],
-day:['{n}일차', 'Day {n}', 'วันที่ {n}', '{n}日目', '第{n}天', '第{n}天', 'Ngày {n}', 'Día {n}', 'Jour {n}'],sun:['맑음', 'Sunny', 'แดดออก', '晴れ', '晴', '晴', 'Nắng', 'Soleado', 'Ensoleillé'],wet:['비', 'Rain', 'ฝนตก', '雨', '雨', '雨', 'Mưa', 'Lluvia', 'Pluie'],today:['오늘의 일정', 'Your day', 'วันนี้ของคุณ', '今日の予定', '今日行程', '今日行程', 'Lịch hôm nay', 'Tu día', 'Votre journée'],done:['종료', 'Ended', 'จบแล้ว', '終了', '已结束', '已結束', 'Đã kết thúc', 'Terminado', 'Terminé'],onair:['진행 중', 'Live now', 'กำลังแข่ง', '試合中', '进行中', '進行中', 'Đang diễn ra', 'En juego', 'En cours'],delay:['지연', 'Delayed', 'ล่าช้า', '遅延', '延迟', '延遲', 'Bị hoãn', 'Retrasado', 'Retardé'],soon:['예정', 'Upcoming', 'กำลังจะมา', '予定', '即将开始', '即將开始', 'Sắp tới', 'Próximo', 'À venir'],back:['숙소로 돌아갈 시간', 'Time to head back', 'เวลากลับที่พัก', '宿に戻る時間', '返回住处的时间', '返回住處的時間', 'Giờ về chỗ nghỉ', 'Hora de volver', 'Heure du retour'],gap:['비는 시간 {n}분', '{n} min free', 'เวลาว่าง {n} นาที', '空き時間 {n}分', '空闲{n}分钟', '空閒{n}分鐘', 'Rảnh {n} phút', '{n} min libres', '{n} min libres'],gapS:['시간 안에 다녀올 수 있는 곳이에요', 'You can be back in time from these', 'ไปแล้วกลับมาทันเวลา', '時間内に戻れる場所です', '这些地方来得及往返', '這些地方來得及往返', 'Những nơi đi về kịp giờ', 'Lugares de los que vuelves a tiempo', 'Des lieux d’où vous revenez à temps'],use:['자유시간 쓰기', 'Use my free time', 'ใช้เวลาว่าง', '自由時間を使う', '安排空闲时间', '安排空閒時間', 'Dùng giờ rảnh', 'Usar mi tiempo libre', 'Utiliser mon temps libre'],more:['더 보기', 'See more', 'ดูเพิ่ม', 'もっと見る', '查看更多', '查看更多', 'Xem thêm', 'Ver más', 'Voir plus'],way:['경기장 길찾기', 'Get to the stadium', 'ไปสนาม', '競技場への行き方', '前往赛场', '前往賽場', 'Đường đến sân', 'Cómo llegar', 'Aller au stade'],shut:['셔틀버스 출발', 'Shuttle leaves', 'รถรับส่งออก', 'シャトル出発', '班车出发', '接駁車出發', 'Xe đưa đón khởi hành', 'Sale el autobús', 'Départ de la navette'],shutA:['경기장 도착', 'Arrive at the stadium', 'ถึงสนาม', '競技場に到着', '到达赛场', '抵達賽場', 'Đến sân', 'Llegada al estadio', 'Arrivée au stade'],dine:['저녁 식당 보기', 'See dinner spot', 'ดูร้านมื้อเย็น', '夕食の店を見る', '查看晚餐餐厅', '查看晚餐餐廳', 'Xem quán ăn tối', 'Ver dónde cenar', 'Voir où dîner'],okb:['확인했어요', 'Got it', 'รับทราบ', '確認しました', '我知道了', '我知道了', 'Đã hiểu', 'Entendido', 'C’est noté'],okd:['고마워요. 이웃에게도 좋은 밤이 될 거예요.', 'Thank you. Your neighbors will sleep well too.', 'ขอบคุณ เพื่อนบ้านก็จะหลับสบายเช่นกัน', 'ありがとう。ご近所もよい夜になります。', '谢谢。邻居们也会有个安静的夜晚。', '謝謝。鄰居們也會有個安靜的夜晚。', 'Cảm ơn bạn. Hàng xóm cũng sẽ ngủ ngon.', 'Gracias. Tus vecinos también descansarán.', 'Merci. Vos voisins dormiront bien aussi.'],qm:['메뉴 번역', 'Menu', 'แปลเมนู', 'メニュー翻訳', '菜单翻译', '菜單翻譯', 'Dịch menu', 'Menú', 'Menu'],qw:['길찾기', 'Route', 'เส้นทาง', '行き方', '路线', '路線', 'Đường đi', 'Ruta', 'Trajet'],qe:['긴급 전화', 'Emergency', 'ฉุกเฉิน', '緊急電話', '紧急电话', '緊急電話', 'Khẩn cấp', 'Urgencias', 'Urgences'],map:['경기장에서 가는 시간', 'Travel time from the stadium', 'เวลาเดินทางจากสนาม', '競技場からの移動時間', '从赛场出发的时间', '從賽場出發的時間', 'Thời gian đi từ sân', 'Tiempo desde el estadio', 'Temps depuis le stade'],min:['{n}분', '{n} min', '{n} นาที', '{n}分', '{n}分钟', '{n}分鐘', '{n} phút', '{n} min', '{n} min'],ven:['경기장', 'Stadium', 'สนาม', '競技場', '赛场', '賽場', 'Sân đấu', 'Estadio', 'Stade'],ask2:['AI에게 물어보기', 'Ask AI', 'ถาม AI', 'AIに聞く', '问AI', '問AI', 'Hỏi AI', 'Preguntar a la IA', 'Demander à l’IA'],ip:["통역 담당자와 안내 데스크에 전달했어요. 곧 연락드릴게요.", "We told an interpreter and the help desk. They will contact you soon.", "แจ้งล่ามและจุดบริการแล้ว จะติดต่อกลับเร็วๆ นี้", "通訳担当と案内デスクに伝えました。まもなく連絡します。", "已转告翻译人员和服务台，很快会联系您。", "已轉告翻譯人員和服務台，很快會聯絡您。", "Đã báo cho phiên dịch và quầy hỗ trợ. Họ sẽ sớm liên hệ bạn.", "Avisamos a un intérprete y al mostrador. Te contactarán pronto.", "Un interprète et l’accueil sont prévenus. Ils vous contacteront bientôt."],itp:['통역 연결', 'Reach an interpreter', 'ติดต่อล่าม', '通訳につなぐ', '联系翻译', '聯絡翻譯', 'Gặp phiên dịch', 'Hablar con un intérprete', 'Joindre un interprète'],itpS:['AI로 해결되지 않을 때 사람에게 전달해요', 'When AI is not enough, we pass it to a person', 'เมื่อ AI ช่วยไม่ได้ เราจะส่งต่อให้เจ้าหน้าที่', 'AIで解決しないときは人につなぎます', 'AI无法解决时转给工作人员', 'AI無法解決時轉給工作人員', 'Khi AI chưa đủ, chúng tôi chuyển cho người thật', 'Si la IA no basta, te atiende una persona', 'Si l’IA ne suffit pas, une personne prend le relais'],lost:['분실물 신고', 'Report a lost item', 'แจ้งของหาย', '忘れ物の届け出', '登记失物', '登記失物', 'Báo mất đồ', 'Avisar de un objeto perdido', 'Signaler un objet perdu'],lostS:['안내 데스크에 바로 전달해요', 'Sent straight to the help desk', 'ส่งถึงจุดบริการทันที', '案内デスクにすぐ伝えます', '直接转给服务台', '直接轉給服務台', 'Gửi thẳng đến quầy hỗ trợ', 'Llega directo al mostrador', 'Transmis directement à l’accueil'],handH:['내용을 간단히 적어주세요 (예: 물건/위치 또는 필요한 도움)', 'Briefly describe what you need (item/place or help)', 'ระบุรายละเอียดสั้นๆ', '内容を簡単に入力してください','请简单填写（物品、地点或需要的帮助）','請簡單填寫（物品、地點或需要的協助）','Ghi ngắn gọn (đồ vật, địa điểm hoặc việc cần giúp)','Descríbelo brevemente (objeto, lugar o ayuda)','Décrivez brièvement (objet, lieu ou aide)'],rule:['제주에서 지켜주세요', 'Good to know in Jeju', 'ข้อควรรู้ในเชจู', '済州でのお願い', '在济州请遵守', '在濟州請遵守', 'Cần biết ở Jeju', 'Conviene saber en Jeju', 'Bon à savoir à Jeju'],night:['밤에는 조용히', 'Quiet at night', 'กลางคืนโปรดเงียบ', '夜は静かに', '夜间请安静', '夜間請安靜', 'Giữ yên lặng ban đêm', 'Silencio por la noche', 'Calme la nuit'],drink:['술과 나이', 'Alcohol and age', 'แอลกอฮอล์และอายุ', 'お酒と年齢', '饮酒与年龄', '飲酒與年齡', 'Rượu và độ tuổi', 'Alcohol y edad', 'Alcool et âge'],trash:['쓰레기 버리기', 'Throwing away trash', 'การทิ้งขยะ', 'ゴミの捨て方', '垃圾投放', '垃圾投放', 'Vứt rác', 'Dónde tirar la basura', 'Jeter ses déchets'],news:['대회 공지', 'Notices', 'ประกาศ', 'お知らせ', '赛事通知', '賽事通知', 'Thông báo', 'Avisos', 'Annonces'],away:['제주에서 열리는 경기를 어디서든 보세요', 'Watch Jeju’s games from anywhere', 'ดูการแข่งขันที่เชจูได้จากทุกที่', '済州の試合をどこからでも', '随时随地观看济州的比赛', '隨時隨地觀看濟州的比賽', 'Xem các trận đấu ở Jeju từ mọi nơi', 'Mira los partidos de Jeju desde cualquier lugar', 'Suivez les matchs de Jeju où que vous soyez'],awayJ:['이 경기가 열리는 제주', 'Jeju, where it is played', 'เชจู สถานที่จัดการแข่งขัน', 'この試合が開かれる済州', '比赛举办地济州', '比賽舉辦地濟州', 'Jeju, nơi diễn ra trận đấu', 'Jeju, donde se juega', 'Jeju, où se joue le match'],preH:["곧 경기가 시작돼요", "The next game starts soon", "การแข่งขันใกล้เริ่มแล้ว", "まもなく試合開始です", "比赛即将开始", "比賽即將開始", "Trận đấu sắp bắt đầu", "El próximo partido empieza pronto", "Le prochain match commence bientôt"],onH:['지금 경기 중이에요', 'The game is on', 'กำลังแข่งขัน', '試合中です', '比赛进行中', '比賽進行中', 'Trận đấu đang diễn ra', 'El partido está en juego', 'Le match est en cours'],tools:['현장 도움 도구', 'Field tools', 'เครื่องมือช่วยเหลือ', '現場サポートツール','现场帮助工具','現場協助工具','Công cụ hỗ trợ','Herramientas de ayuda','Outils d’aide']};
+day:['{n}일차', 'Day {n}', 'วันที่ {n}', '{n}日目', '第{n}天', '第{n}天', 'Ngày {n}', 'Día {n}', 'Jour {n}'],sun:['맑음', 'Sunny', 'แดดออก', '晴れ', '晴', '晴', 'Nắng', 'Soleado', 'Ensoleillé'],wet:['비', 'Rain', 'ฝนตก', '雨', '雨', '雨', 'Mưa', 'Lluvia', 'Pluie'],today:['오늘의 일정', 'Your day', 'วันนี้ของคุณ', '今日の予定', '今日行程', '今日行程', 'Lịch hôm nay', 'Tu día', 'Votre journée'],done:['종료', 'Ended', 'จบแล้ว', '終了', '已结束', '已結束', 'Đã kết thúc', 'Terminado', 'Terminé'],onair:['진행 중', 'Live now', 'กำลังแข่ง', '試合中', '进行中', '進行中', 'Đang diễn ra', 'En juego', 'En cours'],delay:['지연', 'Delayed', 'ล่าช้า', '遅延', '延迟', '延遲', 'Bị hoãn', 'Retrasado', 'Retardé'],soon:['예정', 'Upcoming', 'กำลังจะมา', '予定', '即将开始', '即將开始', 'Sắp tới', 'Próximo', 'À venir'],back:['숙소로 돌아갈 시간', 'Time to head back', 'เวลากลับที่พัก', '宿に戻る時間', '返回住处的时间', '返回住處的時間', 'Giờ về chỗ nghỉ', 'Hora de volver', 'Heure du retour'],gap:['비는 시간 {n}분', '{n} min free', 'เวลาว่าง {n} นาที', '空き時間 {n}分', '空闲{n}分钟', '空閒{n}分鐘', 'Rảnh {n} phút', '{n} min libres', '{n} min libres'],gapS:['시간 안에 다녀올 수 있는 곳이에요', 'You can be back in time from these', 'ไปแล้วกลับมาทันเวลา', '時間内に戻れる場所です', '这些地方来得及往返', '這些地方來得及往返', 'Những nơi đi về kịp giờ', 'Lugares de los que vuelves a tiempo', 'Des lieux d’où vous revenez à temps'],use:['갈 수 있는 곳 보기', 'See where to go', 'ดูที่ที่ไปได้', '行ける場所を見る', '查看可以去的地方', '查看可以去的地方', 'Xem nơi có thể đến', 'Ver adónde ir', 'Voir où aller'],more:['더 보기', 'See more', 'ดูเพิ่ม', 'もっと見る', '查看更多', '查看更多', 'Xem thêm', 'Ver más', 'Voir plus'],way:['경기장 길찾기', 'Get to the stadium', 'ไปสนาม', '競技場への行き方', '前往赛场', '前往賽場', 'Đường đến sân', 'Cómo llegar', 'Aller au stade'],shut:['셔틀버스 출발', 'Shuttle leaves', 'รถรับส่งออก', 'シャトル出発', '班车出发', '接駁車出發', 'Xe đưa đón khởi hành', 'Sale el autobús', 'Départ de la navette'],shutA:['경기장 도착', 'Arrive at the stadium', 'ถึงสนาม', '競技場に到着', '到达赛场', '抵達賽場', 'Đến sân', 'Llegada al estadio', 'Arrivée au stade'],dine:['저녁 식당 보기', 'See dinner spot', 'ดูร้านมื้อเย็น', '夕食の店を見る', '查看晚餐餐厅', '查看晚餐餐廳', 'Xem quán ăn tối', 'Ver dónde cenar', 'Voir où dîner'],okb:['확인했어요', 'Got it', 'รับทราบ', '確認しました', '我知道了', '我知道了', 'Đã hiểu', 'Entendido', 'C’est noté'],okd:['고마워요. 이웃에게도 좋은 밤이 될 거예요.', 'Thank you. Your neighbors will sleep well too.', 'ขอบคุณ เพื่อนบ้านก็จะหลับสบายเช่นกัน', 'ありがとう。ご近所もよい夜になります。', '谢谢。邻居们也会有个安静的夜晚。', '謝謝。鄰居們也會有個安靜的夜晚。', 'Cảm ơn bạn. Hàng xóm cũng sẽ ngủ ngon.', 'Gracias. Tus vecinos también descansarán.', 'Merci. Vos voisins dormiront bien aussi.'],qm:['메뉴 번역', 'Menu', 'แปลเมนู', 'メニュー翻訳', '菜单翻译', '菜單翻譯', 'Dịch menu', 'Menú', 'Menu'],qw:['길찾기', 'Route', 'เส้นทาง', '行き方', '路线', '路線', 'Đường đi', 'Ruta', 'Trajet'],qe:['긴급 전화', 'Emergency', 'ฉุกเฉิน', '緊急電話', '紧急电话', '緊急電話', 'Khẩn cấp', 'Urgencias', 'Urgences'],map:['경기장에서 가는 시간', 'Travel time from the stadium', 'เวลาเดินทางจากสนาม', '競技場からの移動時間', '从赛场出发的时间', '從賽場出發的時間', 'Thời gian đi từ sân', 'Tiempo desde el estadio', 'Temps depuis le stade'],min:['{n}분', '{n} min', '{n} นาที', '{n}分', '{n}分钟', '{n}分鐘', '{n} phút', '{n} min', '{n} min'],ven:['경기장', 'Stadium', 'สนาม', '競技場', '赛场', '賽場', 'Sân đấu', 'Estadio', 'Stade'],ask2:['AI에게 물어보기', 'Ask AI', 'ถาม AI', 'AIに聞く', '问AI', '問AI', 'Hỏi AI', 'Preguntar a la IA', 'Demander à l’IA'],ip:["통역 담당자와 안내 데스크에 전달했어요. 곧 연락드릴게요.", "We told an interpreter and the help desk. They will contact you soon.", "แจ้งล่ามและจุดบริการแล้ว จะติดต่อกลับเร็วๆ นี้", "通訳担当と案内デスクに伝えました。まもなく連絡します。", "已转告翻译人员和服务台，很快会联系您。", "已轉告翻譯人員和服務台，很快會聯絡您。", "Đã báo cho phiên dịch và quầy hỗ trợ. Họ sẽ sớm liên hệ bạn.", "Avisamos a un intérprete y al mostrador. Te contactarán pronto.", "Un interprète et l’accueil sont prévenus. Ils vous contacteront bientôt."],itp:['통역 연결', 'Reach an interpreter', 'ติดต่อล่าม', '通訳につなぐ', '联系翻译', '聯絡翻譯', 'Gặp phiên dịch', 'Hablar con un intérprete', 'Joindre un interprète'],itpS:['AI로 해결되지 않을 때 사람에게 전달해요', 'When AI is not enough, we pass it to a person', 'เมื่อ AI ช่วยไม่ได้ เราจะส่งต่อให้เจ้าหน้าที่', 'AIで解決しないときは人につなぎます', 'AI无法解决时转给工作人员', 'AI無法解決時轉給工作人員', 'Khi AI chưa đủ, chúng tôi chuyển cho người thật', 'Si la IA no basta, te atiende una persona', 'Si l’IA ne suffit pas, une personne prend le relais'],lost:['분실물 신고', 'Report a lost item', 'แจ้งของหาย', '忘れ物の届け出', '登记失物', '登記失物', 'Báo mất đồ', 'Avisar de un objeto perdido', 'Signaler un objet perdu'],lostS:['안내 데스크에 바로 전달해요', 'Sent straight to the help desk', 'ส่งถึงจุดบริการทันที', '案内デスクにすぐ伝えます', '直接转给服务台', '直接轉給服務台', 'Gửi thẳng đến quầy hỗ trợ', 'Llega directo al mostrador', 'Transmis directement à l’accueil'],handH:['내용을 간단히 적어주세요 (예: 물건/위치 또는 필요한 도움)', 'Briefly describe what you need (item/place or help)', 'ระบุรายละเอียดสั้นๆ', '内容を簡単に入力してください','请简单填写（物品、地点或需要的帮助）','請簡單填寫（物品、地點或需要的協助）','Ghi ngắn gọn (đồ vật, địa điểm hoặc việc cần giúp)','Descríbelo brevemente (objeto, lugar o ayuda)','Décrivez brièvement (objet, lieu ou aide)'],rule:['제주에서 지켜주세요', 'Good to know in Jeju', 'ข้อควรรู้ในเชจู', '済州でのお願い', '在济州请遵守', '在濟州請遵守', 'Cần biết ở Jeju', 'Conviene saber en Jeju', 'Bon à savoir à Jeju'],night:['밤에는 조용히', 'Quiet at night', 'กลางคืนโปรดเงียบ', '夜は静かに', '夜间请安静', '夜間請安靜', 'Giữ yên lặng ban đêm', 'Silencio por la noche', 'Calme la nuit'],drink:['술과 나이', 'Alcohol and age', 'แอลกอฮอล์และอายุ', 'お酒と年齢', '饮酒与年龄', '飲酒與年齡', 'Rượu và độ tuổi', 'Alcohol y edad', 'Alcool et âge'],trash:['쓰레기 버리기', 'Throwing away trash', 'การทิ้งขยะ', 'ゴミの捨て方', '垃圾投放', '垃圾投放', 'Vứt rác', 'Dónde tirar la basura', 'Jeter ses déchets'],news:['대회 공지', 'Notices', 'ประกาศ', 'お知らせ', '赛事通知', '賽事通知', 'Thông báo', 'Avisos', 'Annonces'],away:['제주에서 열리는 경기를 어디서든 보세요', 'Watch Jeju’s games from anywhere', 'ดูการแข่งขันที่เชจูได้จากทุกที่', '済州の試合をどこからでも', '随时随地观看济州的比赛', '隨時隨地觀看濟州的比賽', 'Xem các trận đấu ở Jeju từ mọi nơi', 'Mira los partidos de Jeju desde cualquier lugar', 'Suivez les matchs de Jeju où que vous soyez'],awayJ:['이 경기가 열리는 제주', 'Jeju, where it is played', 'เชจู สถานที่จัดการแข่งขัน', 'この試合が開かれる済州', '比赛举办地济州', '比賽舉辦地濟州', 'Jeju, nơi diễn ra trận đấu', 'Jeju, donde se juega', 'Jeju, où se joue le match'],preH:["곧 경기가 시작돼요", "The next game starts soon", "การแข่งขันใกล้เริ่มแล้ว", "まもなく試合開始です", "比赛即将开始", "比賽即將開始", "Trận đấu sắp bắt đầu", "El próximo partido empieza pronto", "Le prochain match commence bientôt"],onH:['지금 경기 중이에요', 'The game is on', 'กำลังแข่งขัน', '試合中です', '比赛进行中', '比賽進行中', 'Trận đấu đang diễn ra', 'El partido está en juego', 'Le match est en cours'],tools:['현장 도움 도구', 'Field tools', 'เครื่องมือช่วยเหลือ', '現場サポートツール','现场帮助工具','現場協助工具','Công cụ hỗ trợ','Herramientas de ayuda','Outils d’aide']};
 const p=a=>a[S.lang]??X[a[1]]?.[S.lang-4]??a[1],t=(k,v={})=>p(T[k]).replace(/\{(\w)\}/g,(_,a)=>v[a]);
 const SC={pre:{n:['경기 전','Before the game'],now:720,meet:1290,head:T.preH},on:{n:['경기 중','During the game'],now:800,meet:1290,head:T.onH},
 gap:{n:['경기 사이 빈 시간','Between games'],now:870,meet:1290,head:['다음 경기까지 시간이 있어요','You have time before the next game','มีเวลาก่อนนัดถัดไป','次の試合まで時間があります','距离下一场比赛还有时间','距離下一場比賽還有時間','Còn thời gian trước trận tiếp theo','Tienes tiempo antes del próximo partido','Vous avez du temps avant le prochain match'],msg:['다음 경기 30분 전에 다시 알려드릴게요.','We will remind you 30 minutes before the next game.','จะแจ้งเตือนอีกครั้งก่อนนัดถัดไป 30 นาที','次の試合の30分前にもう一度お知らせします。','下一场比赛前30分钟会再次提醒您。','下一場比賽前30分鐘會再次提醒您。','Chúng tôi sẽ nhắc bạn 30 phút trước trận tiếp theo.','Te avisaremos 30 minutos antes del próximo partido.','Nous vous le rappellerons 30 minutes avant le prochain match.']},
@@ -476,19 +489,32 @@ const src=a=>`<p class="sm src">${t('src')}: ${a.map(([n,u])=>`<a href="${u}" ta
 const VJ=['Visit Jeju','https://www.visitjeju.net/u/7CF'];
 const say2=(a,k)=>`<div class="phr">${a.map(([ko,ro],i)=>`<button data-say="${ko}"><b lang="ko">${ko}</b><span>${ro}</span>${t(k+i)===ko?'':`<small>${t(k+i)}</small>`}${ic('snd')}</button>`).join('')}</div>`;
 const KR=[['안녕하세요','annyeonghaseyo'],['감사합니다','gamsahamnida'],['죄송합니다','joesonghamnida'],['저기요','jeogiyo'],['얼마예요?','eolmayeyo'],['이거 주세요','igeo juseyo'],['화장실이 어디예요?','hwajangsiri eodiyeyo'],['여기로 가 주세요','yeogiro ga juseyo']],JJ=[['혼저 옵서예','honjeo opseoye'],['안녕하우꽈','annyeonghaukkwa'],['고맙수다','gomapsuda'],['폭싹 속았수다','pokssak sogatsuda']];
-function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d);return{t:m.t,o:0,h:evRow(m,0)}});
+const pastName=n=>p(['끝난 경기','Finished matches','นัดที่จบแล้ว','終了した試合','已结束的比赛','已結束的比賽','Trận đã kết thúc','Partidos terminados','Matchs terminés'])+' '+n;
+// The main feature: what fits before the next fixture, shown straight after it.
+function freeTime(){
+ if(S.loc==='ab'||S.plan>=0||['pre','on'].includes(S.sc))return'';
+ const fit=places().filter(x=>x.why==='fit').slice(0,3);
+ if(!fit.length)return'';
+ return `<section class="free-time"><div class="section-head"><div><h2>${t('gap',{n:M().m-SC[S.sc].now})}</h2><p class="sm">${t('gapS')}</p></div>
+  <button class="btn o" data-tab="jeju">${t('more')}${ic('forward')}</button></div><div class="tiles">${fit.map(tile).join('')}</div></section>`
+}
+const storyName=()=>p(['스토리 모드','Story mode','โหมดเรื่องราว','ストーリー','故事模式','故事模式','Chế độ câu chuyện','Modo historia','Mode récit']);
+const storyCard=()=>`<a class="story-card" href="${brandURL()}">${art('lacrosse-day','cover')}<span><b>${p(['스토리 모드 보기','Watch Story mode','ดูโหมดเรื่องราว','ストーリーを見る','观看故事模式','觀看故事模式','Xem chế độ câu chuyện','Ver el modo historia','Voir le mode récit'])}${ic('forward')}</b><small>${p(['스크롤하며 제주의 하루를 미리 체험해 보세요.','Scroll through a day in Jeju, from the match to the sea.','เลื่อนเพื่อสัมผัสหนึ่งวันในเชจู','スクロールで済州の一日を体験できます。','滚动浏览，体验济州的一天。','捲動瀏覽，體驗濟州的一天。','Cuộn để trải nghiệm một ngày ở Jeju.','Desplázate y vive un día en Jeju.','Faites défiler une journée à Jeju.'])}</small></span></a>`;
+function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d);return{t:m.t,o:0,past:s==='done',h:evRow(m,0)}});
  if(S.loc==='kr'){const x=S.plan<0?0:places().find(x=>x.i===S.plan);
   if(x)L.push({t:c.now,o:1,h:`<div class="ev mine"><b>${hm(c.now)}</b><div><span>${p(x.n)}</span><small>${t('pl4')} ${hm(c.now+x.tot)}</small></div><button class="btn o" data-a="rm">${t('rm')}</button></div>`});
-  else if(!['pre','on'].includes(S.sc)){const f=places().filter(x=>x.why==='fit').slice(0,3);if(f.length)L.push({t:c.now,o:1,h:`<div class="gap"><div><b>${t('gap',{n:n.m-c.now})}</b><small>${t('gapS')}</small></div><div class="tiles">${f.map(tile).join('')}</div></div>`})}
+  else if(S.view!=='web'&&!['pre','on'].includes(S.sc)){const f=places().filter(x=>x.why==='fit').slice(0,3);if(f.length)L.push({t:c.now,o:1,h:`<div class="gap"><div><b>${t('gap',{n:n.m-c.now})}</b><small>${t('gapS')}</small></div><div class="tiles">${f.map(tile).join('')}</div></div>`})}
   if(n.k!=='nextg')L.push({t:n.m,o:2,h:`<div class="ev mine"><b>${hm(n.m)}</b><div><span>${t('back')}</span></div></div>`})}
+ const past=S.view==='web'?L.filter(x=>x.past):[],rest=L.filter(x=>!past.includes(x));
+ if(S.view==='web'&&past.length)return`<section class="sch day"><h2>${t('today')}</h2>${rest.sort((a,b)=>a.t-b.t||a.o-b.o).map(x=>x.h).join('')}<details class="past" ${rest.length?'':'open'}><summary>${pastName(past.length)}${ic('chevron')}</summary>${past.sort((a,b)=>a.t-b.t).map(x=>x.h).join('')}</details></section>`;
  return`<section class="sch day"><h2>${t('today')}</h2>${L.sort((a,b)=>a.t-b.t||a.o-b.o).map(x=>x.h).join('')}</section>`}
 /* 빠른 버튼 4개 모두 시트(모달)로 통일 */
-const quick=()=>`<div class="quick">${[['data-a="call"','tel','qe'],['data-cam="0"','cam','qm'],['data-a="way"','way','qw'],['data-a="live"','play','LIVE']].map(([a,i,k])=>`<button ${a}>${ic(i)}<span>${T[k]?t(k):k}</span></button>`).join('')}</div>`;
+const quick=()=>`<div class="quick">${[['data-a="call"','tel','qe'],['data-cam="0"','cam','qm'],['data-a="way"','way','qw'],['data-a="live"','play','qlive']].map(([a,i,k])=>`<button ${a}>${ic(i)}<span>${T[k]?t(k):k}</span></button>`).join('')}</div>`;
 const answer=l=>l.a==='live'?p(R[rk()]):l.a>=0?p(QA[l.a][1]):t(l.a);
 const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><h2>${t('ask2')}</h2><div class="chat" id="chat"><div class="ai">${t('ask')}</div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${l.a==='er'||l.a===2?emergencyActions():''}</div>`).join('')}<div class="q">${QS[S.sc].filter(i=>!S.log.some(l=>l.q===i)).map(i=>`<button data-q="${i}">${p(QA[i][0])}</button>`).join('')}</div></div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form></div></div>`;
 const currentGuide=()=>isGuide(S.guide)?S.guide:'contacts';
 const currentPage=()=>S.tab==='help'?currentGuide():S.tab;
-const pageTitle=()=>S.tab==='help'?t(guideTabs[currentGuide()]):t(S.tab);
+const pageTitle=()=>S.tab==='help'?t(guideTabs[currentGuide()]):S.tab==='home'?homeLabel():t(S.tab);
 // The simulated app keeps its compact bottom navigation and topic switcher.
 function selectGuide(key,keyboard=false){
   if(S.view!=='app'||!isGuide(key))return;
@@ -507,7 +533,7 @@ const callGrid=(guide=false)=>`<div class="call">${[[112,'police'],[119,'fire'],
 
 const V={
   home(){const c=SC[S.sc],ab=S.loc==='ab',msg=S.nt<0?(S.sc==='last'?0:c.msg):NT[S.nt];
-    return`${S.view==="app"?nowCard():""}<div class="main">${ab?'':quick()}${line()}</div><div class="side">${msg&&!ab?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}${ab?`<section class="sch"><h2>${t('awayJ')}</h2><p>${p(CU)}</p><div class="tiles">${places().slice(0,3).map(tile).join('')}</div><button class="btn o" data-tab="jeju">${t('more')}</button></section>`:`<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>`}${adCard()}</div>`},
+    return`${S.view==="app"?nowCard():freeTime()}<div class="main">${ab?'':quick()}${line()}</div><div class="side">${msg&&!ab?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}${ab?`<section class="sch"><h2>${t('awayJ')}</h2><p>${p(CU)}</p><div class="tiles">${places().slice(0,3).map(tile).join('')}</div><button class="btn o" data-tab="jeju">${t('more')}</button></section>`:`<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>`}${adCard()}</div>${S.view==='web'?storyCard():''}`},
   game(){const T0=S.gt<0?0:tour(S.gt),m=T0&&T0.g.find(m=>m.i===S.gm);
     if(!T0)return listings();
     if(!m){const D=[...new Set(T0.g.map(m=>m.d))];return`<div class="main">${crumb([[t('game'),-1],[T0.n]])}${D.map((d,k)=>`<section class="sch day"><h2>${t('day',{n:k+1})} <small>${esc(d)}</small></h2>${T0.g.filter(m=>m.d===d).sort((a,b)=>a.t-b.t).map(m=>evRow(m,S.gt)).join('')}</section>`).join('')}</div><div class="side"><section class="c"><b>${t('iB')}</b>${p(R[rk(T0.type)])}${S.gt||rk()==='none'?'':`<button class="btn" data-a="live">${t('live')}</button>`}</section>${S.gt?'':`<section class="c"><b>${t('news')}</b>${noticeList()}</section>`}<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${[...new Set(T0.g.map(m=>m.v))].map(esc).join('|')}"></div><p class="sm">${t('demo')}</p></section></div>`}
@@ -530,7 +556,7 @@ const V={
       .map(x=>`<li>${x}</li>`).join('');
     const rules=`<ul>${tips}</ul>`+src([VJ,[d('제주경찰청 안내 보도','Jeju Police notice, news report'),'https://www.scmp.com/news/asia/east-asia/article/3322443/south-koreas-jeju-issues-multilingual-dos-and-donts-list-unruly-tourists']]);
     const content={contacts:callGrid(true)+emergencyActions(false),language,support:contact,travel:`<jeju-transit lang="${L[S.lang]}"><a class="guide-tool" href="https://bus.jeju.go.kr/" target="_blank" rel="noopener noreferrer">제주버스정보시스템 ↗</a></jeju-transit>`+more('tx',taxi,'taxi')+more('rule',rules,'ty1')};
-    if(S.view==='web')return `<section class="guide-panel" id="panel-${current}" aria-labelledby="guide-title">${content[current]}</section>`;
+    if(S.view==='web')return `<section class="guide-panel" id="panel-${current}" aria-label="${t(guideTabs[current])}">${content[current]}</section>`;
     return `<div class="guide-tabs" role="tablist" aria-label="${t('help')}">${keys.map(tab).join('')}</div>
       ${keys.map(k=>panel(k,content[k])).join('')}`
   }
@@ -548,23 +574,27 @@ const art=(name,cls='')=>`<img class="${cls}" src="./brand/media/${name}.webp" a
 const arrow=()=>ic('forward');
 const demoName=()=>d('시연 설정','Demo settings');
 const demoNote=()=>d('시연용 예시, 공식 서비스 아님','Demo only, not an official service');
+// Five places, same order on every screen size.
+const navItems=()=>[['home','home',homeLabel()],['game','cup',t('game')],['jeju','ty4',t('jeju')],['help','help',t('help')]];
 function topBar(){
- const symbols={game:'cup',jeju:'ty4',home:'game'};
- const items=['game','jeju','home',...Object.keys(guideTabs)].map(k=>
-   `<a href="${tabURL(k)}" data-route="${k}" ${currentPage()===k?'aria-current="page"':''}>${symbols[k]?ic(symbols[k]):''}<span>${t(guideTabs[k]||k)}</span></a>`);
+ const items=navItems().map(([k,icon,name])=>
+   `<a href="${tabURL(k==='help'?'contacts':k)}" data-route="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(icon)}<span>${name}</span></a>`).join('');
  return `<header class="pj-head">
-   <a class="pj-mark" href="${brandURL()}">PLAY JEJU</a>
+   <a class="pj-mark" href="${tabURL('home')}" data-route="home">PLAY JEJU</a>
    <nav class="pj-nav" aria-label="${d('주 메뉴','Main navigation')}">
-    <div class="pj-dock"><a href="${brandURL()}">${ic('home')}<span>${homeLabel()}</span></a>${items.slice(0,3).join('')}</div>
-    ${items.slice(3).join('')}
+    <div class="pj-dock">${items}<a class="to-story" href="${brandURL()}">${ic('play')}<span>${storyName()}</span></a></div>
    </nav>
    <div class="tools">
-    <button class="lang-code" data-a="lang" aria-label="${t('lg')}, ${LN[S.lang]}">${ic('globe')}${code()}</button>
+    <button class="lang-code" data-a="lang" aria-label="${t('lg')}, ${LN[S.lang]}">${ic('globe')}${LN[S.lang]}</button>
     ${bellBtn()}
     <button class="ib settings" data-a="set" aria-label="${t('set')}" title="${t('set')}">${ic('set')}</button>
    </div>
   </header>`
 }
+const guideIcons={contacts:'tel',language:'chat',travel:'taxi',support:'bag'};
+// Help is one place: all four topics stay visible and one tap apart.
+const guideHead=()=>`<section class="guide-head"><h1>${p(['무엇을 도와드릴까요?','How can we help?','ให้เราช่วยอะไรดี','何をお手伝いしましょうか？','需要什么帮助？','需要什麼幫助？','Bạn cần giúp gì?','¿En qué te ayudamos?','Comment vous aider ?'])}</h1>
+  <nav class="guide-nav" aria-label="${t('help')}">${Object.keys(guideIcons).map(k=>`<a href="${tabURL(k)}" data-route="${k}" ${currentGuide()===k?'aria-current="page"':''}>${ic(guideIcons[k])}<span>${t(guideTabs[k])}</span></a>`).join('')}</nav></section>`;
 const featured={game:0,jeju:0};
 const reels={game:[2,0,1],jeju:[8,6,7,5]};
 function featureControls(){
@@ -578,12 +608,10 @@ function featureControls(){
 function feature(){
  const tab=S.tab;
  if(tab==='home')return nowCard();
- const game=tab==='game',detail=game&&S.gt>=0,guide=tab==='help';
+ if(tab==='help')return guideHead();
+ const game=tab==='game',detail=game&&S.gt>=0;
  let image,title,copy,kicker,action='',controls='';
- if(guide){
-  image='coast-bay';kicker='Travel guide';title=pageTitle();
-  copy='';
- }else if(game){
+ if(game){
   const i=detail?S.gt:reels.game[featured.game],x=tour(i);
   image=['lacrosse-day','beach-volleyball',detail?'strike':'b_rev'][i];
   title=x.n;kicker=t(x.sp);
@@ -602,11 +630,11 @@ function feature(){
   })[i];
   action=`<button class="btn" data-pl="${i}">${d('체험 자세히 보기','View experience')}${arrow()}</button>`;
  }
- if(!guide&&!detail)controls=featureControls();
- return `<section class="feature ${guide||detail?'compact':''}" data-photo="${image}">
+ if(!detail)controls=featureControls();
+ return `<section class="feature ${detail?'compact':''}" data-photo="${image}">
   ${art(image,'cover')}
   <div class="feature-copy" aria-live="polite" aria-atomic="true">
-   <div class="kicker">${kicker}${game?`<small>${d("시연 일정","Demo")}</small>`:""}</div><h1${guide?' id="guide-title"':''}>${title}</h1>${copy?`<p>${copy}</p>`:''}${action}
+   <div class="kicker">${kicker}${game?`<small>${d("시연 일정","Demo")}</small>`:""}</div><h1>${title}</h1>${copy?`<p>${copy}</p>`:''}${action}
   </div>${controls}</section>`
 }
 function listings(){
@@ -623,16 +651,16 @@ function listings(){
 }
 function drawSite(body){
  const guide=S.tab==='help';
- const foot=guide?`<div><small>${demoNote()}</small></div>${fab()}`:
+ const foot=guide?`<div><small>${demoNote()}</small></div>`:
    `<div><strong>${esc(nm(S.ev.name))}</strong> · ${meta()}<small>${demoNote()}</small></div>
     <button class="btn o" data-a="demo">${ic('set')}${demoName()}</button>`;
  return `${topBar()}${feature()}${body}
    <footer class="public-foot">${foot}</footer>
-   ${guide?'':fab()}${toastBar()}<div id="ov"></div>`
+   ${fab()}${toastBar()}<div id="ov"></div>`
 }
 function syncLocation(replace=false){
  const url=new URL(location.href),page=currentPage();
- const changed=url.searchParams.get('tab')!==page&&url.searchParams.get('tab')!=='help';
+ const changed=url.searchParams.has('tab')&&url.searchParams.get('tab')!==page&&url.searchParams.get('tab')!=='help';
  url.searchParams.delete('guide');
  url.searchParams.set('tab',page);url.searchParams.set('lang',L[S.lang]);
  if(url.href!==location.href)history[changed&&!replace?'pushState':'replaceState'](null,'',url);
@@ -641,9 +669,8 @@ function syncLocation(replace=false){
 }
 function restoreRoute(){
  const q=new URLSearchParams(location.search);
- if(!q.has('tab')){location.replace('./brand/'+location.search);return}
  const locale=L.indexOf(q.get('lang'));
- S.lang=locale<0?0:locale;
+ S.lang=locale<0?browserLang():locale;
  Object.assign(S,parsePage(q));
  S.gt=S.gm=-1;S.toast='';S.chat=false;
  if($('demo-panel').open)$('demo-panel').close();
@@ -748,7 +775,7 @@ function draw(top){
   $('demo-name').textContent=demoName();
   $('demo-panel').querySelector('button').ariaLabel=t('close');
   const k=key(document.activeElement),r=$('root'),b=$('body'),y=b?b.scrollTop:0,ry=r.scrollTop,v=S.view,ks=tabs();
-  const storyLink=`<a class="story-link" href="./brand/?lang=${L[S.lang]}">${v==='app'?ic('home'):''}${['홈','Home','หน้าแรก','ホーム','首页','首頁','Trang chủ','Inicio','Accueil'][S.lang]}</a>`;
+  const storyLink=`<a class="story-link" href="./brand/?lang=${L[S.lang]}">${v==='app'?ic('play'):''}${storyName()}</a>`;
   $('demo').innerHTML=`<div class="v">${[['app',d('모바일 앱','Mobile app')],['web',d('웹사이트','Website')],['org',d('조직위','Organizer')]].map(([i,n])=>`<button data-vw="${i}" aria-pressed="${i===v}">${n}</button>`).join('')}</div>${v==='org'?'':`<select id="sc" aria-label="${d('상황','Situation')}">${opt(Object.entries(SC).map(([i,x])=>[i,d(...x.n)]),S.sc)}</select><select id="loc" aria-label="${d('접속 위치','Location')}">${opt([['kr',d('한국에서 접속','In Korea')],['ab',d('해외에서 접속','Outside Korea')]],S.loc)}</select>`}${v==='app'?`<button class="btn o" data-a="splash">${d('입장 광고','Opening ad')}</button>`:''}<span>${d('시연용 예시, 공식 서비스 아님','Demo only, not an official service')}</span>`;
   r.className=v;r.lang=v==='org'?'ko':L[S.lang];const body=`<div class="ab ${S.tab}" id="body">${v==='org'?'':V[S.tab]()}</div>`;
   if(v==='app')r.innerHTML=`<div class="phone"><div class="scr"><div class="ah"><div class="brand"><div><b>${esc(nm(S.ev.name))}</b><span>${meta()}</span></div></div><div class="ah-act"><button class="lgb" data-a="lang" aria-label="${t('lg')}: ${LN[S.lang]}">${ic('globe')}<span>${['KO','EN','TH','JA','简','繁','VI','ES','FR'][S.lang]}</span></button>${bellBtn()}<button class="ib" data-a="set" aria-label="${t('set')}">${ic('set')}</button></div></div>${body}<nav class="tabs" style="grid-template-columns:repeat(${ks.length+1},minmax(0,1fr))">${ks.map(x=>`<button data-tab="${x}" ${x===S.tab?'aria-current="page"':''}>${x==='home'?'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v5m8-5v5M3 11h18"/></svg>':ic(x)}${t(x)}</button>`).join('')}${storyLink}</nav>${fab()}${toastBar()}<div id="ov"></div></div></div>`;
@@ -779,7 +806,7 @@ const A={
   call(){over(`<h2>${t('qe')}</h2>${callGrid()}`)},
   way(){const n=SC[S.sc].now,m=today().find(m=>m.t>n)||cur(),a=m&&m.t>n?Math.max(n+5,m.t-40):n+10;over(`<h2>${t('way')}</h2>${m?`<div class="c"><b>${esc(nm(m.v))}</b>${vs(m)}</div>`:''}<div class="tl"><div><b>${hm(a)}</b>${t('shut')}</div><div><b>${hm(a+15)}</b>${t('shutA')}</div>${m&&m.t>n?`<div><b>${hm(m.t)}</b>${vs(m)}</div>`:''}</div>${m?`<button class="btn" data-gm="0:${m.i}">${t('onmap')}</button>`:''}`)},
   rm(){S.plan=-1;rememberPlan();draw()},ice(){S.iced=!S.iced;draw()},
-  set(){over(`<h2>${t('set')}</h2><label>${t('agel')}<select id="age">${opt([['20',t('a20')],['40',t('a40')],['m',t('am')]],S.age)}</select></label><label class="chk" ${S.age==='m'?'hidden':''}><input type="checkbox" id="cons" ${S.consent?'checked':''}>${t('cons')}</label><button class="btn o" data-a="demo">${ic("set")}${demoName()}</button>`)},
+  set(){over(`<h2>${t('set')}</h2><label>${t('agel')}<select id="age">${opt([['20',t('a20')],['40',t('a40')],['m',t('am')]],S.age)}</select></label><label class="chk" ${S.age==='m'?'hidden':''}><input type="checkbox" id="cons" ${S.consent?'checked':''}>${t('cons')}</label><div class="theme-pick" role="group" aria-label="${d('화면 밝기','Appearance')}">${[['light',d('밝게','Light')],['dark',d('어둡게','Dark')]].map(([k,n])=>`<button class="btn o" data-theme-set="${k}" aria-pressed="${document.documentElement.dataset.theme===k}">${n}</button>`).join('')}</div><button class="btn o" data-a="demo">${ic("set")}${demoName()}</button>`)},
   live(){const k=rk(),b=k==='free'?[t('go',{p:'YouTube'})]:k==='kr'?[t('go',{p:'SOOP'})]:k==='ab'?[t('go',{p:'World Lacrosse TV'})]:k==='paid'?(S.view==='web'?[t('wsite')]:[t('open'),t('dl',{p:store()})]):[],m=cur();over(`<h2>${p(R[k])}</h2>${m?`<div class="c"><b>${esc(nm(m.a))} : ${esc(nm(m.b))}</b>${k==='none'?`<strong style="font-size:32px">${sc(m)}</strong>`:''}</div>`:''}${b.map((x,i)=>`<button class="btn ${i?'o':'t'}" data-a="x">${x}</button>`).join('')}`)},
   splash(){$('demo-panel').close();S.chat=false;const m=S.age==='m';$('ov').innerHTML=`<div class="sp" role="dialog" aria-modal="true">${land()}<div class="top"><b>${m?t('cur'):t('ad')}</b><button class="btn" data-a="x">${t('skip')}</button></div><h2 ${m?'style="font-size:24px"':''}>${m?p(CU):adv()}</h2>${m?'':`<button class="btn" data-a="x">${t('cp')}</button>`}</div>`;back=0;$('ov').querySelector('button').focus()}
 };
@@ -823,6 +850,11 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
   if(e.target.classList?.contains('sheet'))return shut();
   const b=e.target.closest('button');if(!b)return;
   const x=b.dataset;
+  if(x.themeSet){
+   document.documentElement.dataset.theme=x.themeSet;
+   try{localStorage.setItem('pj-theme',x.themeSet)}catch{}
+   b.parentNode.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));return
+  }
   if(x.guide){selectGuide(x.guide);return}
   if(x.slide){
    const k=S.tab,n=reels[k].length;
@@ -831,7 +863,7 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
    old.outerHTML=feature();
    $('root').querySelector(`[data-slide="${x.slide}"]`).focus({preventScroll:true});return
   }
-  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw()}else if(x.ty2){S.ty=+x.ty2;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;detail(+x.pl)}else if(x.hand){handSheet(x.hand)}else if(x.add){S.plan=+x.add;rememberPlan();shut();showToast(`${p(PL[S.plan][0])}: ${t('added')}`)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;S.log.push({q:i,a:i?i:'live'});renderChat()}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
+  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw()}else if(x.ty2){S.ty=+x.ty2;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;detail(+x.pl)}else if(x.hand){handSheet(x.hand)}else if(x.add){S.plan=+x.add;rememberPlan();shut();showToast(`${p(PL[S.plan][0])}: ${t('added')}`)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;S.log.push({q:i,a:i?i:'live'});renderChat()}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
  document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='sf'){const v=$('draft').value.trim();if(!v)return;S.log.push({x:v,a:reply(v)});S.draft='';renderChat()}
   else if(e.target.id==='hf'){const v=$('hText').value.trim();if(!v)return;S.log.push({k:e.target.dataset.hk,x:v,a:'ip'});A.chat()}
