@@ -262,6 +262,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./transit/bus.css?v=34">
 <link rel="stylesheet" href="./structure.css?v=40">
 <link rel="stylesheet" href="./light.css?v=40">
+<link rel="stylesheet" href="./layout.css?v=41">
 <script defer src="./transit/bus.js?v=34"></script>
 <main id="root"></main>
 <script>{
@@ -498,7 +499,7 @@ function freeTime(){
  return `<section class="free-time"><div class="section-head"><div><h2>${t('gap',{n:M().m-SC[S.sc].now})}</h2><p class="sm">${t('gapS')}</p></div>
   <button class="btn o" data-tab="jeju">${t('more')}${ic('forward')}</button></div><div class="tiles">${fit.map(tile).join('')}</div></section>`
 }
-const storyName=()=>p(['스토리 모드','Story mode','โหมดเรื่องราว','ストーリー','故事模式','故事模式','Chế độ câu chuyện','Modo historia','Mode récit']);
+const storyName=()=>p(['스토리 모드','Story mode','โหมดเรื่องราว','ストーリー','故事模式','故事模式','Câu chuyện','Modo historia','Mode récit']);
 const storyCard=()=>`<a class="story-card" href="${brandURL()}">${art('lacrosse-day','cover')}<span><b>${p(['스토리 모드 보기','Watch Story mode','ดูโหมดเรื่องราว','ストーリーを見る','观看故事模式','觀看故事模式','Xem chế độ câu chuyện','Ver el modo historia','Voir le mode récit'])}${ic('forward')}</b><small>${p(['스크롤하며 제주의 하루를 미리 체험해 보세요.','Scroll through a day in Jeju, from the match to the sea.','เลื่อนเพื่อสัมผัสหนึ่งวันในเชจู','スクロールで済州の一日を体験できます。','滚动浏览，体验济州的一天。','捲動瀏覽，體驗濟州的一天。','Cuộn để trải nghiệm một ngày ở Jeju.','Desplázate y vive un día en Jeju.','Faites défiler une journée à Jeju.'])}</small></span></a>`;
 function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d);return{t:m.t,o:0,past:s==='done',h:evRow(m,0)}});
  if(S.loc==='kr'){const x=S.plan<0?0:places().find(x=>x.i===S.plan);
@@ -621,7 +622,7 @@ function feature(){
  }else{
   const i=reels.jeju[featured.jeju],x=places().find(a=>a.i===i);
   image=i===8?'paddle-water':PLACE_PHOTOS[i];
-  title=p(x.n);kicker='Explore Jeju';
+  title=p(x.n);kicker=t('ty'+PT[i]);
   copy=S.lang>1?t(x.why,{n:x.tot}):({
    6:d('말을 타고 한라산이 보이는 초원을 천천히 돌아요.','Ride through open pastures with Hallasan on the horizon.'),
    7:d('물속으로 한 걸음 더, 제주 바닷속 산호를 만나요.','Dive beneath the waves and see Jeju’s coral up close.'),
