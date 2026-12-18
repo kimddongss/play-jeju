@@ -1,5 +1,6 @@
 // Blender mesh of the tangerine charm. The Cycles render stays in place if WebGL is unavailable.
 (async () => {
+  if(window.pjDevice)return;
   const canvas = document.getElementById('model');
   const fallback = canvas.previousElementSibling;
   const gl = canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});

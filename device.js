@@ -1,0 +1,100 @@
+// A real, responsive mobile viewport inside the supplied 360px hand mockup.
+(() => {
+  if (window !== window.top) return;
+  const wide = matchMedia('(min-width: 701px)');
+  if (!wide.matches) {
+    // A phone in landscape should keep the same session.
+    if (!matchMedia('(pointer: coarse)').matches) {
+      wide.addEventListener('change', e => { if (e.matches) location.reload(); }, {once:true});
+    }
+    return;
+  }
+  window.pjDevice = true;
+  const base = new URL('.', document.currentScript.src);
+  const style = document.createElement('link');
+  style.rel = 'stylesheet';
+  style.href = new URL('device.css?v=1', base);
+  document.head.append(style);
+
+  const scene = document.createElement('main');
+  scene.id = 'pj-device';
+  scene.innerHTML = `<div class="pj-handset">
+    <img class="pj-hand" alt="" draggable="false" width="360" height="360">
+    <div class="pj-glass"><div class="pj-camera" aria-hidden="true"></div>
+      <div class="pj-display"><iframe title="PLAY JEJU" allow="web-share; clipboard-write; geolocation"></iframe></div>
+    </div>
+  </div>`;
+  const frame = scene.querySelector('iframe');
+  const display = scene.querySelector('.pj-display');
+  const hand = scene.querySelector('.pj-hand');
+  hand.src = new URL('assets/identity/hand.png', base);
+  scene.hidden = true;
+  document.body.replaceChildren(scene);
+
+  // Keep the text at a phone's layout width on short laptop screens.
+  function fit() {
+    const {width, height} = display.getBoundingClientRect();
+    if (!width || !height) return;
+    const scale = wide.matches ? Math.min(1, width / 350) : 1;
+    frame.style.width = Math.ceil(width / scale) + 'px';
+    frame.style.height = Math.ceil(height / scale) + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+  }
+  let observer;
+  function reflect() {
+    const doc = frame.contentDocument;
+    if (!doc || doc.location.origin !== location.origin || !doc.location.pathname.startsWith(base.pathname)) return;
+    const url = new URL(doc.location.href);
+    url.searchParams.delete('pjScreen');
+    if (location.href !== url.href) history.replaceState(null, '', url);
+    document.title = doc.title;
+    document.documentElement.lang = doc.documentElement.lang;
+    scene.dataset.mode = doc.documentElement.dataset.theme || 'light';
+    const header = doc.querySelector('#root.web .pj-head');
+    scene.style.setProperty('--cap', header ? frame.contentWindow.getComputedStyle(header).backgroundColor : '#12171f');
+  }
+  frame.addEventListener('load', () => {
+    observer?.disconnect();
+    const doc = frame.contentDocument;
+    if (!doc || !doc.body || doc.location.protocol === 'about:') return;
+    reflect();
+    observer = new MutationObserver(reflect);
+    observer.observe(doc.documentElement, {attributes:true, attributeFilter:['lang','data-theme']});
+    const title = doc.querySelector('title');
+    if (title) observer.observe(title, {childList:true, subtree:true, characterData:true});
+    const root = doc.getElementById('root');
+    if (root) observer.observe(root, {attributes:true, attributeFilter:['class']});
+    frame.contentWindow.addEventListener('popstate', reflect);
+    frame.contentWindow.addEventListener('pageshow', reflect);
+  });
+  // A wheel gesture over the hand scrolls the same content as one over the screen.
+  scene.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey) return;
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    const pane = doc.querySelector('dialog[open],.chats .chat,.sheet>div,.pv') ||
+                 doc.querySelector('#root.web') || doc.scrollingElement;
+    if (pane) pane.scrollTop += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? pane.clientHeight : 1);
+  }, {passive:true});
+
+  function mount() {
+    scene.hidden = false;
+    fit();
+    new ResizeObserver(fit).observe(display);
+    const url = new URL(location.href);
+    url.searchParams.set('pjScreen', '1');
+    frame.src = url.href;
+  }
+  if (style.sheet) mount();
+  else {
+    style.addEventListener('load', mount, {once:true});
+    style.addEventListener('error', () => {
+      style.remove();
+      scene.style.cssText = 'display:block;position:fixed;inset:0';
+      hand.hidden = true;
+      display.style.cssText = 'width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden';
+      frame.style.cssText = 'border:0;transform-origin:top left';
+      mount();
+    }, {once:true});
+  }
+})();

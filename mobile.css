@@ -20,13 +20,13 @@ html[data-theme=dark] #root.web{
  font-size:20px;letter-spacing:-.035em;font-weight:780;line-height:1.35
 }
 #root.web :is(.sch,.c,.quick,.free-time,.story-card,.ad,.mc,.guide-nav,.guide-tool,.guide-more){border-radius:24px}
-#root.web .pj-head{
+html[data-theme] #root.web .pj-head{
  grid-template-columns:minmax(0,1fr) auto;gap:5px;
  padding:env(safe-area-inset-top) 7px 0 var(--gutter);
  border:0;box-shadow:none;transition:background-color .2s
 }
-#root.web:has(>.day-hero):not(.scrolled) .pj-head{background:var(--sky)}
-#root.web.scrolled .pj-head{background:var(--surface);box-shadow:0 1px 0 #8291a41f}
+html[data-theme] #root.web:has(>.day-hero):not(.scrolled) .pj-head{background:var(--sky)}
+html[data-theme] #root.web.scrolled .pj-head{background:var(--surface);box-shadow:0 1px 0 #8291a41f}
 #root.web .pj-head .pj-mark{width:min(37vw,152px)}
 #root.web .tools .lang-code{
  padding:0 6px;min-width:44px;height:44px;gap:4px;font-size:13px;
@@ -208,6 +208,11 @@ html[data-theme=dark] #root.web{
  #root.web .guide-nav a{gap:6px;padding:6px;font-size:14px}
  #root.web .guide-nav a svg.pj-action{width:36px;height:36px;padding:6px;border-radius:12px}
  #root.web .ev,#root.web button.ev{gap:7px}
+}
+@media(hover:hover) and (pointer:fine){
+ html[data-theme] #root.web .feature .feature-copy .btn:hover,
+ html[data-theme] #root.web .pv .btn.pv-add:hover{background:#105ccb;color:#fff}
+ html[data-theme] #root.web .free-time .tile:hover .view-place{background:var(--brand);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){
  #root.web :is(.pj-head,.pj-dock a,.tile img,.fab,.it .pic img,.poster img,button){transition:none}

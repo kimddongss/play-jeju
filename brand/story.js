@@ -1,5 +1,6 @@
 (() => {
 'use strict';
+if(window.pjDevice)return;
 const $ = id => document.getElementById(id);
 const langs=['ko','en','th','ja','zh-Hans','zh-Hant','vi','es','fr'];
 const requested = new URLSearchParams(location.search).get('lang');
