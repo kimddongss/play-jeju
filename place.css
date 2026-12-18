@@ -202,7 +202,7 @@ html[data-theme=dark] .pv :is(a,button):focus-visible{outline-color:#8ec5ff}
 #root :is(.cab-driver,.cab-open,.plan-cab,.quick-cab,.cab-phones a):focus-visible{outline:2px solid var(--link,#1769e8);outline-offset:1px}
 @media(hover:hover){
  #root :is(.cab-phones a,.cab-driver,.quick-cab,.plan-cab):hover{background:var(--wash,#eaf3ff);color:var(--link,#1261d6)}
- #root .cab-open:hover{background:linear-gradient(100deg,#ba4100,#c42e12);color:white}
+ #root .cab-open:hover{background:linear-gradient(100deg,#ff9d1f,#ff6333);color:#071323}
 }
 
 /* Several plans, clash choice and destination-first taxi */

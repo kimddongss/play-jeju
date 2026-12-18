@@ -16,3 +16,6 @@
  #root#root.web .day-hero .feature-copy>.btn{width:100%;margin:18px 0 20px;min-height:52px}
 }
 #root#root.web .cab-panel .cab-open{background:var(--brand);color:var(--brand-ink)}
+/* The logo's own orange and vermilion, with its dark ink for the words. White would be too faint here. */
+#root#root.web :is(.btn:not(.o):not(.urgent),.cab-open,.chips button[aria-pressed=true],.free-time .tile:hover .view-place),
+#root#root.web jeju-transit .bis-fields button[type=submit]{color:var(--brand-ink)}
