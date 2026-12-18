@@ -418,3 +418,8 @@ html[data-text=max] #root#root .sits>div{grid-template-columns:1fr}
 }
 @media(max-width:700px){#root#root .ai-now{column-gap:0;font-size:14px}#root#root .ai-now p{margin-inline-end:2px}#root#root .ai-due{font-size:13.5px;gap:0 5px;padding-inline:8px;margin-inline:0 -10px}#root#root .ai-now>p:has(strong)+.ai-due{margin-inline-start:-8px}}
 #root#root.web .ai-hero .ai-slide li{line-height:1.3}
+/* Page text fades out before it reaches the floating menu, and never shows below it. */
+@media(max-width:700px){
+ #root#root.web::after{content:"";display:block;position:fixed;z-index:9;inset:auto 0 0;height:calc(var(--dock) + 24px);pointer-events:none;background:linear-gradient(to top,var(--page) 46%,color-mix(in srgb,var(--page) 88%,transparent) 72%,transparent)}
+ #root#root.web .pj-head .pj-dock{background:var(--surface)}
+}
