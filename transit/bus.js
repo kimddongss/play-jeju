@@ -70,6 +70,9 @@ function data(file){
 const external=(path,text,cl='')=>`<a class="${cl}" href="${esc(path.startsWith('/')?host+path:path)}" target="_blank" rel="noopener noreferrer">${text}${icon('external')}</a>`;
 const btn=(act,body,val='',cl='')=>`<button type="button" class="${cl}" data-bus="${act}" data-value="${esc(val)}">${body}</button>`;
 const plainTable=(headers,rows)=>`<table><thead><tr>${headers.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map((x,i)=>i?'<td>'+esc(x)+'</td>':'<th scope="row">'+esc(x)+'</th>').join('')+'</tr>').join('')}</tbody></table>`;
+// The combined airport workbook repeats the longer route's name on 601.
+const routeTitle=title=>title.startsWith('601 ')?title.replace('서귀포칼호텔','제주국제컨벤션센터'):title;
+const direction=(title,label)=>title.startsWith('601 ')?(title.startsWith('601 제주공항')?'제주공항 → 제주국제컨벤션센터':'제주국제컨벤션센터 → 제주공항'):label||title;
 const fields=[1,2,2,3,4,4,2,2,2];
 class JejuTransit extends HTMLElement{
  connectedCallback(){
@@ -82,7 +85,7 @@ class JejuTransit extends HTMLElement{
   this.addEventListener('click',e=>this.clickBus(e));
   this.addEventListener('input',e=>this.onInput(e));
   this.addEventListener('change',e=>this.onSelect(e));
-  this.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();this.results(true);if(this.net)this.reveal()});
+  this.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();this.showAll=true;this.results(true);if(this.net)this.reveal()});
   this.query='';this.mode='search';this.scope='all';this.cat=-1;
   this.start()
  }
@@ -106,7 +109,7 @@ class JejuTransit extends HTMLElement{
    if(!this.isConnected)return;
    this.net=net;
    this.allStops=stops.map(s=>({s,index:norm(s.slice(0,5).join(' '))}));
-   this.routes=net.routes.map(([id,k,name,dirs])=>({id,k,name,dirs,keys:name.match(/\d+(?:-\d+)?/g)||[],index:norm(dirs.flat().join(' '))}));
+   this.routes=net.routes.map(([id,k,name,dirs])=>({id,k,name,dirs,keys:[...new Set([...(name.match(/\d+(?:-\d+)?/g)||[]),...dirs.map(d=>d[0].match(/^\d+(?:-\d+)?/)?.[0]).filter(Boolean)])],index:norm(dirs.flat().join(' '))}));
    this.getEl('.bis-info').innerHTML=this.information();
    if(this.mode==='plan')this.planLink();else if(this.query||this.showAll)this.results()
   }catch(e){this.failed=true;this.getEl('.bis-info').innerHTML=this.error();this.out.hidden=true}
@@ -118,7 +121,7 @@ class JejuTransit extends HTMLElement{
   this.request=null;this.out.hidden=true;
   const el=this.getEl('.bis-fields');
   if(this.mode==='search'){
-   el.innerHTML=`<form role="search"><input type="search" maxlength="80" autocomplete="off" placeholder="${t('prompt')}" aria-label="${t('prompt')}" value="${esc(this.query)}"><button type="submit" aria-label="${t('find')}">${icon('find')}<span>${t('find')}</span></button></form>
+   el.innerHTML=`<form role="search"><input type="search" enterkeyhint="search" maxlength="80" autocomplete="off" placeholder="${t('prompt')}" aria-label="${t('prompt')}" value="${esc(this.query)}"><button type="submit" aria-label="${t('find')}">${icon('find')}<span>${t('find')}</span></button></form>
    <div class="bis-quick">${btn('quick',t('airport'),'제주공항')}${btn('quick',t('stadium'),'월드컵경기장')}${btn('quick','600','600')}${btn('quick',t('all')+' '+icon('arrow'),'')}</div>`;
    if(this.query||this.showAll)this.results()
   }else{
@@ -174,7 +177,8 @@ class JejuTransit extends HTMLElement{
     const s=x.s,nm=s[fields[this.langIndex]]||s[1];
     return this.official('/search/station?searchText='+s[0],`<span><b>${esc(nm)}</b><small>${s[0]} · ${nm!==s[1]?esc(s[1]):s[5]?t('next')+' '+esc(s[5]):t('stops')}</small></span><em>${t('arrival')}</em>`)
    }
-   const route=x.dirs[0]?.[1]||x.dirs[0]?.[0]||t('empty');
+   const example=x.dirs.find(d=>d[0].split(' ')[0]===norm(this.query).replace(/번$/,''))||x.dirs[0];
+   const route=example?direction(...example):t('empty');
    return btn('table',`<span><b>${esc(x.name)}</b> <em>${t(modes[x.k])}</em><small>${esc(route)}</small></span>${icon('arrow')}`,x.id)
   }).join('');
   list.insertAdjacentHTML('beforeend',html);
@@ -196,7 +200,7 @@ class JejuTransit extends HTMLElement{
    const book=(await data('tables-'+r.k))[r.id];
    if(this.request!==r||!pane.isConnected)return;
    this.sheets=book;
-   pane.innerHTML=`<div class="bis-pickers"><label>${t('dir')}<select class="bis-direction">${book.map((b,i)=>`<option value="${i}" ${i===n?'selected':''}>${esc(b.title)}</option>`).join('')}</select></label><label>${t('stop')}<select class="bis-column"></select></label></div>
+   pane.innerHTML=`<div class="bis-pickers"><label>${t('dir')}<select class="bis-direction">${book.map((b,i)=>`<option value="${i}" ${i===n?'selected':''}>${esc(routeTitle(b.title))}</option>`).join('')}</select></label><label>${t('stop')}<select class="bis-column"></select></label></div>
    <div class="bis-service"></div><div class="bis-runs"></div>`;
    this.setDirection(n)
   }catch(e){pane.innerHTML=this.error()}
@@ -206,14 +210,21 @@ class JejuTransit extends HTMLElement{
   this.sheet=sheet;
   const numbers=this.book.keys;
   const num=sheet.title.match(/^\d+(?:-\d+)?/)?.[0]||numbers[0];
+  const line=sheet.columns.findIndex(x=>x.replace(/\s/g,'').includes('노선번호'));
+  const number=row=>row[line]?.trim().match(/^\d+(?:-\d+)?/)?.[0];
+  const scoped=line>0?sheet.rows.filter(row=>number(row)===num):[];
+  this.trips=scoped.length?scoped:sheet.rows;
+  const shared=this.trips.length!==sheet.rows.length;
+  const seasonal=shared?sheet.rows.filter(row=>!number(row)):[];
+  const extra=seasonal.length?'<p>'+t('노선번호가 없는 계절 운행은 통합 시간표에서 확인하세요.|Check the original timetable for seasonal trips without a route number.')+'</p>':'';
   this.getEl('.bis-service').innerHTML=`
    ${this.book.k===7&&['901','902'].includes(num)?'<p><b>'+t('closed')+'</b></p>':''}
-   <strong>${esc(sheet.direction||sheet.title)}</strong>
-   <p>${tel(sheet.note)}</p>
-   <details><summary>${t('via')}</summary><p>${esc(sheet.via)}</p></details>
+   <strong>${esc(direction(sheet.title,sheet.direction))}</strong>
+   ${shared?'':'<p>'+tel(sheet.note)+'</p>'}
+   <details><summary>${t('via')}</summary>${shared?'<p><b>'+t('통합 시간표 기준|Combined timetable')+'</b><br>'+tel(sheet.note)+'</p>':''}<p>${esc(sheet.via)}</p></details>${extra}
    <div class="bis-actions">${this.official('/search/line?searchText='+num,t('liveLine'))}${this.official('/busCancellationInfo/cancellationList',t('cancel'))}</div>
    <p>${t('check')} · ${this.net.date}</p>`;
-  const choices=sheet.columns.map((name,i)=>({name,i})).filter(({i})=>i&&sheet.rows.some(row=>/\d{1,2}:\d\d/.test(row[i])));
+  const choices=sheet.columns.map((name,i)=>({name,i})).filter(({i})=>i&&this.trips.some(row=>/\d{1,2}:\d\d/.test(row[i])));
   let match=choices.find(c=>this.query&&norm(c.name).includes(norm(this.query)))||choices[0];
   const col=this.getEl('.bis-column');
   col.innerHTML=(choices.length?choices:[{name:t('all'),i:0}]).map(({name,i})=>`<option value="${i}" ${i===match?.i?'selected':''}>${esc(name||t('all'))}</option>`).join('');
@@ -223,14 +234,12 @@ class JejuTransit extends HTMLElement{
  }
  runs(col){
   const t=this.t,b=this.sheet,el=this.getEl('.bis-runs');
+  const display=value=>value==='X'?t('미정차|No stop'):value||'—';
   const note=b.columns.map((k,i)=>i&&!/\d+:\d{2}/.test(b.rows.map(r=>r[i]).join(' '))?i:0).filter(Boolean);
-  const lineCol=b.columns.findIndex(x=>x.replace(/\s/g,'').includes('노선번호'));
-  const number=b.title.match(/^\d+(?:-\d+)?/)?.[0];
-  const same=lineCol>0&&number?b.rows.filter(r=>r[lineCol].replace(/번$/,'').trim()===number):[];
-  const trips=same.length?same:b.rows;
+  const trips=this.trips;
   el.innerHTML=trips.map((row,i)=>{
    const meta=note.map(j=>row[j]).filter(x=>x&&x!=='X').join(' · ');
-   return `<details name="jeju-trip"><summary><small>${t('trip')} ${esc(row[0])}</small><b>${esc(row[col]||'—')}</b><span>${esc(meta)}</span>${icon('down')}</summary><dl>${b.columns.slice(1).map((v,j)=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(row[j+1]||'—')+'</dd></div>').join('')}</dl></details>`
+   return `<details name="jeju-trip"><summary><small>${t('trip')} ${esc(row[0])}</small><b>${esc(display(row[col]))}</b><span>${esc(meta)}</span>${icon('down')}</summary><dl>${b.columns.slice(1).map((v,j)=>'<div><dt>'+esc(v)+'</dt><dd>'+esc(display(row[j+1]))+'</dd></div>').join('')}</dl></details>`
   }).join('')
  }
  reveal(){
@@ -250,7 +259,7 @@ class JejuTransit extends HTMLElement{
   if(k==='mode'){this.mode=v;this.fields()}
   if(k==='quick'||k==='airport'){
    this.mode='search';this.scope=k==='airport'?'lines':'all';this.showAll=true;this.query=v;this.cat=k==='airport'?6:-1;
-   this.fields();if(k==='airport')this.reveal()
+   this.fields();this.reveal()
   }
   if(k==='table')this.openBook(v);
   if(k==='return'){this.results(true);this.reveal()}
@@ -280,6 +289,12 @@ class JejuTransit extends HTMLElement{
   <p>${t('다음 버스가 더 비싸면 차액을 내요. 급행·리무진끼리 환승할 때는 일반 1,150원, 청소년 850원, 어린이 350원만 할인돼요. 급행 거리 요금은 별도예요. 한 카드로 여러 명이 타면 한 명만 할인돼요.|Pay the difference for a higher fare. Between express or airport buses the discount is 1,150 / 850 / 350 KRW. Distance supplements still apply. One transfer benefit per card.')}</p>`
   +table('성인 카드 결제 예시 (원)|Adult examples (KRW)',['구간|Route','처음|First','환승|Next','합계|Total','할인|Off'],n.examples.map(r=>[r.slice(0,3).join(' '),...r.slice(3)])))
   +fold('제주교통복지카드|Jeju welfare card','<p>'+t('해당 카드로 간선·지선·마을·관광지순환 버스를 무료로 이용할 수 있어요.|Eligible cardholders ride local, village and tourist buses free.')+'</p>'+plainTable([t('대상|Eligible riders'),t('범위|Coverage')],n.welfare.map(r=>r.slice(-2))))
+  +fold('택시 요금|Taxi fares',table('차종별 요금 (원)|Taxi rates (KRW)',['구분|Fare','소형|Small','중형|Standard','대형|Large'],[
+   [t('기본 2km|First 2 km'),'3,000','4,300','6,000'],
+   [t('2km 초과|After 2 km'),'100 / 167m','100 / 126m','200 / 120m'],
+   ['≤ 15km/h','100 / 41s','100 / 31s','200 / 29s'],
+   ['≥ 20km','120 / 167m','120 / 126m','—']
+  ])+'<p>'+t('밤 11시부터 새벽 4시까지는 20% 할증돼요. 호출료를 신고한 택시는 1회 1,000원이 추가돼요.|A 20% surcharge applies from 11 pm to 4 am. A ₩1,000 call fee applies to participating taxis.')+'</p>'+link('/publicTrafficInformation/taxiInfo',t('original')))
   +link(general+'2',t('fare')+' · '+t('original'));
   const airport=`<p><b>600 · 601</b>　${t('제주공항에서 중문으로 가요. 월드컵경기장까지 가려면 600번을 타세요. 601번은 컨벤션센터까지만 운행해요.|From the airport to Jungmun. Take 600 for the World Cup Stadium. The 601 ends at the convention centre.')}</p><p>600　₩1,300 – 5,500</p>
   <p><b>800 · 801</b>　${t('공항에서 평화로를 거쳐 서귀포로 가요. 중문은 지나지 않아요.|From the airport to Seogwipo via Pyeonghwa-ro, bypassing Jungmun.')}</p><p>800 / 800-1　₩1,300 – 5,000</p>

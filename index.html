@@ -258,9 +258,9 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=32">
-<link rel="stylesheet" href="./transit/bus.css?v=32">
-<script defer src="./transit/bus.js?v=32"></script>
+<link rel="stylesheet" href="./service.css?v=33">
+<link rel="stylesheet" href="./transit/bus.css?v=33">
+<script defer src="./transit/bus.js?v=33"></script>
 <main id="root"></main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -402,6 +402,7 @@ const ICO={
   kayak:'M2 13h20l-4 5H6l-4-5zM7 15 18 4M14 6l3-4 3 3-4 3zM2 21q2-2 5 0t5 0 5 0 5 0',
   stall:'M5 4h14l3 6c0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0zM4 13v7h16v-7M9 20v-4h6v4',
   ty4:'M2 13l5-8 4 6 3-4 8 8M2 18q2-2 5 0t5 0 5 0 5 0',
+  cup:'M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v1a5 5 0 0 0 5 5m9-6h4v1a5 5 0 0 1-5 5m-4 2v5m-4 1h8',
   game:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4',
   jeju:'M2 19 9 8l4 5 2-3 7 9z',
   home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
@@ -548,11 +549,15 @@ const arrow=()=>ic('forward');
 const demoName=()=>d('시연 설정','Demo settings');
 const demoNote=()=>d('시연용 예시, 공식 서비스 아님','Demo only, not an official service');
 function topBar(){
+ const symbols={game:'cup',jeju:'ty4',home:'game'};
  const items=['game','jeju','home',...Object.keys(guideTabs)].map(k=>
-   `<a href="${tabURL(k)}" data-route="${k}" ${currentPage()===k?'aria-current="page"':''}><span>${t(guideTabs[k]||k)}</span></a>`);
+   `<a href="${tabURL(k)}" data-route="${k}" ${currentPage()===k?'aria-current="page"':''}>${symbols[k]?ic(symbols[k]):''}<span>${t(guideTabs[k]||k)}</span></a>`);
  return `<header class="pj-head">
    <a class="pj-mark" href="${brandURL()}">PLAY JEJU</a>
-   <nav class="pj-nav" aria-label="${d('주 메뉴','Main navigation')}"><a href="${brandURL()}"><span>${homeLabel()}</span></a>${items.join('')}</nav>
+   <nav class="pj-nav" aria-label="${d('주 메뉴','Main navigation')}">
+    <div class="pj-dock"><a href="${brandURL()}">${ic('home')}<span>${homeLabel()}</span></a>${items.slice(0,3).join('')}</div>
+    ${items.slice(3).join('')}
+   </nav>
    <div class="tools">
     <button class="lang-code" data-a="lang" aria-label="${t('lg')}, ${LN[S.lang]}">${ic('globe')}${code()}</button>
     ${bellBtn()}
@@ -786,6 +791,21 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
  }catch{}
  draw();
  $('demo-panel').addEventListener('click',e=>{if(e.target===$('demo-panel'))A.closeDemo()});
+
+ // Only a deliberate sideways gesture on a featured photo changes the slide.
+ let swipe;
+ document.addEventListener('touchstart',e=>{
+  const hero=e.target.closest('.web .feature');
+  swipe=e.touches.length===1&&hero?.querySelector('[data-slide]')&&!e.target.closest('button,a')
+   ?{hero,x:e.touches[0].clientX,y:e.touches[0].clientY}:null
+ },{passive:true});
+ document.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
+ document.addEventListener('touchend',e=>{
+  const start=swipe;swipe=null;
+  if(!start||!start.hero.isConnected||e.touches.length)return;
+  const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;
+  if(Math.abs(dx)>Math.max(48,Math.abs(dy)*1.6))start.hero.querySelector('[data-slide="'+(dx<0?1:-1)+'"]')?.click()
+ },{passive:true});
 
  document.addEventListener('click',e=>{
   const link=e.target.closest('a[data-route]');

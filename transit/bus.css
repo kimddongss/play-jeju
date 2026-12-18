@@ -143,3 +143,36 @@ jeju-transit select{background:#15191f;border:1px solid var(--outline);padding-i
 @container(max-width:355px){
  .bis-quick button,.bis-bar button{padding-inline:9px}
 }
+
+.web :is(jeju-transit,.bis-results){scroll-margin-top:4px}
+.bis-body details[open]>summary,.bis-service details[open]>summary{color:#fff;font-weight:850;border-bottom:1px solid var(--outline);border-radius:0}
+.bis-runs :is(summary,dl),.bis-body :is(th,td),.bis-list,.bis-service{overflow-wrap:anywhere}
+@container(max-width:650px){
+ .bis-switch button,.bis-bar button,.bis-quick button,.bis-actions :is(a,button),.bis-source a{min-height:44px}
+ .bis-heading h2{font-size:18px}
+ .bis-switch button,.bis-quick button,.bis-bar button{padding-inline:9px}
+ .bis-quick button{flex:1 0 auto}
+ .bis-pair{display:grid;grid-template-columns:minmax(0,1fr) 46px}
+ .bis-pair button{grid-area:1/2/3;min-height:48px}
+ .bis-pair button svg{transform:rotate(90deg)}
+ .bis-directions a{width:100%;background:white;color:#14171c;min-height:48px}
+ .bis-switch,.bis-bar,.bis-quick,.bis-title,.bis-actions{flex-wrap:wrap}
+ .bis-source{flex-wrap:wrap}
+ .bis-title,.bis-timetable,.bis-service{margin-top:12px}
+ .bis-pickers label{display:grid;gap:4px}
+ .bis-pickers select,.bis-category{font-size:16px;width:100%;height:48px;text-overflow:ellipsis;max-width:100%}
+ .bis-runs summary{gap:10px;padding:12px;min-height:56px}
+ .bis-runs summary span{min-width:24%}
+ .bis-runs dl{margin-inline:12px}
+ .bis-runs dd{max-width:55%}
+ .bis-runs summary b{max-width:42%;line-height:1.2}
+ .bis-body th,.bis-body td{font-variant-numeric:tabular-nums}
+ .bis-service .bis-actions a{flex:1;padding-inline:6px}
+ .bis-main:has(+.bis-results:not([hidden])) .bis-links{display:none}
+}
+@container(max-width:334px){
+ .bis-switch,.bis-heading .bis-switch button{flex:1 0 auto}
+ .bis-quick,.bis-bar{display:grid;grid-template-columns:1fr 1fr}
+ .bis-bar button.bis-close{margin-left:0}
+ .bis-title .bis-actions :is(a,button){padding-inline:8px}
+}

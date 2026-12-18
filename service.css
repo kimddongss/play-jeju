@@ -420,3 +420,115 @@ body{display:block;overflow:hidden;background:#080808}
  #root.web :is(.guide-tool,.call a,button.ev):hover :is(svg,b,small,span){color:inherit}
  #root.web .fab:hover{color:#121212}
 }
+
+/* Keep the site links in a single source order. Phones use a thumb bar. */
+.web .pj-dock{display:contents}
+.web .pj-dock svg{display:none}
+.web .pj-nav>a:nth-child(5)::before{display:none}
+@media(min-width:1101px){
+ .web .pj-dock+a::before{content:"";position:absolute;height:14px;width:1px;left:calc(clamp(15px,1.8vw,38px) / -2);background:#ffffff5c}
+}
+.web button:is(.it,.tile) b::after{
+ content:"";display:inline-block;flex:none;width:29px;height:29px;border-radius:50%;
+ border:1px solid var(--keyline);background:var(--key) center/16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E")
+}
+.web button.tile b{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.web button.tile b::after{width:20px;height:20px;background-size:13px}
+@media(max-width:1100px){
+ #root.web{--head:calc(108px + env(safe-area-inset-top))}
+ .web .pj-head{padding-block:calc(6px + env(safe-area-inset-top)) 6px}
+ .web .pj-nav a,.web .seg button,.web .chips button,.web .crumb button{min-height:44px}
+ .web .pj-head .tools button,.web .reel-controls button,.web .sheet .ib{height:44px;width:44px}
+ .web .tools .lang-code{min-width:44px}
+ .web .pj-head .tools svg{width:20px;height:20px}
+ .web :is(input,select,textarea){font-size:16px}
+ .web .sheet .btn,.web .q button,.web .phr button,.web .mapl button{min-height:46px}
+ .web :is(a,button,summary){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .web :is(a,button,summary):active{box-shadow:inset 0 0 0 2px currentColor}
+ .web .feature:has(.reel-controls){touch-action:pan-y pinch-zoom}
+}
+@media(max-width:700px){
+ #root.web{
+  --dock:calc(68px + env(safe-area-inset-bottom));--head:calc(54px + env(safe-area-inset-top));
+  --gutter:clamp(16px,5vw,26px);padding-bottom:var(--dock);
+  scroll-padding-block:calc(var(--head) + 6px) calc(var(--dock) + 12px);
+  overscroll-behavior-x:none
+ }
+ #root.web .pj-head{
+  top:-56px;height:auto;min-height:calc(56px + var(--head));margin-bottom:0;
+  grid-template-rows:56px auto;gap:0;padding:env(safe-area-inset-top) var(--gutter) 8px;
+  background:#191c21;backdrop-filter:none;text-shadow:none;border-bottom:1px solid #41464e
+ }
+ .web .pj-head .pj-mark{font-size:clamp(18px,5.4vw,24px);min-height:44px;display:flex;align-items:center}
+ .web .pj-head .pj-nav{gap:5px;margin-inline:-5px}
+ .web .pj-nav a::after{display:none}
+ .web .pj-nav>a{
+  background:#2f353d;border:1px solid #646e7a;border-radius:11px;color:#f6f8fc;
+  font-size:clamp(12.5px,3.5vw,15px);font-weight:680;letter-spacing:-.035em;
+  word-break:keep-all;line-height:1.18;padding:4px 2px
+ }
+ .web .pj-nav>a[aria-current]{color:#14171c;background:white;border-color:white;font-weight:850}
+ .web .pj-dock{
+  display:grid;position:fixed;inset:auto 0 0;grid-template-columns:repeat(5,minmax(0,1fr));
+  background:#1b1f25;border-top:1px solid #505963;padding:5px 0 calc(5px + env(safe-area-inset-bottom));
+  height:var(--dock);box-shadow:0 -4px 20px #0002;align-items:stretch
+ }
+ .web .pj-dock a,#root.web .fab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-weight:640;color:#e0e6ef;line-height:1.15;font-size:clamp(12px,3.3vw,14px);text-align:center;
+  padding:0 2px;letter-spacing:-.02em
+ }
+ .web .pj-dock a{margin:0 3px;border-radius:14px}
+ .web .pj-dock a[aria-current]{background:#fff;color:#15191e;font-weight:850}
+ .web .pj-dock a svg,#root.web .fab svg{display:block;height:23px;width:23px}
+ #root.web .fab{
+  position:fixed;inset:auto 0 calc(5px + env(safe-area-inset-bottom)) auto;z-index:12;
+  background:transparent;width:20%;height:57px;min-height:0;border:none;backdrop-filter:none;
+  border-radius:14px;box-shadow:none;transform:none
+ }
+ #root.web .fab span{display:none}
+ #root.web .fab::after{content:"AI"}
+ .web .feature{padding-block:80px 24px;min-height:298px}
+ .web .feature:not(.compact){min-height:clamp(272px,39svh,382px)}
+ .web .feature.compact{padding-block:38px 19px;min-height:clamp(120px,17svh,170px)}
+ .web .feature.compact h1{font-size:clamp(27px,7.4vw,35px)}
+ .web .feature-copy .btn{min-height:48px;font-size:15px}
+ .web .feature:has(.reel-controls) .btn{max-width:calc(100% - 108px)}
+ .web .reel-controls{bottom:26px}
+ .web .feature-copy>p{max-width:100%;text-wrap:pretty}
+ .web .feature .cover{object-position:center}
+ .web :is(.feature,.day-hero) h1{overflow-wrap:anywhere}
+ .web .feature::after{background:linear-gradient(0deg,#15171a 0%,#111720be 20%,#0b10183b 75%,transparent)}
+ .web .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .web .chips button{font-size:14px;padding:4px 3px;justify-content:center;overflow-wrap:anywhere}
+ .web .chips button svg{display:block;width:17px;height:17px}
+ .web .seg button{font-size:15px}
+ .web .quick{gap:7px}
+ .web .quick button{font-size:13px}
+ .web .tile b{overflow-wrap:anywhere}
+ .web .public-foot{padding-bottom:26px}
+ .web .toast{bottom:calc(var(--dock) + 12px)}
+ #root.web .sheet{padding:0;place-items:end center;overscroll-behavior:contain}
+ #root.web .sheet>div{
+  width:100%;max-height:calc(100dvh - max(16px,env(safe-area-inset-top)));border-radius:24px 24px 0 0;
+  padding:10px var(--gutter) max(22px,env(safe-area-inset-bottom));gap:13px;overscroll-behavior:contain;
+  grid-template-columns:minmax(0,1fr);scroll-padding-top:60px
+ }
+ #root.web .sheet .ib{position:sticky;top:0;z-index:2;background:#333943}
+ .web:has(.sheet){overflow-y:hidden}
+ .web .chats>div{height:88dvh}
+ .web .mapv.big{height:clamp(240px,39svh,360px)}
+ .web .place-detail img{aspect-ratio:16/8}
+ .web .guide-answer :is(button,a){overflow-wrap:anywhere}
+}
+@media(max-width:359px){
+ .web .pj-head .pj-nav{gap:4px;margin-inline:-8px}
+ .web .pj-nav>a{font-size:12px}
+ .web .chips button svg{display:none}
+ .web .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:1100px){
+ .web .pj-head{top:-56px}
+ .web .feature:not(.compact){min-height:245px}
+ .web .feature.compact{min-height:120px}
+}
