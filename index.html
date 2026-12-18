@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
 <link rel="apple-touch-icon" href="./assets/identity/ticket-180.png">
-<link rel="preload" as="image" href="./brand/media/match-walk.webp">
+<link rel="preload" as="image" media="(min-width:701px)" href="./brand/media/match-walk.webp">
 <script>
  // The service opens first. The film lives on its own page as Story mode.
  // Light is the default look; a saved choice of dark is applied before first paint.
@@ -267,6 +267,8 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./light.css?v=40">
 <link rel="stylesheet" href="./layout.css?v=41-ticket1">
 <link rel="stylesheet" href="./place.css?v=45-ticket1">
+<style>.match-visual{display:contents}.phone-only{display:none}</style>
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=1">
 <script defer src="./transit/bus.js?v=34"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
@@ -534,9 +536,19 @@ const emergencyActions=(withCall=true)=>{
 const vs=m=>`${esc(nm(m.a))} : ${esc(nm(m.b))}`,sc=m=>SCORE[m.i%4].join(' : ');
 const NBP={0:2,3:0},NBS={pre:0,on:0,gap:2,rain:0,end:0,last:1},QS={pre:[0,3,2],on:[0,2,3],gap:[2,0,3],rain:[0,3,2],end:[1,2,3],last:[1,3,0]};
 const say=i=>`<figure class="say"><blockquote>${p(NB[i][1])}</blockquote><figcaption>${p(NB[i][0])}</figcaption></figure>`;
-const tile=x=>`<button class="tile" data-pl="${x.i}">${placePhoto(x.i)}<b>${p(x.n)}</b><span>${t('min',{n:x.tot})}</span></button>`;
+const tile=(x,offer=false)=>`<button class="tile" data-pl="${x.i}">${placePhoto(x.i)}<b>${p(x.n)}</b>${offer?`<span class="phone-only view-place">${p(['보기','View','ดู','見る','查看','查看','Xem','Ver','Voir'])}</span>`:''}<span>${t('min',{n:x.tot})}${offer?`<span class="phone-only price"> · ${won(x)}</span>`:''}</span></button>`;
 const noticeList=()=>{const N=[...new Set([...S.nh].reverse())];return N.map(i=>`<p>${p(NT[i])}</p>`).join('')+(SC[S.sc].msg?`<p>${p(SC[S.sc].msg)}</p>`:N.length?'':`<p>${p(SC.gap.msg)}</p>`)};
-function nowCard(){const c=SC[S.sc],n=M(),m=cur(),f=places().filter(x=>x.why==='fit')[0],b=(a,l)=>`<button class="btn" ${a}>${l}</button>`;let h=p(c.head),x='',a='';
+// Use the same fixture as the schedule, including the organizer's edits.
+function phoneFixture(n){
+ if(S.loc!=='kr'||S.sc!=='gap'||n.k!=='nextg')return '';
+ const match=today().find(m=>m.t===n.m);
+ if(!match)return '';
+ const time='<strong>'+t('min',{n:match.t-SC[S.sc].now})+'</strong>';
+ const heading=p(['다음 경기까지 '+time,time+' until the next match','อีก '+time+' ก่อนแข่ง','次の試合まで '+time,'距下一场比赛 '+time,'距下一場比賽 '+time,'Còn '+time+' đến trận tới','Faltan '+time+' para el partido','Prochain match dans '+time]);
+ return `<div class="phone-only match-info"><h1>${heading}</h1>
+  <div class="match-meta"><time>${hm(match.t)}</time><span>${vs(match)}</span><span>${esc(nm(match.v))}</span></div></div>`;
+}
+function nowCard(){const c=SC[S.sc],n=M(),m=cur(),f=places().filter(x=>x.why==='fit')[0],b=(a,l)=>`<button class="btn" ${a}>${l}${S.view==='web'?`<span class="phone-only">${ic('forward')}</span>`:''}</button>`;let h=p(c.head),x='',a='';
  const time=`<span class="next-label">${t(n.k)}</span><strong>${hm(n.m)}</strong><span class="next-left">${t('left',{n:n.m-c.now})}</span>`,score=m?`<span class="next-label">${vs(m)}</span><strong>${sc(m)}</strong><span class="next-left">${t(stat(m,m.d))}</span>`:'';
  if(S.loc==='ab'){h=t('away');x=score;a=b('data-a="live"',t('live'))}
  else if(S.sc==='pre'){x=time;a=b('data-a="way"',t('way'))}
@@ -547,9 +559,11 @@ function nowCard(){const c=SC[S.sc],n=M(),m=cur(),f=places().filter(x=>x.why==='
 
  if(S.view==='web'){
    const heroImage=S.sc==='end'?'market':S.sc==='last'?'sunset':'match-walk';
-   return `<section class="feature day-hero">${art(heroImage,'cover')}
-     <div class="feature-copy"><div class="kicker">${t('home')} · ${esc(nm(S.ev.name))}<small>${d("시연 일정","Demo")}</small></div>
-      <h1>${h}</h1><div class="clock">${x}</div>${a}</div></section>`
+   const fixture=phoneFixture(n);
+   return `<section class="feature day-hero">
+     <picture class="match-visual"><source media="(max-width:700px)" srcset="./assets/identity/jeju-matchday.webp">${art(heroImage,'cover')}</picture>
+     <div class="feature-copy"><div class="kicker"><span class="phone-only">${ic('cup')}</span><span><span class="wide-label">${t('home')} · </span>${esc(nm(S.ev.name))}</span><small>${d("시연 일정","Demo")}</small></div>
+      ${fixture}<h1>${h}</h1><div class="clock">${x}</div>${a}</div></section>`
  }
  return`<section class="next"><div class="next-panel"><h2>${h}</h2>${x}${a}</div></section>`}
 const tour=i=>i?{n:p(TN[i].n),sp:TN[i].sp,type:TN[i].type,g:parse(TN[i].raw).map((m,k)=>({...m,i:k,t:mi(m.h)}))}:{n:esc(nm(S.ev.name)),sp:'lax',type:S.type,g:good().map((m,k)=>({...m,i:k,t:mi(m.h)}))};
@@ -569,15 +583,15 @@ function freeTime(){
  if(S.loc==='ab'||S.plan>=0||['pre','on'].includes(S.sc))return'';
  const fit=places().filter(x=>x.why==='fit').slice(0,3);
  if(!fit.length)return'';
- return `<section class="free-time"><div class="section-head"><div><h2>${t('gap',{n:M().m-SC[S.sc].now})}</h2><p class="sm">${t('gapS')}</p></div>
-  <button class="btn o" data-tab="jeju">${t('more')}${ic('forward')}</button></div><div class="tiles">${fit.map(tile).join('')}</div></section>`
+ return `<section class="free-time"><div class="section-head"><div><h2><span class="wide-label">${t('gap',{n:M().m-SC[S.sc].now})}</span><span class="phone-only">${p(['지금 떠날 수 있는 체험','Explore nearby','กิจกรรมใกล้ ๆ','今から楽しめる体験','现在可体验','現在可體驗','Trải nghiệm gần đây','Planes para ahora','À faire maintenant'])}</span></h2><p class="sm"><span class="wide-label">${t('gapS')}</span><span class="phone-only">${p(['왕복 이동 시간을 포함했어요','Includes round-trip travel','รวมเวลาเดินทางไปกลับ','往復の移動時間を含みます','含往返时间','含往返時間','Gồm thời gian đi và về','Incluye el viaje de ida y vuelta','Trajet aller-retour compris'])}</span></p></div>
+  <button class="btn o" data-tab="jeju">${t('more')}${ic('forward')}</button></div><div class="tiles">${fit.map(x=>tile(x,true)).join('')}</div></section>`
 }
 const storyName=()=>p(['스토리 모드','Story mode','โหมดเรื่องราว','ストーリー','故事模式','故事模式','Câu chuyện','Modo historia','Mode récit']);
 const storyCard=()=>`<a class="story-card" href="${brandURL()}">${art('lacrosse-day','cover')}<span><b>${p(['스토리 모드 보기','Watch Story mode','ดูโหมดเรื่องราว','ストーリーを見る','观看故事模式','觀看故事模式','Xem chế độ câu chuyện','Ver el modo historia','Voir le mode récit'])}${ic('forward')}</b><small>${p(['스크롤하며 제주의 하루를 미리 체험해 보세요.','Scroll through a day in Jeju, from the match to the sea.','เลื่อนเพื่อสัมผัสหนึ่งวันในเชจู','スクロールで済州の一日を体験できます。','滚动浏览，体验济州的一天。','捲動瀏覽，體驗濟州的一天。','Cuộn để trải nghiệm một ngày ở Jeju.','Desplázate y vive un día en Jeju.','Faites défiler une journée à Jeju.'])}</small></span></a>`;
 function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d);return{t:m.t,o:0,past:s==='done',h:evRow(m,0)}});
  if(S.loc==='kr'){const x=S.plan<0?0:places().find(x=>x.i===S.plan);
   if(x)L.push({t:c.now,o:1,h:`<div class="ev mine"><b>${hm(c.now)}</b><div><span>${p(x.n)}</span><small>${t('pl4')} ${hm(c.now+x.tot)}</small></div><button class="btn o" data-a="rm">${t('rm')}</button></div>`});
-  else if(S.view!=='web'&&!['pre','on'].includes(S.sc)){const f=places().filter(x=>x.why==='fit').slice(0,3);if(f.length)L.push({t:c.now,o:1,h:`<div class="gap"><div><b>${t('gap',{n:n.m-c.now})}</b><small>${t('gapS')}</small></div><div class="tiles">${f.map(tile).join('')}</div></div>`})}
+  else if(S.view!=='web'&&!['pre','on'].includes(S.sc)){const f=places().filter(x=>x.why==='fit').slice(0,3);if(f.length)L.push({t:c.now,o:1,h:`<div class="gap"><div><b>${t('gap',{n:n.m-c.now})}</b><small>${t('gapS')}</small></div><div class="tiles">${f.map(x=>tile(x)).join('')}</div></div>`})}
   if(n.k!=='nextg')L.push({t:n.m,o:2,h:`<div class="ev mine"><b>${hm(n.m)}</b><div><span>${t('back')}</span></div></div>`})}
  const past=S.view==='web'?L.filter(x=>x.past):[],rest=L.filter(x=>!past.includes(x));
  if(S.view==='web'&&past.length)return`<section class="sch day"><h2>${t('today')}</h2>${rest.sort((a,b)=>a.t-b.t||a.o-b.o).map(x=>x.h).join('')}<details class="past" ${rest.length?'':'open'}><summary>${pastName(past.length)}${ic('chevron')}</summary>${past.sort((a,b)=>a.t-b.t).map(x=>x.h).join('')}</details></section>`;
@@ -607,7 +621,7 @@ const callGrid=(guide=false)=>`<div class="call">${[[112,'police'],[119,'fire'],
 
 const V={
   home(){const c=SC[S.sc],ab=S.loc==='ab',msg=S.nt<0?(S.sc==='last'?0:c.msg):NT[S.nt];
-    return`${S.view==="app"?nowCard():freeTime()}<div class="main">${ab?'':quick()}${line()}</div><div class="side">${msg&&!ab?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}${ab?`<section class="sch"><h2>${t('awayJ')}</h2><p>${p(CU)}</p><div class="tiles">${places().slice(0,3).map(tile).join('')}</div><button class="btn o" data-tab="jeju">${t('more')}</button></section>`:`<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>`}${adCard()}</div>${S.view==='web'?storyCard():''}`},
+    return`${S.view==="app"?nowCard():freeTime()}<div class="main">${ab?'':quick()}${line()}</div><div class="side">${msg&&!ab?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}${ab?`<section class="sch"><h2>${t('awayJ')}</h2><p>${p(CU)}</p><div class="tiles">${places().slice(0,3).map(x=>tile(x)).join('')}</div><button class="btn o" data-tab="jeju">${t('more')}</button></section>`:`<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>`}${adCard()}</div>${S.view==='web'?storyCard():''}`},
   game(){const T0=S.gt<0?0:tour(S.gt),m=T0&&T0.g.find(m=>m.i===S.gm);
     if(!T0)return listings();
     if(!m){const D=[...new Set(T0.g.map(m=>m.d))];return`<div class="main">${crumb([[t('game'),-1],[T0.n]])}${D.map((d,k)=>`<section class="sch day"><h2>${t('day',{n:k+1})} <small>${esc(d)}</small></h2>${T0.g.filter(m=>m.d===d).sort((a,b)=>a.t-b.t).map(m=>evRow(m,S.gt)).join('')}</section>`).join('')}</div><div class="side"><section class="c"><b>${t('iB')}</b>${p(R[rk(T0.type)])}${S.gt||rk()==='none'?'':`<button class="btn" data-a="live">${t('live')}</button>`}</section>${S.gt?'':`<section class="c"><b>${t('news')}</b>${noticeList()}</section>`}<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${[...new Set(T0.g.map(m=>m.v))].map(esc).join('|')}"></div><p class="sm">${t('demo')}</p></section></div>`}
@@ -660,7 +674,7 @@ function topBar(){
     <div class="pj-dock">${items}<a class="to-story" href="${brandURL()}">${ic('play')}<span>${storyName()}</span></a></div>
    </nav>
    <div class="tools">
-    <button class="lang-code" data-a="lang" aria-label="${t('lg')}, ${LN[S.lang]}">${ic('globe')}${LN[S.lang]}</button>
+    <button class="lang-code" data-a="lang" aria-label="${t('lg')}, ${LN[S.lang]}">${ic('globe')}<span class="wide-label">${LN[S.lang]}</span><span class="phone-only">${code()}</span></button>
     ${bellBtn()}
     <button class="ib settings" data-a="set" aria-label="${t('set')}" title="${t('set')}">${ic('set')}</button>
    </div>
@@ -974,7 +988,7 @@ function placeView(i){
    <nav class="pv-tabs" aria-label="${p(x.n)}">${['info','map','rev','near'].map(tab).join('')}</nav>
    <section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span><span lang="ko">${ADDR[i]}</span> <span class="pv-tag">${say4('demo')}</span></span></li><li>${ic('clock')}<span>${say4('dur',{n:x.d})} · ${say4('till',{t:hm(PL[i][4])})}</span></li><li>${ic('won')}<span>${won(x)}</span></li></ul></section>
    <section class="pv-rev" id="pv-rev"><h3>${say4('rev')} ${REV[i].length}</h3><ul>${REV[i].map((r,k)=>review(r,i,k)).join('')}</ul></section>
-   <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(tile).join('')}</div></section>
+   <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(x=>tile(x)).join('')}</div></section>
    <footer class="pv-foot"><button class="btn o pv-cab" data-a="taxi">${ic('taxi')}${say4('taxi')}</button>${ok?`<button class="btn ${added?'o':'pv-add'}" data-add="${i}">${t(added?'added':'add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>
   </div>
   <section class="pv-map" id="pv-map"><h3>${say4('map')}</h3><div class="pv-canvas" id="pv-canvas"></div>
