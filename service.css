@@ -251,3 +251,26 @@ body{display:block;overflow:hidden;background:#080808}
 .web .tile .pic img{border-radius:0}
 .web .place-detail .pic{display:block}
 .web .pin svg,.web .pin.sel svg{background:#333}
+
+/* Compact icons stay legible in every language. The selected card shows the fare. */
+.mapv.big .poi::before{content:"";position:absolute;left:0;top:-1px;width:var(--reach);height:2px;transform-origin:0 50%;transform:rotate(var(--angle));background:#151516b0;pointer-events:none}
+.mapv.big .poi .pin{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;background:white;color:#161617;box-shadow:0 2px 7px #0005}
+.mapv.big .poi .pin svg{width:21px;height:21px;background:transparent;color:inherit;padding:0;border-radius:0;stroke-width:1.8}
+.mapv.big .poi .pin.no{background:#e6e6e6;color:#616161}
+.mapv.big .poi .pin.sel{background:#111;color:white;box-shadow:0 0 0 2px white,0 3px 10px #0005}
+@media(hover:hover){.mapv.big .poi .pin:hover{background:#80dfff;color:#111}}
+@media(max-width:860px){
+ .web #mprev .it{display:grid;grid-template-columns:min(29%,135px) 1fr;gap:16px;align-items:center}
+ .web #mprev .it .pic{aspect-ratio:1;border-radius:12px}
+ .web #mprev .it .tyt{margin:0}
+ .web #mprev .it b{font-size:18px;margin:3px 0}
+ .web #mprev .it .sm{margin:0}
+}
+@media(max-width:560px){
+ .web .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .web .chips button{justify-content:center;padding:4px;overflow-wrap:anywhere}
+}
+@media(min-width:375px) and (max-width:560px){
+ .web .chips:lang(ko){display:flex;gap:5px}
+ .web .chips:lang(ko) button{flex:1 auto;padding-inline:6px}
+}

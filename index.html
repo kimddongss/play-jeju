@@ -258,7 +258,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=26">
+<link rel="stylesheet" href="./service.css?v=27">
 <main id="root"></main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -273,7 +273,7 @@ const RAW=`08/21 10:00 일본 호주 제1경기장
 // 기본 언어: 0 한국어(개발용), 1 English(공모전 제출용). 주소 끝에 ?lang=en 을 붙이면 영어로 열립니다.
 const launch=new URLSearchParams(location.search);
 const DEFAULT_LANG=0,QL=L.indexOf(new URLSearchParams(location.search).get('lang'));
-let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'gap',tab:['game','jeju','help'].includes(launch.get('tab'))?launch.get('tab'):'home',age:'20',consent:true,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plan:-1,thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,gt:-1,gm:-1,mode:'list',ty:-1,mp:0};
+let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'gap',tab:['game','jeju','help'].includes(launch.get('tab'))?launch.get('tab'):'home',age:'20',consent:true,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plan:-1,thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1};
 const T={
 nb:['이웃','Neighbors','เพื่อนบ้าน','ご近所'],
 nextg:['다음 경기','Next game','แข่งนัดถัดไป','次の試合'],left:['{n}분 남음','{n} min left','เหลือ {n} นาที','残り{n}分'],
@@ -380,6 +380,10 @@ const placePhoto=i=>{const img=`<img class="place-photo" src="${i<4?'./assets/je
 /* 아이콘: 설정(톱니바퀴), 공지(벨), AI(스파클) 추가 및 교체 */
 const ICO={
   forward:'M4 12h16M13 5l7 7-7 7',chevron:'M9 5l7 7-7 7',
+  horse:'M5 21c0-4 4-6 6-9l-6 2-2-3 5-6V2l4 2c6 0 9 8 9 17H5zM10 8h.01M13 4q5 5 4 12',
+  mask:'M4 8h12q2 0 2 2v4q0 4-4 4h-1l-3-4-3 4H6q-4 0-4-4v-4q0-2 2-2zM22 3v11q0 8-8 8h-3M7 11l-2 2',
+  kayak:'M2 13h20l-4 5H6l-4-5zM7 15 18 4M14 6l3-4 3 3-4 3zM2 21q2-2 5 0t5 0 5 0 5 0',
+  stall:'M5 4h14l3 6c0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0zM4 13v7h16v-7M9 20v-4h6v4',
   ty4:'M2 13l5-8 4 6 3-4 8 8M2 18q2-2 5 0t5 0 5 0 5 0',
   game:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4',
   jeju:'M2 19 9 8l4 5 2-3 7 9z',
@@ -473,7 +477,7 @@ const V={
     if(!T0)return listings();
     if(!m){const D=[...new Set(T0.g.map(m=>m.d))];return`<div class="main">${crumb([[t('game'),-1],[T0.n]])}${D.map((d,k)=>`<section class="sch day"><h2>${t('day',{n:k+1})} <small>${esc(d)}</small></h2>${T0.g.filter(m=>m.d===d).sort((a,b)=>a.t-b.t).map(m=>evRow(m,S.gt)).join('')}</section>`).join('')}</div><div class="side"><section class="c"><b>${t('iB')}</b>${p(R[rk(T0.type)])}${S.gt||rk()==='none'?'':`<button class="btn" data-a="live">${t('live')}</button>`}</section>${S.gt?'':`<section class="c"><b>${t('news')}</b>${noticeList()}</section>`}<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${[...new Set(T0.g.map(m=>m.v))].map(esc).join('|')}"></div><p class="sm">${t('demo')}</p></section></div>`}
     const s=gst(m,S.gt),xy=VXY[m.v];return`<div class="main">${crumb([[t('game'),-1],[T0.n,S.gt],[vs(m)]])}<section class="c vsc"><em class="${s}">${t(s)}</em><div><b>${esc(nm(m.a))}</b><strong>${['soon','delay'].includes(s)?esc(m.h):sc(m)}</strong><b>${esc(nm(m.b))}</b></div>${s==='onair'?`<button class="btn" data-a="live">${t('live')}</button>`:''}</section><section class="sch"><h2>${t('info')}</h2><dl>${[['iT',T0.n],['iS',t(T0.sp)],['iD',`${esc(m.d)} ${esc(m.h)}`],['iG',hm(Math.max(0,m.t-60))],['ven',esc(nm(m.v))],['iB',p(R[rk(T0.type)])]].map(([k,v])=>`<div><dt>${t(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></section></div><div class="side">${xy?`<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${esc(m.v)}"></div><p class="sm">${t('demo')}</p><a class="btn o" href="https://map.kakao.com/link/to/${encodeURIComponent(nm(m.v))},${xy}" target="_blank" rel="noopener noreferrer">${t('kmap')}</a></section>`:`<section class="c"><b>${t('ven')}</b>${esc(nm(m.v))}</section>`}</div>`},
-  jeju(){const L2=shown();return`<div class="full"><div class="jh"><div><h2>${t('free')}</h2><p class="sm">${t('freeS',{t:hm(M().m)})} · ${d('시연용 일정','Sample itinerary')}</p></div><div class="seg">${[['list','vList'],['map','vMap']].map(([m,k])=>`<button data-mode="${m}" aria-pressed="${S.mode===m}">${ic(m)}${t(k)}</button>`).join('')}</div></div><div class="chips">${[-1,4,0,1,2,3].map(i=>`<button class="${i<0?'':'k'+i}" data-ty2="${i}" aria-pressed="${S.ty===i}">${i<0?'':ic('ty'+i)}${t(i<0?'all':'ty'+i)}</button>`).join('')}</div>${S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev">${prev()}</div></div><p class="sm">${t('demo')}</p>`:`<div class="pl">${L2.map((x,k)=>`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${!k&&x.why==='fit'?`<i class="best">${t('best')}</i>`:''}<div>${tyTag(x.i)}<b>${p(x.n)}</b><span class="s">${t(x.why,{n:x.tot})}</span><span class="sm">${won(x)}</span></div></button>`).join('')}</div>`}<section class="nbs"><h2>${t('nbT')}</h2><div class="pl">${NB.map((_,i)=>`<div class="c">${say(i)}</div>`).join('')}</div></section></div>`},
+  jeju(){const L2=shown();return`<div class="full"><div class="jh"><div><h2>${t('free')}</h2><p class="sm">${t('freeS',{t:hm(M().m)})} · ${d('시연용 일정','Sample itinerary')}</p></div><div class="seg">${[['list','vList'],['map','vMap']].map(([m,k])=>`<button data-mode="${m}" aria-pressed="${S.mode===m}">${ic(m)}${t(k)}</button>`).join('')}</div></div><div class="chips">${[-1,4,0,1,2,3].map(i=>`<button class="${i<0?'':'k'+i}" data-ty2="${i}" aria-pressed="${S.ty===i}">${i<0?'':ic('ty'+i)}${t(i<0?'all':'ty'+i)}</button>`).join('')}</div>${S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div><p class="sm">${t('demo')}</p>`:`<div class="pl">${L2.map((x,k)=>`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${!k&&x.why==='fit'?`<i class="best">${t('best')}</i>`:''}<div>${tyTag(x.i)}<b>${p(x.n)}</b><span class="s">${t(x.why,{n:x.tot})}</span><span class="sm">${won(x)}</span></div></button>`).join('')}</div>`}<section class="nbs"><h2>${t('nbT')}</h2><div class="pl">${NB.map((_,i)=>`<div class="c">${say(i)}</div>`).join('')}</div></section></div>`},
   help(){const o=S.view==='web'?'open':'',top=(k,h)=>`<details class="sch topic" ${o}><summary><h2>${t(k)}</h2></summary>${h}</details>`;
     return`<div class="main">${callGrid()}${emergencyActions(false)}<dl class="c cdl">${[112,119,1330].map(n=>`<div><dt>${n}</dt><dd>${t('cd'+n)}</dd></div>`).join('')}</dl>${top('tx',`<ol><li>${t('tx1')}</li><li>${t('tx2')}</li><li>${t('tx3')}</li></ol><h3>${t('txF')}</h3><dl>${[['txA','4,300 '],['txB','+100 '],['txC','+20%'],['txD','+1,000 ']].map(([k,v])=>`<div><dt>${t(k)}</dt><dd>${S.lang?v:v.trim()}${v.endsWith('%')?'':t('won')}</dd></div>`).join('')}</dl>${src([[d('제주버스정보시스템 (2024.7.1 요금)','Jeju Bus Information System (fares from 1 July 2024)'),'https://bus.jeju.go.kr/publicTrafficInformation/taxiInfo'],VJ])}`)}${top('kr',`<p class="sm">${t('krS')}</p>${say2(KR,'k')}${src([VJ])}`)}${top('jj',`<p>${t('jjS')}</p>${say2(JJ,'j')}${src([[d('제주특별자치도 발표 보도','Jeju Province, news report'),'https://www.fnnews.com/news/202610091121551769'],VJ])}`)}</div><div class="side"><h3 style="margin-bottom:-4px">${t('tools')}</h3><button class="mc" data-cam="0">${ic('cam')}<div><b>${t('mT')}</b><span>${t('mS')}</span></div></button>${[['itp','chat'],['lost','help']].map(([k,i])=>`<button class="mc" data-hand="${k}">${ic(i)}<div><b>${t(k)}</b><span>${t(k+'S')}</span></div></button>`).join('')}<a class="mc" href="tel:064-740-6000">${ic('tel')}<div><b>${t('jto')} 064-740-6000</b><span>${t('jtoS')}</span></div></a><section class="sch rule"><h2>${t('rule')}</h2>${[['eti',t('etiS')],['night',p(SC.last.msg)],['drink',p(QA[1][1])],['trash',p(QA[3][1])],['walk',t('walkS')]].map(([k,x],i)=>`<details ${i?'':'open'}><summary>${t(k)}</summary><p>${x}</p></details>`).join('')}${src([VJ,[d('제주경찰청 안내 보도','Jeju Police notice, news report'),'https://www.scmp.com/news/asia/east-asia/article/3322443/south-koreas-jeju-issues-multilingual-dos-and-donts-list-unruly-tourists']])}</section></div>`}
 };
@@ -608,15 +612,65 @@ const toastBar=()=>S.toast?`<div class="toast" role="status"><span>${esc(S.toast
 
 /* 지도: Leaflet + OpenStreetMap. 다시 그릴 때 보던 위치를 이어 준다 */
 let maps=[],mview={};
+// Keep nearby experiences individually tappable at the current map scale.
+function spreadPins(points){
+  const pos=points.map(({x,y})=>({x,y}));
+  for(let pass=0;pass<32;pass++){
+    let settled=true;
+    for(let i=0;i<pos.length;i++)for(let j=0;j<i;j++){
+      const a=pos[i],b=pos[j],dx=a.x-b.x,dy=a.y-b.y;
+      const dist=Math.hypot(dx,dy);
+      if(dist>=49)continue;
+      const move=(49.1-dist)/2;
+      const x=dist?move*dx/dist:move,y=dist?move*dy/dist:0;
+      a.x+=x;a.y+=y;b.x-=x;b.y-=y;settled=false;
+    }
+    if(settled)break;
+  }
+  return pos.map(({x,y},i)=>[Math.round(x-points[i].x),Math.round(y-points[i].y)]);
+}
+function experienceMarkers(map,pts){
+  if(!pts.some(({x})=>x.i===S.mp))S.mp=pts[0].x.i;
+  const markers=pts.map(({xy,x})=>{
+    const symbol=['ty0','ty1','ty2','ty3','stall','jeju','horse','mask','kayak'][x.i];
+    const html=`<span class="pin ${x.why==='fit'?'':'no'}" data-pin="${x.i}">${ic(symbol)}</span>`;
+    const title=p(x.n)+' · '+won(x);
+    const marker=window.L.marker(xy,{title,riseOnHover:true,icon:window.L.divIcon({className:'pinw poi',html,iconSize:[0,0]})}).addTo(map);
+    const node=marker.getElement(),pin=node.querySelector('.pin');
+    node.setAttribute('aria-label',`${p(x.n)}, ${t('ty'+PT[x.i])}, ${won(x)}`);
+    const choose=()=>{S.mp=x.i;$('mprev').innerHTML=prev();highlight()};
+    marker.on('click',choose);
+    marker.on('keydown',e=>{if(['Enter',' '].includes(e.originalEvent.key)){e.originalEvent.preventDefault();choose()}});
+    return {node,pin,xy,id:x.i};
+  });
+  function highlight(){
+    markers.forEach(({node,pin,id})=>{
+      pin.classList.toggle('sel',id===S.mp);
+      node.setAttribute('aria-pressed',String(id===S.mp));
+    });
+  }
+  function arrange(){
+    const offsets=spreadPins(markers.map(({xy})=>map.latLngToLayerPoint(xy)));
+    markers.forEach(({node,pin},i)=>{
+      const [dx,dy]=offsets[i];
+      pin.style.left=dx+'px';pin.style.top=dy+'px';
+      node.style.setProperty('--reach',Math.hypot(dx,dy)+'px');
+      node.style.setProperty('--angle',Math.atan2(dy,dx)+'rad');
+    });
+  }
+  highlight();arrange();map.on('zoomend resize',arrange);
+}
 function mountMaps(){maps.forEach(m=>m.remove());maps=[];if(!window.L?.map)return;
   document.querySelectorAll('[data-map]').forEach(el=>{const k=el.dataset.map,big=k==='*',pts=big?shown().map(x=>({xy:PXY[x.i],x})):k.split('|').filter(v=>VXY[v]).map(v=>({xy:VXY[v],v}));if(!pts.length)return;
     const m=window.L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true}),id=k+S.ty+S.view;m.attributionControl.setPrefix('');
     window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
     if(mview[id])m.setView(...mview[id]);else if(pts.length>1)m.fitBounds(pts.map(a=>a.xy),{padding:[56,46],maxZoom:15});else m.setView(pts[0].xy,14);
     m.on('moveend',()=>{mview[id]=[m.getCenter(),m.getZoom()]});
-    pts.forEach(({xy,x,v})=>{const h=big?`<span class="pin k${PT[x.i]} ${x.why==='fit'?'':'no'} ${x.i===S.mp?'sel':''}" data-pin="${x.i}">${ic('ty'+PT[x.i])}<b>${x.pr==null?t('quote'):x.pr==='0'?t('zero'):'₩'+x.pr}</b></span>`:`<span class="pin sel">${ic('way')}<b>${esc(nm(v))}</b></span>`;
-      const k=window.L.marker(xy,{icon:window.L.divIcon({className:'pinw',html:h,iconSize:[0,0]}),keyboard:big,riseOnHover:true}).addTo(m);
-      if(big){k.getElement().setAttribute('aria-label',`${p(x.n)}, ${t('ty'+PT[x.i])}, ${won(x)}`);const go=()=>{S.mp=x.i;$('mprev').innerHTML=prev();el.querySelectorAll('.pin').forEach(q=>q.classList.toggle('sel',+q.dataset.pin===x.i))};k.on('click',go);k.on('keypress',e=>{if(e.originalEvent.key==='Enter')go()})}});
+    if(big)experienceMarkers(m,pts);
+    else pts.forEach(({xy,v})=>{
+      const html=`<span class="pin sel">${ic('way')}<b>${esc(nm(v))}</b></span>`;
+      window.L.marker(xy,{icon:window.L.divIcon({className:'pinw',html,iconSize:[0,0]}),keyboard:false}).addTo(m)
+    });
     maps.push(m)})}
 addEventListener('load',()=>mountMaps());
 let last='',dt=null,tTimer=null;
