@@ -70,3 +70,6 @@ textarea,input,select{width:100%;border:1px solid var(--line);background:var(--s
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .sum dd{white-space:nowrap}.sum:not(.in)>div:last-child{flex-grow:1.6}.sum.in dd+dd{white-space:normal}
 [data-theme=dark] .toast{background:#323b48}
+
+.why{display:grid;gap:8px}.why button{display:flex;align-items:center;gap:12px;min-height:54px;border:0;border-radius:14px;background:var(--weak);padding:8px 16px;font-size:1.0625rem;font-weight:650;text-align:start}.why i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--idle);display:grid;place-items:center}.why [aria-checked=true]{background:var(--blue-bg);color:var(--blue)}.why [aria-checked=true] i{border-color:var(--blue);background:var(--blue);color:var(--surface)}.why .i{width:14px;height:14px;stroke-width:3.4}
+.lab span{font-weight:550}.slots button{font-size:1.0625rem;font-weight:720;font-variant-numeric:tabular-nums}.sent-times{margin-top:8px;font-variant-numeric:tabular-nums}.ai-line{display:flex;gap:10px;margin-top:12px;font-size:.9375rem;color:var(--soft)}.ai-line .i{width:20px;height:20px;margin-top:2px;color:var(--blue)}.ai-line b{color:var(--ink);font-weight:720}.btn:disabled{opacity:.45;cursor:default}

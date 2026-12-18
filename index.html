@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="65-talk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="66-offer"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -70,7 +70,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 .tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
 .story-link:hover{background:var(--raised);color:#ffab61}
 @media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
-</style><link rel="stylesheet" href="./navigation.css?v=65-talk"></head><body>
+</style><link rel="stylesheet" href="./navigation.css?v=66-offer"></head><body>
 <dialog id="demo-panel" aria-labelledby="demo-name">
  <div class="dialog-title"><h2 id="demo-name">시연 설정</h2><button type="button" data-a="closeDemo" aria-label="닫기">×</button></div>
  <div id="demo"></div>
@@ -267,19 +267,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=65-talk">
-<link rel="stylesheet" href="./transit/bus.css?v=65-talk">
-<link rel="stylesheet" href="./structure.css?v=65-talk">
-<link rel="stylesheet" href="./light.css?v=65-talk">
-<link rel="stylesheet" href="./layout.css?v=65-talk">
-<link rel="stylesheet" href="./place.css?v=65-talk">
+<link rel="stylesheet" href="./service.css?v=66-offer">
+<link rel="stylesheet" href="./transit/bus.css?v=66-offer">
+<link rel="stylesheet" href="./structure.css?v=66-offer">
+<link rel="stylesheet" href="./light.css?v=66-offer">
+<link rel="stylesheet" href="./layout.css?v=66-offer">
+<link rel="stylesheet" href="./place.css?v=66-offer">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=65-talk">
-<link rel="stylesheet" href="./pickup.css?v=65-talk">
-<link rel="stylesheet" href="./talk.css?v=65-talk">
-<link rel="stylesheet" href="./shape.css?v=65-talk">
-<script defer src="./pickup.js?v=65-talk"></script>
-<script defer src="./transit/bus.js?v=65-talk"></script>
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=66-offer">
+<link rel="stylesheet" href="./pickup.css?v=66-offer">
+<link rel="stylesheet" href="./talk.css?v=66-offer">
+<link rel="stylesheet" href="./shape.css?v=66-offer">
+<script defer src="./pickup.js?v=66-offer"></script>
+<script defer src="./transit/bus.js?v=66-offer"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
  <defs>
@@ -349,10 +349,10 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
  </defs>
 </svg>
 <main id="root"></main>
-<script src="./places.js?v=65-talk"></script>
-<script src="./book.js?v=65-talk"></script>
-<script src="./talk.js?v=65-talk"></script>
-<script src="./device.js?v=65-talk"></script>
+<script src="./places.js?v=66-offer"></script>
+<script src="./book.js?v=66-offer"></script>
+<script src="./talk.js?v=66-offer"></script>
+<script src="./device.js?v=66-offer"></script>
 <script>if(!window.pjDevice){
 if(window!==window.top&&new URLSearchParams(location.search).has("pjScreen"))document.documentElement.setAttribute("data-handset","");
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -386,7 +386,7 @@ const browserLang=()=>{
   return 1;
 };
 const QL=L.indexOf(launch.get('lang')),DEFAULT_LANG=browserLang();
-let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'day',...parsePage(launch),who:'c',n:2,area:'all',stay:'aewol',due:{k:'bed',t:1260},age:'20',consent:false,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plans:[],games:[],thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,tip:true,undo:null,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1};
+let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'day',...parsePage(launch),who:'c',n:2,area:'all',stay:'aewol',due:{k:'bed',t:1260},age:'20',consent:false,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plans:[],games:[],thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,tip:true,undo:null,push:null,queue:[],unread:false,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1};
 const T={
 nb:['이웃','Neighbors','เพื่อนบ้าน','ご近所'],
 nextg:['다음 경기','Next game','แข่งนัดถัดไป','次の試合'],left:['{n}분 남음','{n} min left','เหลือ {n} นาที','残り{n}分'],
@@ -467,7 +467,7 @@ gContact:['분실물·문의', 'Lost & found', 'ของหาย', '忘れ物�
 gTrip:['교통·여행', 'Getting around', 'การเดินทาง', '交通・旅行', '交通与旅行', '交通與旅遊', 'Đi lại', 'Transporte', 'Transport'],
 ty4:['액티비티','Activities','กิจกรรม','アクティビティ','户外活动','戶外活動','Hoạt động','Actividades','Activités'],
 quote:['요금 문의','Enquire for rates','สอบถามราคา','料金は要問合せ','咨询价格','查詢價格','Hỏi giá','Consultar tarifa','Tarif sur demande'],
-day:['{n}일차', 'Day {n}', 'วันที่ {n}', '{n}日目', '第{n}天', '第{n}天', 'Ngày {n}', 'Día {n}', 'Jour {n}'],sun:['맑음', 'Sunny', 'แดดออก', '晴れ', '晴', '晴', 'Nắng', 'Soleado', 'Ensoleillé'],wet:['비', 'Rain', 'ฝนตก', '雨', '雨', '雨', 'Mưa', 'Lluvia', 'Pluie'],today:['오늘의 일정', 'Your day', 'วันนี้ของคุณ', '今日の予定', '今日行程', '今日行程', 'Lịch hôm nay', 'Tu día', 'Votre journée'],done:['종료', 'Ended', 'จบแล้ว', '終了', '已结束', '已結束', 'Đã kết thúc', 'Terminado', 'Terminé'],onair:['진행 중', 'Live now', 'กำลังแข่ง', '試合中', '进行中', '進行中', 'Đang diễn ra', 'En juego', 'En cours'],delay:['지연', 'Delayed', 'ล่าช้า', '遅延', '延迟', '延遲', 'Bị hoãn', 'Retrasado', 'Retardé'],soon:['예정', 'Upcoming', 'กำลังจะมา', '予定', '即将开始', '即將開始', 'Sắp tới', 'Próximo', 'À venir'],back:['숙소로 돌아갈 시간', 'Time to head back', 'เวลากลับที่พัก', '宿に戻る時間', '返回住处的时间', '返回住處的時間', 'Giờ về chỗ nghỉ', 'Hora de volver', 'Heure du retour'],gap:['비는 시간 {n}분', '{n} min free', 'เวลาว่าง {n} นาที', '空き時間 {n}分', '空闲{n}分钟', '空閒{n}分鐘', 'Rảnh {n} phút', '{n} min libres', '{n} min libres'],gapS:['시간 안에 다녀올 수 있는 곳이에요', 'You can be back in time from these', 'ไปแล้วกลับมาทันเวลา', '時間内に戻れる場所です', '这些地方来得及往返', '這些地方來得及往返', 'Những nơi đi về kịp giờ', 'Lugares de los que vuelves a tiempo', 'Des lieux d’où vous revenez à temps'],use:['시간 안에 갈 수 있는 곳 보기', 'See places that fit', 'ดูที่ที่ไปทันเวลา', '時間内に行ける場所を見る', '查看时间内能去的地方', '查看時間內能去的地方', 'Xem nơi kịp đi', 'Ver lugares a tiempo', 'Voir les lieux à temps'],more:['더 보기', 'See more', 'ดูเพิ่ม', 'もっと見る', '查看更多', '查看更多', 'Xem thêm', 'Ver más', 'Voir plus'],way:['경기장 길찾기', 'Get to the stadium', 'ไปสนาม', '競技場への行き方', '前往赛场', '前往賽場', 'Đường đến sân', 'Cómo llegar', 'Aller au stade'],shut:['셔틀버스 출발', 'Shuttle leaves', 'รถรับส่งออก', 'シャトル出発', '班车出发', '接駁車出發', 'Xe đưa đón khởi hành', 'Sale el autobús', 'Départ de la navette'],shutA:['경기장 도착', 'Arrive at the stadium', 'ถึงสนาม', '競技場に到着', '到达赛场', '抵達賽場', 'Đến sân', 'Llegada al estadio', 'Arrivée au stade'],dine:['저녁 식당 보기', 'See dinner spot', 'ดูร้านมื้อเย็น', '夕食の店を見る', '查看晚餐餐厅', '查看晚餐餐廳', 'Xem quán ăn tối', 'Ver dónde cenar', 'Voir où dîner'],okb:['확인했어요', 'Got it', 'รับทราบ', '確認しました', '我知道了', '我知道了', 'Đã hiểu', 'Entendido', 'C’est noté'],okd:['고마워요. 이웃에게도 좋은 밤이 될 거예요.', 'Thank you. Your neighbors will sleep well too.', 'ขอบคุณ เพื่อนบ้านก็จะหลับสบายเช่นกัน', 'ありがとう。ご近所もよい夜になります。', '谢谢。邻居们也会有个安静的夜晚。', '謝謝。鄰居們也會有個安靜的夜晚。', 'Cảm ơn bạn. Hàng xóm cũng sẽ ngủ ngon.', 'Gracias. Tus vecinos también descansarán.', 'Merci. Vos voisins dormiront bien aussi.'],qm:['메뉴 번역', 'Menu', 'แปลเมนู', 'メニュー翻訳', '菜单翻译', '菜單翻譯', 'Dịch menu', 'Menú', 'Menu'],qw:['길찾기', 'Route', 'เส้นทาง', '行き方', '路线', '路線', 'Đường đi', 'Ruta', 'Trajet'],qe:['긴급 전화', 'Emergency', 'ฉุกเฉิน', '緊急電話', '紧急电话', '緊急電話', 'Khẩn cấp', 'Urgencias', 'Urgences'],map:['경기장에서 가는 시간', 'Travel time from the stadium', 'เวลาเดินทางจากสนาม', '競技場からの移動時間', '从赛场出发的时间', '從賽場出發的時間', 'Thời gian đi từ sân', 'Tiempo desde el estadio', 'Temps depuis le stade'],min:['{n}분', '{n} min', '{n} นาที', '{n}分', '{n}分钟', '{n}分鐘', '{n} phút', '{n} min', '{n} min'],ven:['경기장', 'Stadium', 'สนาม', '競技場', '赛场', '賽場', 'Sân đấu', 'Estadio', 'Stade'],ask2:['하루방에게 물어봐','Ask Harubang','ถามฮารูบัง','ハルバンに聞く','问石头爷爷','問石頭爺爺','Hỏi Harubang','Pregunta a Harubang','Demande à Harubang'],ip:["통역 담당자와 안내 데스크에 전달했어요. 곧 연락드릴게요.", "We told an interpreter and the help desk. They will contact you soon.", "แจ้งล่ามและจุดบริการแล้ว จะติดต่อกลับเร็วๆ นี้", "通訳担当と案内デスクに伝えました。まもなく連絡します。", "已转告翻译人员和服务台，很快会联系您。", "已轉告翻譯人員和服務台，很快會聯絡您。", "Đã báo cho phiên dịch và quầy hỗ trợ. Họ sẽ sớm liên hệ bạn.", "Avisamos a un intérprete y al mostrador. Te contactarán pronto.", "Un interprète et l’accueil sont prévenus. Ils vous contacteront bientôt."],itp:['통역 연결', 'Reach an interpreter', 'ติดต่อล่าม', '通訳につなぐ', '联系翻译', '聯絡翻譯', 'Gặp phiên dịch', 'Hablar con un intérprete', 'Joindre un interprète'],itpS:['AI로 해결되지 않을 때 사람에게 전달해요', 'When AI is not enough, we pass it to a person', 'เมื่อ AI ช่วยไม่ได้ เราจะส่งต่อให้เจ้าหน้าที่', 'AIで解決しないときは人につなぎます', 'AI无法解决时转给工作人员', 'AI無法解決時轉給工作人員', 'Khi AI chưa đủ, chúng tôi chuyển cho người thật', 'Si la IA no basta, te atiende una persona', 'Si l’IA ne suffit pas, une personne prend le relais'],lost:['분실물 신고', 'Report a lost item', 'แจ้งของหาย', '忘れ物の届け出', '登记失物', '登記失物', 'Báo mất đồ', 'Avisar de un objeto perdido', 'Signaler un objet perdu'],lostS:['안내 데스크에 바로 전달해요', 'Sent straight to the help desk', 'ส่งถึงจุดบริการทันที', '案内デスクにすぐ伝えます', '直接转给服务台', '直接轉給服務台', 'Gửi thẳng đến quầy hỗ trợ', 'Llega directo al mostrador', 'Transmis directement à l’accueil'],handH:['내용을 간단히 적어주세요 (예: 물건/위치 또는 필요한 도움)', 'Briefly describe what you need (item/place or help)', 'ระบุรายละเอียดสั้นๆ', '内容を簡単に入力してください','请简单填写（物品、地点或需要的帮助）','請簡單填寫（物品、地點或需要的協助）','Ghi ngắn gọn (đồ vật, địa điểm hoặc việc cần giúp)','Descríbelo brevemente (objeto, lugar o ayuda)','Décrivez brièvement (objet, lieu ou aide)'],rule:['제주에서 지켜주세요', 'Good to know in Jeju', 'ข้อควรรู้ในเชจู', '済州でのお願い', '在济州请遵守', '在濟州請遵守', 'Cần biết ở Jeju', 'Conviene saber en Jeju', 'Bon à savoir à Jeju'],night:['밤에는 조용히', 'Quiet at night', 'กลางคืนโปรดเงียบ', '夜は静かに', '夜间请安静', '夜間請安靜', 'Giữ yên lặng ban đêm', 'Silencio por la noche', 'Calme la nuit'],drink:['술과 나이', 'Alcohol and age', 'แอลกอฮอล์และอายุ', 'お酒と年齢', '饮酒与年龄', '飲酒與年齡', 'Rượu và độ tuổi', 'Alcohol y edad', 'Alcool et âge'],trash:['쓰레기 버리기', 'Throwing away trash', 'การทิ้งขยะ', 'ゴミの捨て方', '垃圾投放', '垃圾投放', 'Vứt rác', 'Dónde tirar la basura', 'Jeter ses déchets'],news:['대회 공지', 'Notices', 'ประกาศ', 'お知らせ', '赛事通知', '賽事通知', 'Thông báo', 'Avisos', 'Annonces'],away:['제주에서 열리는 경기를 어디서든 보세요', 'Watch Jeju’s games from anywhere', 'ดูการแข่งขันที่เชจูได้จากทุกที่', '済州の試合をどこからでも', '随时随地观看济州的比赛', '隨時隨地觀看濟州的比賽', 'Xem các trận đấu ở Jeju từ mọi nơi', 'Mira los partidos de Jeju desde cualquier lugar', 'Suivez les matchs de Jeju où que vous soyez'],awayJ:['이 경기가 열리는 제주', 'Jeju, where it is played', 'เชจู สถานที่จัดการแข่งขัน', 'この試合が開かれる済州', '比赛举办地济州', '比賽舉辦地濟州', 'Jeju, nơi diễn ra trận đấu', 'Jeju, donde se juega', 'Jeju, où se joue le match'],preH:["곧 경기가 시작돼요", "The next game starts soon", "การแข่งขันใกล้เริ่มแล้ว", "まもなく試合開始です", "比赛即将开始", "比賽即將開始", "Trận đấu sắp bắt đầu", "El próximo partido empieza pronto", "Le prochain match commence bientôt"],onH:['지금 경기 중이에요', 'The game is on', 'กำลังแข่งขัน', '試合中です', '比赛进行中', '比賽進行中', 'Trận đấu đang diễn ra', 'El partido está en juego', 'Le match est en cours'],tools:['현장 도움 도구', 'Field tools', 'เครื่องมือช่วยเหลือ', '現場サポートツール','现场帮助工具','現場協助工具','Công cụ hỗ trợ','Herramientas de ayuda','Outils d’aide']};
+day:['{n}일차', 'Day {n}', 'วันที่ {n}', '{n}日目', '第{n}天', '第{n}天', 'Ngày {n}', 'Día {n}', 'Jour {n}'],sun:['맑음', 'Sunny', 'แดดออก', '晴れ', '晴', '晴', 'Nắng', 'Soleado', 'Ensoleillé'],wet:['비', 'Rain', 'ฝนตก', '雨', '雨', '雨', 'Mưa', 'Lluvia', 'Pluie'],today:['오늘의 일정', 'Your day', 'วันนี้ของคุณ', '今日の予定', '今日行程', '今日行程', 'Lịch hôm nay', 'Tu día', 'Votre journée'],done:['종료', 'Ended', 'จบแล้ว', '終了', '已结束', '已結束', 'Đã kết thúc', 'Terminado', 'Terminé'],onair:['진행 중', 'Live now', 'กำลังแข่ง', '試合中', '进行中', '進行中', 'Đang diễn ra', 'En juego', 'En cours'],delay:['지연', 'Delayed', 'ล่าช้า', '遅延', '延迟', '延遲', 'Bị hoãn', 'Retrasado', 'Retardé'],soon:['예정', 'Upcoming', 'กำลังจะมา', '予定', '即将开始', '即將開始', 'Sắp tới', 'Próximo', 'À venir'],back:['숙소로 돌아갈 시간', 'Time to head back', 'เวลากลับที่พัก', '宿に戻る時間', '返回住处的时间', '返回住處的時間', 'Giờ về chỗ nghỉ', 'Hora de volver', 'Heure du retour'],gap:['비는 시간 {n}분', '{n} min free', 'เวลาว่าง {n} นาที', '空き時間 {n}分', '空闲{n}分钟', '空閒{n}分鐘', 'Rảnh {n} phút', '{n} min libres', '{n} min libres'],gapS:['시간 안에 다녀올 수 있는 곳이에요', 'You can be back in time from these', 'ไปแล้วกลับมาทันเวลา', '時間内に戻れる場所です', '这些地方来得及往返', '這些地方來得及往返', 'Những nơi đi về kịp giờ', 'Lugares de los que vuelves a tiempo', 'Des lieux d’où vous revenez à temps'],use:['시간 안에 갈 수 있는 곳 보기', 'See places that fit', 'ดูที่ที่ไปทันเวลา', '時間内に行ける場所を見る', '查看时间内能去的地方', '查看時間內能去的地方', 'Xem nơi kịp đi', 'Ver lugares a tiempo', 'Voir les lieux à temps'],more:['더 보기', 'See more', 'ดูเพิ่ม', 'もっと見る', '查看更多', '查看更多', 'Xem thêm', 'Ver más', 'Voir plus'],way:['경기장 길찾기', 'Get to the stadium', 'ไปสนาม', '競技場への行き方', '前往赛场', '前往賽場', 'Đường đến sân', 'Cómo llegar', 'Aller au stade'],shut:['셔틀버스 출발', 'Shuttle leaves', 'รถรับส่งออก', 'シャトル出発', '班车出发', '接駁車出發', 'Xe đưa đón khởi hành', 'Sale el autobús', 'Départ de la navette'],shutA:['경기장 도착', 'Arrive at the stadium', 'ถึงสนาม', '競技場に到着', '到达赛场', '抵達賽場', 'Đến sân', 'Llegada al estadio', 'Arrivée au stade'],dine:['저녁 식당 보기', 'See dinner spot', 'ดูร้านมื้อเย็น', '夕食の店を見る', '查看晚餐餐厅', '查看晚餐餐廳', 'Xem quán ăn tối', 'Ver dónde cenar', 'Voir où dîner'],okb:['확인했어요', 'Got it', 'รับทราบ', '確認しました', '我知道了', '我知道了', 'Đã hiểu', 'Entendido', 'C’est noté'],okd:['고마워요. 이웃에게도 좋은 밤이 될 거예요.', 'Thank you. Your neighbors will sleep well too.', 'ขอบคุณ เพื่อนบ้านก็จะหลับสบายเช่นกัน', 'ありがとう。ご近所もよい夜になります。', '谢谢。邻居们也会有个安静的夜晚。', '謝謝。鄰居們也會有個安靜的夜晚。', 'Cảm ơn bạn. Hàng xóm cũng sẽ ngủ ngon.', 'Gracias. Tus vecinos también descansarán.', 'Merci. Vos voisins dormiront bien aussi.'],qm:['메뉴 번역', 'Menu', 'แปลเมนู', 'メニュー翻訳', '菜单翻译', '菜單翻譯', 'Dịch menu', 'Menú', 'Menu'],qw:['길찾기', 'Route', 'เส้นทาง', '行き方', '路线', '路線', 'Đường đi', 'Ruta', 'Trajet'],qe:['긴급 전화', 'Emergency', 'ฉุกเฉิน', '緊急電話', '紧急电话', '緊急電話', 'Khẩn cấp', 'Urgencias', 'Urgences'],map:['경기장에서 가는 시간', 'Travel time from the stadium', 'เวลาเดินทางจากสนาม', '競技場からの移動時間', '从赛场出发的时间', '從賽場出發的時間', 'Thời gian đi từ sân', 'Tiempo desde el estadio', 'Temps depuis le stade'],min:['{n}분', '{n} min', '{n} นาที', '{n}分', '{n}分钟', '{n}分鐘', '{n} phút', '{n} min', '{n} min'],ven:['경기장', 'Stadium', 'สนาม', '競技場', '赛场', '賽場', 'Sân đấu', 'Estadio', 'Stade'],ask2:['하루방에게 물어봐','Ask Harubang','ถามฮารูบัง','ハルバンに聞く','问石头爷爷','問石頭爺爺','Hỏi Harubang','Pregunta a Harubang','Demande à Harubang'],ip:["통역 담당자와 안내 데스크에 전달했어요. 곧 연락드릴게요.", "We told an interpreter and the help desk. They will contact you soon.", "แจ้งล่ามและจุดบริการแล้ว จะติดต่อกลับเร็วๆ นี้", "通訳担当と案内デスクに伝えました。まもなく連絡します。", "已转告翻译人员和服务台，很快会联系您。", "已轉告翻譯人員和服務台，很快會聯絡您。", "Đã báo cho phiên dịch và quầy hỗ trợ. Họ sẽ sớm liên hệ bạn.", "Avisamos a un intérprete y al mostrador. Te contactarán pronto.", "Un interprète et l’accueil sont prévenus. Ils vous contacteront bientôt."],itp:['통역 연결', 'Reach an interpreter', 'ติดต่อล่าม', '通訳につなぐ', '联系翻译', '聯絡翻譯', 'Gặp phiên dịch', 'Hablar con un intérprete', 'Joindre un interprète'],itpS:['AI로 해결되지 않을 때 사람에게 전달해요', 'When AI is not enough, we pass it to a person', 'เมื่อ AI ช่วยไม่ได้ เราจะส่งต่อให้เจ้าหน้าที่', 'AIで解決しないときは人につなぎます', 'AI无法解决时转给工作人员', 'AI無法解決時轉給工作人員', 'Khi AI chưa đủ, chúng tôi chuyển cho người thật', 'Si la IA no basta, te atiende una persona', 'Si l’IA ne suffit pas, une personne prend le relais'],lost:['분실물 신고', 'Report a lost item', 'แจ้งของหาย', '忘れ物の届け出', '登记失物', '登記失物', 'Báo mất đồ', 'Avisar de un objeto perdido', 'Signaler un objet perdu'],lostS:['안내 데스크에 바로 전달해요', 'Sent straight to the help desk', 'ส่งถึงจุดบริการทันที', '案内デスクにすぐ伝えます', '直接转给服务台', '直接轉給服務台', 'Gửi thẳng đến quầy hỗ trợ', 'Llega directo al mostrador', 'Transmis directement à l’accueil'],handH:['내용을 간단히 적어주세요 (예: 물건/위치 또는 필요한 도움)', 'Briefly describe what you need (item/place or help)', 'ระบุรายละเอียดสั้นๆ', '内容を簡単に入力してください','请简单填写（物品、地点或需要的帮助）','請簡單填寫（物品、地點或需要的協助）','Ghi ngắn gọn (đồ vật, địa điểm hoặc việc cần giúp)','Descríbelo brevemente (objeto, lugar o ayuda)','Décrivez brièvement (objet, lieu ou aide)'],rule:['제주에서 지켜주세요', 'Good to know in Jeju', 'ข้อควรรู้ในเชจู', '済州でのお願い', '在济州请遵守', '在濟州請遵守', 'Cần biết ở Jeju', 'Conviene saber en Jeju', 'Bon à savoir à Jeju'],night:['밤에는 조용히', 'Quiet at night', 'กลางคืนโปรดเงียบ', '夜は静かに', '夜间请安静', '夜間請安靜', 'Giữ yên lặng ban đêm', 'Silencio por la noche', 'Calme la nuit'],drink:['술과 나이', 'Alcohol and age', 'แอลกอฮอล์และอายุ', 'お酒と年齢', '饮酒与年龄', '飲酒與年齡', 'Rượu và độ tuổi', 'Alcohol y edad', 'Alcool et âge'],trash:['쓰레기 버리기', 'Throwing away trash', 'การทิ้งขยะ', 'ゴミの捨て方', '垃圾投放', '垃圾投放', 'Vứt rác', 'Dónde tirar la basura', 'Jeter ses déchets'],news:['알림','Notifications','การแจ้งเตือน','お知らせ','通知','通知','Thông báo','Avisos','Notifications'],away:['제주에서 열리는 경기를 어디서든 보세요', 'Watch Jeju’s games from anywhere', 'ดูการแข่งขันที่เชจูได้จากทุกที่', '済州の試合をどこからでも', '随时随地观看济州的比赛', '隨時隨地觀看濟州的比賽', 'Xem các trận đấu ở Jeju từ mọi nơi', 'Mira los partidos de Jeju desde cualquier lugar', 'Suivez les matchs de Jeju où que vous soyez'],awayJ:['이 경기가 열리는 제주', 'Jeju, where it is played', 'เชจู สถานที่จัดการแข่งขัน', 'この試合が開かれる済州', '比赛举办地济州', '比賽舉辦地濟州', 'Jeju, nơi diễn ra trận đấu', 'Jeju, donde se juega', 'Jeju, où se joue le match'],preH:["곧 경기가 시작돼요", "The next game starts soon", "การแข่งขันใกล้เริ่มแล้ว", "まもなく試合開始です", "比赛即将开始", "比賽即將開始", "Trận đấu sắp bắt đầu", "El próximo partido empieza pronto", "Le prochain match commence bientôt"],onH:['지금 경기 중이에요', 'The game is on', 'กำลังแข่งขัน', '試合中です', '比赛进行中', '比賽進行中', 'Trận đấu đang diễn ra', 'El partido está en juego', 'Le match est en cours'],tools:['현장 도움 도구', 'Field tools', 'เครื่องมือช่วยเหลือ', '現場サポートツール','现场帮助工具','現場協助工具','Công cụ hỗ trợ','Herramientas de ayuda','Outils d’aide']};
 const p=a=>a[S.lang]??X[a[1]]?.[S.lang-4]??a[1],t=(k,v={})=>p(T[k]).replace(/\{(\w)\}/g,(_,a)=>v[a]);
 const SC={day:{n:['여행 중','On your trip'],now:750,meet:1260,head:['오늘은 뭐 하고 놀까요?','What shall we do today?','วันนี้ทำอะไรดี?','今日は何をしましょう？','今天玩什么？','今天玩什麼？','Hôm nay chơi gì?','¿Qué hacemos hoy?','On fait quoi aujourd’hui ?']},
 pre:{n:['경기 전','Before the game'],now:720,meet:1290,head:T.preH},on:{n:['경기 중','During the game'],now:800,meet:1290,head:T.onH},
@@ -573,7 +573,7 @@ const myGames=()=>S.games.map(gameOf).filter(Boolean).sort((a,b)=>a.d.localeComp
 const isToday=m=>(m.join||m.g===0)&&m.d===dates()[dayI()];
 const planOf=i=>S.plans.find(q=>q.i===i),planEnd=q=>q.at+dur(q.i);
 const dueStop=()=>({t:S.due.t,e:1440,pad:PAD[S.due.k],spot:dueSpot(),name:say4(S.due.k),due:1});
-const stops=(plans=S.plans)=>[...plans.map(q=>({t:q.at,e:planEnd(q),pad:0,spot:placeSpot(q.i),name:p(PL[q.i][0]),q})),
+const stops=(plans=S.plans)=>[...plans.filter(q=>booking(q)?.st!=='no').map(q=>({t:q.at,e:planEnd(q),pad:0,spot:placeSpot(q.i),name:p(PL[q.i][0]),q})),
  ...myGames().filter(isToday).map(m=>({t:m.t,e:m.t+(m.join?90:120),pad:10,spot:matchSpot(m),name:m.title,m})),dueStop()].sort((a,b)=>a.t-b.t);
 // One visit starting at a given time: where you come from, where you go next, and what gets in the way.
 function trip(i,at,L=stops()){
@@ -643,7 +643,8 @@ const vs=m=>`${esc(nm(m.a))} : ${esc(nm(m.b))}`,sc=m=>SCORE[m.i%4].join(' : ');
 const NBP={0:2,3:0},NBS={day:0,pre:0,on:0,gap:2,rain:0,end:0,last:1},QS={day:[],pre:[0,3,2],on:[0,2,3],gap:[2,0,3],rain:[0,3,2],end:[1,2,3],last:[1,3,0]};
 const say=i=>`<figure class="say"><blockquote>${p(NB[i][1])}</blockquote><figcaption>${p(NB[i][0])}</figcaption></figure>`;
 const tile=(x,offer=false)=>`<button class="tile" data-pl="${x.i}">${placePhoto(x.i)}<b>${p(x.n)}</b>${offer?`<span class="phone-only view-place">${p(['보기','View','ดู','見る','查看','查看','Xem','Ver','Voir'])}</span>`:''}<span>${t('min',{n:x.tot})}${offer?`<span class="phone-only price"> · ${won(x)}</span>`:''}</span></button>`;
-const noticeList=()=>{const N=[...new Set([...S.nh].reverse())];return N.map(i=>`<p>${p(NT[i])}</p>`).join('')+(SC[S.sc].msg?`<p>${p(SC[S.sc].msg)}</p>`:N.length?'':`<p>${p(SC.gap.msg)}</p>`)};
+const noticeList=()=>{const N=S.plans.map(q=>({q,b:booking(q)})).filter(x=>x.b&&x.b.st!=='wait').sort((a,b)=>(b.b.ans||0)-(a.b.ans||0));
+ return (S.nt>=0?`<p>${p(NT[S.nt])}</p>`:'')+(N.length?`<div class="news">${N.map(({q,b})=>`<button type="button" ${b.st==='no'?`data-offer="${b.id}"`:`data-pl="${q.i}"`}>${placePhoto(q.i)}<span><b>${b.st==='no'?offerTitle(q):say4('okT',{n:p(PL[q.i][0])})}</b><small>${hm(q.at)} · ${b.st==='no'?p(WHY[b.why]||PV.bkNo):b.msg&&SHOPMSG[b.msg]?p(SHOPMSG[b.msg]):say4('payThere')}</small></span>${ic('forward')}</button>`).join('')}</div>`:`<p class="sm">${say4('newsNone')}</p>`)};
 let aiAt=0,aiStop=false;
 function aiRoll(){
  const L=aiPlans();if(!L.length)return'';const n=L.length;
@@ -712,9 +713,10 @@ const planRow=q=>`<div class="ev mine"><b>${hm(q.at)}</b><div><button type="butt
 const gameRow=(m,day)=>`<div class="ev mine"><b>${day?`<small>${esc(m.d)}</small>`:''}${esc(m.h)}</b><div>${m.join?`<b class="plan-name">${m.title}</b>`:`<button type="button" class="plan-name" data-gm="${m.k}">${m.title}</button>`}<small>${say4(m.join?'join':'watch')} · ${m.where}</small></div><button class="btn o" data-ungame="${m.k}" aria-label="${say4('out')}: ${m.title}">${say4('cancel')}</button></div>`;
 const noPlans=short=>`<p class="my-none">${say4('noGo')}</p>${short?'':pickMore()}`;
 const pickMore=()=>`<div class="my-add"><button class="btn o" data-tab="jeju">${say4('acts')}</button><button class="btn o" data-tab="food">${say4('food')}</button></div>`;
+const refusedList=()=>refused().map(q=>`<div class="refused"><div><b>${p(PL[q.i][0])} <s>${hm(q.at)}</s></b><small>${p(WHY[booking(q).why]||PV.bkNo)}</small></div><button type="button" class="btn" data-offer="${q.b}">${say4('offSee')}</button></div>`).join('');
 function line(){
  const L=stops().filter(s=>!s.due);
- return `<section class="sch day"><h2 tabindex="-1">${d('오늘의 내 일정','My day')}</h2>${L.length?L.map(s=>s.q?planRow(s.q):gameRow(s.m)).join(''):noPlans(true)}</section>`
+ return `<section class="sch day"><h2 tabindex="-1">${d('오늘의 내 일정','My day')}</h2>${refusedList()}${L.length?L.map(s=>s.q?planRow(s.q):gameRow(s.m)).join(''):noPlans(true)}</section>`
 }
 const span60=n=>{if(n<60)return t('min',{n});const h=Math.floor(n/60),m=n%60,u=[['시간 ','분'],['h ','m'],[' ชม. ',' นาที'],['時間','分'],['小时','分钟'],['小時','分鐘'],[' giờ ',' phút'],[' h ',' min'],[' h ',' min']][S.lang];return (h+u[0]+(m?m+u[1]:'')).trim()};
 // My page: the whole day on one clock, from the first drive to the last stop.
@@ -762,7 +764,7 @@ const V={
   my(){
    const saved=savedPlaces.filter(i=>PL[i]),other=myGames().filter(m=>!isToday(m));
    return `<div class="full my-page">
-    <section class="sch day"><h2 tabindex="-1">${d('오늘의 내 일정','My day')} <small>${esc(dates()[dayI()]||'')}</small></h2>${dayLine()}</section>
+    <section class="sch day"><h2 tabindex="-1">${d('오늘의 내 일정','My day')} <small>${esc(dates()[dayI()]||'')}</small></h2>${refusedList()}${dayLine()}</section>
     ${other.length?`<section class="sch day"><h2>${d('다른 날 일정','Other days')}</h2>${other.map(m=>gameRow(m,true)).join('')}</section>`:''}
     <section class="sch my-trip"><h2>${say4('myTrip')}</h2><div>${meFields().map(([k,name,list,now])=>`<label><span>${name}</span><select data-me="${k}">${opt(list,now)}</select></label>`).join('')}</div></section>
     <section class="sch"><h2>${d('저장한 곳','Saved places')}</h2>${saved.length?`<div class="my-saved">${saved.map(i=>{const x=placeOf(i);return`<button type="button" data-pl="${i}">${placePhoto(i)}<span><b>${p(x.n)}</b><small>${areaName(PA[i])} · ${won(x)}</small></span>${ic('forward')}</button>`}).join('')}</div>`:`<p class="my-none">${d('체험 화면에서 "저장"을 누르면 여기에 모여요.','Tap Save on a place to keep it here.')}</p>`}</section></div>`},
@@ -906,7 +908,7 @@ function drawSite(body){
     <button class="btn o" data-a="demo">${ic('set')}${demoName()}</button>`;
  return `${topBar()}${feature()}${body}
    <footer class="public-foot">${foot}</footer>
-   ${fab()}${toastBar()}<div id="ov"></div>`
+   ${fab()}${toastBar()}<div id="ov"></div><div id="push">${pushCard()}</div>`
 }
 function syncLocation(replace=false){
  const url=new URL(location.href),page=currentPage();
@@ -951,7 +953,7 @@ const DT={"Thinking":"กำลังคิด|考えています|正在思考|�
 const d=(a,b)=>S.lang===0?a:S.lang===1?b:DT[b]?.split('|')[[0,0,0,1,2,3,4,5,6][S.lang]]??b;
 const meta=()=>[t('day',{n:dayI()+1}),t(SC[S.sc].wet?'wet':'sun'),hm(SC[S.sc].now)].join(', ');
 const fab=()=>`${!S.tip||S.tab!=='home'?'':`<div class="haru-tip"><button type="button" data-a="chat">${say4('tip')}</button><button type="button" class="tip-x" data-a="tipX" aria-label="${t('close')}">${ic('x')}</button></div>`}<button class="fab" data-a="chat" aria-label="AI ${t('ask2')}">${haru()}<em class="ai-tag" aria-hidden="true">AI</em></button>`;
-const bellBtn=()=>`<button class="ib" data-a="notice" aria-label="${t('news')}">${ic('bell')}${S.nt>=0&&S.seen!==S.nt?'<i class="dot"></i>':''}</button>`;
+const bellBtn=()=>`<button class="ib" data-a="notice" aria-label="${t('news')}">${ic('bell')}${S.unread||S.nt>=0&&S.seen!==S.nt?'<i class="dot"></i>':''}</button>`;
 const toastBar=()=>S.toast?`<div class="toast" role="status"><span>${esc(S.toast)}</span>${S.undo?`<button data-a="undo">${say4('undo')}</button>`:`<button data-a="goHome">${t('goPlan')}</button>`}</div>`:'';
 
 /* 지도: Leaflet + OpenStreetMap. 다시 그릴 때 보던 위치를 이어 준다 */
@@ -1063,6 +1065,8 @@ const A={
    try{if(navigator.share)await navigator.share({title:'PLAY JEJU · '+p(PL[dt][0]),url:url.href});else{await navigator.clipboard.writeText(url.href);n.textContent=say4('copied')}}catch{}},
   ok(){S.ok=true;draw()},chat(){S.chat=true;S.tip=false;document.querySelector('.haru-tip')?.remove();back='[data-a="chat"]';renderChat()},
   lang(){over(`<h2>${t('lg')}</h2><div class="lgs">${[0,1,4,5,3,2,6,7,8].map(i=>`<button data-lg="${i}" lang="${L[i]}" aria-pressed="${i===S.lang}">${LN[i]}</button>`).join('')}</div>`)},
+  pushX(){const b=booking(byBook(S.push)||{});if(b?.st==='ok')PJBook.set(b.id,{heard:1});nextPush()},
+  pushPlan(){const b=booking(byBook(S.push)||{});if(b)PJBook.set(b.id,{heard:1});nextPush();A.goHome()},
   tipX(){S.tip=false;document.querySelector('.haru-tip')?.remove()},
   due(){
    const L=[];for(let m=780;m<=1410;m+=30)L.push([m,hm(m)]);
@@ -1080,7 +1084,7 @@ const A={
   saveTime(){const k=checkTime(dt,pickAt);if(!k.block)putPlan(dt,pickAt)},
   swapPlan(){const i=dt,out=checkTime(i,pickAt).over;out.forEach(q=>q.b&&PJBook.set(q.b,{st:'cancel'}));S.plans=S.plans.filter(q=>!out.includes(q));putPlan(i,pickAt)},
   dropTime(){pickAt=null;refreshPick();document.querySelector('.pv-foot .pv-add')?.focus({preventScroll:true})},
-  notice(){S.seen=S.nt;draw();over(`<h2>${t('news')}</h2><div class="c">${noticeList()}</div>`)},
+  notice(){S.seen=S.nt;S.unread=false;draw();over(`<h2>${t('news')}</h2>${noticeList()}`)},
   call(){over(`<h2>${t('qe')}</h2>${callGrid()}`)},
   set(){
    const pick=(name,rows)=>`<div class="my-row"><span>${name}</span><div class="theme-pick" role="group" aria-label="${name}" style="grid-template-columns:repeat(${rows.length},minmax(0,1fr))">${rows.join('')}</div></div>`;
@@ -1250,6 +1254,25 @@ Object.assign(PV,{
  payThere:['요금은 매장에서 내요','Pay at the shop','จ่ายที่ร้าน','料金はお店で支払います','到店付款','到店付款','Thanh toán tại quán','Se paga en el local','Paiement sur place']
 });
 ICO.mic='M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11v1a6 6 0 0 0 12 0v-1M12 18v3M9 21h6';
+Object.assign(PV,{
+ okT:['{n} 예약이 확정됐어요','{n} is confirmed','ยืนยันการจอง {n} แล้ว','{n}の予約が確定しました','{n}预约已确认','{n}預約已確認','Đã xác nhận {n}','{n}: reserva confirmada','{n} : réservation confirmée'],
+ okNote:['{n}에서 안내를 보냈어요','A note from {n}','ข้อความจาก {n}','{n}からのご案内','{n}发来提示','{n}傳來提醒','{n} gửi lời nhắn','Mensaje de {n}','Un mot de {n}'],
+ okGo:['{v}에서 {t}에 출발하면 돼요','Leave {v} at {t}','ออกจาก{v} เวลา {t}','{v}を{t}に出発してください','{t}从{v}出发即可','{t}從{v}出發即可','Rời {v} lúc {t}','Sal de {v} a las {t}','Partez de {v} à {t}'],
+ newsNone:['아직 온 알림이 없어요. 예약하면 매장의 답을 여기서 알려드려요.','No news yet. Shop replies to your bookings appear here.','ยังไม่มีแจ้งเตือน คำตอบจากร้านจะแสดงที่นี่','お知らせはまだありません。予約するとお店の返事がここに届きます。','暂无通知。预约后，店家的回复会显示在这里。','暫無通知。預約後，店家的回覆會顯示在這裡。','Chưa có thông báo. Trả lời của quán sẽ hiện ở đây.','Aún no hay avisos. Aquí verás las respuestas de los locales.','Aucune nouvelle. Les réponses des lieux s’afficheront ici.'],
+ offFrom:['하루방 알림','From Harubang','จากฮารูบัง','ハルバンからのお知らせ','石头爷爷通知','石頭爺爺通知','Harubang báo','Aviso de Harubang','Message de Harubang'],
+ offT:['{n} 예약을 받지 못했대요','{n} could not take your booking','{n} รับจองไม่ได้','{n}の予約が取れませんでした','{n}无法接受预约','{n}無法接受預約','{n} không nhận được đặt chỗ','{n} no pudo aceptar tu reserva','{n} n’a pas pu prendre la réservation'],
+ offWhy:['매장이 보낸 답','From the shop','จากร้าน','お店からの返事','店家回复','店家回覆','Quán trả lời','Respuesta del local','Réponse du lieu'],
+ offAlt:['AI 추천 · 같은 시간에 여기는 어때요?','AI pick for the same time','AI แนะนำในเวลาเดียวกัน','AIのおすすめ・同じ時間ならここ','AI推荐 · 同一时间可去','AI推薦 · 同一時間可去','AI gợi ý cùng giờ','Opción de la IA a la misma hora','Idée de l’IA à la même heure'],
+ offFind:['일정에 맞는 곳을 찾고 있어요','Finding something that fits your day','กำลังหาที่เหมาะกับแผนของคุณ','予定に合う場所を探しています','正在寻找适合行程的地方','正在尋找適合行程的地方','Đang tìm nơi hợp lịch của bạn','Buscando algo que encaje en tu día','Je cherche un lieu adapté à votre journée'],
+ offNone:['같은 시간에 갈 수 있는 곳이 없어요.','Nothing else fits at this hour.','ไม่มีที่อื่นที่ไปได้ในเวลานี้','同じ時間に行ける場所がありません。','该时间没有其他可去的地方。','該時間沒有其他可去的地方。','Không có nơi nào khác hợp giờ này.','No hay otro lugar a esa hora.','Rien d’autre à cette heure.'],
+ offBook:['{t}에 예약하기','Book for {t}','จอง {t}','{t}で予約する','预约{t}','預約{t}','Đặt lúc {t}','Reservar a las {t}','Réserver à {t}'],
+ offAdd:['{t}에 일정 넣기','Add at {t}','เพิ่มเวลา {t}','{t}に追加','{t}加入行程','{t}加入行程','Thêm lúc {t}','Añadir a las {t}','Ajouter à {t}'],
+ offTimes:['매장이 제안한 시간','Times the shop can offer','เวลาที่ร้านเสนอ','お店が提案した時間','店家建议的时间','店家建議的時間','Giờ quán đề nghị','Horas que ofrece el local','Horaires proposés'],
+ offClash:['다른 일정과 겹쳐요','Clashes with your plan','ทับกับแผน','予定と重なります','与行程冲突','與行程衝突','Trùng lịch','Coincide con tu plan','Déjà pris'],
+ offMore:['다른 추천도 보기','See more ideas','ดูเพิ่มเติม','ほかの案も見る','查看更多推荐','查看更多推薦','Xem thêm gợi ý','Ver más opciones','Voir d’autres idées'],
+ offMoved:['{t}로 예약이 확정됐어요','Confirmed for {t}','ยืนยันแล้ว เวลา {t}','{t}で予約が確定しました','已确认{t}的预约','已確認{t}的預約','Đã xác nhận lúc {t}','Confirmado a las {t}','Confirmé à {t}'],
+ offSee:['대신 할 것 보기','See alternatives','ดูทางเลือก','代わりを見る','查看替代方案','查看替代方案','Xem lựa chọn khác','Ver alternativas','Voir les alternatives']
+});
 T.jeju=['액티비티','Activities','กิจกรรม','アクティビティ','活动体验','活動體驗','Hoạt động','Actividades','Activités'];
 T.food=['먹거리','Food','อาหาร','グルメ','美食','美食','Ẩm thực','Comida','Saveurs'];
 T.ty4=['레저','Outdoors','ผจญภัย','レジャー','户外','戶外','Ngoài trời','Aventura','Plein air'];
@@ -1267,10 +1290,62 @@ const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 let savedPlaces=[];try{savedPlaces=JSON.parse(localStorage.getItem('pj-saved'))||[]}catch{}
 let pvOpen=false,pvSkip=false,pvMap=null,pickAt=null;
 // Adding keeps the page open: the footer confirms it, so nothing appears or vanishes under a finger.
+/* ---- When a shop says no: the reason, its other times, and Harubang's pick for the same hour ---- */
+const ALT={},gap20=20;
+const refused=()=>S.plans.filter(q=>booking(q)?.st==='no'),byBook=id=>S.plans.find(q=>q.b===id);
+// Places that can start at the same hour without touching the rest of the day.
+function sameHour(q,b){
+ const L=stops(),type=PT[q.i],all=PL.map((_,i)=>i).filter(i=>i!==q.i&&!planOf(i)&&(b.why!=='weather'||PL[i][5])).map(i=>({i,at:firstAt(i,L,q.at)})).filter(x=>x.at!==undefined&&x.at<=q.at+gap20)
+  .sort((m,n)=>score(n.i)+(PT[n.i]===type?5:0)-ride(PXY[n.i],PXY[q.i])/6-(score(m.i)+(PT[m.i]===type?5:0)-ride(PXY[m.i],PXY[q.i])/6));
+ // A meal stands in for a meal, an activity for an activity.
+ const same=all.filter(x=>(PT[x.i]===3)===(type===3));return (same.length?same:all).slice(0,8)
+}
+async function findAlt(id){
+ const q=byBook(id),b=q&&booking(q);if(!b||ALT[id])return;
+ const can=sameHour(q,b),a=ALT[id]={wait:can.length>0,set:[],text:''};if(!can.length)return;
+ try{
+  const f=JSON.parse(haruFacts()),ids=new Set(can.map(x=>x.i)),r=await fetch(HARU_API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+HARU_PASS},signal:AbortSignal.timeout(12000),
+   body:JSON.stringify({lang:L[S.lang],question:`The shop declined my booking at ${hm(q.at)}. What else could I do at that same hour? Pick up to 3 places. Answer in one sentence in this language: ${LN[S.lang]}`,
+    facts:JSON.stringify({...f,declined:{place:PL[q.i][0][1],at:hm(q.at),reason:WHY[b.why]?.[1]},placeColumns:f.placeColumns,places:f.places.filter(x=>ids.has(parseInt(x))).map(x=>{const c=x.split('|');c[7]=hm(can.find(y=>y.i===+c[0]).at);return c.join('|')})})})});
+  const o=await r.json();if(!r.ok)throw 0;
+  a.set=(o.picks||[]).map(i=>can.find(x=>x.i===i)).filter(Boolean).slice(0,3);if(a.set.length)a.text=String(o.answer||'')
+ }catch{}
+ if(!a.set.length)a.set=can.slice(0,3);
+ a.wait=false;renderPush();if($('offer-alt')?.dataset.id===id)$('offer-alt').innerHTML=altList(id,3)
+}
+const altCard=(id,x)=>`<article class="pick-card"><button type="button" class="pick-open" data-pl="${x.i}">${placePhoto(x.i)}<span><b>${p(PL[x.i][0])}</b><small>${areaName(PA[x.i])} · ${t('min',{n:dur(x.i)})}</small><small>${hm(x.at)} · ${money(cost([x]))}</small></span></button><button type="button" class="btn" data-alt="${id}|${x.i}|${x.at}">${say4(bookable(x.i)?'offBook':'offAdd',{t:hm(x.at)})}</button></article>`;
+const altList=(id,n)=>{const a=ALT[id];if(!a||a.wait)return `<div class="alt-wait" role="status">${haru()}<span class="haru-wait">${say4('offFind')}<i></i><i></i><i></i></span></div>`;
+ return a.set.length?`${n>1&&a.text?`<p class="alt-say">${esc(a.text)}</p>`:''}${a.set.slice(0,n).map(x=>altCard(id,x)).join('')}`:`<p class="sm">${say4('offNone')}</p>`};
+const timeList=(id,q,b)=>(b.times||[]).length?`<div class="offer-times"><b>${say4('offTimes')}</b><div>${b.times.map(at=>{const k=trip(q.i,at);return `<button type="button" data-take="${id}|${at}" ${k.why?'disabled':''}>${hm(at)}${k.why?`<small>${say4('offClash')}</small>`:''}</button>`}).join('')}</div></div>`:'';
+const offerTitle=q=>say4('offT',{n:p(PL[q.i][0])});
+// The notification carries the answer itself, so one tap is enough to move on.
+const pushTop=()=>`<header>${haru()}<span>${say4('offFrom')}</span><button type="button" class="ib" data-a="pushX" aria-label="${t('close')}">${ic('x')}</button></header>`;
+function pushCard(){
+ const q=byBook(S.push),b=q&&booking(q);if(!b)return'';const id=S.push,a=ALT[id],n=p(PL[q.i][0]);
+ if(b.st==='ok'){const k=trip(q.i,q.at),note=b.msg&&SHOPMSG[b.msg];
+  return `<section class="push ok" role="status">${pushTop()}<h2>${say4(b.heard?'okNote':'okT',{n})}</h2><p><b>${hm(q.at)} – ${hm(k.end)}</b> · ${say4('ppl',{n:b.n})} · ${say4('payThere')}</p>
+   ${note?`<p class="shop-said">${p(note)}</p>`:''}<p class="push-go">${ic('way')}<span>${say4('okGo',{t:hm(k.leave),v:k.prev.spot.name})}<small>${say4('car',{n:k.go})}</small></span></p><button type="button" class="btn" data-a="pushPlan">${t('goPlan')}</button></section>`}
+ if(b.st!=='no')return'';
+ return `<section class="push" role="alert">${pushTop()}
+  <h2>${offerTitle(q)}</h2><p>${hm(q.at)} · ${p(WHY[b.why]||PV.bkNo)}</p>
+  <h3>${say4('offAlt')}</h3>${altList(id,1)}${timeList(id,q,b)}
+  ${a&&!a.wait&&a.set.length>1?`<button type="button" class="txt" data-offer="${id}">${say4('offMore')}</button>`:''}</section>`
+}
+// Several shops may answer together; the notes come one at a time, refusals first.
+function nextPush(){S.push=S.queue.shift()||null;const b=S.push&&booking(byBook(S.push)||{});if(S.push&&!b)return nextPush();if(b?.st==='no')findAlt(S.push);renderPush()}
+const renderPush=()=>{const e=$('push');if(e)e.innerHTML=pushCard()};
+function offerSheet(id){
+ const q=byBook(id),b=q&&booking(q);if(!b)return;S.push=null;S.queue=S.queue.filter(k=>k!==id);findAlt(id);renderPush();
+ over(`<h2>${offerTitle(q)}</h2><p class="shop-said"><small>${say4('offWhy')}</small>${hm(q.at)} · ${p(WHY[b.why]||PV.bkNo)}</p>${timeList(id,q,b)}<h3>${say4('offAlt')}</h3><div id="offer-alt" data-id="${id}" class="pick-cards">${altList(id,3)}</div><button type="button" class="btn o" data-rm="${q.i}">${say4('out')}</button>`)
+}
+// Taking a time the shop offered needs no second answer from the shop.
+function takeTime(id,at){const q=byBook(id);if(!q||trip(q.i,at).why)return;PJBook.set(id,{st:'ok',at,moved:q.at,told:1});q.at=at;S.plans.sort((a,b)=>a.at-b.at);settle(say4('offMoved',{t:hm(at)}))}
+function takeAlt(id,i,at){const q=byBook(id);if(!q||trip(i,at).why)return;PJBook.set(id,{took:i});S.plans=S.plans.filter(x=>x!==q);enter(i,at);settle(say4(bookable(i)?'bookDone':'addDone'))}
+function settle(msg){S.push=null;nextPush();chatBack=false;if(pvOpen||$('ov')?.innerHTML)shut();rememberPlan();showToast(msg)}
 // A place that needs preparing gets a booking request; a walk or a market is simply added.
 function enter(i,at){
  const old=planOf(i);
- if(old?.b)PJBook.set(old.b,{st:'cancel'});
+ if(old?.b&&booking(old)?.st!=='no')PJBook.set(old.b,{st:'cancel'});
  const b=bookable(i)?PJBook.ask({i,at,n:S.n,lang:L[S.lang],who:S.who,d:dates()[dayI()]}):undefined;
  S.plans=[...S.plans.filter(q=>q.i!==i),{i,at,...(b&&{b})}].sort((a,b)=>a.at-b.at)
 }
@@ -1282,7 +1357,7 @@ const plain=h=>{const e=document.createElement('i');e.innerHTML=h;return e.textC
 const keep=()=>({plans:S.plans.map(q=>({...q})),games:[...S.games],books:S.plans.map(booking).filter(Boolean)});
 function drop(i){
  const was=keep(),q=planOf(i),open=pvOpen,at=open&&pvScroll();if(!q)return;
- if(q.b)PJBook.set(q.b,{st:'cancel'});S.plans=S.plans.filter(x=>x.i!==i);rememberPlan();
+ if(q.b&&booking(q)?.st!=='no')PJBook.set(q.b,{st:'cancel'});if(q.b===S.push)S.push=null;S.plans=S.plans.filter(x=>x.i!==i);rememberPlan();if($('offer-alt'))shut();
  showToast(say4('gone',{n:p(PL[i][0])}),was);if(open)detail(i,at)
 }
 // Several visits at once, from a plan card. Times are checked again before they go in.
@@ -1294,13 +1369,16 @@ function addSet(set){
  showToast(say4(need?'bookDone':'addDone'))
 }
 // The shop answered on its own screen.
-let lastAns='';
 function answered(){
- const now=S.plans.map(q=>booking(q)).filter(Boolean),sig=now.map(b=>b.id+b.st).join();if(sig===lastAns)return;lastAns=sig;
- if(document.activeElement?.id==='draft'||$('ov')?.querySelector('.cab-panel'))return;
- const b=now.filter(b=>b.st!=='wait').sort((a,b)=>(b.ans||0)-(a.ans||0))[0],fresh=b&&Date.now()-(b.ans||0)<8000;
+ const news=S.plans.map(q=>({q,b:booking(q)})).filter(x=>x.b);
+ if(S.push&&!['no','ok'].includes(booking(byBook(S.push)||{})?.st))S.push=null;
+ const fresh=news.filter(x=>x.b.st!=='wait'&&!x.b.told).sort((a,b)=>(b.b.st==='no')-(a.b.st==='no'));
+ fresh.forEach(x=>{PJBook.set(x.b.id,{told:1});delete ALT[x.b.id];S.queue=[...S.queue.filter(k=>k!==x.b.id),x.b.id];if(S.push===x.b.id)S.push=null});
+ if(fresh.length){S.unread=true;if(!S.push)nextPush()}
+ // Typing in the chat is not disturbed; the notification sits above it.
+ if(document.activeElement?.id==='draft'||$('ov')?.querySelector('.cab-panel,.sheet')){renderPush();return}
  if(pvOpen&&dt!==null){const i=dt,s=pvScroll();draw();detail(i,s);return}
- if(fresh)showToast(`${p(PL[b.i][0])} · ${say4(b.st==='ok'?'bkOk':'bkNo')}`);else draw()
+ draw()
 }
 const span=q=>`${hm(q.at)}–${hm(planEnd(q))}`;
 function placeFoot(i){
@@ -1312,7 +1390,7 @@ function placeFoot(i){
    <div class="pick-time">${list('pick-h',say4('hour'),Math.floor(nowAt()/60),23,1,h)}<b aria-hidden="true">:</b>${list('pick-m',say4('minute'),0,55,5,m)}</div>
    <p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need?`<p class="pick-cost">${money(cost([{i}]))} · ${say4('payThere')}</p>`:''}
    <button class="btn o" data-a="dropTime">${say4('cancel')}</button>${k.over.length?`<button class="btn pv-add" data-a="swapPlan">${say4('swap')}</button>`:`<button class="btn pv-add" data-a="saveTime" ${k.block?'disabled':''}>${say4(need?'bookAt':'useTime')}</button>`}</footer>`}
- if(q){const b=booking(q);return `<footer class="pv-foot"><p class="pv-done ${b?.st||''}" role="status"><span>${b?say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo'):t('added')}</span><button type="button" data-a="pickTime">${span(q)}<u>${say4('change')}</u></button></p>${b?.st==='wait'?`<p class="pick-cost">${say4('badge')} · ${say4('payThere')}</p>`:''}<button class="btn o" data-a="cancelPlace">${outName(q)}</button><button class="btn pv-add" data-a="goHome">${t('goPlan')}</button></footer>`}
+ if(q){const b=booking(q);return `<footer class="pv-foot"><p class="pv-done ${b?.st||''}" role="status"><span>${b?say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo'):t('added')}</span><button type="button" data-a="pickTime">${span(q)}<u>${say4('change')}</u></button></p>${b?.st==='wait'?`<p class="pick-cost">${say4('badge')} · ${say4('payThere')}</p>`:''}<button class="btn o" data-a="cancelPlace">${b?.st==='no'?say4('out'):outName(q)}</button>${b?.st==='no'?`<button class="btn pv-add" data-offer="${q.b}">${say4('offSee')}</button>`:`<button class="btn pv-add" data-a="goHome">${t('goPlan')}</button>`}</footer>`}
  return `<footer class="pv-foot">${cab}<button class="btn pv-add" data-a="pickTime">${need?say4('book'):t('add')}</button></footer>`
 }
 // Only the timetable and the footer follow the chosen time; the map and the scroll stay put.
@@ -1620,6 +1698,7 @@ function start(d){scaleText();scrollThumb();aiRolling();try{setText(localStorage
  const shared=Number(launch.get('place'));
  draw();
  if(launch.has('place')){const u=new URL(location.href);u.searchParams.delete('place');history.replaceState(null,'',u);if(['jeju','food'].includes(S.tab)&&PL[shared])detail(shared)}
+ answered();
  $('demo-panel').addEventListener('click',e=>{if(e.target===$('demo-panel'))A.closeDemo()});
 
  // Only a deliberate sideways gesture on a featured photo changes the slide.
@@ -1673,7 +1752,7 @@ function start(d){scaleText();scrollThumb();aiRolling();try{setText(localStorage
    old.outerHTML=feature();
    $('root').querySelector(`[data-slide="${x.slide}"]`).focus({preventScroll:true});return
   }
-  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw()}else if(x.ty2){S.ty=+x.ty2;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;if(S.chat)chatBack=true;detail(+x.pl)}else if(x.set){addSet(x.set.split(',').map(q=>q.split('-').map(Number)))}else if(x.due){S.due={k:x.due,t:{bed:1260,room:960,flight:1200}[x.due]};rememberPlan();draw();A.due()}else if(x.hand){handSheet(x.hand)}else if(x.at){pickAt=+x.at;refreshPick();document.querySelector(`[data-at="${x.at}"]`)?.focus({preventScroll:true})}else if(x.game){const on=S.games.includes(x.game);S.games=on?S.games.filter(k=>k!==x.game):[...S.games,x.game];rememberPlan();draw();document.querySelector(`[data-game="${x.game}"]`)?.focus({preventScroll:true})}else if(x.ungame){const was=keep(),n=gameOf(x.ungame)?.title;S.games=S.games.filter(k=>k!==x.ungame);rememberPlan();showToast(plain(say4('gone',{n})),was)}else if(x.rm){drop(+x.rm)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;if(HARU_API&&i!==2)askHaru(p(QA[i][0]),i);else{S.log.push({q:i,a:i?i:'live'});renderChat()}}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
+  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw()}else if(x.ty2){S.ty=+x.ty2;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;S.push=null;renderPush();if(S.chat)chatBack=true;detail(+x.pl)}else if(x.offer){offerSheet(x.offer)}else if(x.alt){const [id,i,at]=x.alt.split('|');takeAlt(id,+i,+at)}else if(x.take){const [id,at]=x.take.split('|');takeTime(id,+at)}else if(x.set){addSet(x.set.split(',').map(q=>q.split('-').map(Number)))}else if(x.due){S.due={k:x.due,t:{bed:1260,room:960,flight:1200}[x.due]};rememberPlan();draw();A.due()}else if(x.hand){handSheet(x.hand)}else if(x.at){pickAt=+x.at;refreshPick();document.querySelector(`[data-at="${x.at}"]`)?.focus({preventScroll:true})}else if(x.game){const on=S.games.includes(x.game);S.games=on?S.games.filter(k=>k!==x.game):[...S.games,x.game];rememberPlan();draw();document.querySelector(`[data-game="${x.game}"]`)?.focus({preventScroll:true})}else if(x.ungame){const was=keep(),n=gameOf(x.ungame)?.title;S.games=S.games.filter(k=>k!==x.ungame);rememberPlan();showToast(plain(say4('gone',{n})),was)}else if(x.rm){drop(+x.rm)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;if(HARU_API&&i!==2)askHaru(p(QA[i][0]),i);else{S.log.push({q:i,a:i?i:'live'});renderChat()}}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
  document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='sf'){const v=$('draft').value.trim();if(!v)return;S.draft='';askHaru(v)}
   else if(e.target.id==='tf'){const v=$('tText').value.trim();if(v){$('tText').value='';talking?.type(v)}}

@@ -64,3 +64,10 @@ const SHOPMSG={
  shoes:['편한 신발을 신고 와 주세요.','Please wear comfortable shoes.','กรุณาใส่รองเท้าที่สบาย','歩きやすい靴でお越しください。','请穿舒适的鞋子。','請穿舒適的鞋子。','Vui lòng đi giày thoải mái.','Ven con calzado cómodo.','Portez des chaussures confortables.'],
  allergy:['못 드시는 음식이 있으면 도착해서 알려 주세요.','Tell us on arrival if there is food you cannot eat.','หากมีอาหารที่ทานไม่ได้ กรุณาแจ้งเมื่อมาถึง','食べられないものがあれば到着時にお知らせください。','如有不能吃的食物，到店请告诉我们。','如有不能吃的食物，到店請告訴我們。','Nếu có món không ăn được, hãy báo khi đến.','Al llegar, dinos si hay algo que no puedas comer.','Dites-nous à l’arrivée ce que vous ne pouvez pas manger.']
 };
+// Why a shop could not take a booking; each traveller reads it in their own language.
+const WHY={
+ full:['그 시간은 자리가 찼어요.','That time is fully booked.','เวลานั้นเต็มแล้ว','その時間は満席です。','该时间已满。','該時段已滿。','Giờ đó đã kín chỗ.','Esa hora está completa.','Ce créneau est complet.'],
+ many:['인원이 많아 한 번에 모시기 어려워요.','Your group is too large for us at once.','กลุ่มใหญ่เกินกว่าที่เรารับได้พร้อมกัน','人数が多く、一度にご案内できません。','人数较多，无法同时接待。','人數較多，無法同時接待。','Nhóm quá đông để đón cùng lúc.','El grupo es demasiado grande para una sola vez.','Votre groupe est trop grand pour un seul créneau.'],
+ closed:['오늘은 문을 열지 않아요.','We are closed today.','วันนี้ร้านปิด','本日は休業です。','今天不营业。','今天不營業。','Hôm nay chúng tôi đóng cửa.','Hoy está cerrado.','Nous sommes fermés aujourd’hui.'],
+ weather:['날씨가 나빠 안전하게 하기 어려워요.','The weather makes it unsafe today.','สภาพอากาศไม่ปลอดภัย','天候が悪く、安全に行えません。','天气不佳，无法保证安全。','天氣不佳，無法確保安全。','Thời tiết xấu, không an toàn.','El tiempo no permite hacerlo con seguridad.','La météo ne permet pas une sortie sûre.']
+};

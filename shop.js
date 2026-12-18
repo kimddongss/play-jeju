@@ -43,7 +43,7 @@ const V={
    :next?`<section class="lead"><p class="eyebrow"><span>답할 예약이 없어요. 다음 손님</span></p><h1><strong>${hm(next.at)}</strong><small>~ ${hm(ends(next))}</small></h1><p class="what"><b>${party(next)}</b> · ${langName(next.lang)}</p><div class="acts"><button type="button" class="btn main" data-open="${next.id}">손님 정보 보기</button></div></section>`
    :`<section class="lead"><p class="eyebrow"><span>오늘</span></p><h1 class="say">아직 예약이 없어요</h1><p class="what">여행자용 앱에서 이 매장을 예약하면 바로 여기에 떠요.</p></section>`;
   return `${lead}<dl class="sum"><div><dt>예약</dt><dd>${live.length}<small>건</small></dd></div><div><dt>손님</dt><dd>${live.reduce((a,b)=>a+b.n,0)}<small>명</small></dd></div><div><dt>매장 결제 예정</dt><dd>${Math.round(live.reduce((a,b)=>a+price(b),0)/1000)/10}<small>만원</small></dd></div></dl>
-   <section class="group"><h2>오늘 일정</h2><div class="rows">${all.map(b=>row(b,`data-open="${b.id}"`,langName(b.lang)+(b.sample?' · 예시':''))).join('')}</div></section>`},
+   <section class="group"><h2>오늘 일정</h2><div class="rows">${all.map(b=>row(b,`data-open="${b.id}"`,langName(b.lang)+(b.moved?' · 제안한 시간으로 옮김':b.took!==undefined?' · 다른 액티비티로 바꿈':'')+(b.sample?' · 예시':''))).join('')}</div></section>`},
  // Question: who is coming, and how do I talk with them?
  guests(i){
   const all=list(i).filter(b=>b.st==='ok'||b.st==='wait'),by={};all.forEach(b=>by[b.lang]=(by[b.lang]||0)+b.n);
@@ -95,11 +95,27 @@ function detail(id){
    <p class="lab">함께 보낼 말</p><div class="chips" role="group">${notesFor(b.i).map(k=>`<button type="button" data-note="${id}|${k}" aria-pressed="${b.msg===k}">${b.msg===k?ic('ok'):''}${SHOPMSG[k][0]}</button>`).join('')}</div></section>`;
  const hello=ko?'':`<section class="part"><h3>${langName(me)}로 인사하기</h3><div class="hello">${HELLO.map((h,k)=>`<button type="button" data-hello="${k}|${li(me)}"><span><b lang="${me}">${h[li(me)]}</b><small>${h[0]}</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg></button>`).join('')}</div></section>`;
  show(`${hm(b.at)} ${party(b)}`,`<dl class="facts"><div><dt>상태</dt><dd><em class="st ${b.st}">${ST[b.st]}</em></dd></div><div><dt>시간</dt><dd>${hm(b.at)} ~ ${hm(ends(b))}</dd></div><div><dt>언어</dt><dd>${langName(me)}</dd></div><div><dt>매장 결제</dt><dd>${won(price(b))}</dd></div></dl>
-  ${b.st==='ok'?sent+hello:b.st==='wait'?'':`<p class="sub">${b.st==='cancel'?'손님이 예약을 취소했어요.':'손님에게 다른 시간을 골라 달라고 안내했어요.'}</p>`}
+  ${b.st==='ok'?sent+hello:b.st==='wait'?'':b.st==='cancel'?'<p class="sub">손님이 예약을 취소했어요.</p>':`<section class="part"><h3>손님에게 ${langName(me)}로 간 안내</h3><div class="bubble"><p lang="${me}">${(WHY[b.why]||WHY.full)[li(me)]}</p><small>${(WHY[b.why]||WHY.full)[0]}</small>${b.times?.length?`<p class="sent-times">${b.times.map(hm).join(' · ')}</p>`:''}</div><p class="ai-line">${ic('talk')}<span>${b.took!==undefined?`손님이 같은 시간에 <b>${name(b.took)}</b>를 골랐어요.`:'AI 하루방이 다른 액티비티도 함께 추천했어요.'}</span></p></section>`}
   <div class="acts stick">${b.st==='wait'?`<button type="button" class="btn quiet" data-no="${id}">거절</button><button type="button" class="btn main" data-ok="${id}">예약 확정하기</button>`:b.st==='ok'?`<button type="button" class="btn quiet" data-no="${id}">예약 취소</button>${ko?'':`<button type="button" class="btn main" data-talk="${me}">${ic('talk')}통역 시작하기</button>`}`:b.st==='no'?`<button type="button" class="btn main" data-ok="${id}">다시 확정하기</button>`:''}</div>`)
 }
-function refuse(id){const b=find(id),was=b.st==='ok';
- show(was?'이 예약을 취소할까요?':'이 예약을 거절할까요?',`<p class="ask"><b>${hm(b.at)} ${party(b)}</b>손님에게 ${langName(b.lang)}로 다른 시간을 골라 달라고 안내해요.</p><div class="acts"><button type="button" class="btn quiet" data-close>그대로 두기</button><button type="button" class="btn stop" data-refuse="${id}">${was?'예약 취소하기':'거절하기'}</button></div>`)}
+// Two parties can be looked after at once.
+// Saying no always carries a reason, and other times when there are any. Harubang suggests what else fits the guest's day.
+const LABEL={full:'그 시간은 자리가 찼어요',many:'인원이 많아 받기 어려워요',closed:'오늘은 문을 열지 않아요',weather:'날씨가 나빠 위험해요'};
+let no=null;
+function freeTimes(b){
+ const len=ends(b)-b.at,busy=list(b.i).filter(x=>x.st==='ok'&&x.id!==b.id),out=[];
+ for(let at=Math.max(PLACES[b.i][3],780);at+len<=PLACES[b.i][4];at+=30)if(Math.abs(at-b.at)>=30&&busy.filter(x=>at<ends(x)&&at+len>x.at).length<2)out.push(at);
+ return out.sort((m,n)=>Math.abs(m-b.at)-Math.abs(n-b.at)).slice(0,6).sort((m,n)=>m-n)
+}
+function refuse(id){no={id,why:'',times:new Set()};refuseView()}
+function refuseView(){
+ const b=find(no.id),was=b.st==='ok',can=freeTimes(b),times=no.why&&!['closed','weather'].includes(no.why),me=b.lang;
+ const keys=Object.keys(LABEL).filter(k=>k!=='weather'||!PLACES[b.i][5]);
+ show(was?'예약 취소하기':'예약 거절하기',`<p class="sub">${hm(b.at)} ${party(b)} · ${langName(me)}</p><p class="lab">이유를 골라 주세요</p><div class="why" role="radiogroup" aria-label="이유">${keys.map(k=>`<button type="button" role="radio" data-why="${k}" aria-checked="${no.why===k}"><i>${no.why===k?ic('ok'):''}</i>${LABEL[k]}</button>`).join('')}</div>
+  ${times?`<p class="lab">이 시간은 어떤지 물어볼까요? <span>최대 3개</span></p>${can.length?`<div class="chips slots">${can.map(at=>`<button type="button" data-slot="${at}" aria-pressed="${no.times.has(at)}">${hm(at)}</button>`).join('')}</div>`:'<p class="sub">오늘은 비어 있는 다른 시간이 없어요.</p>'}`:''}
+  ${no.why?`<p class="lab">손님에게 이렇게 가요</p><div class="bubble"><p lang="${me}">${WHY[no.why][li(me)]}</p>${me==='ko'?'':`<small>${WHY[no.why][0]}</small>`}${times&&no.times.size?`<p class="sent-times">${[...no.times].sort((a,b)=>a-b).map(hm).join(' · ')}</p>`:''}</div><p class="ai-line">${ic('talk')}<span>같은 시간에 할 수 있는 다른 액티비티는 <b>AI 하루방</b>이 손님 일정에 맞춰 추천해요.</span></p>`:''}
+  <div class="acts stick"><button type="button" class="btn quiet" data-close>그대로 두기</button><button type="button" class="btn stop" data-refuse="${no.id}" ${no.why?'':'disabled'}>${was?'취소 안내 보내기':'거절 안내 보내기'}</button></div>`)
+}
 function write(id){const [i,k]=id.split(':').map(Number),r=REV[i][k],a=replies[id],ready=r[1]>=4?['찾아 주셔서 감사해요. 다음에 또 뵙고 싶어요.','즐거우셨다니 저희도 기뻐요. 제주 여행 잘 하세요.']:['불편을 드려 죄송해요. 알려 주신 점을 고칠게요.'];
  show('답글 쓰기',`<div class="bubble"><p>${r[3]}</p></div><form id="reply" data-id="${id}"><p class="lab">눌러서 채우기</p><div class="chips">${ready.map(t=>`<button type="button" data-fill="${t}">${t}</button>`).join('')}</div><label class="lab" for="rt">한국어로 쓰면 ${LN[r[0]]}로 올라가요</label><textarea id="rt" rows="3" maxlength="200" required>${a?esc(a.ko):''}</textarea><div class="acts"><button class="btn main">번역해서 올리기</button></div></form>`)}
 const TALK={hear:'듣고 있어요',work:'번역하고 있어요',say:'읽어 드리고 있어요',wait:'대답할 사람의 언어를 누르세요',first:'먼저 말할 사람의 언어를 누르세요. 다음부터는 번갈아 들어요.',end:'대화 끝내기',again:'다시 듣기',noMic:'이 브라우저에서는 말로 입력할 수 없어요. 글로 적어 주세요.',quiet:'잘 들리지 않았어요. 다시 눌러 말씀해 주세요.',fail:'번역하지 못했어요. 다시 눌러 말씀해 주세요.'};
@@ -121,7 +137,7 @@ function draw(top){
  if(f)r.querySelector(`[data-${f[0]}="${CSS.escape(f[1])}"]`)?.focus({preventScroll:true})
 }
 const say=(text,undo)=>{toast={text,undo};draw();clearTimeout(timer);timer=setTimeout(()=>{toast=null;document.querySelector('.toast')?.remove()},undo?7000:3500)};
-const answer=(id,st)=>{const b=find(id),was={st:b.st,msg:b.msg||'',ans:Date.now()};put(id,{st,ans:Date.now()});hide();say(st==='ok'?`${hm(b.at)} 예약을 확정했어요`:`${hm(b.at)} 예약을 ${was.st==='ok'?'취소':'거절'}했어요`,()=>put(id,was))};
+const answer=(id,st,more={})=>{const b=find(id),was={st:b.st,msg:b.msg||'',why:b.why||'',times:b.times||[],told:0};put(id,{st,ans:Date.now(),told:0,why:'',times:[],...more});hide();say(st==='ok'?`${hm(b.at)} 예약을 확정했어요`:`${hm(b.at)} 예약을 ${was.st==='ok'?'취소':'거절'}했어요`,()=>put(id,was))};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
  if('close' in x)hide();
  else if('shops' in x)shops();
@@ -131,8 +147,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(x.open)detail(x.open);
  else if(x.ok)answer(x.ok,'ok');
  else if(x.no)refuse(x.no);
- else if(x.refuse)answer(x.refuse,'no');
- else if(x.note){const [id,k]=x.note.split('|');put(id,{msg:find(id).msg===k?'':k});draw();detail(id)}
+ else if(x.why){no.why=x.why;const b=find(no.id),can=freeTimes(b);no.times=new Set(['closed','weather'].includes(x.why)?[]:can.sort((m,n)=>Math.abs(m-b.at)-Math.abs(n-b.at)).slice(0,2));refuseView();document.querySelector(`[data-why=${x.why}]`)?.focus({preventScroll:true});sheet.scrollTo({top:sheet.scrollHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
+ else if(x.slot){const at=+x.slot;no.times.has(at)?no.times.delete(at):no.times.size<3&&no.times.add(at);const y=sheet.scrollTop;refuseView();sheet.scrollTop=y;document.querySelector(`[data-slot="${at}"]`)?.focus({preventScroll:true})}
+ else if(x.refuse)answer(x.refuse,'no',{why:no.why,times:[...no.times].sort((a,b)=>a-b)});
+ else if(x.note){const [id,k]=x.note.split('|');const add=find(id).msg!==k;put(id,{msg:add?k:'',...(add&&{told:0,ans:Date.now()})});draw();detail(id)}
  else if(x.talk)talk(x.talk);
  else if(x.hello){const [k,l]=x.hello.split('|').map(Number);if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(HELLO[k][l]);u.lang=VOICE[l];u.rate=.9;speechSynthesis.speak(u)}}
  else if(x.write)write(x.write);
@@ -145,6 +163,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();
  const [i,k]=id.split(':').map(Number),a=replies[id]={ko};hide();draw();
  try{a.out=await translate(ko,'ko',L[REV[i][k][0]])}catch{a.err=1}
  if(replies[id]!==a)return;if(a.out){save();say('답글을 올렸어요')}else draw()});
-PJBook.watch(()=>draw());
+// The guest may have moved on already, so an old undo is withdrawn.
+PJBook.watch(()=>{if(toast?.undo)toast=null;draw()});
 draw()
 })();
