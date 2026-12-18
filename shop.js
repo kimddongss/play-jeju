@@ -9,17 +9,18 @@ const API='https://cesupqashxjjhsjcjhzn.supabase.co/functions/v1/harubang',PASS=
 const translate=(text,from,to)=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+PASS},signal:AbortSignal.timeout(20000),body:JSON.stringify({mode:'translate',text:text.slice(0,300),from,to})}).then(async r=>{const o=await r.json();if(!r.ok||!o.answer)throw 0;return String(o.answer)});
 const ICON={book:'M7 3v3M17 3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 14l2 2 4-4',guest:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7',star:'M12 3l2.800 5.900 6.200.800-4.600 4.400 1.200 6.400L12 17.400 6.400 20.500l1.200-6.400L3 9.700l6.200-.800z',chart:'M4 20V11M10 20V4M16 20v-7M21 20H3',go:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',x:'M6 6l12 12M18 6 6 18',talk:'M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5',up:'M12 19V5M6 11l6-6 6 6',ok:'M5 13l4 4L19 7'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
-const open=PLACES.map((x,i)=>i).filter(i=>PLACES[i][6]!=='0');
+// The sample shops are always here; a real place joins the list once the traveller app has booked it.
+const real=i=>i>=REAL_FROM,samplesOpen=PLACES.map((x,i)=>i).filter(i=>!real(i)&&PLACES[i][6]!=='0'),openNow=()=>[...new Set([...PJBook.all().map(b=>b.i).filter(i=>real(i)&&PLACES[i]),...samplesOpen])];
 let store={};try{store=JSON.parse(localStorage.getItem('pj-shop'))||{}}catch{}
 const asked=new URLSearchParams(location.search).get('tab');
-let shop=open.includes(store.shop)?store.shop:null,tab=['guests','reviews','report'].includes(asked)?asked:'home',replies=store.replies||{},samples=store.samples||{},toast=null,timer,talking=null;
+let shop=openNow().includes(store.shop)?store.shop:null,tab=['guests','reviews','report'].includes(asked)?asked:'home',replies=store.replies||{},samples=store.samples||{},toast=null,timer,talking=null;
 const save=()=>{try{localStorage.setItem('pj-shop',JSON.stringify({shop,replies,samples}))}catch{}};
 // With no choice made yet, open the shop that has just been booked.
 const pick=()=>shop??PJBook.all().filter(b=>b.st==='wait').pop()?.i??9;
-const name=i=>PLACES[i][0][0],price=b=>+PLACES[b.i][6].replace(',','')*b.n,won=n=>n.toLocaleString('ko-KR')+'원',area=i=>AREA[PLACES[i][8]][0][0];
+const name=i=>PLACES[i][0][0],price=b=>PLACES[b.i][6]==null?null:+PLACES[b.i][6].replace(',','')*b.n,won=n=>n===null?'매장 요금표대로':n.toLocaleString('ko-KR')+'원',area=i=>AREA[PLACES[i][8]][0][0];
 const whoName=k=>({s:'혼자',f:'가족',c:'연인',m:'친구'}[k]||'개인'),party=b=>`${whoName(b.who)} ${b.n}명`,ends=b=>b.at+PLACES[b.i][1]+PLACES[b.i][2];
 // Three sample bookings so that the screen is never empty. They carry a label.
-const seed=i=>[['ja','c',2,150,'ok'],['zh-Hant','f',4,300,'wait'],['en','m',3,30,'ok']].map(([lang,who,n,off,st],k)=>{const id=`s${i}-${k}`,len=PLACES[i][1]+PLACES[i][2],at=Math.floor(Math.min(PLACES[i][4]-len,Math.max(PLACES[i][3],780)+off)/10)*10;return{id,i,lang,who,n,at,sample:1,st,again:k===1,...samples[id]}});
+const seed=i=>real(i)?[]:[['ja','c',2,150,'ok'],['zh-Hant','f',4,300,'wait'],['en','m',3,30,'ok']].map(([lang,who,n,off,st],k)=>{const id=`s${i}-${k}`,len=PLACES[i][1]+PLACES[i][2],at=Math.floor(Math.min(PLACES[i][4]-len,Math.max(PLACES[i][3],780)+off)/10)*10;return{id,i,lang,who,n,at,sample:1,st,again:k===1,...samples[id]}});
 const list=i=>[...PJBook.all().filter(b=>b.i===i),...seed(i)].sort((a,b)=>a.at-b.at),find=id=>list(pick()).find(b=>b.id===id);
 function put(id,v){if(/^s\d+-/.test(id)){samples[id]={...samples[id],...v};save()}else PJBook.set(id,v)}
 const ST={wait:'확인 필요',ok:'확정',no:'거절함',cancel:'고객 취소'};
@@ -42,8 +43,8 @@ const V={
     <div class="acts"><button type="button" class="btn quiet" data-no="${b.id}">거절</button><button type="button" class="btn main" data-ok="${b.id}">예약 확정하기</button></div></section>`
    :next?`<section class="lead"><p class="eyebrow"><span>답할 예약이 없어요. 다음 손님</span></p><h1><strong>${hm(next.at)}</strong><small>~ ${hm(ends(next))}</small></h1><p class="what"><b>${party(next)}</b> · ${langName(next.lang)}</p><div class="acts"><button type="button" class="btn main" data-open="${next.id}">손님 정보 보기</button></div></section>`
    :`<section class="lead"><p class="eyebrow"><span>오늘</span></p><h1 class="say">아직 예약이 없어요</h1><p class="what">여행자용 앱에서 이 매장을 예약하면 바로 여기에 떠요.</p></section>`;
-  return `${lead}<dl class="sum"><div><dt>예약</dt><dd>${live.length}<small>건</small></dd></div><div><dt>손님</dt><dd>${live.reduce((a,b)=>a+b.n,0)}<small>명</small></dd></div><div><dt>매장 결제 예정</dt><dd>${Math.round(live.reduce((a,b)=>a+price(b),0)/1000)/10}<small>만원</small></dd></div></dl>
-   <section class="group"><h2>오늘 일정</h2><div class="rows">${all.map(b=>row(b,`data-open="${b.id}"`,langName(b.lang)+(b.moved?' · 제안한 시간으로 옮김':b.took!==undefined?' · 다른 액티비티로 바꿈':'')+(b.sample?' · 예시':''))).join('')}</div></section>`},
+  return `${lead}<dl class="sum"><div><dt>예약</dt><dd>${live.length}<small>건</small></dd></div><div><dt>손님</dt><dd>${live.reduce((a,b)=>a+b.n,0)}<small>명</small></dd></div>${real(i)?'':`<div><dt>매장 결제 예정</dt><dd>${Math.round(live.reduce((a,b)=>a+price(b),0)/1000)/10}<small>만원</small></dd></div>`}</dl>
+   ${all.length?`<section class="group"><h2>오늘 일정</h2><div class="rows">${all.map(b=>row(b,`data-open="${b.id}"`,langName(b.lang)+(b.moved?' · 제안한 시간으로 옮김':b.took!==undefined?' · 다른 액티비티로 바꿈':'')+(b.sample?' · 예시':''))).join('')}</div></section>`:''}`},
  // Question: who is coming, and how do I talk with them?
  guests(i){
   const all=list(i).filter(b=>b.st==='ok'||b.st==='wait'),by={};all.forEach(b=>by[b.lang]=(by[b.lang]||0)+b.n);
@@ -53,10 +54,11 @@ const V={
     <ul class="key">${top.map(([k,v],x)=>`<li><i class="c${x}"></i>${langName(k)} <b>${v}명</b></li>`).join('')}</ul>
     <div class="acts"><button type="button" class="btn main" data-talk="${first[0]==='ko'?'en':first[0]}">${ic('talk')}${langName(first[0]==='ko'?'en':first[0])} 통역 시작하기</button></div></section>`:`<section class="lead"><h1 class="say">오늘 올 손님이 아직 없어요</h1><p class="what">예약을 확정하면 손님의 언어를 여기서 볼 수 있어요.</p></section>`}
    ${all.length?`<section class="group"><h2>손님 목록</h2><div class="rows">${all.map(b=>`<button type="button" class="row" data-open="${b.id}"><time>${hm(b.at)}</time><span><b>${party(b)}</b><small>${langName(b.lang)} · ${b.again?'두 번째 방문':'첫 방문'}${b.sample?' · 예시':''}</small></span>${ic('go')}</button>`).join('')}</div></section>`:''}
-   <section class="group"><h2>하루방이 받은 질문</h2><p class="sub">이 매장을 두고 여행자가 물어본 말이에요.</p><div class="rows asks">${asks.map(a=>`<div class="row"><span><b>${esc(a.x)}</b><small>${langName(a.lang)} · 시연에서 방금</small></span></div>`).join('')}${ASK(i).map(([q,n])=>`<div class="row"><span><b>${q}</b><small>이번 분기 · 예시</small></span><em class="num">${n}번</em></div>`).join('')}</div></section>
+   ${asks.length||!real(i)?`<section class="group"><h2>하루방이 받은 질문</h2><p class="sub">이 매장을 두고 여행자가 물어본 말이에요.</p><div class="rows asks">${asks.map(a=>`<div class="row"><span><b>${esc(a.x)}</b><small>${langName(a.lang)} · 시연에서 방금</small></span></div>`).join('')}${ASK(i).map(([q,n])=>`<div class="row"><span><b>${q}</b><small>이번 분기 · 예시</small></span><em class="num">${n}번</em></div>`).join('')}</div></section>`:''}
    <p class="foot">손님의 이름과 연락처는 매장에 전달되지 않아요.</p>`},
  // Question: who is waiting for a reply?
  reviews(i){
+  if(real(i))return none('아직 후기가 없어요','실제 매장이라 예시 후기를 넣지 않았어요. 손님이 남긴 후기가 여기에 모여요.');
   const R=REV[i],left=R.filter((_,k)=>!replies[i+':'+k]?.out).length,avg=(R.reduce((a,r)=>a+r[1],0)/R.length).toFixed(1);
   return `<section class="lead"><p class="eyebrow"><span>손님이 준 별점</span><i class="ex">예시</i></p><h1><strong>${avg}</strong><small>/ 5</small></h1><p class="what">${left?`<b>${left}개</b> 후기가 답글을 기다려요.`:'모든 후기에 답했어요.'}</p></section>
    ${R.map((r,k)=>{const id=i+':'+k,a=replies[id];return `<article class="card"><p class="by"><b class="stars" aria-label="별점 ${r[1]}점">${'★'.repeat(r[1])}<span>${'★'.repeat(5-r[1])}</span></b>${LN[r[0]]}</p><p class="quote" id="rv${k}">${r[3]}</p>
@@ -64,6 +66,7 @@ const V={
     ${a?`<div class="answer"><small>내 답글</small><p>${esc(a.ko)}</p>${a.out?`<p lang="${L[r[0]]}" class="their">${esc(a.out)}</p>`:a.err?'<p class="no">번역하지 못했어요.</p>':'<p class="their wait">손님의 언어로 바꾸고 있어요</p>'}<button type="button" class="link" data-write="${id}">${a.err?'다시 보내기':'고치기'}</button></div>`:''}</article>`}).join('')}`},
  // Question: how did the quarter go, and what should I change?
  report(i){
+  if(real(i))return none('기록이 쌓이면 보여요','실제 매장이라 예시 수치를 넣지 않았어요. 예약과 질문이 모이면 분기마다 정리해 드려요.');
   const q=stats(i),max=r=>Math.max(...r.map(x=>x[1])),m1=max(q.lang),m2=max(q.time);
   return `<section class="lead"><p class="eyebrow"><span>3분기 · 7~9월</span><i class="ex">예시 데이터</i></p><h1 class="say">손님 3명 중 2명이<br>외국인이에요</h1><dl class="sum in"><div><dt>예약</dt><dd>${q.n}<small>건</small></dd><dd class="up">${ic('up')}지난 분기보다 ${q.up}건</dd></div><div><dt>취소</dt><dd>${q.cancel}<small>%</small></dd><dd>100건 중 ${q.cancel}건</dd></div></dl></section>
    <section class="group"><h2>다음 분기에 해 볼 일</h2><p class="sub">예약, 후기, 질문 기록에서 골랐어요.</p><ol class="todo">${q.todo.map(([a,b,c])=>`<li><b>${a}</b><span>${b}</span><small>근거 · ${c}</small></li>`).join('')}</ol></section>
@@ -71,7 +74,8 @@ const V={
    <section class="card"><h3>예약이 몰리는 시간</h3><div class="cols">${q.time.map(([n,v])=>`<div class="${v===m2?'top':''}"><b>${v}건</b><i style="height:${Math.round(v/m2*96)}px"></i><span>${n}</span></div>`).join('')}</div></section>
    <section class="card"><h3>후기에 자주 나온 말</h3><ul class="words">${q.word.map(([n,v,bad])=>`<li class="${bad?'bad':''}"><small>${bad?'고칠 점':'칭찬'}</small><b>${n}</b><em>${v}번</em></li>`).join('')}</ul></section>`}
 };
-const ASK=i=>({5:[['수영을 못해도 할 수 있나요?',34],['옷은 어디서 갈아입나요?',21],['몇 살부터 할 수 있나요?',17]],3:[['돼지고기가 안 들어간 메뉴가 있나요?',41],['혼자 가도 되나요?',18],['카드로 낼 수 있나요?',15]]}[PLACES[i][7]]||[['영어 설명이 있나요?',29],['비가 와도 하나요?',22],['아이도 함께할 수 있나요?',16]]);
+const none=(a,b)=>`<section class="lead"><h1 class="say">${a}</h1><p class="what">${b}</p></section>`;
+const ASK=i=>real(i)?[]:({5:[['수영을 못해도 할 수 있나요?',34],['옷은 어디서 갈아입나요?',21],['몇 살부터 할 수 있나요?',17]],3:[['돼지고기가 안 들어간 메뉴가 있나요?',41],['혼자 가도 되나요?',18],['카드로 낼 수 있나요?',15]]}[PLACES[i][7]]||[['영어 설명이 있나요?',29],['비가 와도 하나요?',22],['아이도 함께할 수 있나요?',16]]);
 function stats(i){
  const k=i*7%5,sea=PLACES[i][7]===5,food=PLACES[i][7]===3,top=ASK(i)[0];
  const lang=[['중국어 번체',26-k],['영어',22+k],['일본어',17],['한국어',35]].sort((a,b)=>b[1]-a[1]),time=food?[['점심',96+k],['오후',41],['저녁',63]]:[['오전',44+k],['이른 오후',88],['늦은 오후',37]];
@@ -123,7 +127,7 @@ function talk(lang){
  show('손님과 통역',`<label class="field"><span>손님의 언어</span><select id="tl">${L.slice(1).map(c=>`<option value="${c}" ${c===lang?'selected':''}>${langName(c)}</option>`).join('')}</select></label><div class="talk" id="talk"></div><form id="tf"><label class="sr" for="tt">글로 적기</label><input id="tt" maxlength="200" autocomplete="off" placeholder="글로 적어도 돼요"><button class="btn quiet">번역</button></form>`);
  talking=PJTalk($('talk'),{guest:lang,names:{[lang]:OWN[li(lang)],ko:'한국어'},word:k=>TALK[k],translate})
 }
-function shops(){show('매장 고르기',`<p class="sub">시연에서는 매장을 바꿔 볼 수 있어요.</p><div class="rows shops">${[...open].sort((a,b)=>waiting(b)-waiting(a)).map(k=>{const n=PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;return `<button type="button" class="row" data-shop="${k}" aria-current="${k===pick()}"><span><b>${name(k)}</b><small>${area(k)}</small></span>${n?`<em class="st wait">새 예약 ${n}</em>`:''}${k===pick()?ic('ok'):''}</button>`}).join('')}</div>`)}
+function shops(){show('매장 고르기',`<p class="sub">시연에서는 매장을 바꿔 볼 수 있어요.</p><div class="rows shops">${openNow().sort((a,b)=>waiting(b)-waiting(a)).map(k=>{const n=PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;return `<button type="button" class="row" data-shop="${k}" aria-current="${k===pick()}"><span><b>${name(k)}</b><small>${area(k)}</small></span>${n?`<em class="st wait">새 예약 ${n}</em>`:''}${k===pick()?ic('ok'):''}</button>`}).join('')}</div>`)}
 /* ---- page ---- */
 const waiting=k=>PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;
 // The demo has many shops on one screen, so a booking for another one is pointed out.
@@ -132,8 +136,8 @@ function draw(top){
  const i=pick(),n=list(i).filter(b=>b.st==='wait').length,r=$('root'),y=r.scrollTop,dark=document.documentElement.dataset.theme==='dark';
  const f=document.activeElement&&r.contains(document.activeElement)?Object.entries(document.activeElement.dataset)[0]:null;
  const url=new URL(location.href);url.searchParams.set('tab',tab);history.replaceState(null,'',url);
- r.innerHTML=`<header class="pj-head"><button type="button" class="shop" data-shops aria-haspopup="dialog"><span><b>${name(i)}</b>${ic('down')}</span><small>${area(i)} · ${hm(PLACES[i][3])}~${hm(PLACES[i][4])}</small></button><img src="./assets/identity/play-jeju${dark?'':'-ink'}.svg" width="1316" height="318" alt="PLAY JEJU 매장용"></header>
-  <main>${elsewhere(i)}${V[tab](i)}<p class="foot">시연용 예시예요. 실제 매장이나 예약이 아니에요.</p></main>
+ r.innerHTML=`<header class="pj-head"><button type="button" class="shop" data-shops aria-haspopup="dialog"><span><b>${name(i)}</b>${ic('down')}</span><small>${area(i)}${real(i)?' · 실제 장소':` · ${hm(PLACES[i][3])}~${hm(PLACES[i][4])}`}</small></button><img src="./assets/identity/play-jeju${dark?'':'-ink'}.svg" width="1316" height="318" alt="PLAY JEJU 매장용"></header>
+  <main>${elsewhere(i)}${V[tab](i)}<p class="foot">${real(i)?'실제 장소 정보로 만든 시연이에요. 이 매장과 제휴한 화면이 아니고, 예약도 전달되지 않아요.':'시연용 예시예요. 실제 매장이나 예약이 아니에요.'}</p></main>
   <nav aria-label="매장 메뉴">${[['home','book','예약'],['guests','guest','고객'],['reviews','star','후기'],['report','chart','리포트']].map(([k,c,t])=>`<button type="button" data-tab="${k}" ${k===tab?'aria-current="page"':''}>${ic(c)}<span>${t}</span>${k==='home'&&n?`<i aria-label="확인할 예약 ${n}건">${n}</i>`:''}</button>`).join('')}</nav>
   ${toast?`<div class="toast" role="status"><span>${toast.text}</span>${toast.undo?'<button type="button" data-undo>되돌리기</button>':''}</div>`:''}`;
  r.scrollTop=top?0:y;r.onscroll=()=>r.classList.toggle('scrolled',r.scrollTop>8);r.onscroll();

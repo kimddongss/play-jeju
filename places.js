@@ -30,7 +30,13 @@ const AREA={
  seogwipo:[['서귀포','Seogwipo','ซอกวิโพ','西帰浦','西归浦','西歸浦','Seogwipo','Seogwipo','Seogwipo'],[33.2500,126.5600]],
  seongsan:[['성산','Seongsan','ซองซาน','城山','城山','城山','Seongsan','Seongsan','Seongsan'],[33.4580,126.9250]],
  gujwa:[['구좌·월정','Gujwa & Woljeong','คูจวา วอลจอง','旧左・月汀','旧左·月汀','舊左·月汀','Gujwa, Woljeong','Gujwa, Woljeong','Gujwa, Woljeong'],[33.5550,126.7950]],
- jocheon:[['조천·함덕','Jocheon & Hamdeok','โชชอน ฮัมด็อก','朝天・咸徳','朝天·咸德','朝天·咸德','Jocheon, Hamdeok','Jocheon, Hamdeok','Jocheon, Hamdeok'],[33.5400,126.6650]]
+ jocheon:[['조천·함덕','Jocheon & Hamdeok','โชชอน ฮัมด็อก','朝天・咸徳','朝天·咸德','朝天·咸德','Jocheon, Hamdeok','Jocheon, Hamdeok','Jocheon, Hamdeok'],[33.5400,126.6650]],
+ andeok:[['안덕','Andeok','อันด็อก','安徳','安德','安德','Andeok','Andeok','Andeok'],[33.2500,126.3300]],
+ daejeong:[['대정·모슬포','Daejeong & Moseulpo','แทจ็อง โมซึลโพ','大静・摹瑟浦','大静·摹瑟浦','大靜·摹瑟浦','Daejeong, Moseulpo','Daejeong, Moseulpo','Daejeong, Moseulpo'],[33.2200,126.2520]],
+ hangyeong:[['한경','Hangyeong','ฮันกย็อง','翰京','翰京','翰京','Hangyeong','Hangyeong','Hangyeong'],[33.3400,126.1850]],
+ namwon:[['남원','Namwon','นัมวอน','南元','南元','南元','Namwon','Namwon','Namwon'],[33.2800,126.7180]],
+ pyoseon:[['표선','Pyoseon','พโยซอน','表善','表善','表善','Pyoseon','Pyoseon','Pyoseon'],[33.3260,126.8320]],
+ udo:[['우도','Udo Island','เกาะอูโด','牛島','牛岛','牛島','Đảo Udo','Isla Udo','Île d’Udo'],[33.5040,126.9530]]
 };
 const WHO={s:['혼자','Solo','คนเดียว','ひとり','独自','獨自','Một mình','En solitario','En solo'],f:['가족','Family','ครอบครัว','家族','家人','家人','Gia đình','Familia','Famille'],c:['연인','Couple','คู่รัก','カップル','情侣','情侶','Cặp đôi','Pareja','Couple'],m:['친구','Friends','เพื่อน','友だち','朋友','朋友','Bạn bè','Amigos','Amis']};
 const JOIN=[
