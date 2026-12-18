@@ -1,0 +1,19 @@
+/* interpreter, shared by both apps */
+.talk{display:grid;gap:12px}
+.talk-log{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:38vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.talk-log li{position:relative;max-width:88%;padding:12px 14px;border-radius:18px 18px 18px 6px;background:#eef1f5;color:#15181d;justify-self:start;line-height:1.4}
+.talk-log li.ko{justify-self:end;border-radius:18px 18px 6px 18px;background:#e3edff}
+.talk-log small{display:block;font-size:.875rem;color:#4d5866}.talk-log b{display:block;font-size:1.25rem;font-weight:760;letter-spacing:-.02em;padding-right:40px;overflow-wrap:anywhere}
+.talk-log li.live{opacity:.75}.talk-log li.live small{font-size:1.0625rem;color:inherit}
+.talk-log li button{position:absolute;right:4px;bottom:4px;width:44px;height:44px;border:0;background:none;color:#0b5cff;display:grid;place-items:center;cursor:pointer}
+.talk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.talk-state{margin:0;min-height:1.5em;text-align:center;font-size:.9375rem;font-weight:600;color:var(--soft)}.talk-state.no{color:#b3261e}
+.talk-mics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.talk .talk-mics button{min-height:84px;min-width:0;border:0;border-radius:20px;background:var(--weak,#eef1f5);color:var(--ink,#15181d);font:inherit;font-size:1.0625rem;font-weight:750;display:grid;justify-items:center;align-content:center;gap:6px;cursor:pointer;padding:10px 6px;overflow-wrap:anywhere}
+.talk .talk-mics button svg{width:28px;height:28px}
+.talk .talk-mics button.next{background:linear-gradient(100deg,#ff8b05,#ff5a1a);color:#15181d}
+.talk .talk-mics button.hearing{background:#15181d;color:#fff;animation:hear 1.4s ease-in-out infinite}
+.talk-end{justify-self:center;min-height:44px;border:0;background:none;color:#b3261e;font:inherit;font-weight:700;padding:0 20px;cursor:pointer}
+.dots{display:flex!important;gap:5px;padding:8px 0}.dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3;animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{40%{opacity:1}}@keyframes hear{50%{box-shadow:0 0 0 8px #ff8b0544}}
+@media(prefers-reduced-motion:reduce){.talk *{animation:none!important}.talk .hearing{box-shadow:0 0 0 4px #ff8b05}}
