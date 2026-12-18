@@ -263,7 +263,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./structure.css?v=40">
 <link rel="stylesheet" href="./light.css?v=40">
 <link rel="stylesheet" href="./layout.css?v=41">
-<link rel="stylesheet" href="./place.css?v=44">
+<link rel="stylesheet" href="./place.css?v=45">
 <script defer src="./transit/bus.js?v=34"></script>
 <main id="root"></main>
 <script>{
@@ -877,7 +877,7 @@ const startVenue=()=>{const m=cur();return m&&VXY[m.v]?m.v:'제1경기장'};
 const koName=i=>PL[i][0][0].split(',')[0];
 // Korean particle depends on the last letter: 로 after a vowel or ㄹ, 으로 otherwise.
 const DEST=['감귤 따기 체험장','해녀 이야기방','감귤 엽서 공방','고기국수집','전통시장','오름 입구','승마장','스쿠버다이빙 체험장','카약 체험장'];
-const goTo=n=>{const c=(n.charCodeAt(n.length-1)-0xac00)%28;return n+(c===0||c===8?'로':'으로')+' 가 주세요.'};
+const goTo=n=>{const c=(n.charCodeAt(n.length-1)-0xac00)%28;return n+(c===0||c===8?'로':'으로')+'/가 주세요.'};
 const routeURL=i=>{const v=startVenue();return`https://map.kakao.com/link/from/${encodeURIComponent(v)},${VXY[v]}/to/${encodeURIComponent(koName(i))},${PXY[i]}`};
 const taxiURL=i=>{const a=VXY[startVenue()],b=PXY[i];return`https://t.kakao.com/launch?type=taxi&origin_lat=${a[0]}&origin_lng=${a[1]}&dest_lat=${b[0]}&dest_lng=${b[1]}`};
 const review=(r,i,k)=>{const own=S.lang===r[0],tr=S.lang===0?r[3]:r[0]===1?r[2]:r[4];
@@ -899,7 +899,7 @@ function placeView(i){
      <ol>${[['pl0',now],['pl1',a],['pl3',e],[null,b],...(ok?[[M().k,end]]:[])].map(([k,m],n)=>`<li class="t${n}"><b>${hm(m)}</b> ${k?t(k):p(['복귀','Back','กลับถึง','戻り','返回','返回','Về','Vuelta','Retour'])}</li>`).join('')}</ol></div>
    </header>
    <nav class="pv-tabs" aria-label="${p(x.n)}">${['info','map','rev','near'].map(tab).join('')}</nav>
-   <section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('clock')}<span>${say4('dur',{n:x.d})} · ${say4('till',{t:hm(PL[i][4])})}</span></li><li>${ic('won')}<span>${won(x)}</span></li></ul></section>
+   <section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span><span lang="ko">${ADDR[i]}</span> <span class="pv-tag">${say4('demo')}</span></span></li><li>${ic('clock')}<span>${say4('dur',{n:x.d})} · ${say4('till',{t:hm(PL[i][4])})}</span></li><li>${ic('won')}<span>${won(x)}</span></li></ul></section>
    <section class="pv-rev" id="pv-rev"><h3>${say4('rev')} ${REV[i].length}</h3><ul>${REV[i].map((r,k)=>review(r,i,k)).join('')}</ul></section>
    <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(tile).join('')}</div></section>
    <footer class="pv-foot"><button class="btn o pv-cab" data-a="taxi">${ic('taxi')}${say4('taxi')}</button>${ok?`<button class="btn ${added?'o':'pv-add'}" data-add="${i}">${t(added?'added':'add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>
@@ -912,7 +912,7 @@ function taxiSheet(){
  const i=dt,x=places().find(x=>x.i===i);$('pv-taxi')?.remove();
  document.querySelector('.pv').insertAdjacentHTML('beforeend',`<div class="pv-taxi" id="pv-taxi"><div role="dialog" aria-modal="true" aria-label="${say4('taxi')}">
   <div class="pv-bar-title"><h2>${say4('taxi')}</h2><button class="ib" data-a="taxiX" aria-label="${t('close')}">${ic('x')}</button></div>
-  <dl><div><dt>${say4('from')}</dt><dd>${esc(nm(startVenue()))}</dd></div><div><dt>${say4('to')}</dt><dd>${p(x.n)}</dd></div></dl>
+  <dl><div><dt>${say4('from')}</dt><dd>${esc(nm(startVenue()))}<small lang="ko">${VADDR[startVenue()]}</small></dd></div><div><dt>${say4('to')}</dt><dd>${p(x.n)}<small lang="ko">${ADDR[i]}</small></dd></div></dl>
   <p class="pv-eta"><b>${say4('about',{n:x.mv})}</b>${say4('fare')}</p>
   <p class="pv-warn">${say4('warn')}</p>
   <a class="btn pv-add" href="${taxiURL(i)}" target="_blank" rel="noopener noreferrer">${ic('taxi')}${say4('app')}</a>
@@ -922,19 +922,38 @@ function taxiSheet(){
 }
 // For the driver's eyes: one Korean sentence, as large as the screen allows.
 const DRV=[
- ['여기서 세워 주세요.',['여기서 세워 주세요','Stop here, please','จอดตรงนี้','ここで止めてください','请在这里停车','請在這裡停車','Dừng ở đây','Pare aquí','Arrêtez-vous ici']],
- ['카드로 결제할게요.',['카드로 결제할게요','I’ll pay by card','จ่ายด้วยบัตร','カードで払います','我用卡支付','我用卡支付','Tôi trả bằng thẻ','Pago con tarjeta','Je paie par carte']],
- ['영수증 주세요.',['영수증 주세요','Receipt, please','ขอใบเสร็จ','領収書をください','请给我收据','請給我收據','Cho tôi hóa đơn','Un recibo, por favor','Un reçu, s’il vous plaît']]
+ ['여기서/세워 주세요.',['여기서 <br>세워 주세요','Stop here, please','จอดตรงนี้','ここで止めてください','请在这里停车','請在這裡停車','Dừng ở đây','Pare aquí','Arrêtez-vous ici']],
+ ['카드로/결제할게요.',['카드로 <br>결제할게요','I’ll pay by card','จ่ายด้วยบัตร','カードで払います','我用卡支付','我用卡支付','Tôi trả bằng thẻ','Pago con tarjeta','Je paie par carte']],
+ ['영수증/주세요.',['영수증 <br>주세요','Receipt, please','ขอใบเสร็จ','領収書をください','请给我收据','請給我收據','Cho tôi hóa đơn','Un recibo, por favor','Un reçu, s’il vous plaît']]
 ];
+// Placeholder addresses in the real format. Swap in partner addresses when they are confirmed.
+const ADDR=[12,27,35,48,60,74,88,95,103].map(n=>`제주특별자치도 서귀포시 예시로 ${n}`);
+const VADDR={'제1경기장':'제주특별자치도 서귀포시 예시로 200','제2경기장':'제주특별자치도 서귀포시 예시로 210','해변코트':'제주특별자치도 제주시 예시로 220','축구장':'제주특별자치도 서귀포시 예시로 230'};
+// Each "/" is a line break chosen by hand; the type is then sized so no line wraps on its own.
+function fitDriver(){
+ const el=$('drv-text');if(!el)return;
+ const room=el.clientWidth-4,max=innerWidth>900?120:76;el.style.fontSize='40px';
+ const widest=Math.max(...[...el.children].map(n=>n.getBoundingClientRect().width));
+ const high=Math.max(30,(innerHeight*(innerHeight<700?.24:.34))/el.children.length/1.25);
+ el.style.fontSize=Math.floor(Math.max(24,Math.min(max,high,40*room/widest)))+'px';
+}
+function setDriver(text,addr){
+ $('drv-text').innerHTML=text.split('/').map(n=>`<span>${n}</span>`).join('');
+ $('drv-say').dataset.say=text.replace(/\//g,' ');
+ const a=$('drv-addr');a.hidden=!addr;a.innerHTML=addr?`<span>${addr.split(' ').slice(0,2).join(' ')}</span><span>${addr.split(' ').slice(2).join(' ')}</span><small>예시 주소</small>`:'';
+ fitDriver()
+}
+addEventListener('resize',fitDriver);
 function driverSheet(){
  const i=dt,x=places().find(x=>x.i===i),go=goTo(DEST[i]),home=goTo(startVenue());$('pv-taxi')?.remove();
- const line=(text,label,on)=>`<button type="button" data-drv="${text}" aria-pressed="${!!on}">${label}</button>`;
+ const line=(text,label,on,addr='')=>`<button type="button" data-drv="${text}" data-addr="${addr}" aria-pressed="${!!on}">${label}</button>`;
  document.querySelector('.pv').insertAdjacentHTML('beforeend',`<div class="pv-taxi pv-driver" id="pv-taxi"><div role="dialog" aria-modal="true" aria-label="${say4('show')}">
   <div class="pv-bar-title"><span>${say4('showT')}</span><button class="ib" data-a="taxiX" aria-label="${t('close')}">${ic('x')}</button></div>
-  <div class="drv-way">${line(go,'→ '+p(x.n),true)}${line(home,'→ '+esc(nm(startVenue())))}</div>
-  <p class="drv-text" id="drv-text" lang="ko" aria-live="polite">${go}</p>
-  <button type="button" class="btn pv-add" id="drv-say" data-say="${go}">${ic('snd')}${say4('say')}</button>
+  <div class="drv-way">${line(go,'→ '+p(x.n),true,ADDR[i])}${line(home,'→ '+esc(nm(startVenue())),false,VADDR[startVenue()])}</div>
+  <div class="drv-main" lang="ko" aria-live="polite"><p class="drv-text" id="drv-text"></p><p class="drv-addr" id="drv-addr"></p></div>
+  <button type="button" class="btn pv-add" id="drv-say">${ic('snd')}${say4('say')}</button>
   <div class="drv-more">${DRV.map(([ko,l])=>line(ko,p(l))).join('')}</div></div></div>`);
+ setDriver(go,ADDR[i]);document.fonts?.ready.then(fitDriver);
  $('pv-taxi').querySelector('.ib').focus({preventScroll:true})
 }
 function mountPlaceMap(i){
@@ -1011,7 +1030,7 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
   }
   if(x.guide){selectGuide(x.guide);return}
   if(x.pv){$('pv-'+x.pv).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return}
-  if(x.drv){$('drv-text').textContent=$('drv-say').dataset.say=x.drv;$('pv-taxi').querySelectorAll('[data-drv]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));return}
+  if(x.drv){setDriver(x.drv,x.addr);$('pv-taxi').querySelectorAll('[data-drv]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));return}
   if(x.orig){const [i,k]=x.orig.split(':').map(Number),r=REV[i][k],on=b.getAttribute('aria-expanded')!=='true',q=b.previousElementSibling;
    q.textContent=on?r[2]:S.lang===0?r[3]:r[4];q.lang=on?L[r[0]]:L[S.lang?1:0];b.setAttribute('aria-expanded',String(on));b.textContent=say4(on?'trans':'orig');return}
   if(x.slide){
