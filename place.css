@@ -202,7 +202,7 @@ html[data-theme=dark] .pv :is(a,button):focus-visible{outline-color:#8ec5ff}
 #root :is(.cab-driver,.cab-open,.plan-cab,.quick-cab,.cab-phones a):focus-visible{outline:2px solid var(--link,#1769e8);outline-offset:1px}
 @media(hover:hover){
  #root :is(.cab-phones a,.cab-driver,.quick-cab,.plan-cab):hover{background:var(--wash,#eaf3ff);color:var(--link,#1261d6)}
- #root .cab-open:hover{background:#105ccb;color:white}
+ #root .cab-open:hover{background:linear-gradient(100deg,#ba4100,#c42e12);color:white}
 }
 
 /* Several plans, clash choice and destination-first taxi */
@@ -221,3 +221,35 @@ html[data-theme=dark] .pv :is(a,button):focus-visible{outline-color:#8ec5ff}
 #root .cab-options .cab-cup svg{width:24px;height:24px;color:var(--link)}
 #root .cab-back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;min-height:44px;width:fit-content;font-size:14px;font-weight:700;color:var(--link)}
 #root .cab-back svg{width:18px;height:18px}
+
+/* My page and text size */
+html[data-text=big]{--fs:1.15}
+html[data-text=max]{--fs:1.3}
+/* Short fixed rows grow a little less, so their words stay on one line. */
+html[data-text] .pj-head,html[data-text] .pv-acts,html[data-text] .quick{--fs:1.08}
+html[data-text] jeju-transit{zoom:1.1}
+html[data-text] .pv-tabs{--fs:1.1}
+#root .pv-tabs{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+#root .pv-tabs button{flex:0 0 auto;white-space:nowrap}
+.my-page{display:grid;gap:var(--gap,12px)}
+.my-page .my-none{font-size:16px;line-height:1.55;color:var(--soft);margin:4px 0 14px}
+#root .my-page .sch>.btn{width:100%;margin-top:10px}
+#root .my-saved button{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;align-items:center;gap:14px;padding:8px 0;border:0;background:none;color:var(--ink);text-align:start;min-height:72px;cursor:pointer}
+#root .my-saved :is(.pic,img){display:block;width:56px;height:56px;margin:0;border-radius:14px;object-fit:cover}
+#root .my-saved b{display:block;font-size:17px;font-weight:720;line-height:1.35}
+#root .my-saved small{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+#root .my-saved svg{width:18px;height:18px;color:var(--soft)}
+.my-set .my-row{display:grid;gap:8px;padding:12px 0}
+.my-set .my-row>span{font-size:16px;font-weight:680}
+.my-set .my-line{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#root .my-set .my-row .btn{min-height:48px;width:auto;padding-inline:10px}
+#root .my-set .theme-pick .btn{width:100%}
+#root .my-set select{min-height:48px;width:auto;max-width:56vw;margin:0}
+#root.web .my-set .theme-pick .btn[aria-pressed=true]{color:var(--link);outline:2px solid currentColor;outline-offset:-2px;background:var(--wash)}
+#root .my-set :is(.size0,.size1,.size2){--fs:1;white-space:nowrap;padding-inline:4px}
+#root .my-set .size1{font-size:18px}#root .my-set .size2{font-size:20px}
+html[data-text] #root.web .ev>b{white-space:nowrap;min-width:max-content}
+html[data-text=max] #root.web .ev.mine{grid-template-columns:auto minmax(0,1fr)}
+html[data-text=max] #root.web .ev.mine>.btn{grid-column:2;justify-self:start}
+#root.web .plan-name{font-size:17px}
+@media(max-width:359px){html[data-text] jeju-transit{zoom:1}}

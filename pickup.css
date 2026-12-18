@@ -88,5 +88,5 @@
 #root .cab-panel .pick-locate:not(:disabled):hover,
 #root .cab-panel .pick-clear:not(:disabled):hover,
 #root .cab-panel .cab-edit button:not(:disabled):hover{background:var(--wash);color:var(--link)}
-#root .cab-panel.picking .pick-info .cab-open:hover{background:#1055c8;color:white}
+#root .cab-panel.picking .pick-info .cab-open:hover{background:linear-gradient(100deg,#ba4100,#c42e12);color:white}
 #root .cab-panel.picking:has(#pick-results:not([hidden])) .pick-info .cab-open{opacity:.5}

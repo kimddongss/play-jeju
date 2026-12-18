@@ -2,7 +2,7 @@
 #root.web{
  --gutter:clamp(12px,3.85vw,20px);--pad:20px;--gap:12px;
  --head:calc(58px + var(--pj-top));--dock:calc(88px + env(safe-area-inset-bottom));
- --brand:#1769e8;--brand-ink:#fff;--link:#1261d6;--wash:#eaf3ff;--mist:#e0f3ff;
+ --brand:linear-gradient(100deg,#d24a00,#dc3718);--brand-ink:#fff;--link:#1261d6;--wash:#eaf3ff;--mist:#e0f3ff;
  --dock-bg:#fffffff2;--dock-edge:#ffffffc7;--sky:#e2f5ff;
  letter-spacing:-.025em;scroll-padding-bottom:var(--dock);padding-bottom:var(--dock)
 }
@@ -62,7 +62,7 @@ html[data-theme] #root.web:has(>.day-hero):not(.scrolled) .pj-head::before{displ
 html[data-handset] #root.web .sheet{padding-top:var(--pj-top)}
 /* The assistant occupies the 44px slot between language and notifications. */
 #root.web .fab,#root.web .fab:hover{
- inset:calc(7px + var(--pj-top)) calc(var(--gutter) + 90px) auto auto;
+ inset:calc(7px + var(--pj-top)) calc(var(--gutter) + 46px) auto auto;
  width:44px;height:44px;min-height:44px;min-width:0;border:0;
  padding:0;background:none;box-shadow:none;color:var(--ink);
  backdrop-filter:none;transform:none
@@ -237,15 +237,15 @@ html[data-handset] #root.web .sheet{padding-top:var(--pj-top)}
 }
 @media(hover:hover) and (pointer:fine){
  html[data-theme] #root.web .feature .feature-copy .btn:hover,
- html[data-theme] #root.web .pv .btn.pv-add:hover{background:#105ccb;color:#fff}
+ html[data-theme] #root.web .pv .btn.pv-add:hover{background:linear-gradient(100deg,#ba4100,#c42e12);color:#fff}
  html[data-theme] #root.web .free-time .tile:hover .view-place{background:var(--brand);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){
  #root.web :is(.pj-head,.pj-dock a,.tile img,.fab,.it .pic img,.poster img,button){transition:none}
 }
 
-/* Four places in the app. The story has its own page. */
-#root.web .pj-head .pj-dock{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Five places in the app. The story has its own page. */
+#root.web .pj-head .pj-dock{grid-template-columns:repeat(5,minmax(0,1fr))}
 #demo-panel #demo .v{grid-template-columns:1fr 1fr}
 #root.web .pv-foot .pv-cab{white-space:nowrap;padding-inline:8px}
 
