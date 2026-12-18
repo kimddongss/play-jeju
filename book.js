@@ -1,6 +1,7 @@
 // One booking ledger for the demo, kept in this browser. The traveller app asks, the shop app answers.
 window.PJBook=(()=>{
- const K='pj-bookings',Q='pj-asks',I='pj-info';
+ const K='pj-bookings',Q='pj-asks',I='pj-info',C='pj-chat',R='pj-rules',X='pj-shut',WEEK=6048e5;
+ const obj=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
  const read=k=>{try{const a=JSON.parse(localStorage.getItem(k));return Array.isArray(a)?a:[]}catch{return[]}};
  const write=(k,a)=>{try{localStorage.setItem(k,JSON.stringify(a.slice(-200)))}catch{}};
  const all=()=>read(K),get=id=>all().find(b=>b.id===id);
@@ -12,7 +13,16 @@ window.PJBook=(()=>{
   // What a shop has linked itself: {items:[{name,won}],open,close}, kept by place.
   infos(){try{return JSON.parse(localStorage.getItem(I))||{}}catch{return{}}},
   setInfo(i,v){const a=this.infos();if(v)a[i]=v;else delete a[i];try{localStorage.setItem(I,JSON.stringify(a))}catch{}},
-  clear(){try{localStorage.removeItem(K);localStorage.removeItem(Q)}catch{}},
-  watch(f){addEventListener('storage',e=>{if(e.key===null||e.key===K||e.key===Q||e.key===I)f()})}
+  // How a shop takes bookings: {off, teams, rest:[from,to]}. Nothing set means the usual.
+  rules:()=>obj(R),setRule(i,v){const a=obj(R);a[i]={...a[i],...v};keep(R,a)},
+  // Messages between one guest and a shop. They are dropped after seven days.
+  chats(i){const a=read(C).filter(m=>Date.now()-m.ts<WEEK);return i===undefined?a:a.filter(m=>m.i===i)},
+  tell(m){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);write(C,[...this.chats(),{...m,id,ts:Date.now()}]);return id},
+  setMsg(id,v){write(C,this.chats().map(m=>m.id===id?{...m,...v}:m))},
+  seen(i,from){const a=this.chats();if(a.some(m=>m.i===i&&m.from===from&&!m.read))write(C,a.map(m=>m.i===i&&m.from===from?{...m,read:1}:m))},
+  dropChat(i){write(C,this.chats().filter(m=>m.i!==i))},
+  shut:i=>!!obj(X)[i],setShut(i,on){const a=obj(X);if(on)a[i]=1;else delete a[i];keep(X,a)},
+  clear(){try{localStorage.removeItem(K);localStorage.removeItem(Q);localStorage.removeItem(C)}catch{}},
+  watch(f){addEventListener('storage',e=>{if(e.key===null||e.key===K||e.key===Q||[I,C,R,X].includes(e.key))f()})}
  }
 })();

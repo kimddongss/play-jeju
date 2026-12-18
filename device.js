@@ -153,31 +153,12 @@
   }
 })();
 
-// Extend only the travel app. Its desktop shell uses the same page inside the phone.
-if (!window.pjDevice && typeof REAL !== 'undefined' && typeof AREA !== 'undefined' && document.getElementById('demo')) {
-  // Separate origins prevent a selected lodging from moving the area's venues.
-  // Non-enumerable keys leave the standard area filter and place metadata unchanged.
-  for (const region of Object.keys(AREA)) {
-    for (const slot of [0,1]) Object.defineProperty(AREA, 'lodging_'+region+'_'+slot, {
-      enumerable:false, writable:true, configurable:true, value:AREA[region]
-    });
-  }
-  const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = './stays.css?v=st1';
-  document.head.append(style);
-  const script = document.createElement('script');
-  script.src = './stays.js?v=st2';
-  document.head.append(script);
-}
-
-// The dolphin is a planner illustration. Leave other weather variants intact.
+// The dolphin joins a warm, sunny plan that goes into the water. Leave other weather variants intact.
 function mountScubaMascot() {
   const root = document.getElementById('root');
   if (!root || typeof window.chain !== 'function') return;
-  const scuba = [];
-  RM.forEach((meta, i) => {
-    if (meta?.sub[0] === '다이빙' && /스쿠버|scuba/i.test(PLACES[i][0].join(' '))) scuba.push(i);
-  });
+  const wet = new Set();
+  RM.forEach((meta, i) => { if (/다이빙|서핑|스노클링/.test(meta?.sub[0]) && !/실내/.test(meta.sub[0])) wet.add(String(i)); });
   let scubaScene;
   let last, weatherOpen = false;
   function refresh() {
@@ -197,14 +178,12 @@ function mountScubaMascot() {
     // The planner also uses sun while the forecast is pending or unavailable.
     const temp = root.querySelector('.haru-tip b')?.textContent.match(/(-?\d+)°/);
     if (temp) {
-      if (Number(temp[1]) < 12) return;
+      if (Number(temp[1]) < 20) return;
     } else {
       try { if (JSON.parse(localStorage.getItem('pj-me'))?.sky !== 'sun') return; }
       catch { return; }
     }
-    const area = document.getElementById('me-area')?.value || 'all';
-    // Reuse the itinerary's time, travel, opening hours and duplicate checks.
-    if (!scuba.some(i => (area === 'all' || PLACES[i][8] === area) && window.chain([i]).length)) return;
+    if (![...root.querySelectorAll('.ai-slide [data-pl]')].some(b => wet.has(b.dataset.pl))) return;
     const source = pose.closest('.match-visual').querySelector('picture source');
     if (!source) return;
     // Switch the pair together. If either download fails, keep the original scene.
