@@ -170,7 +170,7 @@ if (!window.pjDevice && typeof REAL !== 'undefined' && typeof AREA !== 'undefine
   document.head.append(script);
 }
 
-// The dolphin is a planner illustration. Keep the coast and all weather variants intact.
+// The dolphin is a planner illustration. Leave other weather variants intact.
 function mountScubaMascot() {
   const root = document.getElementById('root');
   if (!root || typeof window.chain !== 'function') return;
@@ -178,7 +178,7 @@ function mountScubaMascot() {
   RM.forEach((meta, i) => {
     if (meta?.sub[0] === '다이빙' && /스쿠버|scuba/i.test(PLACES[i][0].join(' '))) scuba.push(i);
   });
-  const ready = new Image();
+  let scubaScene;
   let last, weatherOpen = false;
   function refresh() {
     // skyArt postpones its redraw while the picker is open. Apply loaded
@@ -205,16 +205,24 @@ function mountScubaMascot() {
     const area = document.getElementById('me-area')?.value || 'all';
     // Reuse the itinerary's time, travel, opening hours and duplicate checks.
     if (!scuba.some(i => (area === 'all' || PLACES[i][8] === area) && window.chain([i]).length)) return;
-    const apply = () => {
-      if (!pose.isConnected || !ready.naturalWidth) return;
-      pose.src = ready.src;
-      // Put the splash on the water, just above the grass.
-      pose.parentElement.style.bottom = '26%';
-      pose.parentElement.style.height = '73%';
-    };
-    if (!ready.getAttribute('src')) ready.src = './assets/identity/haru-travel-scuba.webp?v=1';
-    if (ready.complete) apply();
-    else ready.onload = apply;
+    const source = pose.closest('.match-visual').querySelector('picture source');
+    if (!source) return;
+    // Switch the pair together. If either download fails, keep the original scene.
+    if (!scubaScene) {
+      const diver = new Image(), ocean = new Image();
+      diver.src = './assets/identity/haru-travel-scuba.webp?v=1';
+      ocean.src = './assets/identity/haru-coast-scuba.webp?v=1';
+      scubaScene = Promise.all([diver.decode(), ocean.decode()])
+        .then(() => ({diver, ocean})).catch(() => { scubaScene = null; return null; });
+    }
+    scubaScene.then(pair => {
+      if (!pair || !pose.isConnected || !source.isConnected || pose !== last) return;
+      source.srcset = pair.ocean.src;
+      pose.src = pair.diver.src;
+      // Set the dolphin's splash on the waterline.
+      pose.parentElement.style.bottom = '22%';
+      pose.parentElement.style.height = '77%';
+    });
   }
   new MutationObserver(refresh).observe(root, {childList:true, subtree:true});
   refresh();
