@@ -3,7 +3,8 @@
 const $ = id => document.getElementById(id);
 const langs=['ko','en','th','ja','zh-Hans','zh-Hant','vi','es','fr'];
 const requested = new URLSearchParams(location.search).get('lang');
-let lang=langs.includes(requested)?requested:'ko';
+let storedLang;try{storedLang=localStorage.getItem('pj-lang')}catch{}
+let lang=langs.includes(requested)?requested:langs.includes(storedLang)?storedLang:/^ko/i.test(navigator.language)?'ko':'en';
 const tr=(ko,en)=>lang==='ko'?ko:en;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const scenes=[
@@ -452,10 +453,9 @@ function size(){
 }
 function localize(){
  document.documentElement.lang=tr('ko','en');
- $('word').href=$('nav-home').href='./?lang='+lang;
- $('primary').ariaLabel=tr('주 메뉴','Main navigation');
+ $('word').href='../?tab=home&lang='+lang;
  $('skip').href='../?tab=home&lang='+lang;
- $('skip').textContent=tr('건너뛰기','Skip');
+ $('skip').textContent=tr('서비스로 돌아가기','Exit story');
  $('direct').querySelector('span').textContent=tr('경기장으로 바로 가기','To the stadium');
  $('details').querySelector('span').textContent=$('all-events').textContent=tr('대회 기록 보기','Event records');
  renderRecords();
@@ -466,11 +466,7 @@ function localize(){
  $('tagline').innerHTML=tr('경기가 끝나도,<br><strong>제주는 계속된다.</strong>','The game ends.<br><strong>Jeju continues.</strong>');
  $('last').textContent=tr('경기가 끝나도, 제주는 계속된다.','The game ends. Jeju continues.');
  for(const [id,ko,en,tab] of [
-   ['nav-home','홈','Home'],['nav-game','경기','Games','game'],
-   ['nav-day','내 일정','My day','home'],
-   ['nav-contacts','주요 연락처','Contacts','contacts'],['nav-language','통역·번역','Language','language'],
-   ['nav-support','분실물·문의','Help desk','support'],['nav-travel','교통·여행','Travel tips','travel'],
-   ['explore','제주 체험','Explore','jeju'],['visit','제주 체험 둘러보기','Explore Jeju','jeju'],
+   ['visit','제주 체험 둘러보기','Explore Jeju','jeju'],
    ['matches','경기 일정','Fixtures','game'],['begin','여행 시작하기','Start the journey']
  ]){
    $(id).querySelector('span').textContent=tr(ko,en);
