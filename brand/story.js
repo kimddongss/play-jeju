@@ -452,7 +452,8 @@ function size(){
 }
 function localize(){
  document.documentElement.lang=tr('ko','en');
- $('word').href='./?lang='+lang;
+ $('word').href=$('nav-home').href='./?lang='+lang;
+ $('primary').ariaLabel=tr('주 메뉴','Main navigation');
  $('skip').href='../?tab=home&lang='+lang;
  $('skip').textContent=tr('건너뛰기','Skip');
  $('direct').querySelector('span').textContent=tr('경기장으로 바로 가기','To the stadium');
@@ -465,6 +466,8 @@ function localize(){
  $('tagline').innerHTML=tr('경기가 끝나도,<br><strong>제주는 계속된다.</strong>','The game ends.<br><strong>Jeju continues.</strong>');
  $('last').textContent=tr('경기가 끝나도, 제주는 계속된다.','The game ends. Jeju continues.');
  for(const [id,ko,en,tab] of [
+   ['nav-home','홈','Home'],['nav-game','경기','Games','game'],
+   ['nav-day','내 일정','My day','home'],['nav-help','이용 안내','Info','help'],
    ['explore','제주 체험','Explore','jeju'],['visit','제주 체험 둘러보기','Explore Jeju','jeju'],
    ['matches','경기 일정','Fixtures','game'],['begin','여행 시작하기','Start the journey']
  ]){

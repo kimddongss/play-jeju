@@ -1,0 +1,58 @@
+/* The film and the public service share one navigation layout. */
+.pj-head{
+ --gutter:clamp(24px,4.4vw,94px);
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+ gap:18px;letter-spacing:-.025em;color:#fff;line-height:1.35;
+ text-shadow:0 1px 9px #0007;z-index:5
+}
+.pj-head a{color:inherit;text-decoration:none}
+.pj-mark{display:inline-block;justify-self:start;white-space:nowrap;transform:skew(-9deg);font-size:clamp(21px,2.15vw,34px);font-weight:950;letter-spacing:-.058em;line-height:1}
+.pj-head .tools{display:flex;align-items:center;justify-self:end}
+.pj-nav{display:flex;align-items:center;gap:clamp(23px,2.7vw,50px)}
+.pj-nav a,.pj-nav #explore{
+ display:inline-flex;min-height:44px;align-items:center;justify-content:center;
+ position:relative;padding:0;font-size:clamp(15px,1.09vw,19px);letter-spacing:-.02em;
+ font-weight:650;white-space:nowrap;color:#ffffffda;transition:color .18s
+}
+.pj-nav a::after{content:"";position:absolute;inset:auto 0 3px;background:currentColor;height:2px;transform:scaleX(0);transition:transform .2s}
+.pj-nav a[aria-current],.pj-nav #explore[aria-current]{color:#fff;font-weight:850}
+.pj-nav :is(a[aria-current],a:focus-visible)::after{transform:scaleX(1)}
+#film .pj-head::before{content:"";position:absolute;z-index:-1;inset:-64px calc(-1 * var(--g)) -44px;pointer-events:none;background:linear-gradient(#0008,#0004 55%,transparent)}
+@media(hover:hover){
+ .pj-nav a:hover,.pj-nav #explore:hover{color:white}
+ .pj-nav a:hover::after{transform:scaleX(1)}
+}
+@media(max-width:960px){
+ .pj-nav{gap:18px}
+ .pj-head{gap:10px;grid-template-columns:auto 1fr auto}
+ .pj-nav{justify-content:center}
+ .pj-nav a,.pj-nav #explore{font-size:14px}
+}
+@media(max-width:760px) and (min-height:521px), (max-width:540px){
+ .pj-head{grid-template-columns:auto 1fr;gap:4px;--gutter:5vw}
+ .pj-nav{grid-column:1/-1;grid-row:2;gap:6px;justify-content:space-between}
+ .pj-nav a,.pj-nav #explore{min-height:36px;font-size:clamp(13px,3.6vw,16px);min-width:28px}
+ .pj-mark{font-size:clamp(16px,5vw,23px)}
+ .pj-nav a::after{bottom:1px}
+ #film .pj-head{top:max(10px,env(safe-area-inset-top))}
+ #film #intro{top:max(calc(110px + env(safe-area-inset-top)),14svh)}
+ #film #beat{top:max(calc(104px + env(safe-area-inset-top)),16svh)}
+ :is(#film,:root) .pj-head .tools{gap:8px}
+}
+@media(max-width:760px) and (max-height:700px) and (orientation:portrait){
+ #film #intro{top:calc(96px + env(safe-area-inset-top))}
+ #film #intro h1{font-size:min(9.2vw,4.8svh)}
+ #film #intro .eyebrow{display:none}
+ #film #begin{height:38px;margin-top:9px}
+}
+@media(max-width:760px) and (orientation:landscape){
+ #film #intro{top:53%}
+ #film #beat{top:auto}
+}
+@media(min-width:541px) and (max-width:760px) and (max-height:520px){
+ .pj-nav{gap:clamp(8px,2.1vw,16px)}
+ .pj-head .pj-nav a,.pj-head .pj-nav #explore{font-size:12px}
+ .pj-head .tools{gap:1px}
+ .pj-head #word,.pj-mark{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.pj-nav a,.pj-nav a::after{transition:none}}
