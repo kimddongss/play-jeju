@@ -36,7 +36,7 @@ const PJPickup = (() => {
  }
  function mount({root,lang,initial,venues,to,launch,accept,esc}){
   const w=k=>word(lang,k);
-  let point=initial, items=venues.slice(), map, watcher, live=true, request=0, pending=true, failed=false, pickList=[];
+  let point=initial, items=venues.slice(), map, watcher, resizing=false, live=true, request=0, pending=true, failed=false, pickList=[];
   const glass='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>';
   const locate='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg>';
   const mark='<svg viewBox="0 0 36 46" aria-hidden="true"><path fill="currentColor" stroke="#fff" stroke-width="2" d="M18 44C14 37 2 29 2 18a16 16 0 0 1 32 0c0 11-12 19-16 26Z"/><circle cx="18" cy="18" r="6" fill="white"/></svg>';
@@ -78,10 +78,12 @@ const PJPickup = (() => {
   }
   function readPin(){
    const {lat,lng}=map.getCenter(),xy=[lat,lng].map(n=>+n.toFixed(6));
-   if(metres(point.xy,xy)>.3){cancelLocation();show(nearest(xy))}
+   // Rounding to whole tiles/pixels on zoom must not rename a selected place.
+   const delta=map.latLngToContainerPoint(point.xy).distanceTo(map.getSize().divideBy(2));
+   if(delta>1.5){cancelLocation();show(nearest(xy))}
   }
   function hideResults(){
-   list.hidden=true;input.value='';clear.hidden=true;input.blur()
+   list.hidden=true;input.value='';clear.hidden=true;pickList=[];input.blur()
   }
   function choose(next){
    cancelLocation();hideResults();
@@ -127,7 +129,7 @@ const PJPickup = (() => {
    if(b.hasAttribute('data-retry'))index();else choose(pickList[Number(b.dataset.choice)])
   };
   clear.onclick=hideResults;
-  const dismiss=e=>{if(!e.target.closest('.pick-search')&&!list.hidden)hideResults()};
+  const dismiss=e=>{if(!e.target.closest('.pick-search,.cab-open')&&!list.hidden)hideResults()};
   root.addEventListener('pointerdown',dismiss);
   const dialog=root.closest('dialog');
   const cancel=e=>{if(!list.hidden){e.preventDefault();hideResults()}};
@@ -148,7 +150,7 @@ const PJPickup = (() => {
   cancelLocation();show(initial);index();
   const fail=()=>{get('.pick-fail').hidden=false;get('.pick-marker').hidden=true};
   if(window.L?.map){
-   map=window.L.map(area,{zoomControl:false,attributionControl:true,scrollWheelZoom:true,zoomAnimation:false,
+   map=window.L.map(area,{trackResize:false,zoomControl:false,attributionControl:true,scrollWheelZoom:true,zoomAnimation:false,
     inertia:false,minZoom:10,maxZoom:18,maxBounds:[[33.08,126.1],[33.63,127.02]],maxBoundsViscosity:1});
    map.attributionControl.setPrefix('');
    map.setView(initial.xy,16,{animate:false});
@@ -159,11 +161,24 @@ const PJPickup = (() => {
    tiles.on('loading',()=>{loaded=0}).on('tileload',()=>{loaded++;get('.pick-fail').hidden=true;get('.pick-marker').hidden=false})
     .on('load',()=>{if(!loaded&&!area.querySelector('.leaflet-tile-loaded'))fail()}).addTo(map);
    map.on('click',e=>{cancelLocation();map.panTo(e.latlng,{animate:false})});
-   map.on('movestart',()=>{cancelLocation();root.classList.add('panning')});
-   map.on('moveend',()=>{root.classList.remove('panning');readPin()});
-   watcher=new ResizeObserver(()=>map?.invalidateSize({animate:false}));watcher.observe(area)
+   map.on('movestart',()=>{if(!resizing){cancelLocation();root.classList.add('panning')}});
+   map.on('moveend',()=>{root.classList.remove('panning');if(!resizing)readPin()});
+   // A virtual keyboard or a wrapped place name can resize the map.
+   // Keep the exact selected coordinates when the viewport changes.
+   watcher=new ResizeObserver(()=>{
+    if(!map)return;
+    resizing=true;
+    try{
+     map.invalidateSize({animate:false});
+     map.setView(point.xy,map.getZoom(),{reset:true,animate:false})
+    }finally{resizing=false}
+   });
+   watcher.observe(area)
   }else fail();
-  if(!launch)cta.onclick=()=>accept(point);
+  cta.onclick=e=>{
+   if(!list.hidden){e.preventDefault();input.focus();return}
+   if(!launch)accept(point)
+  };
   return ()=>{
    live=false;request++;watcher?.disconnect();map?.remove();map=null;
    root.classList.remove('panning');root.removeEventListener('pointerdown',dismiss);
