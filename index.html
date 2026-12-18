@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="51-pickup"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="52-plans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -272,11 +272,11 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./structure.css?v=40">
 <link rel="stylesheet" href="./light.css?v=40">
 <link rel="stylesheet" href="./layout.css?v=41-ticket1">
-<link rel="stylesheet" href="./place.css?v=48-ride">
+<link rel="stylesheet" href="./place.css?v=52-plans">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=51-pickup">
-<link rel="stylesheet" href="./pickup.css?v=51-pickup">
-<script defer src="./pickup.js?v=51-pickup"></script>
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=52-plans">
+<link rel="stylesheet" href="./pickup.css?v=52-plans">
+<script defer src="./pickup.js?v=52-plans"></script>
 <script defer src="./transit/bus.js?v=34"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
@@ -381,7 +381,7 @@ const browserLang=()=>{
   return 1;
 };
 const QL=L.indexOf(launch.get('lang')),DEFAULT_LANG=browserLang();
-let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'gap',...parsePage(launch),age:'20',consent:true,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plan:-1,thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1};
+let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'gap',...parsePage(launch),age:'20',consent:false,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plans:[],thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1};
 const T={
 nb:['이웃','Neighbors','เพื่อนบ้าน','ご近所'],
 nextg:['다음 경기','Next game','แข่งนัดถัดไป','次の試合'],left:['{n}분 남음','{n} min left','เหลือ {n} นาที','残り{n}分'],
@@ -394,7 +394,7 @@ ad:['광고','Ad','โฆษณา','広告'],note:['대회 안내','Notice','�
 police:['경찰','Police','ตำรวจ','警察'],fire:['구급·화재','Ambulance, fire','รถพยาบาล','救急・火災'],tour:['관광 통역','Travel helpline','สายด่วนท่องเที่ยว','観光通訳'],
 live:['LIVE 중계 보기','Watch LIVE','ดูถ่ายทอดสด','LIVE中継を見る'],go:['{p}에서 보기','Watch on {p}','ดูที่ {p}','{p}で見る'],open:['설치된 앱 열기','Open installed app','เปิดแอปที่ติดตั้งแล้ว','インストール済みアプリを開く'],dl:['{p}에서 앱 받기','Get the app on {p}','ดาวน์โหลดแอปที่ {p}','{p}でアプリを入手'],wsite:['중계 사이트로 이동','Go to the broadcast site','ไปที่เว็บถ่ายทอดสด','中継サイトへ'],
 set:['내 설정','My settings','ตั้งค่า','設定'],close:['닫기','Close','ปิด','閉じる'],lg:['언어','Language','ภาษา','言語'],who:['이용자','I am','ฉันคือ','利用者'],agel:['나이대','Age group','ช่วงอายุ','年齢層'],a20:['20·30대','20s and 30s','20-39 ปี','20・30代'],a40:['40대 이상','40 and over','40 ปีขึ้นไป','40代以上'],am:['미성년자','Under 19','ผู้เยาว์','未成年'],cons:['나이·성별을 맞춤 광고에 쓰는 데 동의 (선택)','Use my age and gender for ads (optional)','ยินยอมให้ใช้อายุและเพศเพื่อโฆษณา (ไม่บังคับ)','年齢・性別を広告に使うことに同意（任意）'],
-pl0:['출발','Leave','ออกเดินทาง','出発'],pl1:['도착','Arrive','ถึง','到着'],pl2:['체험 시작','Start','เริ่ม','開始'],pl3:['나서기','Head back','เดินทางกลับ','帰路へ'],pl4:['복귀','Back with time to spare','กลับถึง','戻り'],add:['내 일정에 넣기','Add to my plan','เพิ่มในแผนของฉัน','予定に追加'],added:['내 일정에 추가됨 ✓','Added to plan ✓','เพิ่มในแผนแล้ว ✓','予定に追加済み ✓','已加入行程 ✓','已加入行程 ✓','Đã thêm vào kế hoạch ✓','Añadido a tu plan ✓','Ajouté à votre plan ✓'],goPlan:['보러가기','View','ดูแผน','見る','查看','查看','Xem','Ver','Voir'],mine:['내 일정','My plan','แผนของฉัน','自分の予定'],rm:['빼기','Remove','ลบ','削除'],won:['원','won','วอน','ウォン'],zero:['무료','Free','ฟรี','無料'],
+pl0:['출발','Leave','ออกเดินทาง','出発'],pl1:['도착','Arrive','ถึง','到着'],pl2:['체험 시작','Start','เริ่ม','開始'],pl3:['나서기','Head back','เดินทางกลับ','帰路へ'],pl4:['복귀','Back with time to spare','กลับถึง','戻り'],add:['내 일정에 넣기','Add to my plan','เพิ่มในแผนของฉัน','予定に追加'],added:['내 일정에 추가됨 ✓','Added to plan ✓','เพิ่มในแผนแล้ว ✓','予定に追加済み ✓','已加入行程 ✓','已加入行程 ✓','Đã thêm vào kế hoạch ✓','Añadido a tu plan ✓','Ajouté à votre plan ✓'],goPlan:['내 일정 보기','View my plan','ดูแผนของฉัน','予定を見る','查看行程','查看行程','Xem kế hoạch','Ver mi plan','Voir mon plan'],mine:['내 일정','My plan','แผนของฉัน','自分の予定'],rm:['빼기','Remove','ลบ','削除'],won:['원','won','วอน','ウォン'],zero:['무료','Free','ฟรี','無料'],
 tns:["제주에서 열리는 대회", "Events in Jeju", "การแข่งขันในเชจู", "済州で開かれる大会", "在济州举办的赛事", "在濟州舉辦的賽事", "Giải đấu tại Jeju", "Torneos en Jeju", "Tournois à Jeju"],
 tnsS:["대회를 누르면 날짜별 경기를 볼 수 있어요", "Choose an event to see its games by date", "แตะการแข่งขันเพื่อดูนัดตามวันที่", "大会を選ぶと日付別の試合が見られます", "点击赛事查看每日比赛", "點選賽事查看每日比賽", "Chọn giải đấu để xem trận theo ngày", "Elige un torneo para ver los partidos por fecha", "Choisissez un tournoi pour voir les matchs par date"],
 gn:["{n}경기", "{n} games", "{n} นัด", "{n}試合", "{n}场比赛", "{n}場比賽", "{n} trận", "{n} partidos", "{n} matchs"],
@@ -537,6 +537,22 @@ const stat=m=>{const c=SC[S.sc],k=dates().indexOf(m.d)-dayI();return k<0?'done':
 const cur=()=>{const g=today(),n=SC[S.sc].now;return g.filter(m=>m.t<=n).pop()||g[0]};
 const M=()=>{const c=SC[S.sc],x=today().find(m=>m.t>c.now);return x?{k:'nextg',m:x.t}:{k:'back',m:c.meet}};
 function places(){const c=SC[S.sc],av=M().m-c.now-10;return PL.map(([n,mv,w,d,cl,inn,pr],i)=>{const tot=mv*2+w+d,why=c.wet&&!inn?'rain':tot>av?'late':c.now+mv+w+d>cl?'closed':'fit';return{i,n,mv,w,d,tot,why,pr}}).sort((a,b)=>(b.why==='fit')-(a.why==='fit')||(PT[b.i]===4)-(PT[a.i]===4))}
+const placeOf=i=>places().find(x=>x.i===i);
+// Each plan is {i, at}. Times never overlap and always end ten minutes before the match.
+const planOf=i=>S.plans.find(q=>q.i===i),planEnd=q=>q.at+placeOf(q.i).tot;
+const nextVenue=()=>{const m=today().find(m=>m.t>SC[S.sc].now);return m&&VXY[m.v]?m.v:startVenue()};
+const leaveFrom=at=>at>SC[S.sc].now?nextVenue():startVenue();
+// First free start before the next match, then after it ends.
+function slots(i,plans=S.plans){
+ const c=SC[S.sc],x=placeOf(i),next=M(),shut=PL[i][4],inn=PL[i][5];
+ const find=(from,until)=>[from,...plans.map(planEnd)].filter(a=>a>=from).sort((a,b)=>a-b)
+  .find(a=>a+x.tot<=until&&a+x.mv+x.w+x.d<=shut&&plans.every(q=>a+x.tot<=q.at||a>=planEnd(q)));
+ return{now:c.wet&&!inn?undefined:find(c.now,next.m-10),later:next.k==='nextg'&&!c.wet?find(next.m+120,c.meet):undefined}
+}
+function clashes(i){
+ const before=S.plans.filter(q=>q.at<M().m),one=before.find(q=>slots(i,S.plans.filter(y=>y!==q)).now!==undefined);
+ return one?[one]:before
+}
 const adv=()=>p(AD[S.sc][S.consent?S.age:'20']),adCard=()=>S.age==='m'?`<div class="ad"><i>${t('cur')}</i>${p(CU)}</div>`:`<div class="ad"><i>${t('ad')}</i><b>${adv()}</b></div>`;
 const emergencyActions=(withCall=true)=>{
  const call=['119 전화','Call 119','โทร 119','119に電話','拨打119','撥打119','Gọi 119','Llamar al 119','Appeler le 119'];
@@ -590,15 +606,16 @@ const KR=[['안녕하세요','annyeonghaseyo'],['감사합니다','gamsahamnida'
 const pastName=n=>p(['끝난 경기','Finished matches','นัดที่จบแล้ว','終了した試合','已结束的比赛','已結束的比賽','Trận đã kết thúc','Partidos terminados','Matchs terminés'])+' '+n;
 // The main feature: what fits before the next fixture, shown straight after it.
 function freeTime(){
- if(S.loc==='ab'||S.plan>=0||['pre','on'].includes(S.sc))return'';
+ if(S.loc==='ab'||S.plans.length||['pre','on'].includes(S.sc))return'';
  const fit=places().filter(x=>x.why==='fit').slice(0,3);
  if(!fit.length)return'';
  return `<section class="free-time"><div class="section-head"><div><h2><span class="wide-label">${t('gap',{n:M().m-SC[S.sc].now})}</span><span class="phone-only">${p(['지금 떠날 수 있는 체험','Explore nearby','กิจกรรมใกล้ ๆ','今から楽しめる体験','现在可体验','現在可體驗','Trải nghiệm gần đây','Planes para ahora','À faire maintenant'])}</span></h2><p class="sm"><span class="wide-label">${t('gapS')}</span><span class="phone-only">${p(['왕복 이동 시간을 포함했어요','Includes round-trip travel','รวมเวลาเดินทางไปกลับ','往復の移動時間を含みます','含往返时间','含往返時間','Gồm thời gian đi và về','Incluye el viaje de ida y vuelta','Trajet aller-retour compris'])}</span></p></div>
   <button class="btn o" data-tab="jeju">${t('more')}${ic('forward')}</button></div><div class="tiles">${fit.map(x=>tile(x,true)).join('')}</div></section>`
 }
 function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d);return{t:m.t,o:0,past:s==='done',h:evRow(m,0)}});
- if(S.loc==='kr'){const x=S.plan<0?0:places().find(x=>x.i===S.plan);
-  if(x)L.push({t:c.now,o:1,h:`<div class="ev mine"><b>${hm(c.now)}</b><div><span>${p(x.n)}</span><small>${t('pl4')} ${hm(c.now+x.tot)}</small>${taxiLink(x.i,'plan-cab',ic('taxi')+cabAction())}</div><button class="btn o" data-a="rm">${t('rm')}</button></div>`});
+ if(S.loc==='kr'){
+  S.plans.forEach(q=>{const x=placeOf(q.i);L.push({t:q.at,o:1,h:`<div class="ev mine"><b>${hm(q.at)}</b><div><button type="button" class="plan-name" data-pl="${q.i}">${p(x.n)}</button><small>${say4('arr',{t:hm(planEnd(q)),v:esc(nm(nextVenue()))})}</small>${taxiLink(q.i,'plan-cab',ic('taxi')+cabAction())}</div><button class="btn o" data-rm="${q.i}" aria-label="${t('rm')}: ${p(x.n)}">${t('rm')}</button></div>`})});
+  if(S.plans.length);
   else if(S.view!=='web'&&!['pre','on'].includes(S.sc)){const f=places().filter(x=>x.why==='fit').slice(0,3);if(f.length)L.push({t:c.now,o:1,h:`<div class="gap"><div><b>${t('gap',{n:n.m-c.now})}</b><small>${t('gapS')}</small></div><div class="tiles">${f.map(x=>tile(x)).join('')}</div></div>`})}
   if(n.k!=='nextg')L.push({t:n.m,o:2,h:`<div class="ev mine"><b>${hm(n.m)}</b><div><span>${t('back')}</span></div></div>`})}
  const past=S.view==='web'?L.filter(x=>x.past):[],rest=L.filter(x=>!past.includes(x));
@@ -904,11 +921,16 @@ const A={
    try{if(navigator.share)await navigator.share({title:'PLAY JEJU · '+p(PL[dt][0]),url:url.href});else{await navigator.clipboard.writeText(url.href);n.textContent=say4('copied')}}catch{}},
   ok(){S.ok=true;draw()},chat(){S.chat=true;back='[data-a="chat"]';renderChat()},
   lang(){over(`<h2>${t('lg')}</h2><div class="lgs">${[0,1,4,5,3,2,6,7,8].map(i=>`<button data-lg="${i}" lang="${L[i]}" aria-pressed="${i===S.lang}">${LN[i]}</button>`).join('')}</div>`)},
-  goHome(){S.toast='';S.tab='home';shut();draw(1)},
+  goHome(){
+   // The place view keeps its own history entry, so going back returns to the list.
+   pvOpen=false;pvMap?.remove();pvMap=null;dt=null;clash=null;$('ov').innerHTML='';
+   S.toast='';S.tab='home';S.gt=S.gm=-1;draw(1);document.querySelector('.sch.day h2')?.focus({preventScroll:true})},
+  swapPlan(){const i=dt,out=clashes(i);S.plans=S.plans.filter(q=>!out.includes(q));putPlan(i,slots(i).now)},
+  laterPlan(){putPlan(dt,slots(dt).later)},keepPlan(){clash=null;detail(dt);document.querySelector('.pv-foot [data-add]')?.focus({preventScroll:true})},
   notice(){S.seen=S.nt;draw();over(`<h2>${t('news')}</h2><div class="c">${noticeList()}</div>`)},
   call(){over(`<h2>${t('qe')}</h2>${callGrid()}`)},
   way(){const n=SC[S.sc].now,m=today().find(m=>m.t>n)||cur(),a=m&&m.t>n?Math.max(n+5,m.t-40):n+10;over(`<h2>${t('way')}</h2>${m?`<div class="c"><b>${esc(nm(m.v))}</b>${vs(m)}</div>`:''}<div class="tl"><div><b>${hm(a)}</b>${t('shut')}</div><div><b>${hm(a+15)}</b>${t('shutA')}</div>${m&&m.t>n?`<div><b>${hm(m.t)}</b>${vs(m)}</div>`:''}</div>${m?`<button class="btn" data-gm="0:${m.i}">${t('onmap')}</button>`:''}`)},
-  rm(){S.plan=-1;rememberPlan();draw()},ice(){S.iced=!S.iced;draw()},
+  ice(){S.iced=!S.iced;draw()},
   set(){over(`<h2>${t('set')}</h2><label>${t('agel')}<select id="age">${opt([['20',t('a20')],['40',t('a40')],['m',t('am')]],S.age)}</select></label><label class="chk" ${S.age==='m'?'hidden':''}><input type="checkbox" id="cons" ${S.consent?'checked':''}>${t('cons')}</label><div class="theme-pick" role="group" aria-label="${d('화면 밝기','Appearance')}">${[['light',d('밝게','Light')],['dark',d('어둡게','Dark')]].map(([k,n])=>`<button class="btn o" data-theme-set="${k}" aria-pressed="${document.documentElement.dataset.theme===k}">${n}</button>`).join('')}</div><button class="btn o" data-a="demo">${ic("set")}${demoName()}</button>`)},
   live(){const k=rk(),b=k==='free'?[t('go',{p:'YouTube'})]:k==='kr'?[t('go',{p:'SOOP'})]:k==='ab'?[t('go',{p:'World Lacrosse TV'})]:k==='paid'?(S.view==='web'?[t('wsite')]:[t('open'),t('dl',{p:store()})]):[],m=cur();over(`<h2>${p(R[k])}</h2>${m?`<div class="c"><b>${esc(nm(m.a))} : ${esc(nm(m.b))}</b>${k==='none'?`<strong style="font-size:32px">${sc(m)}</strong>`:''}</div>`:''}${b.map((x,i)=>`<button class="btn ${i?'o':'t'}" data-a="x">${x}</button>`).join('')}`)},
   splash(){$('demo-panel').close();S.chat=false;const m=S.age==='m';$('ov').innerHTML=`<div class="sp" role="dialog" aria-modal="true">${land()}<div class="top"><b>${m?t('cur'):t('ad')}</b><button class="btn" data-a="x">${t('skip')}</button></div><h2 ${m?'style="font-size:24px"':''}>${m?p(CU):adv()}</h2>${m?'':`<button class="btn" data-a="x">${t('cp')}</button>`}</div>`;back=0;$('ov').querySelector('button').focus()}
@@ -926,6 +948,14 @@ const PV={
  cabPreview:['호출 시연','Taxi demo','สาธิตการเรียกรถ','配車デモ','叫车演示','叫車示範','Gọi xe thử','Simulación','Simulation'],
  cabNote:['시연 중에는 실제 택시가 오지 않아요.','This is a demo. No taxi will be dispatched.','นี่คือการสาธิต ไม่มีการเรียกรถจริง','デモのため、実際の配車は行われません。','仅为演示，不会实际叫车。','僅供示範，不會實際叫車。','Đây là bản demo. Xe sẽ không đến đón.','Es una simulación. No se enviará ningún taxi.','Ceci est une démonstration. Aucun taxi ne sera envoyé.'],
  cabChoose:['어디로 갈까요?','Where to?','ไปไหนกันดี?','目的地はどこですか？','去哪里？','要去哪裡？','Bạn muốn đi đâu?','¿Adónde vas?','Où allez-vous ?'],
+ else:['다른 곳으로 가기','Somewhere else','ไปที่อื่น','別の場所へ','去其他地方','去其他地方','Nơi khác','Otro lugar','Ailleurs'],
+ elseS:['카카오 T에서 직접 입력해요','Enter it in Kakao T','กรอกใน Kakao T','Kakao Tで入力します','在 Kakao T 中输入','在 Kakao T 中輸入','Nhập trong Kakao T','Escríbelo en Kakao T','À saisir dans Kakao T'],
+ clash:['이 시간에 이미 일정이 있어요','You already have plans at this time','คุณมีแผนในเวลานี้แล้ว','この時間にはすでに予定があります','这个时间已有行程','這個時間已有行程','Bạn đã có kế hoạch vào giờ này','Ya tienes un plan a esa hora','Vous avez déjà un plan à cette heure'],
+ swap:['이 체험으로 바꾸기','Replace with this','เปลี่ยนเป็นกิจกรรมนี้','この体験に変更','换成这个体验','換成這個體驗','Đổi sang trải nghiệm này','Cambiar por este','Remplacer par celui-ci'],
+ later:['경기 뒤 {t}에 넣기','Add after the match, {t}','เพิ่มหลังแข่ง {t}','試合後 {t} に追加','安排在赛后 {t}','安排在賽後 {t}','Thêm sau trận, {t}','Añadir tras el partido, {t}','Ajouter après le match, {t}'],
+ keep:['그대로 두기','Keep my plan','เก็บแผนเดิม','そのままにする','保持不变','保持不變','Giữ nguyên','Dejar como está','Ne rien changer'],
+ after:['경기가 끝난 뒤 다녀와요','After the match','ไปหลังการแข่งขัน','試合の後に行きます','赛后前往','賽後前往','Đi sau trận đấu','Después del partido','Après le match'],
+ arr:['{t} {v} 도착','Back at {v} by {t}','ถึง{v} {t}','{t} {v}に到着','{t} 回到{v}','{t} 回到{v}','Về {v} lúc {t}','Vuelta a {v} a las {t}','Retour à {v} à {t}'],
  cabSearch:['근처 택시를 찾고 있어요','Finding a nearby taxi','กำลังหารถใกล้คุณ','近くのタクシーを探しています','正在查找附近的出租车','正在尋找附近的計程車','Đang tìm xe gần bạn','Buscando un taxi cercano','Recherche d’un taxi à proximité'],
  cabFound:['택시가 배정됐어요','Taxi assigned','ได้รถแล้ว','配車が決まりました','已分配车辆','已安排車輛','Đã tìm được xe','Taxi asignado','Taxi attribué'],
  dir:['길찾기','Directions','เส้นทาง','経路','路线','路線','Chỉ đường','Cómo llegar','Itinéraire'],
@@ -970,17 +1000,37 @@ const REV=[
 ICO.clock='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2';ICO.won='M4 6l4 12 4-12 4 12 4-12M3 11h18';
 const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.600.800-4.900 4.600 1.300 6.700L12 17.500l-5.900 3.300 1.300-6.700L2.500 9.500l6.600-.800z"/></svg>';
 let savedPlaces=[];try{savedPlaces=JSON.parse(localStorage.getItem('pj-saved'))||[]}catch{}
-let pvOpen=false,pvSkip=false,pvMap=null;
+let pvOpen=false,pvSkip=false,pvMap=null,clash=null;
+// Adding keeps the page open: the footer confirms it, so nothing appears or vanishes under a finger.
+function putPlan(i,at){
+ if(at===undefined)return;
+ S.plans=[...S.plans.filter(q=>q.i!==i),{i,at}].sort((a,b)=>a.at-b.at);
+ const scroll=pvScroll();clash=null;rememberPlan();draw();detail(i,scroll);document.querySelector('.pv-foot .pv-add')?.focus({preventScroll:true})
+}
+function addPlan(i){
+ const at=slots(i).now;
+ if(at!==undefined)return putPlan(i,at);
+ clash=i;detail(i);document.querySelector('.pv-clash button')?.focus({preventScroll:true})
+}
+const span=q=>`${hm(q.at)}–${hm(planEnd(q))}`;
+function placeFoot(i,ok){
+ const q=planOf(i),cab=taxiLink(i,'btn o pv-cab',ic('taxi')+'<span>'+say4('taxi')+'</span>');
+ if(clash===i){const out=clashes(i),late=slots(i).later;
+  return `<footer class="pv-foot pv-clash" role="alertdialog" aria-labelledby="pv-clash"><p id="pv-clash"><b>${say4('clash')}</b>${out.map(y=>`<span>${p(PL[y.i][0])} ${span(y)}</span>`).join('')}</p>
+   <button class="btn pv-add" data-a="swapPlan">${say4('swap')}</button>${late===undefined?'':`<button class="btn o" data-a="laterPlan">${say4('later',{t:hm(late)})}</button>`}<button class="btn o" data-a="keepPlan">${say4('keep')}</button></footer>`}
+ if(q)return `<footer class="pv-foot"><p class="pv-done" role="status">${t('added')}<b>${span(q)}</b></p>${cab}<button class="btn pv-add" data-a="goHome">${t('goPlan')}</button></footer>`;
+ return `<footer class="pv-foot">${cab}${ok?`<button class="btn pv-add" data-add="${i}">${t('add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>`
+}
 const startVenue=()=>{const m=cur();return m&&VXY[m.v]?m.v:'제1경기장'};
 const koName=i=>PL[i][0][0].split(',')[0];
 // Korean particle depends on the last letter: 로 after a vowel or ㄹ, 으로 otherwise.
 const DEST=['감귤 따기 체험장','해녀 이야기방','감귤 엽서 공방','고기국수집','전통시장','오름 입구','승마장','스쿠버다이빙 체험장','카약 체험장'];
 const goTo=n=>{const c=(n.charCodeAt(n.length-1)-0xac00)%28;return n+(c===0||c===8?'로':'으로')+'/가 주세요.'};
-const routeURL=i=>{const v=startVenue();return`https://map.kakao.com/link/from/${encodeURIComponent(v)},${VXY[v]}/to/${encodeURIComponent(koName(i))},${PXY[i]}`};
+const routeURL=i=>{const v=leaveFrom(planOf(i)?.at??0);return`https://map.kakao.com/link/from/${encodeURIComponent(v)},${VXY[v]}/to/${encodeURIComponent(koName(i))},${PXY[i]}`};
 // The mobile handoff only opens Kakao T. A ride is never ordered here.
 const taxiLaunch='https://t.kakao.com/launch?type=taxi';
 const taxiURL=(i,a)=>{
- const b=Number.isInteger(i)&&PXY[i];
+ const b=Array.isArray(i)?i:null;
  const from=a?`&origin_lat=${a[0]}&origin_lng=${a[1]}`:'';
  const to=b?`&dest_lat=${b[0]}&dest_lng=${b[1]}`:'';
  return taxiLaunch+from+to
@@ -1002,9 +1052,11 @@ function cabPhones(){
 }
 // Pick a location before either the simulated ride or the explicit phone handoff.
 function openTaxi(button){
- const options=places(),venue=startVenue();
+ const options=places();
  const selected=button.dataset.cab;
- const trip=selected===''?null:options.find(x=>x.i===Number(selected));
+ const stopOf=i=>{const x=placeOf(i);return{i,name:p(x.n),xy:PXY[i],mv:x.mv}};
+ let trip=selected===''?null:stopOf(Number(selected));
+ const venue=trip?leaveFrom(planOf(trip.i)?.at??0):startVenue();
  const venues=Object.entries(VXY).map(([ko,xy])=>({name:nm(ko),xy,alias:[ko,TM[ko]?.[1]||ko]}));
  options.forEach(x=>venues.push({name:p(x.n),xy:PXY[x.i],alias:[koName(x.i),x.n[1]]}));
  let origin={name:nm(venue),xy:VXY[venue],original:true};
@@ -1017,10 +1069,10 @@ function openTaxi(button){
  let timer,dispose;
  const word=k=>PJPickup.word(S.lang,k);
  const stop=()=>`<div><span>${say4('from')}</span><b>${esc(origin.name)}${origin.original?'':'<small dir="ltr">'+origin.xy.map(n=>n.toFixed(6)).join(', ')+'</small>'}</b></div>`;
- const travelTime=x=>origin.original?`<small>${say4('about',{n:x.mv})}</small>`:'';
+ const travelTime=x=>origin.original&&x.mv?`<small>${say4('about',{n:x.mv})}</small>`:'';
  function ride(x){
   main.innerHTML=`<div class="cab-status" role="status" aria-live="polite">${say4('cabSearch')}</div>
-   <div class="cab-trip">${stop()}<div><span>${say4('to')}</span><b>${p(x.n)}</b></div>${travelTime(x)}</div>
+   <div class="cab-trip">${stop()}<div><span>${say4('to')}</span><b>${x.name}</b></div>${travelTime(x)}</div>
    ${pvOpen&&dt===x.i?`<button class="cab-driver" type="button">${say4('show')}${ic('chevron')}</button>`:''}`;
   const status=main.querySelector('.cab-status');
   timer=setTimeout(()=>{
@@ -1035,23 +1087,30 @@ function openTaxi(button){
  function fromHere(point){
   dispose?.();dispose=null;origin=point;
   sheet.classList.remove('picking');title.textContent=say4('taxi');
-  if(trip)return ride(trip);
-  if(S.plan>=0)options.sort((a,b)=>Number(b.i===S.plan)-Number(a.i===S.plan));
-  main.innerHTML=`<div class="cab-trip cab-edit">${stop()}<button type="button">${word('change')}</button></div><h3>${say4('cabChoose')}</h3>
-    <div class="cab-options">${options.map(x=>`<button type="button" data-stop="${x.i}">${placePhoto(x.i)}
-      <span><b>${p(x.n)}</b>${travelTime(x)}</span>${ic('forward')}</button>`).join('')}</div>`;
-  main.querySelector('.cab-edit button').onclick=pick;
+  ride(trip)
+ }
+ // Ask where first. Planned places lead, then the next match, then everywhere else.
+ function choose(){
+  dispose?.();dispose=null;sheet.classList.remove('picking');title.textContent=say4('cabChoose');
+  const go=nextVenue(),mine=S.plans.map(q=>q.i),rest=options.filter(x=>!mine.includes(x.i));
+  const row=(attr,pic,name,note)=>`<button type="button" ${attr}>${pic}<span><b>${name}</b><small>${note}</small></span>${ic('forward')}</button>`;
+  main.innerHTML=`<div class="cab-options">${S.plans.map(q=>row(`data-stop="${q.i}"`,placePhoto(q.i),p(PL[q.i][0]),`<em>${t('mine')}</em> ${hm(q.at)}`)).join('')}
+   ${row('data-venue',`<i class="cab-cup">${ic('cup')}</i>`,esc(nm(go)),M().k==='nextg'?`${t('nextg')} ${hm(M().m)}`:t('ven'))}
+   ${rest.map(x=>row(`data-stop="${x.i}"`,placePhoto(x.i),p(x.n),say4('about',{n:x.mv}))).join('')}
+   ${previewCab?'':row('data-else',`<i class="cab-cup">${ic('pin')}</i>`,say4('else'),say4('elseS'))}</div>`;
   main.querySelector('.cab-options').onclick=e=>{
-   const item=e.target.closest('[data-stop]');
-   if(item)ride(options.find(x=>x.i===Number(item.dataset.stop)))
+   const b=e.target.closest('button');if(!b)return;
+   trip=b.dataset.stop?stopOf(Number(b.dataset.stop)):b.hasAttribute('data-venue')?{name:esc(nm(go)),xy:VXY[go]}:null;
+   pick(true)
   };
   close.focus({preventScroll:true})
  }
- function pick(){
+ function pick(asked){
   sheet.classList.add('picking');title.textContent=word('title');
   dispose=PJPickup.mount({root:main,lang:S.lang,initial:origin,venues,esc,
-    to:trip?say4('to')+' · '+p(trip.n):'',
-    launch:previewCab?null:{text:say4('app'),url:xy=>taxiURL(trip?.i,xy)},accept:fromHere});
+    to:trip?say4('to')+' · '+trip.name:'',
+    launch:previewCab?null:{text:say4('app'),url:xy=>taxiURL(trip?.xy,xy)},accept:fromHere});
+  if(asked){const b=document.createElement('button');b.type='button';b.className='cab-back';b.innerHTML=ic('back')+say4('cabChoose');b.onclick=choose;main.querySelector('.pick-info').prepend(b)}
   close.focus({preventScroll:true})
  }
  $('ov').append(sheet);
@@ -1062,17 +1121,17 @@ function openTaxi(button){
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()
  };
  sheet.onclose=()=>{clearTimeout(timer);dispose?.();sheet.remove()};
- sheet.showModal();pick()
+ sheet.showModal();trip?pick():choose()
 }
 const review=(r,i,k)=>{const own=S.lang===r[0],tr=S.lang===0?r[3]:r[0]===1?r[2]:r[4];
  return `<li><div class="pv-by"><b>${STAR}${r[1]}.0</b>${own?'':`<span class="pv-tag">${LN[r[0]]} · ${say4('tr')}</span>`}<span class="pv-tag">${say4('demo')}</span></div><p ${own||tr===r[2]?`lang="${L[r[0]]}"`:''}>${own?r[2]:tr}</p>${own||tr===r[2]?'':`<button type="button" data-orig="${i}:${k}" aria-expanded="false">${say4('orig')}</button>`}</li>`};
 function placeView(i){
- const x=places().find(x=>x.i===i),now=SC[S.sc].now,a=now+x.mv,e=a+x.w+x.d,b=e+x.mv,end=M().m,ok=x.why==='fit',added=S.plan===i;
+ const x=placeOf(i),now=planOf(i)?.at??slots(i).now??SC[S.sc].now,from=leaveFrom(now),to=nextVenue(),a=now+x.mv,e=a+x.w+x.d,b=e+x.mv,end=M().m,ok=x.why==='fit',late=now>end;
  const act=(attr,icon,name,cls='')=>`<button type="button" class="${cls}" ${attr}><i>${ic(icon)}</i><span>${name}</span></button>`;
  const photo=n=>`<img src="./${n[0]==='@'?`assets/jeju/${n.slice(1)}`:`brand/media/${n}`}.webp" alt="" decoding="async">`;
  const near=places().filter(y=>y.i!==i).sort((m,n)=>(n.why==='fit')-(m.why==='fit')||(Math.hypot(PXY[m.i][0]-PXY[i][0],PXY[m.i][1]-PXY[i][1])-Math.hypot(PXY[n.i][0]-PXY[i][0],PXY[n.i][1]-PXY[i][1]))).slice(0,3);
  const tab=k=>`<button type="button" class="pv-to-${k}" data-pv="${k}">${say4(k)}</button>`;
- const bar=[[x.mv,'go'],[x.w+x.d,'do'],[x.mv,'go'],[Math.max(0,end-b),'free']].map(([n,c])=>n?`<i class="${c}" style="flex:${n}"></i>`:'').join('');
+ const bar=[[x.mv,'go'],[x.w+x.d,'do'],[x.mv,'go'],[late?0:Math.max(0,end-b),'free']].map(([n,c])=>n?`<i class="${c}" style="flex:${n}"></i>`:'').join('');
  return `<div class="pvw"><div class="pv" role="dialog" aria-modal="true" aria-label="${p(x.n)}">
   <button class="ib pv-x" data-a="x" aria-label="${t('close')}">${ic('x')}</button>
   <div class="pv-side" id="pv-side">
@@ -1080,17 +1139,17 @@ function placeView(i){
    <header class="pv-head">${tyTag(i)}<h2>${p(x.n)}</h2><p class="pv-rate">${STAR}<b>${RATE[i]}</b> ${say4('rev')} ${REV[i].length} <span class="pv-tag">${say4('demo')}</span></p>
     <div class="pv-acts">${taxiLink(i,'pv-cta','<i>'+ic('taxi')+'</i><span>'+say4('taxi')+'</span>')}<a href="${routeURL(i)}" target="_blank" rel="noopener noreferrer"><i>${ic('way')}</i><span>${say4('dir')}</span></a><a href="tel:1330"><i>${ic('tel')}</i><span>${say4('help')}</span></a>${act(`data-a="savePlace" aria-pressed="${savedPlaces.includes(i)}"`,'save',say4(savedPlaces.includes(i)?'saved':'save'))}${act('data-a="sharePlace"','share',say4('share'))}</div>
     <p class="cab-disclaimer">${say4(previewCab?'cabNote':'warn')}</p>
-    <div class="pv-fit ${ok?'':'no'}"><div><b>${ok?say4('fit',{t:hm(end)}):t(x.why,{n:x.tot})}</b><span>${t('min',{n:x.tot})}</span></div><div class="pv-bar" aria-hidden="true">${bar}</div>
-     <ol>${[['pl0',now],['pl1',a],['pl3',e],[null,b],...(ok?[[M().k,end]]:[])].map(([k,m],n)=>`<li class="t${n}"><b>${hm(m)}</b> ${k?t(k):p(['복귀','Back','กลับถึง','戻り','返回','返回','Về','Vuelta','Retour'])}</li>`).join('')}</ol></div>
+    <div class="pv-fit ${ok?'':'no'}"><div><b>${late?say4('after'):ok?say4('fit',{t:hm(end)}):t(x.why,{n:x.tot})}</b><span>${t('min',{n:x.tot})}</span></div><div class="pv-bar" aria-hidden="true">${bar}</div>
+     <ol>${[['pl0',now],['pl1',a],['pl3',e],[null,b],...(ok&&!late?[[M().k,end]]:[])].map(([k,m],n)=>`<li class="t${n}"><b>${hm(m)}</b> ${k?t(k):p(['복귀','Back','กลับถึง','戻り','返回','返回','Về','Vuelta','Retour'])}${n===0||n===3?`<small>${esc(nm(n?to:from))}</small>`:''}</li>`).join('')}</ol></div>
    </header>
    <nav class="pv-tabs" aria-label="${p(x.n)}">${['info','map','rev','near'].map(tab).join('')}</nav>
-   <section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span><span lang="ko">${ADDR[i]}</span> <span class="pv-tag">${say4('demo')}</span></span></li><li>${ic('clock')}<span>${say4('dur',{n:x.d})} · ${say4('till',{t:hm(PL[i][4])})}</span></li><li>${ic('won')}<span>${won(x)}</span></li></ul></section>
+   <section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span>${S.lang?`<span>${roadName(i)}</span>`:''}<span lang="ko" class="${S.lang?'addr-ko':''}">${ADDR[i]}</span> <span class="pv-tag">${say4('demo')}</span></span></li><li>${ic('clock')}<span>${say4('dur',{n:x.d})} · ${say4('till',{t:hm(PL[i][4])})}</span></li><li>${ic('won')}<span>${won(x)}</span></li></ul></section>
    <section class="pv-rev" id="pv-rev"><h3>${say4('rev')} ${REV[i].length}</h3><ul>${REV[i].map((r,k)=>review(r,i,k)).join('')}</ul></section>
    <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(x=>tile(x)).join('')}</div></section>
-   <footer class="pv-foot">${taxiLink(i,'btn o pv-cab',ic('taxi')+'<span>'+say4('taxi')+'</span>')}${ok?`<button class="btn ${added?'o':'pv-add'}" data-add="${i}">${t(added?'added':'add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>
+   ${placeFoot(i,ok)}
   </div>
   <section class="pv-map" id="pv-map"><h3>${say4('map')}</h3><div class="pv-canvas" id="pv-canvas"></div>
-   <div class="pv-route"><div><b>${esc(nm(startVenue()))} → ${p(x.n)}</b><span>${say4('about',{n:x.mv})} · ${say4('demo')}</span></div><div class="pv-go">${taxiLink(i,'btn pv-add',ic('taxi')+cabAction())}<button class="btn o" data-a="taxiShow">${say4('show')}</button>${cabPhones()}</div></div></section>
+   <div class="pv-route"><div><b>${esc(nm(from))} → ${p(x.n)} → ${esc(nm(to))}</b><span>${say4('about',{n:x.mv})} · ${say4('demo')}</span></div><div class="pv-go">${taxiLink(i,'btn pv-add',ic('taxi')+cabAction())}<button class="btn o" data-a="taxiShow">${say4('show')}</button>${cabPhones()}</div></div></section>
  </div></div>`
 }
 let driverOrigin;
@@ -1102,6 +1161,9 @@ const DRV=[
 ];
 // Placeholder addresses in the real format. Swap in partner addresses when they are confirmed.
 const ADDR=[12,27,35,48,60,74,88,95,103].map(n=>`제주특별자치도 서귀포시 예시로 ${n}`);
+const ROAD_NO=[12,27,35,48,60,74,88,95,103];
+// The street is a placeholder, so each language spells it the way it would a real one.
+const roadName=i=>{const en='{n} Yesi-ro, Seogwipo-si, Jeju-do';return p([ADDR[i],en,en,'済州特別自治道 西帰浦市 イェシ路 {n}','济州特别自治道 西归浦市 例示路 {n}','濟州特別自治道 西歸浦市 例示路 {n}',en,en,en]).replace('{n}',ROAD_NO[i])};
 const VADDR={'제1경기장':'제주특별자치도 서귀포시 예시로 200','제2경기장':'제주특별자치도 서귀포시 예시로 210','해변코트':'제주특별자치도 제주시 예시로 220','축구장':'제주특별자치도 서귀포시 예시로 230'};
 // Each "/" is a line break chosen by hand; the type is then sized so no line wraps on its own.
 function fitDriver(){
@@ -1120,11 +1182,11 @@ function setDriver(text,addr){
 addEventListener('resize',fitDriver);
 function driverSheet(){
  driverOrigin=document.activeElement;
- const i=dt,x=places().find(x=>x.i===i),go=goTo(DEST[i]),home=goTo(startVenue());$('pv-taxi')?.remove();
+ const i=dt,x=places().find(x=>x.i===i),go=goTo(DEST[i]),home=goTo(nextVenue());$('pv-taxi')?.remove();
  const line=(text,label,on,addr='')=>`<button type="button" data-drv="${text}" data-addr="${addr}" aria-pressed="${!!on}">${label}</button>`;
  document.querySelector('.pv').insertAdjacentHTML('beforeend',`<div class="pv-taxi pv-driver" id="pv-taxi"><div role="dialog" aria-modal="true" aria-label="${say4('show')}">
   <div class="pv-bar-title"><span>${say4('showT')}</span><button class="ib" data-a="taxiX" aria-label="${t('close')}">${ic('x')}</button></div>
-  <div class="drv-way">${line(go,'→ '+p(x.n),true,ADDR[i])}${line(home,'→ '+esc(nm(startVenue())),false,VADDR[startVenue()])}</div>
+  <div class="drv-way">${line(go,'→ '+p(x.n),true,ADDR[i])}${line(home,'→ '+esc(nm(nextVenue())),false,VADDR[nextVenue()])}</div>
   <div class="drv-main" lang="ko" aria-live="polite"><p class="drv-text" id="drv-text"></p><p class="drv-addr" id="drv-addr"></p></div>
   <button type="button" class="btn pv-add" id="drv-say">${ic('snd')}${say4('say')}</button>
   <div class="drv-more">${DRV.map(([ko,l])=>line(ko,p(l))).join('')}</div></div></div>`);
@@ -1133,17 +1195,18 @@ function driverSheet(){
 }
 function mountPlaceMap(i){
  pvMap?.remove();pvMap=null;const el=$('pv-canvas');if(!el||!window.L?.map)return;
- const v=startVenue(),from=VXY[v],to=PXY[i],wide=matchMedia('(min-width:901px)').matches&&S.view==='web';
+ const v=leaveFrom(planOf(i)?.at??slots(i).now??0),w=nextVenue(),from=VXY[v],to=PXY[i],home=VXY[w],wide=matchMedia('(min-width:901px)').matches&&S.view==='web';
  const m=pvMap=window.L.map(el,{scrollWheelZoom:wide,dragging:wide||!window.L.Browser.mobile,zoomControl:false,attributionControl:true});m.attributionControl.setPrefix('');
  window.L.control.zoom({position:'topleft'}).addTo(m);
  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
- window.L.polyline([from,to],{color:'#d9541e',weight:5,dashArray:'2 11',lineCap:'round'}).addTo(m);
+ window.L.polyline([from,to,home],{color:'#d9541e',weight:5,dashArray:'2 11',lineCap:'round'}).addTo(m);
  const pin=(xy,name,cls)=>window.L.marker(xy,{keyboard:false,icon:window.L.divIcon({className:'pinw',iconSize:[0,0],html:`<span class="pin ${cls}">${ic('pin')}<b>${name}</b></span>`})}).addTo(m);
- pin(from,esc(nm(v)),'pv-from');pin(to,p(PL[i][0]).split(',')[0],'pv-dest');
- m.fitBounds([from,to],wide?{paddingTopLeft:[90,110],paddingBottomRight:[110,240],maxZoom:15,animate:false}:{padding:[70,44],maxZoom:15,animate:false})
+ pin(from,esc(nm(v)),'pv-from');if(w!==v)pin(home,esc(nm(w)),'pv-from');pin(to,p(PL[i][0]).split(',')[0],'pv-dest');
+ m.fitBounds([from,to,home],wide?{paddingTopLeft:[90,110],paddingBottomRight:[110,240],maxZoom:15,animate:false}:{padding:[70,44],maxZoom:15,animate:false})
 }
-function detail(i){
- const again=pvOpen&&dt===i,keep=again?[$('pv-side').scrollTop,document.querySelector('.pv').scrollTop]:[0,0];
+const pvScroll=()=>[$('pv-side').scrollTop,document.querySelector('.pv').scrollTop];
+function detail(i,at){
+ const again=pvOpen&&dt===i,keep=at||(again?pvScroll():[0,0]);
  if(!pvOpen)back=key(document.activeElement);
  dt=i;S.chat=false;$('ov').innerHTML=placeView(i);
  if(!pvOpen){pvOpen=true;history.pushState(null,'',location.href)}
@@ -1157,15 +1220,15 @@ function detail(i){
   box.querySelectorAll('.pv-tabs button').forEach(b=>b===on.b?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
  side.onscroll=box.onscroll=mark;mark()
 }
-function closePlace(pop){if(!pvOpen)return;pvOpen=false;pvMap?.remove();pvMap=null;if(!pop){pvSkip=true;history.back()}}
+function closePlace(pop){clash=null;if(!pvOpen)return;pvOpen=false;pvMap?.remove();pvMap=null;if(!pop){pvSkip=true;history.back()}}
 function reply(x){return/목이 (조|막|부)|숨|호흡|다쳤|다침|피가|쓰러|알레르|throat|breath|hurt|injur|bleed|allerg|collaps|faint|unconscious|แพ้|หายใจ|เจ็บ|เลือด|หมดสติ|แน่นคอ|息が|息苦|喉|怪我|けが|血|倒れ|アレルギー|呼吸|受伤|受傷|过敏|過敏|晕|暈|昏|khó thở|bị thương|chảy máu|dị ứng|ngất|nghẹn|respir|herid|sangr|alergi|desmay|bless|saign|évanoui/i.test(x)?'er':/중계|라이브|watch|stream|live|ถ่ายทอด|中継|配信|直播|转播|轉播|trực tiếp|phát sóng|en vivo|transmisi|en direct|diffus/i.test(x)?'live':/술|맥주|소주|음주|beer|alcohol|soju|เหล้า|เบียร์|酒|ビール|啤|rượu|\bbia\b|alcool|cerveza|bière/i.test(x)?1:/쓰레기|trash|garbage|rubbish|ขยะ|ゴミ|ごみ|垃圾|\brác\b|basura|poubelle|déchet/i.test(x)?3:'fw'}
 function rememberPlan(){
- try{if(S.plan<0)sessionStorage.removeItem('pj-plan');
- else sessionStorage.setItem('pj-plan',JSON.stringify({sc:S.sc,id:S.plan}))}catch{}
+ try{if(!S.plans.length)sessionStorage.removeItem('pj-plan');
+ else sessionStorage.setItem('pj-plan',JSON.stringify({sc:S.sc,plans:S.plans}))}catch{}
 }
 function start(d){if(d&&d.ev)S={...S,...d};try{
   const saved=JSON.parse(sessionStorage.getItem('pj-plan'));
-  if(saved&&saved.sc===S.sc&&Number.isInteger(saved.id)&&PL[saved.id])S.plan=saved.id;
+  if(saved&&saved.sc===S.sc&&Array.isArray(saved.plans))S.plans=saved.plans.filter(q=>PL[q?.i]&&Number.isInteger(q.at));
  }catch{}
  const shared=Number(launch.get('place'));
  draw();
@@ -1218,13 +1281,13 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
    old.outerHTML=feature();
    $('root').querySelector(`[data-slide="${x.slide}"]`).focus({preventScroll:true});return
   }
-  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw()}else if(x.ty2){S.ty=+x.ty2;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;detail(+x.pl)}else if(x.hand){handSheet(x.hand)}else if(x.add){S.plan=+x.add;rememberPlan();shut();showToast(`${p(PL[S.plan][0])}: ${t('added')}`)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;S.log.push({q:i,a:i?i:'live'});renderChat()}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
+  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw()}else if(x.ty2){S.ty=+x.ty2;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;detail(+x.pl)}else if(x.hand){handSheet(x.hand)}else if(x.add){addPlan(+x.add)}else if(x.rm){S.plans=S.plans.filter(q=>q.i!==+x.rm);rememberPlan();draw()}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;S.log.push({q:i,a:i?i:'live'});renderChat()}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
  document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='sf'){const v=$('draft').value.trim();if(!v)return;S.log.push({x:v,a:reply(v)});S.draft='';renderChat()}
   else if(e.target.id==='hf'){const v=$('hText').value.trim();if(!v)return;S.log.push({k:e.target.dataset.hk,x:v,a:'ip'});A.chat()}
   else if(e.target.id==='ef'){const m=parse(S.raw),n=m.filter(x=>!x.bad).length;if(!n||!S.name.trim()){$('evMsg').textContent='대회 이름과 읽을 수 있는 일정이 한 줄 이상 필요합니다.';return}S.ev={name:S.name.trim(),raw:S.raw};S.iced=false;$('evMsg').textContent=`${n}경기를 앱에 반영했습니다.`+(m.length>n?` ${m.length-n}줄은 확인이 필요합니다.`:'')}});
  document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='evRaw'){S.raw=v;$('pv').innerHTML=pv()}else if(i==='evName')S.name=v;else if(i==='draft')S.draft=v});
- document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value,open=e.target.closest('.sheet');if(i==='sc'){S.sc=v;S.plan=-1;rememberPlan();S.ok=false;mview={}}else if(i==='loc')S.loc=v;else if(i==='lang')S.lang=+v;else if(i==='age')S.age=v;else if(i==='cons')S.consent=e.target.checked;else if(i==='bType'){S.type=v;return}else if(i==='ice'){S.ice=Math.min(500,Math.max(1,+v||40));S.iced=false}else return;draw();if(open){A.set();$(i)?.focus()}});
+ document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value,open=e.target.closest('.sheet');if(i==='sc'){S.sc=v;S.plans=[];rememberPlan();S.ok=false;mview={}}else if(i==='loc')S.loc=v;else if(i==='lang')S.lang=+v;else if(i==='age')S.age=v;else if(i==='cons')S.consent=e.target.checked;else if(i==='bType'){S.type=v;return}else if(i==='ice'){S.ice=Math.min(500,Math.max(1,+v||40));S.iced=false}else return;draw();if(open){A.set();$(i)?.focus()}});
  addEventListener('keydown',e=>{
    if(document.querySelector('.cab-panel[open]'))return;
    if(e.key==='Escape'){if($('pv-taxi'))A.taxiX();else shut()}
