@@ -6,12 +6,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
 <link rel="apple-touch-icon" href="./assets/identity/ticket-180.png">
-<link rel="stylesheet" href="./start.css?v=entry-8"></head>
+<link rel="stylesheet" href="./start.css?v=entry-9"></head>
 <body>
 <picture><source media="(orientation:portrait)" srcset="./brand/media/match-walk-v.webp"><img class="back" src="./brand/media/match-walk.webp" alt=""></picture>
 <header><img class="logo" src="./assets/identity/play-jeju.svg" width="1316" height="318" alt="PLAY JEJU"><button id="lang" type="button">English</button></header>
 <main>
- <img class="haru-welcome" src="./assets/identity/haru-wave.webp" width="272" height="272" alt="" draggable="false">
+ <div class="hello">
+  <img class="haru-welcome" src="./assets/identity/haru-wave.webp" width="272" height="272" alt="" draggable="false">
+  <button type="button" id="hello" lang="en"><b>Hey World!</b> <span>Welcome to Jeju</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.500 9a4 4 0 0 1 0 6"/></svg></button>
+ </div>
  <p class="kind" data-ko="제주 액티비티·먹거리 예약 플랫폼" data-en="Book Jeju activities and food">제주 액티비티·먹거리 예약 플랫폼</p>
  <h1><span data-ko="짜릿하게!" data-en="Feel the thrill!">짜릿하게!</span><span data-ko="지금, 제주를 플레이!" data-en="Play Jeju now!">지금, 제주를 플레이!</span></h1>
  <nav aria-label="PLAY JEJU">
@@ -86,4 +89,10 @@
  });
  words();
 </script>
-</body></html>
+<script>
+document.getElementById('hello').onclick=()=>{
+ const v=window.speechSynthesis;if(!v)return;v.cancel();
+ const u=new SpeechSynthesisUtterance('Hey World! Welcome to Jeju!');u.lang='en-US';u.pitch=1.1;v.speak(u);
+ const h=document.querySelector('.haru-welcome');h.classList.remove('hop');void h.offsetWidth;h.classList.add('hop')
+}
+</script></body></html>
