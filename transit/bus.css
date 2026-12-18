@@ -176,3 +176,17 @@ jeju-transit select{background:#15191f;border:1px solid var(--outline);padding-i
  .bis-bar button.bis-close{margin-left:0}
  .bis-title .bis-actions :is(a,button){padding-inline:8px}
 }
+
+@media(max-width:1100px){
+ #root.web jeju-transit :is(a,button,summary){min-height:44px}
+ .web jeju-transit .bis-quick button{justify-content:center;text-align:center}
+ .web .bis-bar button,.web .bis-switch button{min-width:44px}
+}
+@media(max-width:700px){
+ .web .bis-results>.bis-bar{position:sticky;top:var(--head);z-index:2;background:var(--surface);padding:8px 0;margin:-8px 0}
+ .web .bis-results :is(select,summary,.bis-list button,.bis-list a){scroll-margin-top:65px}
+ .web .bis-switch{flex-wrap:wrap}
+ .web .bis-results .bis-close{min-width:44px}
+ .web .bis-fields input{scroll-margin-block:24px}
+ .web .bis-service summary{gap:12px}
+}

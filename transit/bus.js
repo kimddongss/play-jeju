@@ -9,6 +9,7 @@ const labels={
  search:'노선·정류소|Routes & stops|สายและป้าย|路線・停留所|线路与车站|路線與車站|Tuyến và trạm|Líneas y paradas|Lignes et arrêts',
  plan:'길찾기|Directions|เส้นทาง|経路検索|路线规划|路線規劃|Chỉ đường|Cómo llegar|Itinéraire',
  prompt:'버스 번호, 정류소 이름 또는 번호|Bus number, stop name or ID|สายรถ ชื่อหรือเลขป้าย|路線番号・停留所名・番号|公交线路、车站名或编号|公車路線、站名或編號|Số tuyến, tên hoặc mã trạm|Línea, parada o código|Ligne, arrêt ou numéro',
+ hint:'버스 번호, 정류소명·번호|Bus number or stop|สายรถหรือป้าย|路線番号・停留所|线路或车站|路線或車站|Tuyến hoặc trạm|Línea o parada|Ligne ou arrêt',
  find:'검색|Search|ค้นหา|検索|搜索|搜尋|Tìm|Buscar|Rechercher',
  airport:'제주공항|Airport|สนามบิน|済州空港|济州机场|濟州機場|Sân bay|Aeropuerto|Aéroport',
  stadium:'월드컵경기장|World Cup Stadium|สนามฟุตบอลโลก|W杯競技場|世界杯体育场|世界盃球場|Sân World Cup|Estadio Mundialista|Stade de la Coupe du monde',
@@ -121,7 +122,7 @@ class JejuTransit extends HTMLElement{
   this.request=null;this.out.hidden=true;
   const el=this.getEl('.bis-fields');
   if(this.mode==='search'){
-   el.innerHTML=`<form role="search"><input type="search" enterkeyhint="search" maxlength="80" autocomplete="off" placeholder="${t('prompt')}" aria-label="${t('prompt')}" value="${esc(this.query)}"><button type="submit" aria-label="${t('find')}">${icon('find')}<span>${t('find')}</span></button></form>
+   el.innerHTML=`<form role="search"><input type="search" enterkeyhint="search" maxlength="80" autocomplete="off" placeholder="${t('hint')}" aria-label="${t('prompt')}" value="${esc(this.query)}"><button type="submit" aria-label="${t('find')}">${icon('find')}<span>${t('find')}</span></button></form>
    <div class="bis-quick">${btn('quick',t('airport'),'제주공항')}${btn('quick',t('stadium'),'월드컵경기장')}${btn('quick','600','600')}${btn('quick',t('all')+' '+icon('arrow'),'')}</div>`;
    if(this.query||this.showAll)this.results()
   }else{

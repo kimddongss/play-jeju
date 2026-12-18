@@ -275,10 +275,6 @@ body{display:block;overflow:hidden;background:#080808}
  .web .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  .web .chips button{justify-content:center;padding:4px;overflow-wrap:anywhere}
 }
-@media(min-width:375px) and (max-width:560px){
- .web .chips:lang(ko){display:flex;gap:5px}
- .web .chips:lang(ko) button{flex:1 auto;padding-inline:6px}
-}
 
 /* Only the app simulator needs an in-page topic selector. */
 #root #body.help{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -437,7 +433,15 @@ body{display:block;overflow:hidden;background:#080808}
 @media(max-width:1100px){
  #root.web{--head:calc(108px + env(safe-area-inset-top))}
  .web .pj-head{padding-block:calc(6px + env(safe-area-inset-top)) 6px}
- .web .pj-nav a,.web .seg button,.web .chips button,.web .crumb button{min-height:44px}
+ .web .pj-nav a,.web .seg button,.web .chips button,.web .crumb button,.web .public-foot .btn,.web .toast button{min-height:44px}
+ .web .pj-mark{min-height:44px;display:flex;align-items:center}
+ .web .guide-answer .src a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-underline-offset:4px}
+ .web .leaflet-bar a{height:44px!important;width:44px!important;line-height:44px!important}
+ .web .mapv.big .poi .pin{height:44px;width:44px}
+ .web .sheet :is(input,textarea)::placeholder{color:#c2c9d2}
+ .web .sheet .send button{color:#171a1d;background:white;border-color:white}
+ .web .sheet :is(input,textarea,select){min-height:48px;border-color:#858f9b}
+ .web .sheet :is(input,textarea,select):focus{outline:2px solid white;outline-offset:2px}
  .web .pj-head .tools button,.web .reel-controls button,.web .sheet .ib{height:44px;width:44px}
  .web .tools .lang-code{min-width:44px}
  .web .pj-head .tools svg{width:20px;height:20px}
@@ -479,6 +483,10 @@ body{display:block;overflow:hidden;background:#080808}
   padding:0 2px;letter-spacing:-.02em
  }
  .web .pj-dock a{margin:0 3px;border-radius:14px}
+ .web .pj-dock a:focus-visible,#root.web .fab:focus-visible{outline-offset:-3px}
+ .web .pj-dock a[aria-current]:focus-visible{outline-color:#15191e}
+ .web .pj-nav>a:focus-visible{outline-offset:-3px}
+ .web .pj-nav>a[aria-current]:focus-visible{outline-color:#15191e}
  .web .pj-dock a[aria-current]{background:#fff;color:#15191e;font-weight:850}
  .web .pj-dock a svg,#root.web .fab svg{display:block;height:23px;width:23px}
  #root.web .fab{
@@ -497,11 +505,14 @@ body{display:block;overflow:hidden;background:#080808}
  .web .reel-controls{bottom:26px}
  .web .feature-copy>p{max-width:100%;text-wrap:pretty}
  .web .feature .cover{object-position:center}
+ .web .feature.compact[data-photo="strike"] .cover{object-position:center 32%}
  .web :is(.feature,.day-hero) h1{overflow-wrap:anywhere}
  .web .feature::after{background:linear-gradient(0deg,#15171a 0%,#111720be 20%,#0b10183b 75%,transparent)}
  .web .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .web .chips button{font-size:14px;padding:4px 3px;justify-content:center;overflow-wrap:anywhere}
  .web .chips button svg{display:block;width:17px;height:17px}
+ .web:not(:lang(ko)) .chips button svg{display:none}
+ .web .chips button[aria-pressed=true]{box-shadow:inset 0 0 0 1px white}
  .web .seg button{font-size:15px}
  .web .quick{gap:7px}
  .web .quick button{font-size:13px}
