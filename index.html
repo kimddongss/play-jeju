@@ -61,7 +61,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 .tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
 .story-link:hover{background:var(--raised);color:#ffab61}
 @media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
-</style><link rel="stylesheet" href="./navigation.css?v=26"></head><body>
+</style><link rel="stylesheet" href="./navigation.css?v=31"></head><body>
 <dialog id="demo-panel" aria-labelledby="demo-name">
  <div class="dialog-title"><h2 id="demo-name">시연 설정</h2><button type="button" data-a="closeDemo" aria-label="닫기">×</button></div>
  <div id="demo"></div>
@@ -258,7 +258,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=30">
+<link rel="stylesheet" href="./service.css?v=31">
 <main id="root"></main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -272,8 +272,17 @@ const RAW=`08/21 10:00 일본 호주 제1경기장
 08/22 11:00 태국 일본 제2경기장`;
 // 기본 언어: 0 한국어(개발용), 1 English(공모전 제출용). 주소 끝에 ?lang=en 을 붙이면 영어로 열립니다.
 const launch=new URLSearchParams(location.search);
+const guideTabs={contacts:'gPhones',language:'gLang',support:'gContact',travel:'gTrip'};
+const isGuide=key=>Object.hasOwn(guideTabs,key);
+function parsePage(q){
+  const page=q.get('tab');
+  // Older shared URLs used tab=help plus an optional guide parameter.
+  const topic=page==='help'?q.get('guide'):page;
+  if(page==='help'||isGuide(page))return {tab:'help',guide:isGuide(topic)?topic:'contacts'};
+  return {tab:['game','jeju'].includes(page)?page:'home',guide:'contacts'}
+}
 const DEFAULT_LANG=0,QL=L.indexOf(new URLSearchParams(location.search).get('lang'));
-let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'gap',tab:['game','jeju','help'].includes(launch.get('tab'))?launch.get('tab'):'home',age:'20',consent:true,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plan:-1,thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1};
+let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'gap',...parsePage(launch),age:'20',consent:true,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plan:-1,thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1};
 const T={
 nb:['이웃','Neighbors','เพื่อนบ้าน','ご近所'],
 nextg:['다음 경기','Next game','แข่งนัดถัดไป','次の試合'],left:['{n}분 남음','{n} min left','เหลือ {n} นาที','残り{n}分'],
@@ -474,18 +483,15 @@ function line(){const c=SC[S.sc],g=today(),n=M(),L=g.map(m=>{const s=stat(m,m.d)
 const quick=()=>`<div class="quick">${[['data-a="call"','tel','qe'],['data-cam="0"','cam','qm'],['data-a="way"','way','qw'],['data-a="live"','play','LIVE']].map(([a,i,k])=>`<button ${a}>${ic(i)}<span>${T[k]?t(k):k}</span></button>`).join('')}</div>`;
 const answer=l=>l.a==='live'?p(R[rk()]):l.a>=0?p(QA[l.a][1]):t(l.a);
 const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><h2>${t('ask2')}</h2><div class="chat" id="chat"><div class="ai">${t('ask')}</div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${l.a==='er'||l.a===2?emergencyActions():''}</div>`).join('')}<div class="q">${QS[S.sc].filter(i=>!S.log.some(l=>l.q===i)).map(i=>`<button data-q="${i}">${p(QA[i][0])}</button>`).join('')}</div></div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form></div></div>`;
-const guideTabs={contacts:'gPhones',language:'gLang',support:'gContact',travel:'gTrip'};
-function currentGuide(){
-  const key=new URLSearchParams(location.search).get('guide');
-  return Object.hasOwn(guideTabs,key)?key:'contacts'
-}
+const currentGuide=()=>isGuide(S.guide)?S.guide:'contacts';
+const currentPage=()=>S.tab==='help'?currentGuide():S.tab;
+const pageTitle=()=>S.tab==='help'?t(guideTabs[currentGuide()]):t(S.tab);
+// The simulated app keeps its compact bottom navigation and topic switcher.
 function selectGuide(key,keyboard=false){
+  if(S.view!=='app'||!isGuide(key))return;
+  S.guide=key;
+  syncLocation(keyboard);
   const keys=Object.keys(guideTabs);
-  if(!keys.includes(key))return;
-  const url=new URL(location.href);
-  if(key==='contacts')url.searchParams.delete('guide');
-  else url.searchParams.set('guide',key);
-  if(url.href!==location.href)history[keyboard?'replaceState':'pushState'](null,'',url);
   for(const k of keys){
     const tab=$('guide-'+k),active=k===key;
     tab.setAttribute('aria-selected',String(active));
@@ -520,11 +526,10 @@ const V={
     const tips=[t('etiS'),p(SC.last.msg),p(QA[1][1]),p(QA[3][1]),t('walkS')]
       .map(x=>`<li>${x}</li>`).join('');
     const rules=`<ul>${tips}</ul>`+src([VJ,[d('제주경찰청 안내 보도','Jeju Police notice, news report'),'https://www.scmp.com/news/asia/east-asia/article/3322443/south-koreas-jeju-issues-multilingual-dos-and-donts-list-unruly-tourists']]);
+    const content={contacts:callGrid(true)+emergencyActions(false),language,support:contact,travel:more('tx',taxi,'taxi')+more('rule',rules,'ty1')};
+    if(S.view==='web')return `<section class="guide-panel" id="panel-${current}" aria-labelledby="guide-title">${content[current]}</section>`;
     return `<div class="guide-tabs" role="tablist" aria-label="${t('help')}">${keys.map(tab).join('')}</div>
-      ${panel('contacts',callGrid(true)+emergencyActions(false))}
-      ${panel('language',language)}
-      ${panel('support',contact)}
-      ${panel('travel',more('tx',taxi,'taxi')+more('rule',rules,'ty1'))}`
+      ${keys.map(k=>panel(k,content[k])).join('')}`
   }
 };
 
@@ -541,10 +546,11 @@ const arrow=()=>ic('forward');
 const demoName=()=>d('시연 설정','Demo settings');
 const demoNote=()=>d('시연용 예시, 공식 서비스 아님','Demo only, not an official service');
 function topBar(){
- const items=tabs().map(k=>`<a href="${tabURL(k)}" data-route="${k}" ${S.tab===k?'aria-current="page"':''}>${t(k)}</a>`);
+ const items=['game','jeju','home',...Object.keys(guideTabs)].map(k=>
+   `<a href="${tabURL(k)}" data-route="${k}" ${currentPage()===k?'aria-current="page"':''}><span>${t(guideTabs[k]||k)}</span></a>`);
  return `<header class="pj-head">
    <a class="pj-mark" href="${brandURL()}">PLAY JEJU</a>
-   <nav class="pj-nav" aria-label="${d('주 메뉴','Main navigation')}"><a href="${brandURL()}">${homeLabel()}</a>${items.join('')}</nav>
+   <nav class="pj-nav" aria-label="${d('주 메뉴','Main navigation')}"><a href="${brandURL()}"><span>${homeLabel()}</span></a>${items.join('')}</nav>
    <div class="tools">
     <button class="lang-code" data-a="lang" aria-label="${t('lg')}, ${LN[S.lang]}">${ic('globe')}${code()}</button>
     ${bellBtn()}
@@ -568,7 +574,7 @@ function feature(){
  const game=tab==='game',detail=game&&S.gt>=0,guide=tab==='help';
  let image,title,copy,kicker,action='',controls='';
  if(guide){
-  image='coast-bay';kicker='Travel guide';title=t('help');
+  image='coast-bay';kicker='Travel guide';title=pageTitle();
   copy='';
  }else if(game){
   const i=detail?S.gt:reels.game[featured.game],x=tour(i);
@@ -593,7 +599,7 @@ function feature(){
  return `<section class="feature ${guide||detail?'compact':''}" data-photo="${image}">
   ${art(image,'cover')}
   <div class="feature-copy" aria-live="polite" aria-atomic="true">
-   <div class="kicker">${kicker}${game?`<small>${d("시연 일정","Demo")}</small>`:""}</div><h1>${title}</h1>${copy?`<p>${copy}</p>`:''}${action}
+   <div class="kicker">${kicker}${game?`<small>${d("시연 일정","Demo")}</small>`:""}</div><h1${guide?' id="guide-title"':''}>${title}</h1>${copy?`<p>${copy}</p>`:''}${action}
   </div>${controls}</section>`
 }
 function listings(){
@@ -617,21 +623,21 @@ function drawSite(body){
    <footer class="public-foot">${foot}</footer>
    ${guide?'':fab()}${toastBar()}<div id="ov"></div>`
 }
-function syncLocation(){
- const url=new URL(location.href);
- const changed=url.searchParams.get('tab')!==S.tab;
- if(S.tab!=='help')url.searchParams.delete('guide');
- url.searchParams.set('tab',S.tab);url.searchParams.set('lang',L[S.lang]);
- if(url.href!==location.href)history[changed?'pushState':'replaceState'](null,'',url);
+function syncLocation(replace=false){
+ const url=new URL(location.href),page=currentPage();
+ const changed=url.searchParams.get('tab')!==page&&url.searchParams.get('tab')!=='help';
+ url.searchParams.delete('guide');
+ url.searchParams.set('tab',page);url.searchParams.set('lang',L[S.lang]);
+ if(url.href!==location.href)history[changed&&!replace?'pushState':'replaceState'](null,'',url);
  document.documentElement.lang=L[S.lang];
- document.title=(S.view==='org'?'조직위':t(S.tab))+' — PLAY JEJU';
+ document.title=(S.view==='org'?'조직위':pageTitle())+' — PLAY JEJU';
 }
 function restoreRoute(){
  const q=new URLSearchParams(location.search);
  if(!q.has('tab')){location.replace('./brand/'+location.search);return}
  const locale=L.indexOf(q.get('lang'));
  S.lang=locale<0?0:locale;
- S.tab=tabs().includes(q.get('tab'))?q.get('tab'):'home';
+ Object.assign(S,parsePage(q));
  S.gt=S.gm=-1;S.toast='';S.chat=false;
  if($('demo-panel').open)$('demo-panel').close();
  draw(1)
@@ -783,7 +789,7 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
   const link=e.target.closest('a[data-route]');
   if(link){
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-   e.preventDefault();S.tab=link.dataset.route;S.gt=S.gm=-1;S.toast='';S.chat=false;
+   e.preventDefault();Object.assign(S,parsePage(new URL(link.href).searchParams));S.gt=S.gm=-1;S.toast='';S.chat=false;
    draw(1);return
   }
   if(e.target.classList?.contains('sheet'))return shut();

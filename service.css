@@ -220,12 +220,18 @@ body{display:block;overflow:hidden;background:#080808}
  .web .mapv.big{height:min(400px,52svh)}
  .web .sheet .btn{padding-inline:15px}
 }
-@media(max-width:760px) and (min-height:521px), (max-width:540px){
- #root.web{--head:calc(98px + env(safe-area-inset-top))}
- .web .pj-head{padding-block:calc(9px + env(safe-area-inset-top)) 9px}
+@media(max-width:1100px){
+ #root.web{--head:calc(95px + env(safe-area-inset-top))}
+ .web .pj-head{padding-block:calc(9px + env(safe-area-inset-top)) 9px;background:linear-gradient(#080808b8,#08080864 82%,transparent)}
  .web .pj-head .tools button{height:35px;width:35px}
  .web .pj-head .tools .lang-code{width:auto}
  .web .pj-head .tools svg{width:18px;height:18px}
+ .web .pj-nav a{white-space:normal;line-height:1.2}
+}
+@media(max-width:700px){
+ #root.web{--head:calc(125px + env(safe-area-inset-top))}
+ .web .feature{padding-top:calc(var(--head) + 46px)}
+ .web .feature.compact{padding-top:calc(var(--head) + 30px)}
 }
 @media(max-width:560px){
  .web .tn,.web .full .pl{grid-template-columns:1fr}
@@ -235,10 +241,11 @@ body{display:block;overflow:hidden;background:#080808}
  .web .feature[data-photo="coast-bay"] .cover{object-position:62% center}
  .web .feature.compact{min-height:270px}
 }
-@media(max-height:520px) and (min-width:541px){
- #root.web{--head:60px}
+@media(max-height:540px) and (orientation:landscape){
+ #root.web{--head:calc(76px + env(safe-area-inset-top))}
+ .web .pj-head{padding-block:calc(5px + env(safe-area-inset-top)) 5px}
  .web .feature{min-height:315px;padding-block:98px 24px}
- .web .feature.compact{min-height:215px;padding-block:80px 18px}
+ .web .feature.compact{min-height:215px;padding-block:calc(var(--head) + 20px) 18px}
  .web .pj-head .tools button{height:32px;width:32px}
  .web .pj-head .tools .lang-code{width:auto}
 }
@@ -273,7 +280,7 @@ body{display:block;overflow:hidden;background:#080808}
  .web .chips:lang(ko) button{flex:1 auto;padding-inline:6px}
 }
 
-/* The guide has its own topic selector, independent of the site menu. */
+/* Only the app simulator needs an in-page topic selector. */
 #root #body.help{grid-template-columns:minmax(0,1fr);gap:24px}
 .guide-tabs{display:flex;gap:5px;border-radius:40px;padding:5px;background:#19191b;justify-self:start;max-width:100%}
 .guide-tabs button{background:transparent;color:var(--soft);border:0;padding:10px clamp(17px,1.9vw,40px);min-height:44px;border-radius:32px;font-size:16px;font-weight:650;line-height:1.32}
@@ -332,12 +339,7 @@ body{display:block;overflow:hidden;background:#080808}
  #panel-contacts .call b{font-size:28px}
  #panel-contacts .btn{min-height:50px;border-radius:50px;font-size:15px}
 }
-@media(max-width:499px){
- .guide-tabs:not(:lang(ko),:lang(en),:lang(zh),:lang(ja)){grid-template-columns:repeat(2,minmax(0,1fr));border-radius:24px}
-}
-@media(max-width:359px){
- .guide-tabs{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:24px}
-}
+
 .app #body.help{gap:16px}
 .app .guide-tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;width:100%;border-radius:23px}
 .app .guide-tabs button{font-size:14px;padding:5px;min-height:40px}

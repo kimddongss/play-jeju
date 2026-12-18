@@ -467,7 +467,9 @@ function localize(){
  $('last').textContent=tr('경기가 끝나도, 제주는 계속된다.','The game ends. Jeju continues.');
  for(const [id,ko,en,tab] of [
    ['nav-home','홈','Home'],['nav-game','경기','Games','game'],
-   ['nav-day','내 일정','My day','home'],['nav-help','이용 안내','Info','help'],
+   ['nav-day','내 일정','My day','home'],
+   ['nav-contacts','주요 연락처','Contacts','contacts'],['nav-language','통역·번역','Language','language'],
+   ['nav-support','분실물·문의','Help desk','support'],['nav-travel','교통·여행','Travel tips','travel'],
    ['explore','제주 체험','Explore','jeju'],['visit','제주 체험 둘러보기','Explore Jeju','jeju'],
    ['matches','경기 일정','Fixtures','game'],['begin','여행 시작하기','Start the journey']
  ]){
