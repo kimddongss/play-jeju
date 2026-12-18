@@ -660,18 +660,23 @@ function experienceMarkers(map,pts){
   }
   highlight();arrange();map.on('zoomend resize',arrange);
 }
-function mountMaps(){maps.forEach(m=>m.remove());maps=[];if(!window.L?.map)return;
+function mountMaps(){maps.forEach(dispose=>dispose());maps=[];if(!window.L?.map)return;
   document.querySelectorAll('[data-map]').forEach(el=>{const k=el.dataset.map,big=k==='*',pts=big?shown().map(x=>({xy:PXY[x.i],x})):k.split('|').filter(v=>VXY[v]).map(v=>({xy:VXY[v],v}));if(!pts.length)return;
     const m=window.L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true}),id=k+S.ty+S.view;m.attributionControl.setPrefix('');
     window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
-    if(mview[id])m.setView(...mview[id]);else if(pts.length>1)m.fitBounds(pts.map(a=>a.xy),{padding:[56,46],maxZoom:15});else m.setView(pts[0].xy,14);
-    m.on('moveend',()=>{mview[id]=[m.getCenter(),m.getZoom()]});
+    const fit=()=>pts.length>1?m.fitBounds(pts.map(a=>a.xy),{padding:[56,46],maxZoom:15,animate:false}):m.setView(pts[0].xy,14);
+    if(mview[id]?.width===el.clientWidth)m.setView(mview[id].center,mview[id].zoom);
+    else fit();
+    const remember=()=>{if(el.isConnected)mview[id]={center:m.getCenter(),zoom:m.getZoom(),width:el.clientWidth}};
+    m.on('moveend',remember);
+    m.on('resize',({oldSize,newSize})=>{if(el.isConnected&&newSize.x<oldSize.x&&pts.length>1)fit()});
     if(big)experienceMarkers(m,pts);
     else pts.forEach(({xy,v})=>{
       const html=`<span class="pin sel">${ic('way')}<b>${esc(nm(v))}</b></span>`;
       window.L.marker(xy,{icon:window.L.divIcon({className:'pinw',html,iconSize:[0,0]}),keyboard:false}).addTo(m)
     });
-    maps.push(m)})}
+    // Leaflet may deliver a delayed moveend after a viewport change.
+    maps.push(()=>{m.off('moveend',remember);m.remove();m.off()})})}
 addEventListener('load',()=>mountMaps());
 let last='',dt=null,tTimer=null;
 function showToast(msg){S.toast=msg;clearTimeout(tTimer);draw();tTimer=setTimeout(()=>{S.toast='';document.querySelector('.toast')?.remove()},4000)}
