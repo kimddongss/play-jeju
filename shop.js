@@ -31,6 +31,7 @@ const HELLO=[['어서 오세요. 반갑습니다.','Welcome! Nice to meet you.',
  ['잠시만 기다려 주세요.','One moment, please.','กรุณารอสักครู่','少々お待ちください。','请稍等。','請稍等。','Xin chờ một chút.','Un momento, por favor.','Un instant, s’il vous plaît.'],
  ['이쪽으로 오세요.','This way, please.','เชิญทางนี้','こちらへどうぞ。','请这边走。','請這邊走。','Mời đi lối này.','Por aquí, por favor.','Par ici, s’il vous plaît.']];
 const VOICE=['ko-KR','en-US','th-TH','ja-JP','zh-CN','zh-TW','vi-VN','es-ES','fr-FR'];
+const NOEAT={pork:'돼지고기를 못 먹어요',sea:'해산물을 못 먹어요',veg:'고기와 생선을 안 먹어요'},eat=b=>NOEAT[b.diet]?`<p class="noeat">${ic('talk')}<span><b>${NOEAT[b.diet]}.</b> 육수와 양념도 확인해 주세요.</span></p>`:'';
 const tag=b=>b.sample?'<i class="ex">예시</i>':'<i class="ex new">방금 들어옴</i>';
 const row=(b,attr,sub)=>`<button type="button" class="row ${b.st}" ${attr}><time>${hm(b.at)}</time><span><b>${party(b)}</b><small>${sub}</small></span><em class="st ${b.st}">${ST[b.st]}</em>${ic('go')}</button>`;
 
@@ -39,7 +40,7 @@ const V={
  home(i){
   const all=list(i),wait=all.filter(b=>b.st==='wait').sort((a,b)=>!!a.sample-!!b.sample||a.at-b.at),live=all.filter(b=>b.st==='ok'||b.st==='wait'),b=wait[0],next=all.find(b=>b.st==='ok');
   const lead=b?`<section class="lead"><p class="eyebrow"><span>답을 기다리는 예약</span>${wait.length>1?`<span class="count">1 / ${wait.length}</span>`:''}</p>
-    <h1><strong>${hm(b.at)}</strong><small>~ ${hm(ends(b))}</small></h1><p class="what"><b>${party(b)}</b> · ${langName(b.lang)} · ${won(price(b))}</p>${tag(b)}
+    <h1><strong>${hm(b.at)}</strong><small>~ ${hm(ends(b))}</small></h1><p class="what"><b>${party(b)}</b> · ${langName(b.lang)} · ${won(price(b))}</p>${eat(b)}${tag(b)}
     <div class="acts"><button type="button" class="btn quiet" data-no="${b.id}">거절</button><button type="button" class="btn main" data-ok="${b.id}">예약 확정하기</button></div></section>`
    :next?`<section class="lead"><p class="eyebrow"><span>답할 예약이 없어요. 다음 손님</span></p><h1><strong>${hm(next.at)}</strong><small>~ ${hm(ends(next))}</small></h1><p class="what"><b>${party(next)}</b> · ${langName(next.lang)}</p><div class="acts"><button type="button" class="btn main" data-open="${next.id}">손님 정보 보기</button></div></section>`
    :`<section class="lead"><p class="eyebrow"><span>오늘</span></p><h1 class="say">아직 예약이 없어요</h1><p class="what">여행자용 앱에서 이 매장을 예약하면 바로 여기에 떠요.</p></section>`;
@@ -98,7 +99,7 @@ function detail(id){
  const sent=`<section class="part"><h3>${ko?'손님에게 간 안내':`손님에게 ${langName(me)}로 간 안내`}</h3><div class="bubble"><p lang="${me}">${OK[me]||OK.en}${note?' '+note[li(me)]:''}</p>${ko?'':`<small>${OK.ko}${note?' '+note[0]:''}</small>`}</div>
    <p class="lab">함께 보낼 말</p><div class="chips" role="group">${notesFor(b.i).map(k=>`<button type="button" data-note="${id}|${k}" aria-pressed="${b.msg===k}">${b.msg===k?ic('ok'):''}${SHOPMSG[k][0]}</button>`).join('')}</div></section>`;
  const hello=ko?'':`<section class="part"><h3>${langName(me)}로 인사하기</h3><div class="hello">${HELLO.map((h,k)=>`<button type="button" data-hello="${k}|${li(me)}"><span><b lang="${me}">${h[li(me)]}</b><small>${h[0]}</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg></button>`).join('')}</div></section>`;
- show(`${hm(b.at)} ${party(b)}`,`<dl class="facts"><div><dt>상태</dt><dd><em class="st ${b.st}">${ST[b.st]}</em></dd></div><div><dt>시간</dt><dd>${hm(b.at)} ~ ${hm(ends(b))}</dd></div><div><dt>언어</dt><dd>${langName(me)}</dd></div><div><dt>매장 결제</dt><dd>${won(price(b))}</dd></div></dl>
+ show(`${hm(b.at)} ${party(b)}`,`<dl class="facts"><div><dt>상태</dt><dd><em class="st ${b.st}">${ST[b.st]}</em></dd></div><div><dt>시간</dt><dd>${hm(b.at)} ~ ${hm(ends(b))}</dd></div><div><dt>언어</dt><dd>${langName(me)}</dd></div><div><dt>매장 결제</dt><dd>${won(price(b))}</dd></div></dl>${eat(b)}
   ${b.st==='ok'?sent+hello:b.st==='wait'?'':b.st==='cancel'?'<p class="sub">손님이 예약을 취소했어요.</p>':`<section class="part"><h3>손님에게 ${langName(me)}로 간 안내</h3><div class="bubble"><p lang="${me}">${(WHY[b.why]||WHY.full)[li(me)]}</p><small>${(WHY[b.why]||WHY.full)[0]}</small>${b.times?.length?`<p class="sent-times">${b.times.map(hm).join(' · ')}</p>`:''}</div><p class="ai-line">${ic('talk')}<span>${b.took!==undefined?`손님이 같은 시간에 <b>${name(b.took)}</b>를 골랐어요.`:'AI 하루방이 다른 액티비티도 함께 추천했어요.'}</span></p></section>`}
   <div class="acts stick">${b.st==='wait'?`<button type="button" class="btn quiet" data-no="${id}">거절</button><button type="button" class="btn main" data-ok="${id}">예약 확정하기</button>`:b.st==='ok'?`<button type="button" class="btn quiet" data-no="${id}">예약 취소</button>${ko?'':`<button type="button" class="btn main" data-talk="${me}">${ic('talk')}통역 시작하기</button>`}`:b.st==='no'?`<button type="button" class="btn main" data-ok="${id}">다시 확정하기</button>`:''}</div>`)
 }

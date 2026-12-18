@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="71-unit"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="72-sky"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -70,7 +70,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 .tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
 .story-link:hover{background:var(--raised);color:#ffab61}
 @media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
-</style><link rel="stylesheet" href="./navigation.css?v=71-unit"></head><body>
+</style><link rel="stylesheet" href="./navigation.css?v=72-sky"></head><body>
 <dialog id="demo-panel" aria-labelledby="demo-name">
  <div class="dialog-title"><h2 id="demo-name">시연 설정</h2><button type="button" data-a="closeDemo" aria-label="닫기">×</button></div>
  <div id="demo"></div>
@@ -267,19 +267,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=71-unit">
-<link rel="stylesheet" href="./transit/bus.css?v=71-unit">
-<link rel="stylesheet" href="./structure.css?v=71-unit">
-<link rel="stylesheet" href="./light.css?v=71-unit">
-<link rel="stylesheet" href="./layout.css?v=71-unit">
-<link rel="stylesheet" href="./place.css?v=71-unit">
+<link rel="stylesheet" href="./service.css?v=72-sky">
+<link rel="stylesheet" href="./transit/bus.css?v=72-sky">
+<link rel="stylesheet" href="./structure.css?v=72-sky">
+<link rel="stylesheet" href="./light.css?v=72-sky">
+<link rel="stylesheet" href="./layout.css?v=72-sky">
+<link rel="stylesheet" href="./place.css?v=72-sky">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=71-unit">
-<link rel="stylesheet" href="./pickup.css?v=71-unit">
-<link rel="stylesheet" href="./talk.css?v=71-unit">
-<link rel="stylesheet" href="./shape.css?v=71-unit">
-<script defer src="./pickup.js?v=71-unit"></script>
-<script defer src="./transit/bus.js?v=71-unit"></script>
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=72-sky">
+<link rel="stylesheet" href="./pickup.css?v=72-sky">
+<link rel="stylesheet" href="./talk.css?v=72-sky">
+<link rel="stylesheet" href="./shape.css?v=72-sky">
+<script defer src="./pickup.js?v=72-sky"></script>
+<script defer src="./transit/bus.js?v=72-sky"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
  <defs>
@@ -349,11 +349,11 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
  </defs>
 </svg>
 <main id="root"></main>
-<script src="./places.js?v=71-unit"></script>
-<script src="./real.js?v=71-unit"></script>
-<script src="./book.js?v=71-unit"></script>
-<script src="./talk.js?v=71-unit"></script>
-<script src="./device.js?v=71-unit"></script>
+<script src="./places.js?v=72-sky"></script>
+<script src="./real.js?v=72-sky"></script>
+<script src="./book.js?v=72-sky"></script>
+<script src="./talk.js?v=72-sky"></script>
+<script src="./device.js?v=72-sky"></script>
 <script>if(!window.pjDevice){
 if(window!==window.top&&new URLSearchParams(location.search).has("pjScreen"))document.documentElement.setAttribute("data-handset","");
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -387,7 +387,7 @@ const browserLang=()=>{
   return 1;
 };
 const QL=L.indexOf(launch.get('lang')),DEFAULT_LANG=browserLang();
-let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'day',...parsePage(launch),who:'c',n:2,area:'all',stay:'aewol',due:{k:'bed',t:1260},age:'20',consent:false,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plans:[],games:[],thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,tip:true,undo:null,push:null,queue:[],unread:false,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1};
+let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'day',...parsePage(launch),who:'c',n:2,area:'all',stay:'aewol',due:{k:'bed',t:1260},age:'20',consent:false,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plans:[],games:[],thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,tip:true,undo:null,push:null,queue:[],unread:false,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1,sky:'',need:'',diet:''};
 const T={
 nb:['이웃','Neighbors','เพื่อนบ้าน','ご近所'],
 nextg:['다음 경기','Next game','แข่งนัดถัดไป','次の試合'],left:['{n}분 남음','{n} min left','เหลือ {n} นาที','残り{n}分'],
@@ -487,7 +487,29 @@ const ride=(a,b)=>{const y=(a[0]-b[0])*111,x=(a[1]-b[1])*93;return Math.max(4,Ma
 const real=i=>i>=REAL_FROM,isCafe=i=>i===17||RM[i]?.cat==='카페',bookable=i=>real(i)?RM[i].ask:PL[i][6]!=='0';
 const NEED={who:(i)=>PLACES[i][10].includes(S.who)?2:0,
  effort:i=>{const e=PLACES[i][11];return S.age==='60'?-3*e:S.age==='m'?(e>1?-4:0):S.who==='f'?(e>1?-4:0):e*.8}};
-const score=i=>(S.area!=='all'&&PA[i]===S.area?6:0)+NEED.who(i)+NEED.effort(i)-PL[i][1]/12+(RM[i]?.fame||0);
+// Today's weather, the traveller's situation and what they cannot eat all steer what is shown.
+let live=null;
+const skyNow=()=>S.sky||live?.sky||'sun',tempNow=()=>S.sky?null:live?.temp??null,coldNow=()=>tempNow()!==null&&tempNow()<12;
+// Weather for Jeju from Open-Meteo (CC BY 4.0). Without an answer the app stays with "sunny".
+async function readSky(){
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.45&longitude=126.55&current=temperature_2m,precipitation,weather_code,wind_speed_10m&wind_speed_unit=ms&timezone=Asia%2FSeoul',{signal:AbortSignal.timeout(6000)}),c=(await r.json()).current,w=c.weather_code;
+  live={temp:Math.round(c.temperature_2m),wind:Math.round(c.wind_speed_10m),sky:w>=51||c.precipitation>.1?'rain':c.wind_speed_10m>=9?'wind':w>=2?'cloud':'sun'};
+  if(!S.sky&&!$('ov')?.innerHTML&&document.activeElement?.id!=='find')draw()}catch{}
+}
+const atSea=i=>PT[i]===5||/배|보트|섬 여행/.test(RM[i]?.sub[0]||''),inside=i=>!!PLACES[i][5];
+// True when the weather makes this a poor choice now.
+const skyBad=i=>{const k=skyNow();return k==='rain'&&!inside(i)&&RM[i]?.cat!=='전통시장'||k==='wind'&&(atSea(i)||!!islet(PXY[i]))||coldNow()&&PT[i]===5&&!/해변|해수욕장|유람선/.test(RM[i]?.sub[0]||'')};
+const NEEDS={
+ in:i=>inside(i),
+ photo:i=>/일출|일몰|전망|포토|노을|해안 명소|폭포|화산 지형|등대|정원 산책/.test(RM[i].hay.replace('일출랜드','')),
+ kid:i=>/목장과|과학 체험|테마파크|미로공원|아쿠아리움|곤충|농장|레일바이크|초콜릿|사탕|간식 만들기|지정 해수욕장|실내 게임/.test(RM[i].sub[0])||/키즈|어린이|동물/.test(RM[i].hay),
+ easy:i=>/공원 산책|정원 산책|해안도로|포구와|박물관|미술관|미디어아트|아쿠아리움|문화거리|목장과|차 체험|공연장/.test(RM[i].sub[0])};
+// Judged from the kind and the menu name only, so the list is careful and still tells people to ask.
+const MEAT={pork:/돼지|돔베|고기국수|순대|족발|돈가스|돈까스|돈카츠|수육|베이컨|소시지|해장국|한돈|오겹|제육|보쌈|부대|몸국|접짝|만두|모닥치기|미트볼|김밥|탄탄|짬뽕|중식|라면|정식|한상/,
+ sea:/해산물|회|생선|갈치|전복|고등어|초밥|새우|쉬림프|문어|해물|성게|우니|오징어|장어|조개|보말|옥돔|사시미|스시|낙지|한치|해녀|각재기|우럭|짬뽕|덮밥|텐동|김밥|국수|우동|모닥치기|떡볶이|한상|정식|태국|베트남|라면/,
+ more:/소고기|불고기|닭|치킨|버거|고기|함박|숯불|갈비|육|한우|타코|석쇠/};
+const canEat=(i,d=S.diet)=>{if(!d||PT[i]!==3||!RM[i]||RM[i].cat!=='음식점')return true;const w=RM[i].sub[0]+' '+RM[i].menu+' '+PL[i][0][0];return d==='pork'?!MEAT.pork.test(w):d==='sea'?!MEAT.sea.test(w):!MEAT.pork.test(w)&&!MEAT.more.test(w)&&!/해산물|회|생선|갈치|전복|고등어|초밥|새우|쉬림프|문어|해물|성게|우니|오징어|장어|보말|옥돔|스시|해녀|각재기|우럭|텐동|떡볶이|분식|피자|태국|베트남/.test(w)};
+const score=i=>(S.area!=='all'&&PA[i]===S.area?6:0)+NEED.who(i)+NEED.effort(i)-PL[i][1]/12+(RM[i]?.fame||0)-(skyBad(i)?14:0)+(skyNow()==='rain'&&inside(i)&&PT[i]!==3?5:0);
 // Sports events on the island: ones to join and ones to watch.
 const VXY={'제1경기장':[33.2461,126.5094],'제2경기장':[33.2535,126.5098],'해변코트':[33.4975,126.4530],'축구장':[33.2420,126.4250]};
 const TN=[null,{n:['제주 비치발리볼 챌린지','Jeju Beach Volleyball Challenge','เชจู บีชวอลเลย์บอล ชาลเลนจ์','済州ビーチバレーチャレンジ','济州沙滩排球挑战赛','濟州沙灘排球挑戰賽','Thử thách Bóng chuyền Bãi biển Jeju','Desafío de Vóley Playa de Jeju','Challenge de beach-volley de Jeju'],sp:'vol',type:'free',raw:'09/05 10:00 일본 호주 해변코트\n09/05 14:00 한국 미국 해변코트\n09/06 11:00 태국 캐나다 해변코트'},{n:['제주 유스 축구 페스티벌','Jeju Youth Football Festival','เทศกาลฟุตบอลเยาวชนเชจู','済州ユースサッカーフェスティバル','济州青少年足球节','濟州青少年足球節','Lễ hội Bóng đá Trẻ Jeju','Festival de Fútbol Juvenil de Jeju','Festival de football jeunesse de Jeju'],sp:'soc',type:'none',raw:'10/10 10:00 한국 일본 축구장\n10/10 13:00 태국 호주 축구장\n10/11 10:00 미국 캐나다 축구장'}];
@@ -611,7 +633,7 @@ function placeOf(i,L=stops()){
 // The samples stay out of sight: the traveller sees real places. Sorting 900 of them is done once per change of plan.
 let placeMemo={key:'',list:[]};
 const places=()=>{
- const key=JSON.stringify([S.plans.map(q=>[q.i,q.at,booking(q)?.st]),S.games,S.due,S.sc,S.stay,S.area,S.who,S.age]);
+ const key=JSON.stringify([S.plans.map(q=>[q.i,q.at,booking(q)?.st]),S.games,S.due,S.sc,S.stay,S.area,S.who,S.age,skyNow(),coldNow(),S.diet]);
  if(placeMemo.key!==key){const L=stops();placeMemo={key,list:PL.map((_,i)=>i).filter(real).map(i=>{const x=placeOf(i,L);x.rank=(x.why==='fit'?1000:0)+score(i)-x.mv/7;return x}).sort((a,b)=>b.rank-a.rank)}}
  return placeMemo.list};
 // Visits one after another. Anything that does not fit is left out.
@@ -634,7 +656,7 @@ function checkTime(i,at){
 }
 // Harubang's day plans: a meal, something to do and one light stop close by.
 function aiPlans(){
- const L=places().filter(x=>x.why==='fit'&&!planOf(x.i)&&!RM[x.i]?.plain&&(S.area==='all'||PA[x.i]===S.area||PT[x.i]===3)&&!(S.area!=='udo'&&islet(PXY[x.i]))).slice(0,260),kinds=new Set(),fed=new Set(),out=[];
+ const L=places().filter(x=>x.why==='fit'&&!planOf(x.i)&&!RM[x.i]?.plain&&!skyBad(x.i)&&canEat(x.i)&&(S.area==='all'||PA[x.i]===S.area||PT[x.i]===3)&&!(S.area!=='udo'&&islet(PXY[x.i]))).slice(0,260),kinds=new Set(),fed=new Set(),out=[];
  const far=(a,b)=>ride(PXY[a],PXY[b]);
  for(const x of L){
   const a=x.i;if(PT[a]===3||kinds.has(PT[a]))continue;
@@ -708,7 +730,7 @@ function aiRolling(){
 // What comes next in the plan, and how long the day is free.
 function aiHead(){
  const n=stops()[0],due=`<button type="button" class="ai-due" data-a="due">${hm(S.due.t)} ${say4(S.due.k)}<u>${say4('change2')}</u></button>`;
- return `<div class="ai-now"><p>${n.due?`<b>${d('{n} 비어 있어요','{n} free').replace('{n}',span60(n.t-n.pad-nowAt()))}</b>`:`<b>${say4('nextUp')}</b><strong>${hm(n.t)}</strong><b>${n.name}</b>`}</p>${due}</div>`
+ return `<button type="button" class="ai-sky" data-a="sky">${ic('wx'+skyNow())}<span><b>${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}</b> ${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span>${ic('chevron')}</button><div class="ai-now"><p>${n.due?`<b>${d('{n} 비어 있어요','{n} free').replace('{n}',span60(n.t-n.pad-nowAt()))}</b>`:`<b>${say4('nextUp')}</b><strong>${hm(n.t)}</strong><b>${n.name}</b>`}</p>${due}</div>`
 }
 function nowCard(){
  const visual=`<div class="match-visual" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="./assets/identity/haru-coast.webp">${art('coast-view','cover')}</picture><span class="haru-field">${haru('travel')}</span></div>`,roll=aiRoll();
@@ -724,7 +746,7 @@ const inTab=i=>S.tab==='food'?PT[i]===3:PT[i]!==3;
 // Words typed in the search box must all be found in the name, kind, menu or address.
 const FOODS=[['all',()=>true],['rest',i=>RM[i].cat==='음식점'],['cafe',isCafe],['mkt',i=>RM[i].cat==='전통시장']];
 const shown=()=>{const w=(S.find||'').toLowerCase().split(/\s+/).filter(Boolean),f=FOODS[S.fd||0][1],more=w.map(k=>HINT.filter(h=>h[0].test(k)).map(h=>h[1]));
- return places().filter(x=>inTab(x.i)&&(S.tab==='food'?f(x.i):S.ty<0||PT[x.i]===S.ty)&&(S.area==='all'||PA[x.i]===S.area)&&w.every((k,n)=>RM[x.i].hay.includes(k)||more[n].some(h=>RM[x.i].hay.includes(h))))};
+ return places().filter(x=>inTab(x.i)&&(S.tab==='food'?f(x.i):S.ty<0||PT[x.i]===S.ty)&&(S.area==='all'||PA[x.i]===S.area)&&(S.tab==='food'?canEat(x.i):!S.need||NEEDS[S.need](x.i))&&w.every((k,n)=>RM[x.i].hay.includes(k)||more[n].some(h=>RM[x.i].hay.includes(h))))};
 const prev=()=>{const x=shown().find(x=>x.i===S.mp)||shown()[0];return!x?'':`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${placeFacts(x)}</button>`};
 const crumb=a=>`<nav class="crumb" aria-label="${t('game')}">${a.map(([n,k],i)=>k===undefined?`<b aria-current="page">${n}</b>`:`<button data-gb="${k}">${i?'':ic('back')}${n}</button>`).join('<i>/</i>')}</nav>`;
 const src=a=>`<p class="sm src">${t('src')}: ${a.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join(', ')}</p>`;
@@ -742,6 +764,18 @@ const gameRow=(m,day)=>`<div class="ev mine"><b>${day?`<small>${esc(m.d)}</small
 const noPlans=short=>`<p class="my-none">${say4('noGo')}</p>${short?'':pickMore()}`;
 const pickMore=()=>`<div class="my-add"><button class="btn o" data-tab="jeju">${say4('acts')}</button><button class="btn o" data-tab="food">${say4('food')}</button></div>`;
 const refusedList=()=>refused().map(q=>`<div class="refused"><div><b>${p(PL[q.i][0])} <s>${hm(q.at)}</s></b><small>${p(WHY[booking(q).why]||PV.bkNo)}</small></div><button type="button" class="btn" data-offer="${q.b}">${say4('offSee')}</button></div>`).join('');
+// Six moments a visitor runs into; each tile goes straight to the answer.
+const sits=()=>`<section class="sch sits"><h2>${say4('sitT')}</h2><div>${[['data-need="in"','wxrain','s_in'],['data-need="photo"','cam','s_photo'],['data-need="kid"','kid','s_kid'],['data-need="easy"','seat','s_easy'],['data-a="diet"','ty3',S.diet?'':'s_diet'],['data-a="askShop"','chat','s_ask']].map(([a,i,k])=>`<button type="button" ${a}><i>${ic(i)}</i><span>${k?say4(k):say4('dietOn',{n:say4('d_'+S.diet)})}</span></button>`).join('')}</div></section>`;
+const ASKS=[['지금 문 열었어요?','jigeum mun yeoreosseoyo','a_open'],['몇 시까지 해요?','myeot sikkaji haeyo','a_till'],['자리 있어요?','jari isseoyo','a_seat'],['얼마예요?','eolmayeyo','a_much'],['카드 돼요?','kadeu dwaeyo','a_card'],['외국어 메뉴판 있어요?','oegugeo menyupan isseoyo','a_menu'],['아기 의자 있어요?','agi uija isseoyo','a_baby']];
+const NOEAT={pork:['저는 돼지고기를 못 먹어요. 돼지고기나 돼지 육수가 들어가나요?','n_pork'],sea:['저는 해산물을 못 먹어요. 해산물이나 해물 육수가 들어가나요?','n_sea'],veg:['저는 고기와 생선을 안 먹어요. 빼고 만들어 주실 수 있나요?','n_veg']};
+const sayRow=(ko,ro,k)=>`<button type="button" data-say="${ko}"><b lang="ko">${ko}</b>${S.lang?`${ro?`<span>${ro}</span>`:''}<small>${say4(k)}</small>`:''}${ic('snd')}</button>`;
+const askRows=food=>`<div class="phr">${(S.diet?[sayRow(NOEAT[S.diet][0],'',NOEAT[S.diet][1])]:[]).join('')}${ASKS.filter(a=>food||!/menu|baby/.test(a[2])).map(a=>sayRow(...a)).join('')}</div>`;
+function dietSheet(){
+ over(`<h2>${say4('dT')}</h2><div class="due-pick" role="group">${['','pork','sea','veg'].map(k=>`<button type="button" class="btn o" data-diet="${k}" aria-pressed="${S.diet===k}">${say4('d_'+(k||'none'))}</button>`).join('')}</div>${S.diet?`<p class="lab2">${say4('dietShow')}</p><div class="phr big">${sayRow(NOEAT[S.diet][0],'',NOEAT[S.diet][1])}</div><p class="sm">${say4('dietNote')}</p><button type="button" class="btn" data-tab="food">${say4('dietSee')}</button>`:`<button type="button" class="btn" data-a="x">${t('close')}</button>`}`)
+}
+function skySheet(){
+ const k=S.sky;over(`<h2>${say4('skyT')}</h2>${live?`<p class="sky-now">${ic('wx'+live.sky)}<b>${say4('sky_'+live.sky)} ${live.temp}°</b><span>${say4('skyWind',{n:live.wind})}</span></p>`:`<p class="sm">${say4('skyNone')}</p>`}<p class="sm">${say4('skyTry')}</p><div class="due-pick" role="group">${['','sun','cloud','rain','wind'].map(v=>`<button type="button" class="btn o" data-sky="${v}" aria-pressed="${k===v}">${v?say4('sky_'+v):say4('skyUse')}</button>`).join('')}</div><p class="sm">${t('src')}: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p><button type="button" class="btn" data-a="x">${t('close')}</button>`)
+}
 function line(){
  const L=stops().filter(s=>!s.due);
  return `<section class="sch day"><h2 tabindex="-1">${d('오늘의 내 일정','My day')}</h2>${refusedList()}${L.length?L.map(s=>s.q?planRow(s.q):gameRow(s.m)).join(''):noPlans(true)}</section>`
@@ -797,7 +831,7 @@ const V={
     <section class="sch my-trip"><h2>${say4('myTrip')}</h2><div>${meFields().map(([k,name,list,now])=>`<label><span>${name}</span><select data-me="${k}">${opt(list,now)}</select></label>`).join('')}</div></section>
     <section class="sch"><h2>${d('저장한 곳','Saved places')}</h2>${saved.length?`<div class="my-saved">${saved.map(i=>{const x=placeOf(i);return`<button type="button" data-pl="${i}">${placePhoto(i)}<span><b>${p(x.n)}</b><small>${areaName(PA[i])} · ${won(x)}</small></span>${ic('forward')}</button>`}).join('')}</div>`:`<p class="my-none">${d('체험 화면에서 "저장"을 누르면 여기에 모여요.','Tap Save on a place to keep it here.')}</p>`}</section></div>`},
   home(){const msg=S.nt<0?0:NT[S.nt];
-    return`<div class="main">${quick()}${line()}</div><div class="side">${msg?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>${adCard()}</div>`},
+    return`<div class="main">${quick()}${sits()}${line()}</div><div class="side">${msg?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>${adCard()}</div>`},
   game(){const T0=S.gt<0?0:tour(S.gt),m=T0&&T0.g.find(m=>m.i===S.gm);
     if(!T0)return eventsPage();
     if(!m){const D=[...new Set(T0.g.map(m=>m.d))];return`<div class="main">${crumb([[t('game'),-1],[T0.n]])}${D.map((d,k)=>`<section class="sch day"><h2>${t('day',{n:k+1})} <small>${esc(d)}</small></h2>${T0.g.filter(m=>m.d===d).sort((a,b)=>a.t-b.t).map(m=>evRow(m,S.gt)).join('')}</section>`).join('')}</div><div class="side"><section class="c"><b>${t('iB')}</b>${p(R[rk(T0.type)])}</section>${S.gt?'':`<section class="c"><b>${t('news')}</b>${noticeList()}</section>`}<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${[...new Set(T0.g.map(m=>m.v))].map(esc).join('|')}"></div><p class="sm">${t('demo')}</p></section></div>`}
@@ -902,7 +936,7 @@ function feature(){
 function foundList(){
  const all=shown(),n=S.more||30;
  if(!all.length)return `<p class="my-none">${say4('findNone')}</p>`;
- const note=`<p class="sm real-note"><b>${all.length===1&&S.lang===1?'1 place':say4('count',{n:all.length})}</b> ${say4('realNote')}</p>`;
+ const note=`<p class="sm real-note"><b>${all.length===1&&S.lang===1?'1 place':say4('count',{n:all.length})}</b> ${say4('realNote')}${S.tab==='food'&&S.diet?` ${say4('dietNote')}`:S.tab==='jeju'&&/kid|easy|photo/.test(S.need)?` ${say4('sitNote')}`:''}</p>`;
  return note+(S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div>${all.length>12?`<p class="sm">${say4('mapTop')}</p>`:''}`
   :`<div class="pl">${all.slice(0,n).map((x,k)=>`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${planOf(x.i)?`<i class="best">${t('mine')}</i>`:!k&&x.why==='fit'&&!S.find?`<i class="best">${t('best')}</i>`:''}${placeFacts(x)}</button>`).join('')}</div>${all.length>n?`<button type="button" class="btn o find-more" data-a="findMore">${say4('more30',{n:all.length-n})}</button>`:''}`)
 }
@@ -910,10 +944,12 @@ function refind(){const e=$('found');if(!e)return;e.innerHTML=foundList();if(S.m
 // Activities and food share one list; only the filters differ.
 function placeList(){
  const food=S.tab==='food',due=say4('fitsIn',{t:hm(S.due.t),n:say4(S.due.k)});
- return `<div class="full"><div class="jh"><div><h2>${say4(food?'food':'acts')}</h2><p class="sm">${due} <button type="button" class="txt" data-a="due">${say4('change2')}</button></p></div>
-  <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span><select data-me="area">${opt(areas(),S.area)}</select></label><div class="seg">${[['list','vList'],['map','vMap']].map(([m,k])=>`<button data-mode="${m}" aria-pressed="${S.mode===m}">${ic(m)}${t(k)}</button>`).join('')}</div></div></div>
-  ${food?`<button type="button" class="guide-tool menu-tool" data-cam="0">${ic('cam')}<span>${t('mT')}</span>${ic('forward')}</button><div class="chips">${FOODS.map(([k],i)=>`<button data-fd="${i}" aria-pressed="${(S.fd||0)===i}">${k==='all'?t('all'):say4('fd'+k)}</button>`).join('')}</div>`:`<div class="chips">${[-1,5,4,1,0,2].map(i=>`<button class="${i<0?'':'k'+i}" data-ty2="${i}" aria-pressed="${S.ty===i}">${i<0?'':ic('ty'+i)}${t(i<0?'all':'ty'+i)}</button>`).join('')}</div>`}
-  <label class="find">${ic('find')}<span class="sr">${say4('find')}</span><input type="search" id="find" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="${say4('find')}" value="${esc(S.find||'')}"></label>
+ const chip=(attr,on,txt,icon='')=>`<button type="button" ${attr} aria-pressed="${on}">${icon}${txt}</button>`;
+ return `<div class="full"><div class="jh"><div><h2>${say4(food?'food':'acts')}</h2><p class="sm">${due} <button type="button" class="txt" data-a="due">${say4('change2')}</button></p></div></div>
+  <div class="filters"><label class="find">${ic('find')}<span class="sr">${say4('find')}</span><input type="search" id="find" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="${say4('find')}" value="${esc(S.find||'')}"></label>
+  <div class="chips roll" role="group" aria-label="${say4('sitT')}">${food?chip('data-a="diet"',!!S.diet,S.diet?say4('dietOn',{n:say4('d_'+S.diet)}):say4('s_diet'),ic('ty3'))+chip('data-cam="0"',false,t('mT'),ic('cam')):Object.keys(NEEDS).map(k=>chip(`data-need="${k}"`,S.need===k,say4('s_'+k),ic({in:'wxrain',photo:'cam',kid:'kid',easy:'seat'}[k]))).join('')}</div>
+  <div class="chips roll">${food?FOODS.map(([k],i)=>chip(`data-fd="${i}"`,(S.fd||0)===i,k==='all'?t('all'):say4('fd'+k))).join(''):[-1,5,4,1,0,2].map(i=>chip(`data-ty2="${i}"`,S.ty===i,t(i<0?'all':'ty'+i),i<0?'':ic('ty'+i))).join('')}</div>
+  <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span><select data-me="area">${opt(areas(),S.area)}</select></label><div class="seg">${[['list','vList'],['map','vMap']].map(([m,k])=>`<button data-mode="${m}" aria-pressed="${S.mode===m}" aria-label="${t(k)}">${ic(m)}<span>${say4('v_'+m)}</span></button>`).join('')}</div></div></div>
   <div id="found">${foundList()}</div>
   ${food?`<section class="nbs"><h2>${t('nbT')}</h2><div class="pl">${NB.map((_,i)=>`<div class="c">${say(i)}</div>`).join('')}</div></section>`:`<section class="ev-strip"><h2>${say4('events')}</h2><div>${[['join','beach-volleyball'],['watch','lacrosse-day']].map(([k,img])=>`<button type="button" data-evs="${k}">${art(img)}<b>${say4(k)}</b></button>`).join('')}</div></section>`}</div>`
 }
@@ -929,7 +965,7 @@ const areas=()=>[['all',say4('wAll')],...Object.keys(AREA).map(k=>[k,areaName(k)
 const meFields=()=>[['who',say4('wWho'),Object.entries(WHO).map(([k,n])=>[k,p(n)]),S.who],['n',say4('wN'),[1,2,3,4,5,6,8,10].map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n],
  ['age',t('agel'),[['m',t('am')],['20',t('a20')],['40',t('a40')],['60',t('a60')]],S.age],['area',say4('wArea'),areas(),S.area],['stay',say4('wStay'),areas().slice(1),S.stay]];
 function readMe(v){
- const was=S.who;
+ const was=S.who;if(['','pork','sea','veg'].includes(v.diet))S.diet=v.diet;if(['','sun','cloud','rain','wind'].includes(v.sky))S.sky=v.sky;
  if(WHO[v.who])S.who=v.who;if([1,2,3,4,5,6,8,10].includes(v.n))S.n=v.n;
  if(v.area==='all'||AREA[v.area])S.area=v.area;if(AREA[v.stay])S.stay=v.stay;if(['m','20','40','60'].includes(v.age))S.age=v.age;
  if(v.due&&v.due.k in PAD&&v.due.t>750&&v.due.t<=1410)S.due={k:v.due.k,t:v.due.t};
@@ -986,7 +1022,7 @@ function key(e){if(!e||e===document.body)return;if(e.id)return'#'+e.id;for(const
 const DT={"Thinking":"กำลังคิด|考えています|正在思考|正在思考|Đang nghĩ|Pensando|Je réfléchis","Matches, food, getting around":"การแข่งขัน อาหาร การเดินทาง|試合、グルメ、行き方|比赛、美食、交通|比賽、美食、交通|Trận đấu, món ngon, đường đi|Partidos, comida y transporte|Matchs, repas, trajets","AI can make mistakes. Please do not share personal details.":"AI อาจตอบผิดได้ กรุณาอย่าใส่ข้อมูลส่วนตัว|AIの回答は間違うことがあります。個人情報は入力しないでください。|AI回答可能有误，请勿输入个人信息。|AI回答可能有誤，請勿輸入個人資料。|AI có thể trả lời sai. Đừng nhập thông tin cá nhân.|La IA puede equivocarse. No escribas datos personales.|L’IA peut se tromper. N’indiquez pas de données personnelles.","Stay for {n}":"อยู่ที่นั่น {n}|到着後 {n} 過ごす|抵达后停留{n}|抵達後停留{n}|Đến nơi, ở lại {n}|Llegada y {n} allí|Sur place pendant {n}","AI picks for you":"แผนแนะนำจาก AI|AIおすすめプラン|AI推荐行程|AI推薦行程|Lịch trình AI gợi ý|Planes sugeridos por IA|Idées de l’IA","Back {n} before the match":"กลับถึงก่อนแข่ง {n}|試合の{n}前に戻れます|比赛前{n}返回|比賽前{n}返回|Về trước trận đấu {n}|Vuelves {n} antes del partido|De retour {n} avant le match","See this plan":"ดูแผนนี้|このプランを見る|查看此行程|查看此行程|Xem lịch trình này|Ver este plan|Voir ce programme","Leave {v}":"ออกจาก{v}|{v}を出発|从{v}出发|從{v}出發|Rời {v}|Salida de {v}|Départ de {v}","Play":"เล่นต่อ|再生|继续播放|繼續播放|Tiếp tục|Reanudar|Reprendre","Pause":"หยุด|一時停止|暂停|暫停|Tạm dừng|Pausar|Pause","Matches":"ดูการแข่ง|試合を見る|看比赛|看比賽|Xem trận|Partidos|Les matchs","How to watch":"วิธีรับชม|視聴方法を見る|查看观看方式|查看觀看方式|Cách xem|Cómo verlo|Comment regarder","Choose a match":"เลือกนัดแข่ง|試合を選ぶ|选择比赛|選擇比賽|Chọn trận đấu|Elegir partido|Choisir un match","My day":"วันนี้ของฉัน|今日の自分の予定|今天的我的行程|今天的我的行程|Lịch hôm nay của tôi|Mi día|Ma journée","Nothing here yet. Add a match to watch or a place to visit.":"ยังไม่มีแผน เพิ่มนัดที่อยากดูหรือที่ที่อยากไปได้เลย|予定はまだありません。見たい試合や行きたい場所を追加しましょう。|还没有行程。添加想看的比赛或想去的地方吧。|還沒有行程。加入想看的比賽或想去的地方吧。|Chưa có kế hoạch. Thêm trận muốn xem hoặc nơi muốn đến.|Aún no hay nada. Añade un partido o un lugar.|Rien pour l’instant. Ajoutez un match ou un lieu.","{n} free":"ว่าง {n}|空き時間 {n}|空闲 {n}|空閒 {n}|Trống {n}|{n} libres|{n} de libre","Now":"ตอนนี้|現在|现在|現在|Bây giờ|Ahora|Maintenant","Other days":"วันอื่น|ほかの日|其他日期|其他日期|Ngày khác|Otros días|Autres jours","Settings":"ตั้งค่า|設定|设置|設定|Cài đặt|Ajustes|Réglages","Match":"แข่งขัน|試合|比赛|比賽|Trận đấu|Partido|Match","Visit":"เที่ยว|体験|体验|體驗|Tham quan|Visita|Visite","Demo":"ตัวอย่าง|デモ|演示|示範|Bản thử|Demo|Démo","Sample itinerary":"แผนตัวอย่าง|サンプル日程|示例行程|行程範例|Lịch mẫu|Itinerario de ejemplo|Programme d’exemple","Jeju Province, news report":"ข่าวประกาศของจังหวัดเชจู|済州特別自治道の発表記事|济州特别自治道发布报道|濟州特別自治道發布報導|Tin công bố của tỉnh Jeju|Noticia de la provincia de Jeju|Article, province de Jeju","Jeju Police notice, news report":"ข่าวประกาศของตำรวจเชจู|済州警察庁の案内記事|济州警察厅公告报道|濟州警察廳公告報導|Tin thông báo của Cảnh sát Jeju|Noticia de la Policía de Jeju|Article, police de Jeju","Demo settings":"ตั้งค่าตัวอย่าง|デモ設定|演示设置|示範設定|Cài đặt bản thử|Ajustes de la demo|Réglages de la démo","Demo only, not an official service":"ตัวอย่างเท่านั้น ไม่ใช่บริการทางการ|デモ版です。公式サービスではありません|仅供演示，非官方服务|僅供示範，非官方服務|Chỉ là bản thử, không phải dịch vụ chính thức|Solo es una demo, no un servicio oficial|Démo uniquement, service non officiel","Main navigation":"เมนูหลัก|メインメニュー|主菜单|主選單|Menu chính|Menú principal|Menu principal","Previous feature":"รายการก่อนหน้า|前のおすすめ|上一个推荐|上一個推薦|Gợi ý trước|Recomendación anterior|Suggestion précédente","Next feature":"รายการถัดไป|次のおすすめ|下一个推荐|下一個推薦|Gợi ý tiếp|Recomendación siguiente|Suggestion suivante","Ride through open pastures with Hallasan on the horizon.":"ขี่ม้าชมทุ่งหญ้ากว้างที่มองเห็นฮัลลาซาน|漢拏山を望む草原を、馬でゆっくり巡ります。|骑马漫步草原，远望汉拿山。|騎馬漫步草原，遠望漢拏山。|Cưỡi ngựa qua đồng cỏ nhìn ra núi Hallasan.|Cabalga por praderas con el Hallasan al fondo.|À cheval dans les prairies, face au Hallasan.","Dive beneath the waves and see Jeju’s coral up close.":"ดำน้ำชมปะการังเชจูอย่างใกล้ชิด|海に潜って、済州のサンゴを間近で。|潜入海中，近看济州珊瑚。|潛入海中，近看濟州珊瑚。|Lặn xuống biển ngắm san hô Jeju.|Bucea y mira de cerca el coral de Jeju.|Plongez au plus près des coraux de Jeju.","Paddle along the coast as the sun sinks into the sea.":"พายเรือเลียบชายฝั่งชมพระอาทิตย์ตก|海に沈む夕日を見ながら、海岸沿いを漕ぎます。|沿着海岸划行，欣赏海上日落。|沿著海岸划行，欣賞海上日落。|Chèo dọc bờ biển khi mặt trời lặn.|Rema por la costa mientras se pone el sol.|Pagayez le long de la côte au coucher du soleil.","Follow a silver grass trail up a volcanic hill.":"เดินผ่านทุ่งหญ้าสีเงินขึ้นเนินภูเขาไฟ|ススキの道を歩いてオルムへ登ります。|穿过芒草小径，登上火山丘。|穿過芒草小徑，登上火山丘。|Theo lối cỏ lau lên đồi núi lửa.|Sube a un cono volcánico entre hierba plateada.|Un sentier d’herbes argentées jusqu’au volcan.","View experience":"ดูกิจกรรม|体験を見る|查看体验|查看體驗|Xem trải nghiệm|Ver la experiencia|Voir l’activité","Traveller app":"แอปนักเดินทาง|旅行者アプリ|旅客应用|旅客應用程式|Ứng dụng du khách|App del viajero|App voyageur","Organizer":"ผู้จัดงาน|主催者|主办方|主辦方|Ban tổ chức|Organización|Organisateur","Situation":"สถานการณ์|状況|场景|情境|Tình huống|Situación|Situation","Location":"ตำแหน่ง|接続場所|所在地|所在地|Vị trí|Ubicación|Lieu","In Korea":"ในเกาหลี|韓国から|在韩国|在韓國|Ở Hàn Quốc|En Corea|En Corée","Outside Korea":"นอกเกาหลี|韓国の外から|在韩国境外|在韓國境外|Ngoài Hàn Quốc|Fuera de Corea|Hors de Corée","Opening ad":"โฆษณาเปิดแอป|起動時の広告|开屏广告|開場廣告|Quảng cáo mở đầu|Anuncio inicial|Publicité d’ouverture","Appearance":"ความสว่าง|画面の明るさ|外观|外觀|Giao diện|Apariencia|Apparence","Light":"สว่าง|ライト|浅色|淺色|Sáng|Claro|Clair","Dark":"มืด|ダーク|深色|深色|Tối|Oscuro|Sombre","Text size":"ขนาดตัวอักษร|文字の大きさ|字体大小|文字大小|Cỡ chữ|Tamaño del texto|Taille du texte","Normal":"ปกติ|標準|标准|標準|Thường|Normal|Normal","Large":"ใหญ่|大きく|大|大|Lớn|Grande|Grand","Largest":"ใหญ่มาก|特大|特大|特大|Rất lớn|Máximo|Très grand","My page":"หน้าของฉัน|マイページ|我的页面|我的頁面|Trang của tôi|Mi página|Ma page","Me":"ของฉัน|マイ|我的|我的|Của tôi|Yo|Moi","Saved places":"สถานที่ที่บันทึก|保存した場所|收藏的地点|收藏的地點|Địa điểm đã lưu|Lugares guardados|Lieux enregistrés","No plans yet. Pick a place that fits before your next match.":"ยังไม่มีแผน ลองเลือกที่ที่ไปทันก่อนนัดถัดไป|予定はまだありません。次の試合までに行ける場所を選んでみましょう。|还没有行程。选一个比赛前来得及去的地方吧。|還沒有行程。選一個比賽前來得及去的地方吧。|Chưa có kế hoạch. Hãy chọn nơi kịp đi trước trận tới.|Aún no hay planes. Elige un sitio para antes del partido.|Aucun plan. Choisissez un lieu avant le prochain match.","Tap Save on a place to keep it here.":"กด “บันทึก” ที่หน้าสถานที่เพื่อเก็บไว้ที่นี่|場所の「保存」を押すと、ここに表示されます。|在地点页面点“收藏”，就会显示在这里。|在地點頁面點「收藏」，就會顯示在這裡。|Chạm “Lưu” ở một địa điểm để giữ tại đây.|Pulsa «Guardar» en un lugar para verlo aquí.|Touchez « Garder » sur un lieu pour le retrouver ici.","Find places to go":"ดูที่ที่ไปได้|行ける場所を見る|查看可以去的地方|查看可以去的地方|Tìm nơi để đi|Ver lugares|Voir les lieux"};
 // Korean and English are written where they are used; the other seven languages are looked up here.
 const d=(a,b)=>S.lang===0?a:S.lang===1?b:DT[b]?.split('|')[[0,0,0,1,2,3,4,5,6][S.lang]]??b;
-const meta=()=>[t('day',{n:dayI()+1}),t(SC[S.sc].wet?'wet':'sun'),hm(SC[S.sc].now)].join(', ');
+const meta=()=>[t('day',{n:dayI()+1}),say4('sky_'+skyNow()),hm(SC[S.sc].now)].join(', ');
 const fab=()=>`<button class="fab" data-a="chat" aria-label="AI ${t('ask2')}">${haru()}<em class="ai-tag" aria-hidden="true">AI</em></button>`;
 const bellBtn=()=>`<button class="ib" data-a="notice" aria-label="${t('news')}">${ic('bell')}${S.unread||S.nt>=0&&S.seen!==S.nt?'<i class="dot"></i>':''}</button>`;
 const toastBar=()=>S.toast?`<div class="toast" role="status"><span>${esc(S.toast)}</span>${S.undo?`<button data-a="undo">${say4('undo')}</button>`:`<button data-a="goHome">${t('goPlan')}</button>`}</div>`:'';
@@ -1108,11 +1144,12 @@ const A={
   lang(){over(`<h2>${t('lg')}</h2><div class="lgs">${[0,1,4,5,3,2,6,7,8].map(i=>`<button data-lg="${i}" lang="${L[i]}" aria-pressed="${i===S.lang}">${LN[i]}</button>`).join('')}</div>`)},
   pushX(){const b=booking(byBook(S.push)||{});if(b?.st==='ok')PJBook.set(b.id,{heard:1});nextPush()},
   pushPlan(){const b=booking(byBook(S.push)||{});if(b)PJBook.set(b.id,{heard:1});nextPush();A.goHome()},
+  sky(){skySheet()},diet(){dietSheet()},askShop(){over(`<h2>${say4('s_ask')}</h2><p class="sm">${say4('askNote')}</p>${askRows(1)}<a class="btn o" href="tel:1330">${ic('tel')}${say4('call1330')}</a>`)},
   due(){
    const L=[];for(let m=780;m<=1410;m+=30)L.push([m,hm(m)]);
    over(`<h2>${say4('dueQ')}</h2><div class="due-pick" role="group">${Object.keys(PAD).map(k=>`<button type="button" class="btn o" data-due="${k}" aria-pressed="${S.due.k===k}">${cap(say4(k))}</button>`).join('')}</div><label class="my-row"><span>${cap(say4(S.due.k))}</span><select id="due-t">${opt(L,S.due.t)}</select></label><button type="button" class="btn" data-a="x">${t('close')}</button>`)},
   undo(){const u=S.undo;if(!u)return;S.plans=u.plans;S.games=u.games;u.books.forEach(b=>PJBook.set(b.id,{st:b.st}));S.undo=null;S.toast='';rememberPlan();draw()},
-  reset(){S.plans.forEach(q=>q.b&&PJBook.set(q.b,{st:'cancel'}));S.plans=[];S.games=[];S.log=[];S.tip=true;S.due={k:'bed',t:1260};shut();S.tab='home';S.gt=S.gm=-1;rememberPlan();draw(1)},
+  reset(){S.plans.forEach(q=>q.b&&PJBook.set(q.b,{st:'cancel'}));S.plans=[];S.games=[];S.log=[];S.tip=true;S.sky=S.need=S.diet=S.find='';S.due={k:'bed',t:1260};shut();S.tab='home';S.gt=S.gm=-1;rememberPlan();draw(1)},
   cancelPlace(){const i=dt;drop(i);},
   speak(){speakSheet()},
   goHome(){
@@ -1339,12 +1376,60 @@ Object.assign(PV,{
  realOnly:['예약 없이 내 일정에 넣는 곳이에요','No booking here, just add it to your plan','ไม่ต้องจอง เพิ่มในแผนได้เลย','予約なしで予定に入れる場所です','无需预约，直接加入行程','無需預約，直接加入行程','Không cần đặt chỗ, chỉ thêm vào lịch','Sin reserva: añádelo a tu plan','Sans réservation : ajoutez-le au programme'],
  ferry:['섬이라 배를 타고 가요. 배 시간을 먼저 확인하세요.','On an island. Check the ferry times first.','อยู่บนเกาะ ตรวจสอบเวลาเรือก่อน','島なので船で行きます。先に船の時間を確認してください。','位于小岛，请先确认船班。','位於小島，請先確認船班。','Trên đảo. Hãy xem giờ phà trước.','Está en una isla. Mira antes el ferry.','Sur une île. Vérifiez d’abord les bateaux.']
 });
+Object.assign(PV,{"sky_sun":["맑음","Sunny","แดดออก","晴れ","晴","晴","Nắng","Soleado","Ensoleillé"],
+ "sky_cloud":["흐림","Cloudy","เมฆมาก","くもり","多云","多雲","Nhiều mây","Nublado","Nuageux"],
+ "sky_rain":["비","Rain","ฝนตก","雨","下雨","下雨","Mưa","Lluvia","Pluie"],
+ "sky_wind":["강한 바람","Strong wind","ลมแรง","強風","大风","強風","Gió mạnh","Viento fuerte","Vent fort"],
+ "say_sun":["야외도 좋은 날이에요","A good day to be outside","เหมาะกับกิจกรรมกลางแจ้ง","外で過ごすのに良い日です","适合户外活动","適合戶外活動","Hợp để ra ngoài","Buen día para estar fuera","Idéal pour sortir"],
+ "say_cloud":["야외도 실내도 좋아요","Fine for indoors or outdoors","ไปได้ทั้งในร่มและกลางแจ้ง","屋外も屋内も楽しめます","室内外都合适","室內外都合適","Trong nhà hay ngoài trời đều ổn","Bien para dentro o fuera","Dedans ou dehors, au choix"],
+ "say_rain":["실내 위주로 골랐어요","We picked indoor places","เลือกที่ในร่มให้แล้ว","屋内を中心に選びました","已为您优先选择室内","已優先選擇室內","Đã ưu tiên chỗ trong nhà","Hemos elegido sitios cubiertos","Lieux couverts en priorité"],
+ "say_wind":["바다 활동은 빼고 골랐어요","We left out sea activities","ตัดกิจกรรมทางทะเลออกแล้ว","海の体験を除いて選びました","已排除海上活动","已排除海上活動","Đã bỏ hoạt động biển","Sin actividades en el mar","Sans activités en mer"],
+ "say_cold":["추워서 물놀이는 뺐어요","Too cold for the water, so we left that out","อากาศเย็น ตัดกิจกรรมทางน้ำออกแล้ว","寒いので水遊びは除きました","天气冷，已排除水上活动","天氣冷，已排除水上活動","Trời lạnh nên đã bỏ trò chơi nước","Hace frío: sin actividades de agua","Trop froid pour l’eau : activités retirées"],
+ "skyT":["제주 날씨","Jeju weather","อากาศเชจู","済州の天気","济州天气","濟州天氣","Thời tiết Jeju","El tiempo en Jeju","Météo à Jeju"],
+ "skyWind":["바람 {n}m/s","Wind {n} m/s","ลม {n} ม./วิ","風 {n}m/s","风速 {n}米/秒","風速 {n}公尺/秒","Gió {n} m/s","Viento {n} m/s","Vent {n} m/s"],
+ "skyNone":["지금 날씨를 불러오지 못했어요.","Live weather is not available now.","โหลดอากาศตอนนี้ไม่ได้","現在の天気を取得できませんでした。","暂时无法获取实时天气。","暫時無法取得即時天氣。","Không tải được thời tiết hiện tại.","No se pudo cargar el tiempo actual.","Météo en direct indisponible."],
+ "skyTry":["날씨를 바꾸면 추천도 바뀌어요.","Change the weather and the picks change too.","เปลี่ยนอากาศแล้วคำแนะนำจะเปลี่ยนตาม","天気を変えるとおすすめも変わります。","更改天气，推荐也会随之改变。","更改天氣，推薦也會隨之改變。","Đổi thời tiết, gợi ý cũng đổi theo.","Si cambias el tiempo, cambian las sugerencias.","Changez la météo, les suggestions suivent."],
+ "skyUse":["지금 날씨","Right now","ตอนนี้","現在の天気","实时天气","即時天氣","Hiện tại","Ahora","Maintenant"],
+ "skyWarn":["지금 날씨에는 어려울 수 있어요. 가기 전에 확인하세요.","This may not work in the current weather. Check before you go.","อาจไม่เหมาะกับอากาศตอนนี้ ตรวจสอบก่อนไป","今の天気では難しいかもしれません。行く前に確認してください。","当前天气可能不适合，出发前请确认。","目前天氣可能不適合，出發前請確認。","Thời tiết này có thể không phù hợp. Hãy hỏi trước khi đi.","Con este tiempo puede no ser posible. Consulta antes de ir.","Peu adapté à la météo actuelle. Vérifiez avant de partir."],
+ "indoor":["실내","Indoors","ในร่ม","屋内","室内","室內","Trong nhà","Interior","En intérieur"],
+ "outdoor":["야외","Outdoors","กลางแจ้ง","屋外","户外","戶外","Ngoài trời","Al aire libre","En plein air"],
+ "sitT":["지금 어떤 상황이에요?","What do you need now?","ตอนนี้ต้องการอะไร?","今、どんな状況ですか？","您现在需要什么？","您現在需要什麼？","Bạn đang cần gì?","¿Qué necesitas ahora?","De quoi avez-vous besoin ?"],
+ "s_in":["비 와도 좋은 곳","Good in the rain","ไปได้แม้ฝนตก","雨でも楽しめる","雨天也能玩","雨天也能玩","Trời mưa vẫn đi được","Bueno con lluvia","Même sous la pluie"],
+ "s_photo":["사진 찍기 좋은 곳","Photo spots","จุดถ่ายรูป","写真スポット","拍照好去处","拍照好去處","Điểm chụp ảnh","Lugares para fotos","Spots photo"],
+ "s_kid":["아이와 함께","With children","ไปกับเด็ก","子どもと一緒に","带孩子去","帶孩子去","Đi cùng trẻ em","Con niños","Avec des enfants"],
+ "s_easy":["많이 걷지 않기","Less walking","เดินไม่มาก","あまり歩かない","少走路","少走路","Ít phải đi bộ","Caminar poco","Peu de marche"],
+ "s_diet":["못 먹는 음식이 있어요","Food I cannot eat","มีอาหารที่กินไม่ได้","食べられない物がある","有忌口","有忌口","Có món không ăn được","Hay comida que no como","Aliments à éviter"],
+ "s_ask":["가게에 물어보기","Ask a shop","ถามร้าน","お店に聞く","询问店家","詢問店家","Hỏi quán","Preguntar al local","Demander au lieu"],
+ "sitNote":["이름과 종류로 골랐어요. 계단이나 시설은 가기 전에 확인하세요.","Chosen by name and kind. Check stairs and facilities before you go.","เลือกจากชื่อและประเภท ตรวจสอบบันไดและสิ่งอำนวยความสะดวกก่อนไป","名前と種類で選びました。階段や設備は事前に確認してください。","按名称和种类筛选，台阶和设施请提前确认。","依名稱和種類篩選，階梯和設施請事先確認。","Chọn theo tên và loại. Hãy kiểm tra bậc thang và tiện nghi trước.","Elegidos por nombre y tipo. Confirma escaleras y servicios antes.","Choix selon le nom et le type. Vérifiez escaliers et équipements."],
+ "dT":["못 먹는 음식","What can you not eat?","กินอะไรไม่ได้บ้าง?","食べられない物","您不吃什么？","您不吃什麼？","Bạn không ăn được gì?","¿Qué no comes?","Que ne mangez-vous pas ?"],
+ "d_none":["다 먹어요","I eat everything","กินได้ทุกอย่าง","何でも食べます","都可以吃","都可以吃","Ăn được hết","Como de todo","Je mange de tout"],
+ "d_pork":["돼지고기","Pork","หมู","豚肉","猪肉","豬肉","Thịt heo","Cerdo","Porc"],
+ "d_sea":["해산물","Seafood","อาหารทะเล","海鮮","海鲜","海鮮","Hải sản","Marisco y pescado","Fruits de mer"],
+ "d_veg":["고기와 생선","Meat and fish","เนื้อสัตว์และปลา","肉と魚","肉和鱼","肉和魚","Thịt và cá","Carne y pescado","Viande et poisson"],
+ "dietOn":["{n} 제외","No {n}","ไม่มี{n}","{n}なし","不含{n}","不含{n}","Không {n}","Sin {n}","Sans {n}"],
+ "dietShow":["직원에게 이 말을 보여 주세요","Show this to the staff","แสดงข้อความนี้ให้พนักงาน","お店の人に見せてください","请把这句话给店员看","請把這句話給店員看","Đưa câu này cho nhân viên xem","Enseña esto al personal","Montrez ceci au personnel"],
+ "dietNote":["메뉴 이름으로만 걸렀어요. 육수와 양념은 꼭 직원에게 물어보세요. 할랄 인증 정보는 없어요.","Filtered by menu name only. Always ask about broth and sauces. No halal certification data.","กรองจากชื่อเมนูเท่านั้น โปรดถามเรื่องน้ำซุปและซอสเสมอ ไม่มีข้อมูลฮาลาล","メニュー名だけで絞りました。だしやソースは必ず確認してください。ハラール認証の情報はありません。","仅按菜名筛选，汤底和酱料请务必询问店员。没有清真认证信息。","僅依菜名篩選，湯底和醬料請務必詢問店員。沒有清真認證資訊。","Chỉ lọc theo tên món. Hãy luôn hỏi về nước dùng và sốt. Không có thông tin halal.","Filtrado solo por el nombre del plato. Pregunta siempre por caldos y salsas. Sin datos de certificación halal.","Filtré d’après le nom des plats seulement. Demandez toujours pour bouillons et sauces. Aucune donnée halal."],
+ "dietSee":["먹을 수 있는 곳 보기","See places I can eat","ดูร้านที่กินได้","食べられるお店を見る","查看可以吃的店","查看可以吃的店","Xem quán phù hợp","Ver dónde puedo comer","Voir où manger"],
+ "askNote":["누르면 한국어로 읽어 드려요.","Tap a line to hear it in Korean.","แตะเพื่อฟังภาษาเกาหลี","タップすると韓国語で読み上げます。","点击即可朗读韩语。","點擊即可朗讀韓語。","Chạm để nghe tiếng Hàn.","Toca una frase para oírla en coreano.","Touchez une phrase pour l’entendre en coréen."],
+ "call1330":["1330 관광통역안내에 전화","Call 1330, the travel helpline","โทร 1330 สายด่วนท่องเที่ยว","1330 観光案内に電話","拨打1330旅游咨询热线","撥打1330旅遊諮詢熱線","Gọi 1330, đường dây du lịch","Llamar al 1330, ayuda al viajero","Appeler le 1330, aide aux voyageurs"],
+ "v_list":["목록","List","รายการ","リスト","列表","列表","Danh sách","Lista","Liste"],
+ "v_map":["지도","Map","แผนที่","地図","地图","地圖","Bản đồ","Mapa","Carte"],
+ "a_open":["지금 문 열었어요?","Are you open now?","เปิดอยู่ไหม?","今、開いていますか？","现在营业吗？","現在營業嗎？","Bây giờ có mở cửa không?","¿Está abierto ahora?","Êtes-vous ouvert maintenant ?"],
+ "a_till":["몇 시까지 해요?","What time do you close?","ปิดกี่โมง?","何時までですか？","营业到几点？","營業到幾點？","Mở cửa đến mấy giờ?","¿Hasta qué hora abren?","Jusqu’à quelle heure ?"],
+ "a_seat":["자리 있어요?","Do you have a table?","มีที่นั่งไหม?","席はありますか？","有座位吗？","有座位嗎？","Còn chỗ không?","¿Hay mesa?","Avez-vous de la place ?"],
+ "a_much":["얼마예요?","How much is it?","เท่าไหร่?","いくらですか？","多少钱？","多少錢？","Bao nhiêu tiền?","¿Cuánto cuesta?","Combien ça coûte ?"],
+ "a_card":["카드 돼요?","Do you take cards?","รับบัตรไหม?","カードは使えますか？","可以刷卡吗？","可以刷卡嗎？","Có nhận thẻ không?","¿Aceptan tarjeta?","Acceptez-vous la carte ?"],
+ "a_menu":["외국어 메뉴판 있어요?","Do you have a menu in another language?","มีเมนูภาษาอื่นไหม?","外国語のメニューはありますか？","有外语菜单吗？","有外語菜單嗎？","Có thực đơn tiếng nước ngoài không?","¿Tienen carta en otro idioma?","Avez-vous une carte en langue étrangère ?"],
+ "a_baby":["아기 의자 있어요?","Do you have a high chair?","มีเก้าอี้เด็กไหม?","子ども用の椅子はありますか？","有儿童椅吗？","有兒童椅嗎？","Có ghế trẻ em không?","¿Tienen trona?","Avez-vous une chaise haute ?"],
+ "n_pork":["저는 돼지고기를 못 먹어요. 돼지고기나 돼지 육수가 들어가나요?","I cannot eat pork. Does this have pork or pork broth?","ฉันกินหมูไม่ได้ มีหมูหรือน้ำซุปหมูไหม?","豚肉が食べられません。豚肉や豚のだしは入っていますか？","我不能吃猪肉。里面有猪肉或猪骨汤吗？","我不能吃豬肉。裡面有豬肉或豬骨湯嗎？","Tôi không ăn được thịt heo. Món này có thịt heo hay nước dùng heo không?","No puedo comer cerdo. ¿Lleva cerdo o caldo de cerdo?","Je ne mange pas de porc. Y a-t-il du porc ou du bouillon de porc ?"],
+ "n_sea":["저는 해산물을 못 먹어요. 해산물이나 해물 육수가 들어가나요?","I cannot eat seafood. Does this have seafood or seafood broth?","ฉันกินอาหารทะเลไม่ได้ มีอาหารทะเลหรือน้ำซุปทะเลไหม?","海鮮が食べられません。海鮮や海鮮だしは入っていますか？","我不能吃海鲜。里面有海鲜或海鲜汤底吗？","我不能吃海鮮。裡面有海鮮或海鮮湯底嗎？","Tôi không ăn được hải sản. Món này có hải sản hay nước dùng hải sản không?","No puedo comer marisco ni pescado. ¿Lleva marisco o caldo de pescado?","Je ne mange pas de fruits de mer. Y en a-t-il, même dans le bouillon ?"],
+ "n_veg":["저는 고기와 생선을 안 먹어요. 빼고 만들어 주실 수 있나요?","I do not eat meat or fish. Can you make it without them?","ฉันไม่กินเนื้อสัตว์และปลา ทำแบบไม่ใส่ได้ไหม?","肉と魚を食べません。抜いて作れますか？","我不吃肉和鱼。可以不放吗？","我不吃肉和魚。可以不放嗎？","Tôi không ăn thịt và cá. Có thể làm không có chúng không?","No como carne ni pescado. ¿Pueden hacerlo sin eso?","Je ne mange ni viande ni poisson. Pouvez-vous le préparer sans ?"]});
 PV.change2=['바꾸기','Change','เปลี่ยน','変更','更改','更改','Đổi','Cambiar','Modifier'];
 PV.trAgain=['잘 들리지 않았어요. 다시 말씀해 주세요.','I did not catch that. Please try again.','ไม่ได้ยินชัด ลองพูดอีกครั้ง','聞き取れませんでした。もう一度お願いします。','没听清，请再说一次。','沒聽清楚，請再說一次。','Chưa nghe rõ, hãy nói lại.','No te he oído bien. Repite, por favor.','Je n’ai pas bien entendu. Répétez, s’il vous plaît.'];
 const MORE=[['orchard','orchard-view'],['coast-view','coast-bay'],['orchard-view','@tangerine-orchard'],['noodles','diner-wide'],['market','@gogi-guksu'],['@oreum-walk','night-trail'],['ridge','@oreum-walk'],['coast-view','coast-bay'],['sunset','coast-view'],['coast-bay','coast-view'],['coast-view','sunset'],['coast-view','sunset'],['@haenyeo-story','coast-bay'],['coast-view','coast-bay'],['ridge','silvergrass-view'],['coast-view','market'],['@evening-market','@gogi-guksu'],['@tangerine-orchard','orchard'],['dive','coast-view'],['@oreum-walk','ridge']];
 const RATE=[4.8,4.7,4.9,4.6,4.7,4.8,4.7,4.8,4.9,4.8,4.9,4.7,4.9,4.8,4.9,4.7,4.6,4.8,4.8,4.7];
 const revText=(i,k)=>{const r=REV[i][k];return S.lang===0?r[3]:S.lang===r[0]?r[2]:S.lang===1?(r[4]??r[2]):REVT[i][k].split('|')[S.lang-2]};
-ICO.find='M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5';ICO.cafe=CUP;ICO.ok='M5 13l4 4L19 7';ICO.clock='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2';ICO.won='M4 6l4 12 4-12 4 12 4-12M3 11h18';
+Object.assign(ICO,{'wxsun': 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v2M12 21v2M1 12h2M21 12h2M4.200 4.200l1.400 1.400M18.400 18.400l1.400 1.400M4.200 19.800l1.400-1.400M18.400 5.600l1.400-1.400', 'wxcloud': 'M7 19a5 5 0 0 1-.5-9.970A6.500 6.500 0 0 1 19 10.500 4.300 4.300 0 0 1 18 19z', 'wxrain': 'M7 15a4.500 4.500 0 0 1-.5-8.970A6 6 0 0 1 18 7.200 4 4 0 0 1 17.500 15M8 18l-1 3M12.500 18l-1 3M17 18l-1 3', 'wxwind': 'M2 9h11a3 3 0 1 0-3-3M2 13h16a3 3 0 1 1-3 3M2 17h7a2.500 2.500 0 1 1-2.500 2.500', 'kid': 'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 8v7M6 11l6-1 6 1M9 21l3-6 3 6', 'seat': 'M6 3v9h11M6 12v9M17 12v9M6 7h8a3 3 0 0 1 3 3v2'});ICO.find='M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5';ICO.cafe=CUP;ICO.ok='M5 13l4 4L19 7';ICO.clock='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2';ICO.won='M4 6l4 12 4-12 4 12 4-12M3 11h18';
 const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.600.800-4.900 4.600 1.300 6.700L12 17.500l-5.900 3.300 1.300-6.700L2.500 9.500l6.600-.800z"/></svg>';
 let savedPlaces=[];try{savedPlaces=JSON.parse(localStorage.getItem('pj-saved'))||[]}catch{}
 let pvOpen=false,pvSkip=false,pvMap=null,pickAt=null;
@@ -1354,7 +1439,7 @@ const ALT={},gap20=20;
 const refused=()=>S.plans.filter(q=>booking(q)?.st==='no'),byBook=id=>S.plans.find(q=>q.b===id);
 // Places that can start at the same hour without touching the rest of the day.
 function sameHour(q,b){
- const L=stops(),type=PT[q.i],all=PL.map((_,i)=>i).filter(i=>real(i)&&i!==q.i&&!planOf(i)&&!RM[i].plain&&ride(PXY[i],PXY[q.i])<40&&(b.why!=='weather'||PL[i][5])).map(i=>({i,at:firstAt(i,L,q.at)})).filter(x=>x.at!==undefined&&x.at<=q.at+gap20)
+ const L=stops(),type=PT[q.i],all=PL.map((_,i)=>i).filter(i=>real(i)&&i!==q.i&&!planOf(i)&&!RM[i].plain&&!skyBad(i)&&canEat(i)&&ride(PXY[i],PXY[q.i])<40&&(b.why!=='weather'||PL[i][5])).map(i=>({i,at:firstAt(i,L,q.at)})).filter(x=>x.at!==undefined&&x.at<=q.at+gap20)
   .sort((m,n)=>score(n.i)+(PT[n.i]===type?5:0)-ride(PXY[n.i],PXY[q.i])/6-(score(m.i)+(PT[m.i]===type?5:0)-ride(PXY[m.i],PXY[q.i])/6));
  // A meal stands in for a meal, an activity for an activity.
  const same=all.filter(x=>(PT[x.i]===3)===(type===3)&&isCafe(x.i)===isCafe(q.i)&&(type!==3||RM[x.i].cat!=='전통시장'));return (same.length?same:all).slice(0,8)
@@ -1405,7 +1490,7 @@ function settle(msg){S.push=null;nextPush();chatBack=false;if(pvOpen||$('ov')?.i
 function enter(i,at){
  const old=planOf(i);
  if(old?.b&&booking(old)?.st!=='no')PJBook.set(old.b,{st:'cancel'});
- const b=bookable(i)?PJBook.ask({i,at,n:S.n,lang:L[S.lang],who:S.who,d:dates()[dayI()]}):undefined;
+ const b=bookable(i)?PJBook.ask({i,at,n:S.n,lang:L[S.lang],who:S.who,d:dates()[dayI()],...(S.diet&&PT[i]===3&&{diet:S.diet})}):undefined;
  S.plans=[...S.plans.filter(q=>q.i!==i),{i,at,...(b&&{b})}].sort((a,b)=>a.at-b.at)
 }
 function putPlan(i,at){
@@ -1591,10 +1676,11 @@ function placeView(i){
    <header class="pv-head">${tyTag(i)}<h2>${p(x.n)}</h2>${m_?`<p class="pv-rate">${p(m_.sub)} · ${areaName(PA[i])}</p>`:`<p class="pv-rate">${STAR}<b>${RATE[i]}</b> ${say4('rev')} ${REV[i].length} <span class="pv-tag">${say4('demo')}</span></p>`}
     <div class="pv-acts">${taxiLink(i,'pv-cta','<i>'+ic('taxi')+'</i><span>'+say4('taxi')+'</span>')}<a href="${routeURL(i)}" target="_blank" rel="noopener noreferrer"><i>${ic('way')}</i><span>${say4('dir')}</span></a>${m_?.tel?`<a href="tel:${m_.tel.replace(/[^0-9]/g,'')}"><i>${ic('tel')}</i><span>${say4('ring')}</span></a>`:`<a href="tel:1330"><i>${ic('tel')}</i><span>${say4('help')}</span></a>`}${act(`data-a="savePlace" aria-pressed="${savedPlaces.includes(i)}"`,'save',say4(savedPlaces.includes(i)?'saved':'save'))}${act('data-a="sharePlace"','share',say4('share'))}</div>
     <p class="cab-disclaimer">${say4(previewCab?'cabNote':'warn')}</p>
-    ${m_&&islet(PXY[i])?`<p class="real-say">${ic('jeju')}<span>${say4('ferry')}</span></p>`:''}${placeFit(i)}
+    ${m_&&islet(PXY[i])?`<p class="real-say">${ic('jeju')}<span>${say4('ferry')}</span></p>`:''}${m_&&skyBad(i)?`<p class="real-say warn">${ic('wx'+skyNow())}<span>${say4('skyWarn')}</span></p>`:''}${placeFit(i)}
    </header>
    <nav class="pv-tabs" aria-label="${p(x.n)}">${(m_?['info','map','near']:['info','map','rev','near']).map(tab).join('')}</nav>
-   ${m_?`<section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span lang="ko">${m_.addr}</span></li>${m_.tel?`<li>${ic('tel')}<a href="tel:${m_.tel.replace(/[^0-9]/g,'')}">${m_.tel}</a></li>`:''}${m_.menu?`<li>${ic('ty3')}<span lang="ko">${esc(m_.menu)}</span></li>`:''}<li>${ic('clock')}<span>${say4('aboutStay',{n:dur(i)})}</span></li><li>${ic('won')}<span>${say4('askAll')}</span></li></ul>
+   ${m_?`<section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span lang="ko">${m_.addr}</span></li>${m_.tel?`<li>${ic('tel')}<a href="tel:${m_.tel.replace(/[^0-9]/g,'')}">${m_.tel}</a></li>`:''}${m_.menu?`<li>${ic('ty3')}<span lang="ko">${esc(m_.menu)}</span></li>`:''}<li>${ic(inside(i)?'home':'wxsun')}<span>${say4(inside(i)?'indoor':'outdoor')}</span></li><li>${ic('clock')}<span>${say4('aboutStay',{n:dur(i)})}</span></li><li>${ic('won')}<span>${say4('askAll')}</span></li></ul>
+    ${S.lang||S.diet?`<details class="ask-more"><summary>${ic('chat')}${say4('s_ask')}${ic('chevron')}</summary>${askRows(PT[i]===3)}</details>`:''}
     <p class="real-say">${ic('ok')}<span>${say4(m_.ask?'realBook':'realOnly')}</span></p><p class="sm">${say4('photoNote')} · ${t('src')}: <a href="${esc(m_.url)}" target="_blank" rel="noopener noreferrer">${esc(m_.src)}</a> ${REAL_ON}</p></section>`:sampleInfo(i,x)}
    ${m_?'':sampleRev(i)}
    <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(x=>tile(x)).join('')}</div></section>
@@ -1678,21 +1764,22 @@ function reply(x){return/목이 (조|막|부)|숨|호흡|다쳤|다침|피가|�
 const HARU_API='https://cesupqashxjjhsjcjhzn.supabase.co/functions/v1/harubang';
 const HARU_PASS='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlc3VwcWFzaHhqamhzamNqaHpuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDk2ODQsImV4cCI6MjExMzE4NTY4NH0.zTwAsY6D3rb2WpyYtqxiE1b9-QgUnxRQwvyt9miRPa8';
 // Harubang cannot read 900 places at once: it gets the ones that match the words, then the best of every kind.
-const HINT=[[/noodle|국수|麺|面|mì|fideo|nouille|ก๋วยเตี๋ยว/i,'국수'],[/pork|흑돼지|고기|豚|猪|豬|heo|cerdo|porc|หมู/i,'돼지'],[/caf|coffee|커피|카페|カフェ|咖啡|cà phê|กาแฟ/i,'카페'],[/seafood|fish|해산물|海鮮|海鲜|hải sản|marisco|fruits de mer|ทะเล/i,'해산물'],[/museum|박물관|미술관|博物|美術|美术|bảo tàng|museo|musée|พิพิธภัณฑ์/i,'박물관'],[/waterfall|폭포|滝|瀑布|thác|cascada|cascade|น้ำตก/i,'폭포'],[/beach|해변|해수욕장|바다|海|biển|playa|plage|หาด/i,'해수욕장'],[/horse|승마|말 타|馬|马|ngựa|caballo|cheval|ม้า/i,'승마'],[/surf|서핑|冲浪|衝浪|サーフ/i,'서핑'],[/div(e|ing)|다이빙|스쿠버|潜水|潛水|ダイビング|buce|plong|ดำน้ำ/i,'다이빙'],[/kayak|카약|カヤック|皮划艇|獨木舟|คายัค/i,'카약'],[/oreum|hik|trek|오름|등산|登山|徒步|健行|leo núi|sender|randonn/i,'오름'],[/tangerine|orange|감귤|귤|みかん|橘|quýt|mandarin|ส้ม/i,'감귤'],[/market|시장|市場|市场|chợ|mercado|marché|ตลาด/i,'시장'],[/craft|workshop|공방|만들|体験|手作|手工|taller|atelier/i,'공방체험'],[/golf|골프|ゴルフ|高尔夫|高爾夫/i,'골프'],[/forest|숲|森|rừng|bosque|forêt|ป่า/i,'숲'],[/sushi|초밥|회|寿司|刺身/i,'회'],[/rain|비 오|실내|indoor|雨|mưa|lluvia|pluie|ฝน/i,'박물관']];
+const HINT=[[/noodle|국수|麺|面|mì|fideo|nouille|ก๋วยเตี๋ยว/i,'국수'],[/pork|흑돼지|고기|豚|猪|豬|heo|cerdo|porc|หมู/i,'돼지'],[/caf|coffee|커피|카페|カフェ|咖啡|cà phê|กาแฟ/i,'카페'],[/seafood|fish|해산물|海鮮|海鲜|hải sản|marisco|fruits de mer|ทะเล/i,'해산물'],[/museum|박물관|미술관|博物|美術|美术|bảo tàng|museo|musée|พิพิธภัณฑ์/i,'박물관'],[/waterfall|폭포|滝|瀑布|thác|cascada|cascade|น้ำตก/i,'폭포'],[/beach|해변|해수욕장|바다|海|biển|playa|plage|หาด/i,'해수욕장'],[/horse|승마|말 타|馬|马|ngựa|caballo|cheval|ม้า/i,'승마'],[/surf|서핑|冲浪|衝浪|サーフ/i,'서핑'],[/div(e|ing)|다이빙|스쿠버|潜水|潛水|ダイビング|buce|plong|ดำน้ำ/i,'다이빙'],[/kayak|카약|カヤック|皮划艇|獨木舟|คายัค/i,'카약'],[/oreum|hik|trek|오름|등산|登山|徒步|健行|leo núi|sender|randonn/i,'오름'],[/tangerine|orange|감귤|귤|みかん|橘|quýt|mandarin|ส้ม/i,'감귤'],[/market|시장|市場|市场|chợ|mercado|marché|ตลาด/i,'시장'],[/craft|workshop|공방|만들|体験|手作|手工|taller|atelier/i,'공방체험'],[/golf|골프|ゴルフ|高尔夫|高爾夫/i,'골프'],[/forest|숲|森|rừng|bosque|forêt|ป่า/i,'숲'],[/sushi|초밥|회|寿司|刺身/i,'회'],[/rain|비 오|비오|실내|indoor|雨|室内|室內|mưa|lluvia|pluie|ฝน/i,'박물관'],[/photo|scenic|view|sunset|사진|경치|데이트|写真|照片|拍照|ảnh|foto|ถ่ายรูป/i,'전망'],[/sunset|일몰|노을|夕|日落|hoàng hôn|atardecer|coucher/i,'일몰'],[/photo|scenic|view|사진|경치|写真|照片|拍照|ảnh|foto|ถ่ายรูป/i,'폭포'],[/kid|child|famil|stroller|아이|유아|子ども|孩子|trẻ em|niño|enfant|เด็ก/i,'테마파크'],[/kid|child|famil|stroller|아이|유아|子ども|孩子|trẻ em|niño|enfant|เด็ก/i,'아쿠아'],[/veg|vegan|채식|비건|素|chay|végé|มังสวิรัติ/i,'비건']];
 function haruPlaces(ask='',L=stops()){
  const kind={0:'nature',1:'culture',2:'crafts',3:'food',4:'outdoors',5:'sea'},all=places(),words=[...HINT.filter(h=>h[0].test(ask)).map(h=>h[1]),...ask.toLowerCase().split(/[\s,.?!~]+/).filter(w=>w.length>1).flatMap(w=>[w,w.replace(/(에서|으로|에는|이나|이랑|하고|까지|부터|은|는|이|가|을|를|에|로|도|랑)$/,'')])].filter(w=>w.length>1||w==='회');
- const hits=all.map(x=>({x,n:words.filter(w=>RM[x.i].hay.includes(w)).length})).filter(h=>h.n).sort((a,b)=>b.n-a.n||b.x.rank-a.x.rank).slice(0,34).map(h=>h.x),pick=new Set(hits);
+ const hits=all.filter(x=>canEat(x.i)).map(x=>({x,n:words.filter(w=>RM[x.i].hay.includes(w)).length})).filter(h=>h.n).sort((a,b)=>b.n-a.n||b.x.rank-a.x.rank).slice(0,34).map(h=>h.x),pick=new Set(hits);
  S.plans.filter(q=>real(q.i)).forEach(q=>pick.add(all.find(x=>x.i===q.i)));
- for(const k of [0,1,2,3,4,5])all.filter(x=>PT[x.i]===k&&!RM[x.i].plain&&!isCafe(x.i)).slice(0,5).forEach(x=>pick.add(x));
+ for(const k of [0,1,2,3,4,5])all.filter(x=>PT[x.i]===k&&canEat(x.i)&&!RM[x.i].plain&&!isCafe(x.i)).slice(0,5).forEach(x=>pick.add(x));
  all.filter(x=>isCafe(x.i)).slice(0,4).forEach(x=>pick.add(x));
  const out=[];let n=0;
- for(const x of pick){if(!x)continue;const i=x.i,r=[i,S.lang?x.n[1]:x.n[0],kind[PT[i]],(S.lang?RM[i].sub[1]:RM[i].sub[0]+(RM[i].menu?' '+RM[i].menu:''))+(islet(PXY[i])?' (ferry)':''),AREA[PA[i]][0][S.lang?1:0],dur(i),planOf(i)?'already in plan':x.why==='fit'?hm(x.at):'no',PLACES[i][11]].join('|').slice(0,150);
+ for(const x of pick){if(!x)continue;const i=x.i,r=[i,S.lang?x.n[1]:x.n[0],kind[PT[i]],(S.lang?RM[i].sub[1]:RM[i].sub[0]+(RM[i].menu?' '+RM[i].menu:''))+(inside(i)?' (indoor)':'')+(islet(PXY[i])?' (ferry)':''),AREA[PA[i]][0][S.lang?1:0],dur(i),planOf(i)?'already in plan':x.why==='fit'?hm(x.at):'no',PLACES[i][11]].join('|').slice(0,150);
   n+=r.length+3;if(n>6600)break;out.push(r)}
  return out
 }
 function haruFacts(ask){
  const who={s:'alone',f:'family',c:'couple',m:'friends'},en=k=>AREA[k][0][1],L=stops();
- return JSON.stringify({now:hm(nowAt()),date:dates()[dayI()],weather:'sunny',
+ return JSON.stringify({now:hm(nowAt()),date:dates()[dayI()],weather:`${skyNow()==='cloud'?'cloudy':skyNow()==='wind'?'strong wind, no sea or boat activities':skyNow()==='rain'?'rain, prefer indoor places':'sunny'}${tempNow()===null?'':`, ${tempNow()}C`}`,cannotEat:{pork:'pork',sea:'seafood',veg:'meat and fish'}[S.diet]||'nothing to avoid',
+  note:'places is only a part of 900, chosen for this question. If the dish, kind or area asked for is not in its column, say that plainly first, then offer the nearest match. Never call a noodle or other shop a grilled pork shop. There is no halal or allergy certification: tell them to ask the staff.',
   traveller:{with:who[S.who],people:S.n,age:{m:'under 19',20:'20s-30s',40:'40s-50s',60:'60 or over'}[S.age],wantsArea:S.area==='all'?'anywhere':en(S.area),staysIn:en(S.stay)},
   mustBe:`${PV[S.due.k][1]} at ${hm(S.due.t)}`,
   myPlan:L.filter(s=>!s.due).map(s=>`${hm(s.t)}-${hm(s.e)} ${s.q?PL[s.q.i][0][1]:plain(s.name)}`),
@@ -1742,7 +1829,7 @@ async function askHaru(text,q){
  l.wait=false;show()
 }
 function rememberPlan(){
- try{sessionStorage.setItem('pj-plan',JSON.stringify({sc:S.sc,plans:S.plans,games:S.games}));localStorage.setItem('pj-me',JSON.stringify({who:S.who,n:S.n,area:S.area,stay:S.stay,age:S.age,due:S.due}))}catch{}
+ try{sessionStorage.setItem('pj-plan',JSON.stringify({sc:S.sc,plans:S.plans,games:S.games}));localStorage.setItem('pj-me',JSON.stringify({who:S.who,n:S.n,area:S.area,stay:S.stay,age:S.age,due:S.due,diet:S.diet,sky:S.sky}))}catch{}
 }
 const setText=k=>{if(k==='big'||k==='max')document.documentElement.dataset.text=k;else delete document.documentElement.dataset.text};
 function scaleText(){
@@ -1766,7 +1853,7 @@ function scrollThumb(){
   clearTimeout(timer);timer=setTimeout(()=>bar.classList.remove('on'),800)
  },{capture:true,passive:true})
 }
-function start(d){scaleText();scrollThumb();aiRolling();try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(me)}catch{}PJBook.watch(answered);try{
+function start(d){scaleText();scrollThumb();aiRolling();try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(me)}catch{}PJBook.watch(answered);readSky();try{
   const saved=JSON.parse(sessionStorage.getItem('pj-plan'));
   if(saved&&saved.sc===S.sc&&Array.isArray(saved.games))S.games=saved.games.filter(k=>/^(\d+|j):\d+$/.test(k)&&gameOf(k));
   if(saved&&saved.sc===S.sc&&Array.isArray(saved.plans))S.plans=saved.plans.filter(q=>PL[q?.i]&&Number.isInteger(q.at));
@@ -1828,7 +1915,7 @@ function start(d){scaleText();scrollThumb();aiRolling();try{setText(localStorage
    old.outerHTML=feature();
    $('root').querySelector(`[data-slide="${x.slide}"]`).focus({preventScroll:true});return
   }
-  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw();if(x.mode==='map'){const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=f.getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom-8}}else if(x.ty2){S.ty=+x.ty2;S.more=30;draw()}else if(x.fd){S.fd=+x.fd;S.more=30;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;S.push=null;renderPush();if(S.chat)chatBack=true;detail(+x.pl)}else if(x.offer){offerSheet(x.offer)}else if(x.alt){const [id,i,at]=x.alt.split('|');takeAlt(id,+i,+at)}else if(x.take){const [id,at]=x.take.split('|');takeTime(id,+at)}else if(x.set){addSet(x.set.split(',').map(q=>q.split('-').map(Number)))}else if(x.due){S.due={k:x.due,t:{bed:1260,room:960,flight:1200}[x.due]};rememberPlan();draw();A.due()}else if(x.hand){handSheet(x.hand)}else if(x.at){pickAt=+x.at;refreshPick();document.querySelector(`[data-at="${x.at}"]`)?.focus({preventScroll:true})}else if(x.game){const on=S.games.includes(x.game);S.games=on?S.games.filter(k=>k!==x.game):[...S.games,x.game];rememberPlan();draw();document.querySelector(`[data-game="${x.game}"]`)?.focus({preventScroll:true})}else if(x.ungame){const was=keep(),n=gameOf(x.ungame)?.title;S.games=S.games.filter(k=>k!==x.ungame);rememberPlan();showToast(plain(say4('gone',{n})),was)}else if(x.rm){drop(+x.rm)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;if(HARU_API&&i!==2)askHaru(p(QA[i][0]),i);else{S.log.push({q:i,a:i?i:'live'});renderChat()}}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
+  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw();if(x.mode==='map'){const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=f.getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom-8}}else if('sky' in x){S.sky=x.sky;rememberPlan();draw();skySheet();document.querySelector(`[data-sky="${x.sky}"]`)?.focus()}else if('diet' in x){S.diet=x.diet;rememberPlan();draw();dietSheet();document.querySelector(`[data-diet="${x.diet}"]`)?.focus()}else if('need' in x){S.need=S.tab==='jeju'&&S.need===x.need?'':x.need;S.more=30;if(S.tab!=='jeju'){S.ty=-1;S.find='';S.tab='jeju';S.gt=S.gm=-1;draw(1);const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=document.querySelector('.jh').getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom}else draw()}else if(x.ty2){S.ty=+x.ty2;S.more=30;draw()}else if(x.fd){S.fd=+x.fd;S.more=30;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;S.push=null;renderPush();if(S.chat)chatBack=true;detail(+x.pl)}else if(x.offer){offerSheet(x.offer)}else if(x.alt){const [id,i,at]=x.alt.split('|');takeAlt(id,+i,+at)}else if(x.take){const [id,at]=x.take.split('|');takeTime(id,+at)}else if(x.set){addSet(x.set.split(',').map(q=>q.split('-').map(Number)))}else if(x.due){S.due={k:x.due,t:{bed:1260,room:960,flight:1200}[x.due]};rememberPlan();draw();A.due()}else if(x.hand){handSheet(x.hand)}else if(x.at){pickAt=+x.at;refreshPick();document.querySelector(`[data-at="${x.at}"]`)?.focus({preventScroll:true})}else if(x.game){const on=S.games.includes(x.game);S.games=on?S.games.filter(k=>k!==x.game):[...S.games,x.game];rememberPlan();draw();document.querySelector(`[data-game="${x.game}"]`)?.focus({preventScroll:true})}else if(x.ungame){const was=keep(),n=gameOf(x.ungame)?.title;S.games=S.games.filter(k=>k!==x.ungame);rememberPlan();showToast(plain(say4('gone',{n})),was)}else if(x.rm){drop(+x.rm)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;if(HARU_API&&i!==2)askHaru(p(QA[i][0]),i);else{S.log.push({q:i,a:i?i:'live'});renderChat()}}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
  document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='sf'){const v=$('draft').value.trim();if(!v)return;S.draft='';askHaru(v)}
   else if(e.target.id==='tf'){const v=$('tText').value.trim();if(v){$('tText').value='';talking?.type(v)}}
