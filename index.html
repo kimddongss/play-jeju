@@ -263,6 +263,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./structure.css?v=40">
 <link rel="stylesheet" href="./light.css?v=40">
 <link rel="stylesheet" href="./layout.css?v=41">
+<link rel="stylesheet" href="./place.css?v=42">
 <script defer src="./transit/bus.js?v=34"></script>
 <main id="root"></main>
 <script>{
@@ -669,6 +670,8 @@ function syncLocation(replace=false){
  document.title=(S.view==='org'?'조직위':pageTitle())+' — PLAY JEJU';
 }
 function restoreRoute(){
+ if(pvSkip){pvSkip=false;return}
+ if(pvOpen){shut(true);return}
  const q=new URLSearchParams(location.search);
  const locale=L.indexOf(q.get('lang'));
  S.lang=locale<0?browserLang():locale;
@@ -768,7 +771,7 @@ function mountMaps(){maps.forEach(dispose=>dispose());maps=[];if(!window.L?.map)
     });
     // Leaflet may deliver a delayed moveend after a viewport change.
     maps.push(()=>{m.off('moveend',remember);m.remove();m.off()})})}
-addEventListener('load',()=>mountMaps());
+addEventListener('load',()=>{mountMaps();if(pvOpen)mountPlaceMap(dt)});
 let last='',dt=null,tTimer=null;
 function showToast(msg){S.toast=msg;clearTimeout(tTimer);draw();tTimer=setTimeout(()=>{S.toast='';document.querySelector('.toast')?.remove()},4000)}
 function draw(top){
@@ -796,11 +799,16 @@ function renderChat(){
   const log=$('chat');log.scrollTop=log.scrollHeight;
   $('ov').querySelector('.ib').focus({preventScroll:true})
 }
-function shut(){dt=null;S.chat=false;if($('ov')?.innerHTML){$('ov').innerHTML='';if(back)document.querySelector(back)?.focus()}}
+function shut(pop){closePlace(pop===true);dt=null;S.chat=false;if($('ov')?.innerHTML){$('ov').innerHTML='';if(back)document.querySelector(back)?.focus()}}
 const A={
   demo(){shut();$('demo-panel').showModal()},
   closeDemo(){$('demo-panel').close()},
-  x:shut,ok(){S.ok=true;draw()},chat(){S.chat=true;back='[data-a="chat"]';renderChat()},
+  x(){shut()},taxi:taxiSheet,taxiShow(){taxiSheet();document.querySelector('.pv-card').scrollIntoView({block:'end'});document.querySelector('.pv-card .btn').focus({preventScroll:true})},taxiX(){$('pv-taxi')?.remove();document.querySelector('.pv-go .btn,.pv-cab')?.focus({preventScroll:true})},
+  savePlace(){const on=!savedPlaces.includes(dt);savedPlaces=on?[...savedPlaces,dt]:savedPlaces.filter(i=>i!==dt);try{localStorage.setItem('pj-saved',JSON.stringify(savedPlaces))}catch{}
+   const b=document.querySelector('[data-a="savePlace"]');b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=say4(on?'saved':'save')},
+  async sharePlace(){const url=new URL(location.pathname,location.href);url.search=`?tab=jeju&place=${dt}&lang=${L[S.lang]}`;const n=document.querySelector('[data-a="sharePlace"] span');
+   try{if(navigator.share)await navigator.share({title:'PLAY JEJU · '+p(PL[dt][0]),url:url.href});else{await navigator.clipboard.writeText(url.href);n.textContent=say4('copied')}}catch{}},
+  ok(){S.ok=true;draw()},chat(){S.chat=true;back='[data-a="chat"]';renderChat()},
   lang(){over(`<h2>${t('lg')}</h2><div class="lgs">${[0,1,4,5,3,2,6,7,8].map(i=>`<button data-lg="${i}" lang="${L[i]}" aria-pressed="${i===S.lang}">${LN[i]}</button>`).join('')}</div>`)},
   goHome(){S.toast='';S.tab='home';shut();draw(1)},
   notice(){S.seen=S.nt;draw();over(`<h2>${t('news')}</h2><div class="c">${noticeList()}</div>`)},
@@ -813,7 +821,132 @@ const A={
 };
 function handSheet(k){over(`<h2>${t(k)}</h2><p class="sm">${t(k+'S')}</p><form class="f" id="hf" data-hk="${k}"><input type="text" id="hText" required maxlength="140" placeholder="${t('handH')}"><button class="btn">${t('snd')}</button></form>`);$('hText').focus()}
 function cam(n,i=0){if(!n)over(`<h2>${t('mT')}</h2><div class="vf"><div class="bd" lang="ko">${MN.map(m=>`<div><span>${m[0][0]}</span><span>${m[1]}</span></div>`).join('')}</div><button class="sh" data-cam="1" aria-label="${t('mB')}"></button></div><p class="sm">${t('mH')}</p>`);else{over(`<h2>${t('mR')}</h2><div>${MN.map((m,k)=>`<button class="mi" data-mi="${k}" aria-pressed="${k===i}"><b>${p(m[0])}</b><b>${m[1]==='시가'?p(MK):m[1]}</b><span class="sm" lang="${S.lang?'ko':'en'}">${m[0][S.lang?0:1]}</span><em>${p(m[2])}</em></button>`).join('')}</div><div><p class="sm">${t('oShow')}</p><div class="ph" lang="ko">${MN[i][3]}</div></div><p class="sm">${t('mG')}</p><button class="btn o" data-cam="0">${t('mA')}</button>`);$('ov').querySelector(`[data-mi="${i}"]`).focus()}}
-function detail(i){dt=i;const x=places().find(x=>x.i===i),c=SC[S.sc],a=c.now+x.mv,s=a+x.w,e=s+x.d,added=S.plan===i;over(`<div class="place-detail">${placePhoto(i)}</div><h2>${p(x.n)}</h2><span class="sm">${t(x.why,{n:x.tot})}</span><p class="sm">${won(x)} · ${d("시연용 예상 시간","Sample travel times")}</p><div class="tl">${[['pl0',c.now],['pl1',a],['pl2',s],['pl3',e],['pl4',e+x.mv],[M().k,M().m]].map(([k,m])=>`<div><b>${hm(m)}</b>${t(k)}</div>`).join('')}</div>${x.why==='fit'?`<button class="btn ${added?'o':'t'}" data-add="${i}">${t(added?'added':'add')}</button>`:''}${NBP[i]>=0?`<div class="c"><b>${t('nbT')}</b>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((x,k)=>`<button data-ty="${k}">${p(x[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="warn" role="status"><b>${t('tyK')}</b><br><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}`)}
+/* Place view: full-size page for one experience. Photos, time fit, map,
+   reviews and a way to get there. Reviews, ratings and pins are samples. */
+const PV={
+ rev:['후기','Reviews','รีวิว','口コミ','评价','評價','Đánh giá','Reseñas','Avis'],
+ info:['정보','Info','ข้อมูล','情報','信息','資訊','Thông tin','Info','Infos'],
+ map:['위치','Map','แผนที่','地図','位置','位置','Bản đồ','Mapa','Carte'],
+ near:['주변','Nearby','ใกล้เคียง','周辺','周边','周邊','Gần đây','Cerca','À proximité'],
+ taxi:['택시 잡기','Taxi','แท็กซี่','タクシー','叫车','叫車','Taxi','Taxi','Taxi'],
+ now:['바로 택시 잡기','Get a taxi now','เรียกแท็กซี่เลย','今すぐタクシー','立即叫车','立即叫車','Gọi taxi ngay','Pedir taxi ya','Prendre un taxi'],
+ dir:['길찾기','Directions','เส้นทาง','経路','路线','路線','Chỉ đường','Cómo llegar','Itinéraire'],
+ help:['통역 1330','Call 1330','โทร 1330','通訳 1330','翻译 1330','翻譯 1330','Gọi 1330','Llamar 1330','Appeler 1330'],
+ save:['저장','Save','บันทึก','保存','收藏','收藏','Lưu','Guardar','Garder'],
+ saved:['저장됨','Saved','บันทึกแล้ว','保存済み','已收藏','已收藏','Đã lưu','Guardado','Gardé'],
+ share:['공유','Share','แชร์','共有','分享','分享','Chia sẻ','Compartir','Partager'],
+ copied:['링크 복사됨','Link copied','คัดลอกแล้ว','コピー済み','已复制','已複製','Đã sao chép','Copiado','Copié'],
+ fit:['{t} 전에 다녀올 수 있어요','You can be back before {t}','กลับทันก่อน {t}','{t}までに戻れます','{t}前可以返回','{t}前可以返回','Kịp về trước {t}','Vuelves antes de las {t}','De retour avant {t}'],
+ show:['기사님께 목적지 보여주기','Show the driver','ให้คนขับดู','運転手に見せる','给司机看目的地','給司機看目的地','Cho tài xế xem','Mostrar al conductor','Montrer au chauffeur'],
+ showT:['기사님께 이 화면을 보여주세요','Show this to your driver','ให้คนขับดูหน้าจอนี้','この画面を運転手に見せてください','请给司机看这个画面','請給司機看這個畫面','Cho tài xế xem màn hình này','Muestra esta pantalla al conductor','Montrez cet écran au chauffeur'],
+ say:['한국어로 들려주기','Play in Korean','เล่นเสียงภาษาเกาหลี','韓国語で再生','播放韩语','播放韓語','Phát tiếng Hàn','Escuchar en coreano','Écouter en coréen'],
+ app:['카카오 T로 부르기','Call with Kakao T','เรียกด้วย Kakao T','Kakao Tで呼ぶ','用Kakao T叫车','用Kakao T叫車','Gọi bằng Kakao T','Pedir con Kakao T','Appeler avec Kakao T'],
+ call:['콜택시 전화번호 보기','Taxi phone numbers','เบอร์โทรแท็กซี่','タクシーの電話番号','出租车电话','計程車電話','Số điện thoại taxi','Teléfonos de taxi','Numéros de taxi'],
+ about:['택시로 약 {n}분','About {n} min by taxi','แท็กซี่ราว {n} นาที','タクシーで約{n}分','乘出租车约{n}分钟','搭計程車約{n}分鐘','Khoảng {n} phút taxi','Unos {n} min en taxi','Environ {n} min en taxi'],
+ fare:['요금은 택시 앱에서 확인하세요','See the fare in the taxi app','ดูค่าโดยสารในแอป','料金はアプリで確認','车费请在应用中查看','車資請在應用程式中查看','Xem giá trong ứng dụng','Consulta la tarifa en la app','Tarif dans l’application'],
+ warn:['시연용 위치예요. 실제로 택시를 부르지 마세요.','Demo location. Please do not book a real taxi.','ตำแหน่งตัวอย่าง อย่าเรียกรถจริง','デモ用の場所です。実際には呼ばないでください。','演示位置，请勿真的叫车。','示範位置，請勿真的叫車。','Vị trí minh họa, đừng gọi xe thật.','Ubicación de muestra. No pidas un taxi real.','Lieu fictif. Ne réservez pas de vrai taxi.'],
+ from:['출발','From','จาก','出発','出发','出發','Từ','Desde','Départ'],
+ to:['도착','To','ถึง','到着','到达','到達','Đến','Hasta','Arrivée'],
+ dur:['체험 {n}분','{n} min activity','กิจกรรม {n} นาที','体験{n}分','体验{n}分钟','體驗{n}分鐘','Trải nghiệm {n} phút','Actividad de {n} min','Activité de {n} min'],
+ till:['{t}까지 운영','Open until {t}','เปิดถึง {t}','{t}まで','营业至{t}','營業至{t}','Mở đến {t}','Hasta las {t}','Jusqu’à {t}'],
+ orig:['원문 보기','Show original','ดูต้นฉบับ','原文を見る','查看原文','查看原文','Xem bản gốc','Ver original','Voir l’original'],
+ trans:['번역 보기','Show translation','ดูคำแปล','翻訳を見る','查看翻译','查看翻譯','Xem bản dịch','Ver traducción','Voir la traduction'],
+ tr:['번역','Translated','แปล','翻訳','翻译','翻譯','Đã dịch','Traducido','Traduit'],
+ demo:['예시','Sample','ตัวอย่าง','例','示例','範例','Mẫu','Ejemplo','Exemple'],
+ stay:['머무는 시간','At the place','อยู่ที่นั่น','滞在','停留','停留','Ở lại','Allí','Sur place']
+},say4=(k,v={})=>p(PV[k]).replace(/\{(\w)\}/g,(_,a)=>v[a]);
+const MORE=[['orchard','orchard-view'],['coast-view','coast-bay'],['orchard-view','@tangerine-orchard'],['noodles','diner-wide'],['@evening-market','@gogi-guksu'],['@oreum-walk','night-trail'],['ridge','@oreum-walk'],['coast-view','coast-bay'],['sunset','coast-view']];
+const RATE=[4.8,4.7,4.9,4.6,4.7,4.8,4.7,4.8,4.9];
+// Sample reviews: original language index, stars, original, Korean, English.
+const REV=[
+ [[5,5,'可以當場吃自己採的橘子，離球場也很近。','직접 딴 감귤을 그 자리에서 먹을 수 있어서 좋았어요. 경기장에서도 가까워요.','You can eat the tangerines you pick, and it is close to the stadium.'],[1,4,'The steps were easy to follow without any Korean.','한국어를 몰라도 쉽게 따라 할 수 있었어요.']],
+ [[3,5,'海女さんの話を直接聞けて感動しました。','해녀의 이야기를 직접 들을 수 있어서 감동적이었어요.','It was moving to hear the stories from a haenyeo herself.'],[1,4,'Warm room, kind host. Good for a rainy day.','따뜻하고 친절했어요. 비 오는 날 가기 좋아요.']],
+ [[5,5,'十分鐘就能完成，當伴手禮剛剛好。','10분이면 완성돼서 기념품으로 딱 좋아요.','Done in ten minutes, and it makes a nice gift.'],[1,5,'A quick stop between two games.','두 경기 사이에 잠깐 들르기 좋았어요.']],
+ [[3,5,'スープがやさしい味で、試合の後にぴったりでした。','국물이 부드러워서 경기 끝나고 먹기 좋았어요.','The broth is gentle, just right after a game.'],[1,4,'Our whole group could sit together.','일행이 모두 함께 앉을 수 있었어요.']],
+ [[5,4,'小吃很多，晚上的氣氛很好。','먹거리가 많고 저녁 분위기가 좋아요.','Plenty of snacks and a lovely evening mood.'],[1,5,'Bring some cash for the small stalls.','작은 가게에서는 현금이 있으면 편해요.']],
+ [[3,5,'頂上からの景色が最高でした。','정상에서 본 풍경이 최고였어요.','The view from the top was wonderful.'],[1,4,'Wear proper shoes. It gets windy.','바람이 세니 편한 신발을 신으세요.']],
+ [[5,5,'第一次騎馬也不害怕，教練很細心。','말을 처음 타 봤는데 강사님이 세심해서 무섭지 않았어요.','My first ride, and the guide made it feel safe.'],[1,4,'Calm horses and a beautiful field.','말이 순하고 초원이 아름다워요.']],
+ [[3,5,'サンゴがとてもきれいでした。','산호가 정말 예뻤어요.','The coral was beautiful.'],[1,4,'Allow extra time to change and dry off.','갈아입고 말리는 시간을 넉넉히 잡으세요.']],
+ [[5,5,'夕陽倒映在海面上，非常漂亮。','바다에 비친 노을이 정말 아름다웠어요.','The sunset on the water was gorgeous.'],[1,5,'Easy for beginners, and the sea was calm.','초보자도 쉽고 바다가 잔잔했어요.']]
+];
+ICO.save='M6 4h12v17l-6-4-6 4z';ICO.share='M12 15V3M8 7l4-4 4 4M5 12v8h14v-8';ICO.clock='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2';ICO.won='M4 6l4 12 4-12 4 12 4-12M3 11h18';
+const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.600.800-4.900 4.600 1.300 6.700L12 17.500l-5.900 3.300 1.300-6.700L2.500 9.500l6.600-.800z"/></svg>';
+let savedPlaces=[];try{savedPlaces=JSON.parse(localStorage.getItem('pj-saved'))||[]}catch{}
+let pvOpen=false,pvSkip=false,pvMap=null;
+const startVenue=()=>{const m=cur();return m&&VXY[m.v]?m.v:'제1경기장'};
+const koName=i=>PL[i][0][0].split(',')[0];
+// Korean particle depends on the last letter: 로 after a vowel or ㄹ, 으로 otherwise.
+const DEST=['감귤 따기 체험장','해녀 이야기방','감귤 엽서 공방','고기국수집','전통시장','오름 입구','승마장','스쿠버다이빙 체험장','카약 체험장'];
+const toPlace=i=>{const n=DEST[i],c=(n.charCodeAt(n.length-1)-0xac00)%28;return n+(c===0||c===8?'로':'으로')+' 가 주세요.'};
+const routeURL=i=>{const v=startVenue();return`https://map.kakao.com/link/from/${encodeURIComponent(v)},${VXY[v]}/to/${encodeURIComponent(koName(i))},${PXY[i]}`};
+const taxiURL=i=>{const a=VXY[startVenue()],b=PXY[i];return`https://t.kakao.com/launch?type=taxi&origin_lat=${a[0]}&origin_lng=${a[1]}&dest_lat=${b[0]}&dest_lng=${b[1]}`};
+const review=(r,i,k)=>{const own=S.lang===r[0],tr=S.lang===0?r[3]:r[0]===1?r[2]:r[4];
+ return `<li><div class="pv-by"><b>${STAR}${r[1]}.0</b>${own?'':`<span class="pv-tag">${LN[r[0]]} · ${say4('tr')}</span>`}<span class="pv-tag">${say4('demo')}</span></div><p ${own||tr===r[2]?`lang="${L[r[0]]}"`:''}>${own?r[2]:tr}</p>${own||tr===r[2]?'':`<button type="button" data-orig="${i}:${k}" aria-expanded="false">${say4('orig')}</button>`}</li>`};
+function placeView(i){
+ const x=places().find(x=>x.i===i),now=SC[S.sc].now,a=now+x.mv,e=a+x.w+x.d,b=e+x.mv,end=M().m,ok=x.why==='fit',added=S.plan===i;
+ const act=(attr,icon,name,cls='')=>`<button type="button" class="${cls}" ${attr}><i>${ic(icon)}</i><span>${name}</span></button>`;
+ const photo=n=>`<img src="./${n[0]==='@'?`assets/jeju/${n.slice(1)}`:`brand/media/${n}`}.webp" alt="" decoding="async">`;
+ const near=places().filter(y=>y.i!==i).sort((m,n)=>(n.why==='fit')-(m.why==='fit')||(Math.hypot(PXY[m.i][0]-PXY[i][0],PXY[m.i][1]-PXY[i][1])-Math.hypot(PXY[n.i][0]-PXY[i][0],PXY[n.i][1]-PXY[i][1]))).slice(0,3);
+ const tab=k=>`<button type="button" class="pv-to-${k}" data-pv="${k}">${say4(k)}</button>`;
+ const bar=[[x.mv,'go'],[x.w+x.d,'do'],[x.mv,'go'],[Math.max(0,end-b),'free']].map(([n,c])=>n?`<i class="${c}" style="flex:${n}"></i>`:'').join('');
+ return `<div class="pvw"><div class="pv" role="dialog" aria-modal="true" aria-label="${p(x.n)}">
+  <button class="ib pv-x" data-a="x" aria-label="${t('close')}">${ic('x')}</button>
+  <div class="pv-side" id="pv-side">
+   <div class="pv-photos">${placePhoto(i)}${MORE[i].map(photo).join('')}</div>
+   <header class="pv-head">${tyTag(i)}<h2>${p(x.n)}</h2><p class="pv-rate">${STAR}<b>${RATE[i]}</b> ${say4('rev')} ${REV[i].length} <span class="pv-tag">${say4('demo')}</span></p>
+    <div class="pv-acts">${act('data-a="taxi"','taxi',say4('taxi'),'pv-cta')}<a href="${routeURL(i)}" target="_blank" rel="noopener noreferrer"><i>${ic('way')}</i><span>${say4('dir')}</span></a><a href="tel:1330"><i>${ic('tel')}</i><span>${say4('help')}</span></a>${act(`data-a="savePlace" aria-pressed="${savedPlaces.includes(i)}"`,'save',say4(savedPlaces.includes(i)?'saved':'save'))}${act('data-a="sharePlace"','share',say4('share'))}</div>
+    <div class="pv-fit ${ok?'':'no'}"><div><b>${ok?say4('fit',{t:hm(end)}):t(x.why,{n:x.tot})}</b><span>${t('min',{n:x.tot})}</span></div><div class="pv-bar" aria-hidden="true">${bar}</div>
+     <ol>${[['pl0',now],['pl1',a],['pl3',e],[null,b],...(ok?[[M().k,end]]:[])].map(([k,m],n)=>`<li class="t${n}"><b>${hm(m)}</b> ${k?t(k):p(['복귀','Back','กลับถึง','戻り','返回','返回','Về','Vuelta','Retour'])}</li>`).join('')}</ol></div>
+   </header>
+   <nav class="pv-tabs" aria-label="${p(x.n)}">${['info','map','rev','near'].map(tab).join('')}</nav>
+   <section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('clock')}<span>${say4('dur',{n:x.d})} · ${say4('till',{t:hm(PL[i][4])})}</span></li><li>${ic('won')}<span>${won(x)}</span></li></ul></section>
+   <section class="pv-rev" id="pv-rev"><h3>${say4('rev')} ${REV[i].length}</h3><ul>${REV[i].map((r,k)=>review(r,i,k)).join('')}</ul></section>
+   <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(tile).join('')}</div></section>
+   <footer class="pv-foot"><button class="btn o pv-cab" data-a="taxi">${ic('taxi')}${say4('taxi')}</button>${ok?`<button class="btn ${added?'o':'pv-add'}" data-add="${i}">${t(added?'added':'add')}</button>`:`<button class="btn o" data-a="x">${t('close')}</button>`}</footer>
+  </div>
+  <section class="pv-map" id="pv-map"><h3>${say4('map')}</h3><div class="pv-canvas" id="pv-canvas"></div>
+   <div class="pv-route"><div><b>${esc(nm(startVenue()))} → ${p(x.n)}</b><span>${say4('about',{n:x.mv})} · ${say4('demo')}</span></div><div class="pv-go"><button class="btn pv-add" data-a="taxi">${ic('taxi')}${say4('now')}</button><button class="btn o" data-a="taxiShow">${say4('show')}</button></div></div></section>
+ </div></div>`
+}
+function taxiSheet(){
+ const i=dt,x=places().find(x=>x.i===i);$('pv-taxi')?.remove();
+ document.querySelector('.pv').insertAdjacentHTML('beforeend',`<div class="pv-taxi" id="pv-taxi"><div role="dialog" aria-modal="true" aria-label="${say4('taxi')}">
+  <div class="pv-bar-title"><h2>${say4('taxi')}</h2><button class="ib" data-a="taxiX" aria-label="${t('close')}">${ic('x')}</button></div>
+  <dl><div><dt>${say4('from')}</dt><dd>${esc(nm(startVenue()))}</dd></div><div><dt>${say4('to')}</dt><dd>${p(x.n)}</dd></div></dl>
+  <p class="pv-eta"><b>${say4('about',{n:x.mv})}</b>${say4('fare')}</p>
+  <p class="pv-warn">${say4('warn')}</p>
+  <a class="btn pv-add" href="${taxiURL(i)}" target="_blank" rel="noopener noreferrer">${ic('taxi')}${say4('app')}</a>
+  <a class="btn o" href="https://bus.jeju.go.kr/publicTrafficInformation/taxiInfo" target="_blank" rel="noopener noreferrer">${ic('tel')}${say4('call')}</a>
+  <div class="pv-card"><span>${say4('showT')}</span><b lang="ko">${toPlace(i)}</b><button type="button" class="btn o" data-say="${toPlace(i)}">${ic('snd')}${say4('say')}</button></div></div></div>`);
+ $('pv-taxi').querySelector('.ib').focus({preventScroll:true})
+}
+function mountPlaceMap(i){
+ pvMap?.remove();pvMap=null;const el=$('pv-canvas');if(!el||!window.L?.map)return;
+ const v=startVenue(),from=VXY[v],to=PXY[i],wide=matchMedia('(min-width:901px)').matches&&S.view==='web';
+ const m=pvMap=window.L.map(el,{scrollWheelZoom:wide,dragging:wide||!window.L.Browser.mobile,zoomControl:false,attributionControl:true});m.attributionControl.setPrefix('');
+ window.L.control.zoom({position:'topleft'}).addTo(m);
+ window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+ window.L.polyline([from,to],{color:'#d9541e',weight:5,dashArray:'2 11',lineCap:'round'}).addTo(m);
+ const pin=(xy,name,cls)=>window.L.marker(xy,{keyboard:false,icon:window.L.divIcon({className:'pinw',iconSize:[0,0],html:`<span class="pin ${cls}">${ic('way')}<b>${name}</b></span>`})}).addTo(m);
+ pin(from,esc(nm(v)),'pv-from');pin(to,p(PL[i][0]).split(',')[0],'pv-dest');
+ m.fitBounds([from,to],wide?{paddingTopLeft:[110,110],paddingBottomRight:[110,240],maxZoom:15,animate:false}:{padding:[70,44],maxZoom:15,animate:false})
+}
+function detail(i){
+ const again=pvOpen&&dt===i,keep=again?[$('pv-side').scrollTop,document.querySelector('.pv').scrollTop]:[0,0];
+ if(!pvOpen)back=key(document.activeElement);
+ dt=i;S.chat=false;$('ov').innerHTML=placeView(i);
+ if(!pvOpen){pvOpen=true;history.pushState(null,'',location.href)}
+ const box=document.querySelector('.pv'),side=$('pv-side');side.scrollTop=keep[0];box.scrollTop=keep[1];
+ if(!again)$('ov').querySelector('.pv-x').focus({preventScroll:true});
+ mountPlaceMap(i);
+ const mark=()=>{let on=null;box.querySelectorAll('.pv-tabs button').forEach(b=>{const r=$('pv-'+b.dataset.pv).getBoundingClientRect();if(b.offsetParent&&r.top<box.getBoundingClientRect().top+150&&(!on||r.top>on.top))on={b,top:r.top}});
+  const roll=getComputedStyle(side).display==='contents'?box:side,end=roll.scrollTop>20&&roll.scrollTop+roll.clientHeight>roll.scrollHeight-4;
+  if(end)on={b:box.querySelector('.pv-to-near')};
+  if(!on)on={b:[...box.querySelectorAll('.pv-tabs button')].filter(b=>b.offsetParent).sort((m,n)=>m.getBoundingClientRect().left-n.getBoundingClientRect().left)[0]};
+  box.querySelectorAll('.pv-tabs button').forEach(b=>b===on.b?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+ side.onscroll=box.onscroll=mark;mark()
+}
+function closePlace(pop){if(!pvOpen)return;pvOpen=false;pvMap?.remove();pvMap=null;if(!pop){pvSkip=true;history.back()}}
 function reply(x){return/목이 (조|막|부)|숨|호흡|다쳤|다침|피가|쓰러|알레르|throat|breath|hurt|injur|bleed|allerg|collaps|faint|unconscious|แพ้|หายใจ|เจ็บ|เลือด|หมดสติ|แน่นคอ|息が|息苦|喉|怪我|けが|血|倒れ|アレルギー|呼吸|受伤|受傷|过敏|過敏|晕|暈|昏|khó thở|bị thương|chảy máu|dị ứng|ngất|nghẹn|respir|herid|sangr|alergi|desmay|bless|saign|évanoui/i.test(x)?'er':/중계|라이브|watch|stream|live|ถ่ายทอด|中継|配信|直播|转播|轉播|trực tiếp|phát sóng|en vivo|transmisi|en direct|diffus/i.test(x)?'live':/술|맥주|소주|음주|beer|alcohol|soju|เหล้า|เบียร์|酒|ビール|啤|rượu|\bbia\b|alcool|cerveza|bière/i.test(x)?1:/쓰레기|trash|garbage|rubbish|ขยะ|ゴミ|ごみ|垃圾|\brác\b|basura|poubelle|déchet/i.test(x)?3:'fw'}
 function rememberPlan(){
  try{if(S.plan<0)sessionStorage.removeItem('pj-plan');
@@ -823,7 +956,9 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
   const saved=JSON.parse(sessionStorage.getItem('pj-plan'));
   if(saved&&saved.sc===S.sc&&Number.isInteger(saved.id)&&PL[saved.id])S.plan=saved.id;
  }catch{}
+ const shared=Number(launch.get('place'));
  draw();
+ if(launch.has('place')){const u=new URL(location.href);u.searchParams.delete('place');history.replaceState(null,'',u);if(S.tab==='jeju'&&PL[shared])detail(shared)}
  $('demo-panel').addEventListener('click',e=>{if(e.target===$('demo-panel'))A.closeDemo()});
 
  // Only a deliberate sideways gesture on a featured photo changes the slide.
@@ -848,7 +983,8 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
    e.preventDefault();Object.assign(S,parsePage(new URL(link.href).searchParams));S.gt=S.gm=-1;S.toast='';S.chat=false;
    draw(1);return
   }
-  if(e.target.classList?.contains('sheet'))return shut();
+  if(e.target.classList?.contains('sheet')||e.target.classList?.contains('pvw'))return shut();
+  if(e.target.id==='pv-taxi')return A.taxiX();
   const b=e.target.closest('button');if(!b)return;
   const x=b.dataset;
   if(x.themeSet){
@@ -857,6 +993,9 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
    b.parentNode.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));return
   }
   if(x.guide){selectGuide(x.guide);return}
+  if(x.pv){$('pv-'+x.pv).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return}
+  if(x.orig){const [i,k]=x.orig.split(':').map(Number),r=REV[i][k],on=b.getAttribute('aria-expanded')!=='true',q=b.previousElementSibling;
+   q.textContent=on?r[2]:S.lang===0?r[3]:r[4];q.lang=on?L[r[0]]:L[S.lang?1:0];b.setAttribute('aria-expanded',String(on));b.textContent=say4(on?'trans':'orig');return}
   if(x.slide){
    const k=S.tab,n=reels[k].length;
    featured[k]=(featured[k]+Number(x.slide)+n)%n;
@@ -872,7 +1011,7 @@ function start(d){if(d&&d.ev)S={...S,...d};try{
  document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='evRaw'){S.raw=v;$('pv').innerHTML=pv()}else if(i==='evName')S.name=v;else if(i==='draft')S.draft=v});
  document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value,open=e.target.closest('.sheet');if(i==='sc'){S.sc=v;S.plan=-1;rememberPlan();S.ok=false;mview={}}else if(i==='loc')S.loc=v;else if(i==='lang')S.lang=+v;else if(i==='age')S.age=v;else if(i==='cons')S.consent=e.target.checked;else if(i==='bType'){S.type=v;return}else if(i==='ice'){S.ice=Math.min(500,Math.max(1,+v||40));S.iced=false}else return;draw();if(open){A.set();$(i)?.focus()}});
  addEventListener('keydown',e=>{
-   if(e.key==='Escape')shut();
+   if(e.key==='Escape'){if($('pv-taxi'))A.taxiX();else shut()}
    if(!e.target.dataset?.guide||e.altKey||e.ctrlKey||e.metaKey)return;
    const keys=Object.keys(guideTabs),i=keys.indexOf(e.target.dataset.guide),n=keys.length;
    const to={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
