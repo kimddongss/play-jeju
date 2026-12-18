@@ -463,7 +463,6 @@ function localize(){
  languageLink('word');
  languageLink('skip');
  languageLink('visit');
- languageLink('matches');
  $('skip').textContent=tr('데모 화면 보기','View the demo');
  $('direct').querySelector('span').textContent=tr('경기장으로 바로 가기','To the stadium');
  $('details').querySelector('span').textContent=$('all-events').textContent=tr('대회 기록 보기','Event records');
@@ -475,8 +474,8 @@ function localize(){
  $('tagline').innerHTML=tr('짜릿하게!<br><strong>지금, 제주를 플레이!</strong>','Feel the thrill!<br><strong>Play Jeju now!</strong>');
  $('last').textContent=tr('짜릿하게! 지금, 제주를 플레이!','Feel the thrill! Play Jeju now!');
  for(const [id,ko,en] of [
-   ['visit','제주 체험 둘러보기','Explore Jeju'],
-   ['matches','경기 일정','Fixtures'],['begin','여행 시작하기','Start the journey']
+   ['visit','여행자용 앱 열기','Open the traveller app'],
+   ['begin','여행 시작하기','Start the journey']
  ]){
    $(id).querySelector('span').textContent=tr(ko,en);
  }
