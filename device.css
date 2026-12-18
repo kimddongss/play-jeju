@@ -56,3 +56,22 @@ html:has(#pj-device),body:has(#pj-device){
 /* Draw the safe area and toolbar in one layer, including while scrolling. */
 #pj-device.edge-display .pj-display{inset:0}
 #pj-device.edge-display .pj-camera{z-index:2;pointer-events:none}
+
+/* Demo settings sit on the desk, outside the phone. */
+#pj-device .pj-demo{position:absolute;z-index:4;right:28px;top:84px;width:248px;box-sizing:border-box;border-radius:16px;background:#fffffff2;color:#15181d;font:500 14px/1.45 "SUIT Variable",system-ui,sans-serif;letter-spacing:-.02em;box-shadow:0 2px 12px #14375514}
+#pj-device .pj-demo[hidden]{display:none}
+#pj-device .pj-demo:not([open]){width:auto}
+#pj-device .pj-demo summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:0 18px;font-size:16px;font-weight:650;cursor:pointer;list-style:none;white-space:nowrap}
+#pj-device .pj-demo summary::-webkit-details-marker{display:none}
+#pj-device .pj-demo summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+#pj-device .pj-demo[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+#pj-device .pj-demo>div{display:grid;gap:14px;padding:2px 18px 18px}
+#pj-device .pj-demo .v{display:flex;gap:4px;padding:4px;border-radius:12px;background:#eef1f5}
+#pj-device .pj-demo .v button{flex:1 1 auto;min-height:38px;padding:0 10px;border:0;border-radius:9px;background:none;color:#5a6472;font:inherit;font-weight:600;cursor:pointer}
+#pj-device .pj-demo .v [aria-pressed=true]{background:#fff;color:#15181d;box-shadow:0 1px 4px #14375522}
+#pj-device .pj-demo label{display:grid;gap:6px;color:#5a6472;font-weight:600}
+#pj-device .pj-demo select{width:100%;min-height:44px;padding:0 12px;border:1px solid #d5dbe3;border-radius:12px;background:#fff;color:#15181d;font:inherit;font-size:15px}
+#pj-device .pj-demo span{color:#5a6472;font-size:13px}
+#pj-device .pj-demo :is(button,select,summary):focus-visible{outline:3px solid #0f62d6;outline-offset:2px}
+@media(max-width:700px){#pj-device .pj-demo{display:none}}
+@media(min-width:701px) and (max-aspect-ratio:1/1){#pj-device .pj-demo{right:12px;top:48px}#pj-device .pj-demo summary{min-height:36px;font-size:14px;padding:0 12px}}

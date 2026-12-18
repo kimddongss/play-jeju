@@ -15,12 +15,12 @@
   const release = document.documentElement.dataset.release || '50-map';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = new URL('device.css?v=50-map', base);
+  style.href = new URL('device.css?v='+release, base);
   document.head.append(style);
 
   const scene = document.createElement('main');
   scene.id = 'pj-device';
-  scene.innerHTML = `<nav class="pj-out"><a data-to="start.html"></a><a data-to="brand/"></a></nav><div class="pj-handset">
+  scene.innerHTML = `<nav class="pj-out"><a data-to="start.html"></a><a data-to="brand/"></a></nav><details class="pj-demo"><summary></summary><div></div></details><div class="pj-handset">
     <img class="pj-hand" alt="" draggable="false" width="1024" height="1536" fetchpriority="high">
     <div class="pj-glass"><div class="pj-camera" aria-hidden="true"></div>
       <div class="pj-display"><iframe title="PLAY JEJU" allow="web-share; clipboard-write; geolocation"></iframe></div>
@@ -43,6 +43,39 @@
     frame.style.transform = 'scale(' + scale + ')';
   }
   let observer;
+  // The demo settings stay on the desk beside the phone. They drive the ones inside its page.
+  const demo = scene.querySelector('.pj-demo'), panel = demo.querySelector('div');
+  demo.open = matchMedia('(min-width:1000px) and (min-aspect-ratio:13/10)').matches;
+  const inner = () => frame.contentDocument?.getElementById('demo');
+  function mirror() {
+    const source = inner();
+    demo.hidden = !source?.children.length;
+    if (demo.hidden) return;
+    demo.querySelector('summary').textContent = frame.contentDocument.getElementById('demo-name').textContent;
+    const html = source.innerHTML;
+    if (panel.dataset.from === html) return;
+    const id = document.activeElement?.dataset.key;
+    panel.dataset.from = html;
+    panel.innerHTML = html;
+    panel.querySelectorAll('select').forEach(el => {
+      const label = document.createElement('label');
+      label.append(el.getAttribute('aria-label'));
+      el.before(label);
+      label.append(el);
+      el.removeAttribute('aria-label');
+      el.value = source.querySelector('#' + el.id).value;
+    });
+    panel.querySelectorAll('button,select').forEach((el, i) => { el.dataset.key = i; el.removeAttribute('id'); });
+    if (id) panel.querySelector('[data-key="' + id + '"]')?.focus();
+  }
+  const twin = el => inner()?.querySelectorAll('button,select')[el.dataset.key];
+  panel.addEventListener('click', e => { const b = e.target.closest('button'); if (b) twin(b)?.click(); });
+  panel.addEventListener('change', e => {
+    const to = twin(e.target);
+    if (!to) return;
+    to.value = e.target.value;
+    to.dispatchEvent(new frame.contentWindow.Event('change', {bubbles:true}));
+  });
   function reflect() {
     const doc = frame.contentDocument;
     if (!doc || doc.location.origin !== location.origin || !doc.location.pathname.startsWith(base.pathname)) return;
@@ -57,6 +90,7 @@
       a.href = new URL(a.dataset.to, base).href + '?lang=' + lang + '&v=' + release;
       a.textContent = [ko ? '← 처음으로' : '← Start', ko ? '스토리 보기' : 'Watch the story'][i];
     });
+    mirror();
     scene.dataset.mode = doc.documentElement.dataset.theme || 'light';
     const header = doc.querySelector('#root.web .pj-head');
     scene.classList.toggle('edge-display', !!header && doc.documentElement.hasAttribute('data-handset'));
@@ -72,6 +106,8 @@
     const title = doc.querySelector('title');
     if (title) observer.observe(title, {childList:true, subtree:true, characterData:true});
     const root = doc.getElementById('root');
+    const settings = doc.getElementById('demo');
+    if (settings) observer.observe(settings, {childList:true});
     if (root) observer.observe(root, {attributes:true, attributeFilter:['class']});
     frame.contentWindow.addEventListener('popstate', reflect);
     frame.contentWindow.addEventListener('pageshow', reflect);

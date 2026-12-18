@@ -79,3 +79,77 @@ html[data-theme=dark] .day-line .match em{color:#ffa45c}
 html[data-text] .day-line li{grid-template-columns:66px minmax(0,1fr);column-gap:26px}html[data-text] .day-line li::before,html[data-text] .day-line li::after{left:78px}
 #root#root.web .match-acts .btn:not(.o){background:var(--brand);color:var(--brand-ink)}
 @media(max-width:350px){#root#root.web .vsc>div b{font-size:16px;overflow-wrap:normal}#root#root.web .vsc>div strong{font-size:28px}}
+
+/* Scrolling shows one short thumb, never a full track. */
+#root,#root *{scrollbar-width:none}
+#root::-webkit-scrollbar,#root *::-webkit-scrollbar{display:none}
+.pj-thumb{position:fixed;z-index:2147483000;width:4px;border-radius:4px;background:#6b7480;opacity:0;pointer-events:none;transition:opacity .25s}
+.pj-thumb.on{opacity:.65}
+/* Choosing a start time */
+#root#root.web .pv-pick #pv-pick{font-size:18px;font-weight:750}
+#root#root.web .pv-pick{grid-template-columns:1fr 1.5fr;gap:10px 8px;padding-top:16px;border-radius:24px 24px 0 0;box-shadow:0 -6px 24px #10182824}
+#root#root.web .pick-time{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px}
+#root#root.web .pick-time b{font-size:28px;font-weight:800;color:var(--ink)}
+#root#root.web .pick-time select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7480' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;--fs:1;width:112px;min-height:60px;padding:0 30px 0 16px;margin:0;border:0;border-radius:16px;background-color:var(--weak);color:var(--ink);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center}
+#root#root.web .pick-quick{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#root#root.web .pick-quick button{min-height:44px;padding:0 16px;border:0;border-radius:var(--r-round);background:var(--weak);color:var(--ink);font-size:15px;font-weight:650}
+#root#root.web .pick-quick [aria-pressed=true]{background:var(--wash);color:var(--link);outline:2px solid currentColor;outline-offset:-2px}
+#root#root.web .pv-foot .pick-note{font-size:15px;font-weight:600;text-align:center;color:var(--link)}
+#root#root.web .pv-foot .pick-note.is-late{color:#9a4b00}#root#root.web .pv-foot .pick-note.is-no{color:#b3261e}
+html[data-theme=dark] #root#root.web .pv-foot .pick-note.is-late{color:#ffb469}html[data-theme=dark] #root#root.web .pv-foot .pick-note.is-no{color:#ff9b93}
+#root#root.web .pv-done{align-items:center}
+#root#root.web .pv-done button{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;background:none;padding:0;color:var(--ink);font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
+#root#root.web .pv-done u{font-size:14px;font-weight:700;color:var(--link);text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#root#root.web .pv-acts button span,#root#root.web .pv-acts a span{overflow-wrap:normal;word-break:keep-all}
+@media(max-width:350px){#root#root.web .pv-acts :is(button,a) span{font-size:11px;letter-spacing:-.04em;--fs:1}}
+
+/* Home: plans picked by AI roll sideways in the first card. */
+#root#root.web .ai-hero .feature-copy{padding:18px 0 10px}
+#root#root.web .ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px}
+#root#root.web .ai-head h1{display:flex;align-items:center;gap:6px;margin:0;font-size:20px;font-weight:780;line-height:1.3;letter-spacing:-.03em}
+#root#root.web .ai-head h1 svg{flex:none;width:21px;height:21px;color:var(--link)}
+#root#root.web .ai-head small{flex:none;padding:4px 8px;border-radius:8px;background:var(--weak);color:var(--soft);font-size:12px;font-weight:600;line-height:1.25}
+#root#root.web .ai-now{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin-top:6px;padding:0 20px;font-size:15px;line-height:1.4;color:var(--soft)}
+#root#root.web .ai-now b{font-weight:600}
+#root#root.web .ai-now strong{color:var(--link);font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+#root#root.web .ai-now em{font-style:normal;font-size:12px;font-weight:750;color:#c8281e}
+#root#root.web .ai-say{margin:6px 0 0;padding:0 20px;font-size:15px;line-height:1.45;color:var(--soft)}
+#root#root.web .ai-track{display:flex;overflow-x:auto;overflow-y:hidden;margin-top:14px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#root#root.web .ai-track::-webkit-scrollbar{display:none}
+#root#root.web .ai-track.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+#root#root.web .ai-slide{flex:0 0 100%;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;padding:0 20px;scroll-snap-align:start;scroll-snap-stop:always}
+#root#root.web .ai-top{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center}
+#root#root.web .ai-top :is(img,.pic){width:60px;height:60px;border-radius:var(--r-btn);object-fit:cover;pointer-events:none}
+#root#root.web .ai-top b{display:block;font-size:19px;line-height:1.3;font-weight:760;letter-spacing:-.03em;color:var(--ink)}
+#root#root.web .ai-top div>span{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--soft)}
+#root#root.web .ai-slide ol{list-style:none;margin:14px 0 16px;padding:0}
+#root#root.web .ai-slide li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:26px;align-items:baseline;padding:4px 0;font-size:15px;line-height:1.4;color:var(--soft)}
+#root#root.web .ai-slide li time{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.8em}
+#root#root.web .ai-slide li small{margin-inline-start:-16px;font-size:13px;color:var(--soft);text-align:end}
+#root#root.web .ai-slide li::before{content:"";position:absolute;left:calc(2.8em + 9px);top:calc(4px + .7em);width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--edge,#cfd6df)}
+#root#root.web .ai-slide li:not(:last-child)::after{content:"";position:absolute;left:calc(2.8em + 12px);top:calc(4px + .7em + 7px);bottom:calc(-4px - .7em + 7px);width:2px;background:var(--edge,#cfd6df)}
+#root#root.web .ai-slide li.go,#root#root.web .ai-slide li.go time{color:var(--ink);font-weight:750}
+#root#root.web .ai-slide li.go::before{background:var(--link)}
+#root#root.web .ai-hero .ai-slide>.btn{display:flex;width:100%;min-height:52px;margin:auto 0 0;border-radius:var(--r-btn)}
+#root#root.web .ai-ctl{display:flex;align-items:center;justify-content:center;margin-top:2px;position:relative}
+#root#root.web .ai-ctl>div{display:flex}
+#root#root.web .ai-ctl button{display:grid;place-items:center;min-width:28px;height:44px;padding:0;border:0;background:none;color:var(--soft);cursor:pointer}
+#root#root.web .ai-ctl i{width:7px;height:7px;border-radius:9px;background:var(--edge,#cfd6df);transition:width .2s}
+#root#root.web .ai-ctl [aria-current=true] i{width:20px;background:var(--link)}
+#root#root.web .ai-ctl .ai-stop{position:absolute;right:8px;width:44px}
+#root#root.web .ai-stop svg{width:18px;height:18px;fill:currentColor;stroke:none}
+/* The phone on the desk has its demo settings outside. */
+html[data-handset] [data-a=demo]{display:none!important}
+/* A button is never narrower than its own words. When two do not fit side by side, each takes a full row. */
+#root#root.web :is(.my-add,.match-acts,.pv-foot,.theme-pick,.cab-phones){display:flex;flex-wrap:wrap;gap:8px}
+#root#root.web :is(.my-add .btn,.match-acts .btn,.pv-foot>.btn,.theme-pick .btn,.cab-phones a){flex:1 1 max-content;width:auto;min-width:0;max-width:100%;padding-inline:14px}
+#root#root.web .pv-foot>.pv-add{flex-grow:2}
+#root#root.web .pv-foot>:is(p,.pick-time,.pick-quick){flex:1 0 100%;min-width:0}
+#root#root.web .seg{flex-wrap:wrap;max-width:100%;box-sizing:border-box}#root#root.web .seg button{flex:1 1 max-content;min-width:0;padding-inline:10px}
+#root#root.web :is(.view-place,.ev>.btn,.lang-code){min-width:max-content}
+#root#root.web .my-set .my-row .btn:not([data-text]){padding-inline:16px}
+#root#root.web .my-set select{max-width:64vw}
+#root#root.web .quick span{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+@media(max-width:380px){#root#root.web .quick :is(button,a){font-size:calc(12px*min(var(--fs,1),1.08));letter-spacing:-.045em;padding-inline:0}}
+#root#root.web .quick :is(button,a):lang(ja),#root#root.web:lang(ja) .quick span{word-break:break-all;min-width:0;text-align:center}
