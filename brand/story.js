@@ -224,15 +224,22 @@ function penaltyArea(grass,view){
  const c=patch.getContext('2d');
  c.setTransform(density,0,0,density,-left*density,-top*density);
  c.drawImage(grass,left,top,w,h);
+ // Match the existing mowing stripes on either side of the penalty area.
+ // Keep the fine texture strongest near the boot, softening into the wide shot.
+ const portrait=view===pitchViews.bm_rev;
  const light=c.createLinearGradient(0,top,0,bottom);
- light.addColorStop(0,'rgba(137,139,69,.50)');
- light.addColorStop(.51,'rgba(110,121,57,.53)');
- light.addColorStop(1,'rgba(69,85,32,.55)');
- c.fillStyle=light;c.fillRect(left,top,w,h);
- const strips=c.createLinearGradient(-48,23,52,-15);
- for(const [stop,shade] of [[0,'#fbf1a228'],[.27,'#fbf1a228'],[.33,'#34520b10'],[.94,'#34520b10'],[1,'#fbf1a228']])strips.addColorStop(stop,shade);
- c.fillStyle=strips;c.fillRect(left,top,w,h);
+ const tones=portrait?['#798d25','#718214','#5a6f0d','#4b6202']:['#869142','#7b8838','#677322','#4e5c18'];
+ for(const [i,at] of [0,.3,.63,1].entries())light.addColorStop(at,tones[i]);
+ c.globalAlpha=.7;c.fillStyle=light;c.fillRect(left,top,w,h);c.globalAlpha=1;
  const [x,y]=view.corner,end=x+view.slope*(bottom-y);
+ function stripe(offset,slope,side){
+  const distance=side*9/(1+slope*slope);
+  const gradient=c.createLinearGradient(offset-distance,slope*distance,offset+distance,-slope*distance);
+  gradient.addColorStop(0,'transparent');gradient.addColorStop(1,'rgba(247,249,186,.155)');
+  c.fillStyle=gradient;c.fillRect(left,top,w,h);
+ }
+ stripe(x-y*view.slope,view.slope,-1);
+ stripe(portrait?42:50,portrait?1.04:1.4,1);
  // Short irregular strokes preserve the texture of the painted white lines.
  c.lineJoin='miter';c.lineCap='round';
  c.strokeStyle='rgba(242,245,214,.72)';
@@ -252,8 +259,9 @@ function penaltyArea(grass,view){
  c.globalCompositeOperation='destination-in';
  for(const [a,b,f,g] of [[left,top,right,top],[left,top,left,bottom]]){
   const fade=c.createLinearGradient(a,b,f,g);
-  fade.addColorStop(0,'transparent');fade.addColorStop(.118,'black');
-  fade.addColorStop(.84,'black');fade.addColorStop(1,'transparent');
+  const horizontal=a!==f;
+  fade.addColorStop(0,'transparent');fade.addColorStop(horizontal ? .13:.118,'black');
+  fade.addColorStop(horizontal ? .745:.54,'black');fade.addColorStop(1,'transparent');
   c.fillStyle=fade;c.fillRect(left,top,w,h);
  }
  return {patch,left,top,w,h,view};
@@ -304,10 +312,15 @@ function closeUp(stand,p){
  c.save();c.fillStyle='rgba(21,30,9,.32)';
  c.beginPath();c.ellipse(-2,foot,3.25,.54,0,0,Math.PI*2);c.fill();c.restore();
  drawPlayer();
- // The ball travels only towards the near left goal. Perspective makes it
- // accelerate across the frame on its way to the net.
- const u=clamp((p-10.73)/.18),flight=u/(2.25-1.25*u);
- const bx=mix((172-750)*unit,view.net[0]-view.x,flight);
+ // Compensate for the retreat of the camera. Keep the ball moving left
+ // both on the pitch and in screen space all the way to the near goal.
+ const bx0=(172-750)*unit,goal=view.net[0]-view.x;
+ const contact=matchProjection(view,10.56),seat=matchProjection(view,11.16);
+ const from=contact.cx+bx0*contact.k,to=seat.cx+goal*seat.k;
+ const u=clamp((p-10.625)/.285);
+ const screenX=mix(from,to,u*u*(2-u));
+ const flight=p<=10.625?0:clamp((bx0-(screenX-cx)/k)/(bx0-goal));
+ const bx=mix(bx0,goal,flight);
  const by=mix((739-518)*unit,view.net[1]-view.y,flight)-38*flight*(1-flight);
  const radius=unit*65*(1+1.47*flight);
  c.save();c.fillStyle='rgba(17,27,8,.44)';
