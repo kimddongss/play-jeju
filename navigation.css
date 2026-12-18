@@ -9,7 +9,6 @@
 .pj-mark{display:flex;align-items:center;justify-self:start;min-height:44px;min-width:0;max-width:100%;border-radius:10px}
 .pj-mark img,.org-logo{display:block;width:100%;height:auto;box-sizing:border-box}
 .org-logo{max-width:116px}
-[data-theme=light] :is(.pj-mark img,.org-logo){padding:5px 9px;border-radius:10px;background:#090a0d}
 [data-theme=light] #root .pj-mark:focus-visible{outline:2px solid #0052cb;outline-offset:2px}
 .pj-head .tools{display:flex;align-items:center;justify-self:end}
 .pj-nav{display:flex;align-items:center;gap:clamp(15px,1.8vw,38px)}
