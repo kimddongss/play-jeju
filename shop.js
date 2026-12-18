@@ -123,14 +123,17 @@ function talk(lang){
  show('손님과 통역',`<label class="field"><span>손님의 언어</span><select id="tl">${L.slice(1).map(c=>`<option value="${c}" ${c===lang?'selected':''}>${langName(c)}</option>`).join('')}</select></label><div class="talk" id="talk"></div><form id="tf"><label class="sr" for="tt">글로 적기</label><input id="tt" maxlength="200" autocomplete="off" placeholder="글로 적어도 돼요"><button class="btn quiet">번역</button></form>`);
  talking=PJTalk($('talk'),{guest:lang,names:{[lang]:OWN[li(lang)],ko:'한국어'},word:k=>TALK[k],translate})
 }
-function shops(){show('매장 고르기',`<p class="sub">시연에서는 매장을 바꿔 볼 수 있어요.</p><div class="rows shops">${open.map(k=>{const n=PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;return `<button type="button" class="row" data-shop="${k}" aria-current="${k===pick()}"><span><b>${name(k)}</b><small>${area(k)}</small></span>${n?`<em class="st wait">새 예약 ${n}</em>`:''}${k===pick()?ic('ok'):''}</button>`}).join('')}</div>`)}
+function shops(){show('매장 고르기',`<p class="sub">시연에서는 매장을 바꿔 볼 수 있어요.</p><div class="rows shops">${[...open].sort((a,b)=>waiting(b)-waiting(a)).map(k=>{const n=PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;return `<button type="button" class="row" data-shop="${k}" aria-current="${k===pick()}"><span><b>${name(k)}</b><small>${area(k)}</small></span>${n?`<em class="st wait">새 예약 ${n}</em>`:''}${k===pick()?ic('ok'):''}</button>`}).join('')}</div>`)}
 /* ---- page ---- */
+const waiting=k=>PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;
+// The demo has many shops on one screen, so a booking for another one is pointed out.
+function elsewhere(i){const k=PJBook.all().filter(b=>b.st==='wait'&&b.i!==i).pop()?.i;return k===undefined?'':`<button type="button" class="other" data-shop="${k}"><span><b>${name(k)}에 새 예약이 왔어요</b><small>눌러서 그 매장으로 바꾸기</small></span><em class="st wait">${waiting(k)}건</em>${ic('go')}</button>`}
 function draw(top){
  const i=pick(),n=list(i).filter(b=>b.st==='wait').length,r=$('root'),y=r.scrollTop,dark=document.documentElement.dataset.theme==='dark';
  const f=document.activeElement&&r.contains(document.activeElement)?Object.entries(document.activeElement.dataset)[0]:null;
  const url=new URL(location.href);url.searchParams.set('tab',tab);history.replaceState(null,'',url);
  r.innerHTML=`<header class="pj-head"><button type="button" class="shop" data-shops aria-haspopup="dialog"><span><b>${name(i)}</b>${ic('down')}</span><small>${area(i)} · ${hm(PLACES[i][3])}~${hm(PLACES[i][4])}</small></button><img src="./assets/identity/play-jeju${dark?'':'-ink'}.svg" width="1316" height="318" alt="PLAY JEJU 매장용"></header>
-  <main>${V[tab](i)}<p class="foot">시연용 예시예요. 실제 매장이나 예약이 아니에요.</p></main>
+  <main>${elsewhere(i)}${V[tab](i)}<p class="foot">시연용 예시예요. 실제 매장이나 예약이 아니에요.</p></main>
   <nav aria-label="매장 메뉴">${[['home','book','예약'],['guests','guest','고객'],['reviews','star','후기'],['report','chart','리포트']].map(([k,c,t])=>`<button type="button" data-tab="${k}" ${k===tab?'aria-current="page"':''}>${ic(c)}<span>${t}</span>${k==='home'&&n?`<i aria-label="확인할 예약 ${n}건">${n}</i>`:''}</button>`).join('')}</nav>
   ${toast?`<div class="toast" role="status"><span>${toast.text}</span>${toast.undo?'<button type="button" data-undo>되돌리기</button>':''}</div>`:''}`;
  r.scrollTop=top?0:y;r.onscroll=()=>r.classList.toggle('scrolled',r.scrollTop>8);r.onscroll();
@@ -142,7 +145,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('close' in x)hide();
  else if('shops' in x)shops();
  else if('undo' in x){const u=toast?.undo;toast=null;u?.();draw()}
- else if(x.shop){shop=+x.shop;save();hide();draw(1)}
+ else if(x.shop){shop=+x.shop;save();if(b.classList.contains('other'))tab='home';hide();draw(1)}
  else if(x.tab){tab=x.tab;if(!toast?.undo)toast=null;draw(1)}
  else if(x.open)detail(x.open);
  else if(x.ok)answer(x.ok,'ok');
