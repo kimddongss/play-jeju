@@ -1,0 +1,18 @@
+/* Corner scale, loaded last. One value per role, so new buttons have a rule to follow.
+   12 small buttons inside a row   16 every other button, field and inner panel
+   24 cards and sheets             round for chips, icon buttons and the bottom bar */
+#root{--r-small:12px;--r-btn:16px;--r-card:24px;--r-round:999px}
+#root#root :is(.btn,.cab-open,.cab-driver,.guide-tool,.guide-nav a,.cab-phones a,.lgs button,.drv-way button,.drv-more button,.phr button,.emergency-actions .btn,.call a,.my-saved img,.cab-options button),
+#root#root :is(input:not([type=checkbox]),select,textarea,.pick-search form),
+#root#root :is(.seg,.pv-fit,.cab-trip,.sheet .c),
+#root#root jeju-transit :is(a,button,input,select,summary):not(.bis-list *){border-radius:var(--r-btn)}
+#root#root :is(.ev>.btn,.view-place,.seg button,.plan-cab,.toast button),
+#root#root .pick-search input{border-radius:var(--r-small)}
+#root#root :is(.chips button,.crumb button,.q button,.ib,.pv-x,.reel-controls button,.pick-locate,.lang-code,.fab){border-radius:var(--r-round)}
+#root#root :is(.sch,.c:not(.sheet .c),.it,.event-card,.guide-panel>.guide-tool,.day-hero .feature-copy){border-radius:var(--r-card)}
+#root#root :is(.sheet>div,.cab-panel){border-radius:var(--r-card) var(--r-card) 0 0}
+/* The main button is a button like the others, not the lower edge of its card. */
+@media(max-width:700px){
+ #root#root.web .day-hero .feature-copy>.btn{width:100%;margin:18px 0 20px;min-height:52px}
+}
+#root#root.web .cab-panel .cab-open{background:var(--brand);color:var(--brand-ink)}

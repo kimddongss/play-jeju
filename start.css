@@ -10,13 +10,13 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 :focus-visible{outline:3px solid #fff;outline-offset:4px}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:block;width:190px;height:auto}
-#lang{min-height:46px;padding:0 18px;border:0;border-radius:14px;background:#000a;color:#fff;font-family:inherit;font-size:16px;font-weight:650;cursor:pointer}
+#lang{min-height:46px;padding:0 18px;border:0;border-radius:16px;background:#000a;color:#fff;font-family:inherit;font-size:16px;font-weight:650;cursor:pointer}
 main{align-self:center;padding:32px 0;width:min(760px,100%)}
 .kind{font-size:clamp(16px,1.4vw,20px);font-weight:650}
 h1{margin:10px 0 36px;font-size:clamp(40px,5.6vw,84px);font-weight:850;line-height:1.16;letter-spacing:-.055em}
 h1 span{display:block;white-space:nowrap}
 nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-nav a{display:flex;align-items:center;gap:16px;min-height:100px;padding:18px 22px;border-radius:22px;background:#fff;color:#15181d;text-decoration:none;transition:transform .15s}
+nav a{display:flex;align-items:center;gap:16px;min-height:100px;padding:18px 22px;border-radius:24px;background:#fff;color:#15181d;text-decoration:none;transition:transform .15s}
 nav .go{background:linear-gradient(100deg,#d24a00,#dc3718);color:#fff}
 nav svg{width:34px;height:34px}
 nav b{display:block;font-size:21px;font-weight:800;line-height:1.35}
