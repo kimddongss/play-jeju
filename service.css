@@ -348,3 +348,7 @@ body{display:block;overflow:hidden;background:#080808}
 .app #panel-contacts .call b{font-size:26px}
 .app #panel-contacts .btn{flex-direction:row;font-size:15px}
 .app .guide-tool,.app .guide-more>summary{padding:14px;min-height:60px;font-size:15px;gap:10px}
+
+.web #body.help+.public-foot{padding-block:22px max(30px,env(safe-area-inset-bottom));flex-wrap:nowrap}
+.web #body.help+.public-foot small{display:block;margin:0}
+.web .public-foot .fab{position:static;flex:none;transform:none;box-shadow:none}

@@ -258,7 +258,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=29">
+<link rel="stylesheet" href="./service.css?v=30">
 <main id="root"></main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -609,10 +609,13 @@ function listings(){
  return `<section class="full"><div class="catalog-heading"><h2>${t('tns')}</h2><p class="sm">${t('tnsS')}</p></div><div class="tn">${cards.join('')}</div></section>`
 }
 function drawSite(body){
+ const guide=S.tab==='help';
+ const foot=guide?`<div><small>${demoNote()}</small></div>${fab()}`:
+   `<div><strong>${esc(nm(S.ev.name))}</strong> · ${meta()}<small>${demoNote()}</small></div>
+    <button class="btn o" data-a="demo">${ic('set')}${demoName()}</button>`;
  return `${topBar()}${feature()}${body}
-   <footer class="public-foot"><div>${S.tab==='help'?'':`<strong>${esc(nm(S.ev.name))}</strong> · ${meta()}`}<small>${demoNote()}</small></div>
-   <button class="btn o" data-a="demo">${ic('set')}${demoName()}</button></footer>
-   ${fab()}${toastBar()}<div id="ov"></div>`
+   <footer class="public-foot">${foot}</footer>
+   ${guide?'':fab()}${toastBar()}<div id="ov"></div>`
 }
 function syncLocation(){
  const url=new URL(location.href);
