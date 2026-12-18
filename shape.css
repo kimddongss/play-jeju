@@ -110,7 +110,6 @@ html[data-theme=dark] #root#root.web .pv-foot .pick-note.is-late{color:#ffb469}h
 #root#root.web .ai-head h1{display:flex;align-items:center;gap:6px;margin:0;font-size:20px;font-weight:780;line-height:1.3;letter-spacing:-.03em}
 #root#root.web .ai-head h1 svg{flex:none;width:21px;height:21px;color:var(--link)}
 #root#root.web .ai-head small{flex:none;padding:4px 8px;border-radius:8px;background:var(--weak);color:var(--soft);font-size:12px;font-weight:600;line-height:1.25}
-#root#root.web .ai-now{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin-top:6px;padding:0 20px;font-size:15px;line-height:1.4;color:var(--soft)}
 #root#root.web .ai-now b{font-weight:600}
 #root#root.web .ai-now strong{color:var(--link);font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
 #root#root.web .ai-now em{font-style:normal;font-size:12px;font-weight:750;color:#c8281e}
@@ -203,11 +202,6 @@ html[data-handset] [data-a=demo]{display:none!important}
 #root#root .ai-tag,.ai-tag{font-style:normal;font-size:12px;font-weight:800;line-height:1;padding:3px 6px;border-radius:8px;background:#0b5cff;color:#fff;letter-spacing:0;vertical-align:middle}
 #root#root.web .fab .ai-tag{position:absolute;right:-5px;top:-5px;box-shadow:0 0 0 2px var(--surface)}
 #root#root.web .fab{overflow:visible}
-.haru-tip{position:fixed;z-index:30;right:14px;top:calc(env(safe-area-inset-top) + var(--head,62px) + 4px);display:flex;align-items:center;max-width:min(320px,calc(100vw - 28px));background:#0b5cff;color:#fff;border-radius:18px;box-shadow:0 10px 26px #0b1a3340}
-.haru-tip::after{content:"";position:absolute;right:54px;top:-5px;width:14px;height:14px;background:inherit;transform:rotate(45deg);border-radius:3px}
-.haru-tip button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;font-size:15px;font-weight:700;line-height:1.4;text-align:start;padding:12px 4px 12px 16px;min-height:48px}
-.haru-tip .tip-x{flex:none;width:44px;padding:0;display:grid;place-items:center;color:#fff}
-.haru-tip .tip-x .i{width:16px;height:16px}
 /* plan cards */
 #root#root .set{list-style:none;margin:12px 0;padding:0;display:grid;gap:2px}
 #root#root .set li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:0;font-size:15px;color:var(--soft)}
@@ -216,10 +210,6 @@ html[data-handset] [data-a=demo]{display:none!important}
 #root#root .set button{border:0;background:none;padding:8px 0;min-height:40px;font:inherit;font-weight:700;color:var(--ink);text-align:start;cursor:pointer;line-height:1.35}
 #root#root .set small{font-size:13px;margin:0;text-align:end;max-width:8.5em}
 #root#root .ai-slide .set{margin:8px 0 12px}
-#root#root .ai-now{align-items:center;row-gap:0}
-#root#root .ai-due{border:0;background:none;padding:8px 0;min-height:40px;font:inherit;font-size:14px;color:var(--soft);cursor:pointer;margin-inline-start:auto;text-align:start}
-#root#root :is(.ai-due,.txt) u,#root#root .txt{margin-inline-start:6px;color:var(--link);font-weight:700;text-decoration:none}
-#root#root .txt{border:0;background:none;padding:8px 2px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
 /* status */
 .bk{display:inline-block;font-style:normal;font-size:13px;font-weight:750;line-height:1.35;padding:3px 8px;border-radius:8px;background:#fff0d6;color:#7a4300;margin:2px 0}
 .bk.ok{background:#dcf5e6;color:#0b5c31}.bk.no,.bk.cancel{background:#fde4e1;color:#a11c12}
@@ -280,7 +270,6 @@ html[data-text] #root#root .set small{grid-column:2;text-align:start;margin-top:
 .pv-fit>div:first-child span{white-space:nowrap;flex:none}
 .shop-msg{display:block;quotes:none;font-size:14px;font-weight:600;line-height:1.45;margin:4px 0;color:var(--ink)}
 @media(max-width:345px){#root#root.web .quick button{padding-inline:0}#root#root.web .quick button span{font-size:11.5px;letter-spacing:-.05em}}
-#root.scrolled .haru-tip,#root:has(#ov>*) .haru-tip{display:none}
 
 /* taxi fare */
 .tr-note{text-align:center}
@@ -309,3 +298,36 @@ html[data-handset] .push{top:46px;max-height:calc(100dvh - 58px)}
 .push>.push-go{display:flex;align-items:center;gap:12px;margin:0;color:var(--ink);font-weight:650}.push-go .i{width:34px;height:34px;flex:none}.push-go small{display:block;font-size:14px;font-weight:550;color:var(--soft)}
 #root#root.web .push>.btn{width:100%;min-height:50px;background:linear-gradient(100deg,#ff8b05,#ff5a1a);color:#15181d;border:0}
 .news{display:grid;gap:4px}.news button{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:72px;padding:8px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}.news button>:first-child{width:56px;height:56px;border-radius:14px;overflow:hidden;margin:0}.news img{width:100%;height:100%;object-fit:cover;display:block}.news b{display:block;font-size:16px;font-weight:720;line-height:1.4}.news small{display:block;font-size:14px;color:var(--soft)}
+
+/* 68-fit: words stay inside their box, and clear of the handset camera */
+#root#root .ai-now{margin-top:6px;padding:0 20px;font-size:15px;line-height:1.4;color:var(--soft)}
+#root#root .ai-now p{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:0}
+#root#root .ai-due{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;width:fit-content;max-width:calc(100% + 20px);margin:2px -10px 0;padding:8px 10px;min-height:44px;border:0;border-radius:12px;background:none;font:inherit;font-size:14px;color:var(--soft);cursor:pointer;text-align:start}
+#root#root :is(.ai-due u,.txt){color:var(--link);font-weight:700;text-decoration:none}
+#root#root .txt{border:0;border-radius:12px;background:none;padding:8px 10px;font:inherit;font-weight:700;color:var(--link);cursor:pointer;min-height:44px}
+#root#root .ai-full{padding:8px 20px 10px}
+#root#root .ai-full p{margin:0;font-size:18px;font-weight:700;line-height:1.4;color:var(--ink)}
+#root#root.web .ai-full .btn{width:100%;margin:14px 0 0;min-height:52px}
+#root#root .haru-tip{position:absolute;z-index:2;left:var(--gutter);top:calc(var(--head) + 6px);max-width:min(46vw,210px);min-height:44px;border:0;border-radius:16px 16px 4px 16px;padding:8px 12px;background:#0b5cff;color:#fff;font:inherit;font-size:14px;--fs:1;font-weight:700;line-height:1.35;text-align:start;word-break:keep-all;text-wrap:balance;cursor:pointer}
+#root#root.web .feature.day-hero{position:relative}
+#root#root button.plan-cab{padding:0 14px 0 10px;margin:6px 0 2px;background:var(--wash,#eaf3ff);border-radius:14px}
+#root#root .plan-name{padding:4px 8px;margin:0 -8px;border-radius:10px}
+#root#root .cab-back{padding:0 12px 0 6px;margin-inline-start:-6px;border-radius:12px}
+#root#root .pv-rev li button{padding:0 10px;margin:0 -10px;border-radius:12px}
+#root#root .src a{padding:4px 6px;margin:0 -6px;border-radius:8px}
+#root#root button.ev{padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-radius:14px}
+#root#root.web .pv-tabs{gap:4px;padding-inline-start:12px}
+#root#root.web .pv-tabs button{padding:0 8px}
+.tr-call{padding:0 12px;border-radius:14px}
+/* Place page: a solid bar takes over once the photos have scrolled away. */
+.pv-top{order:0;flex:none;position:sticky;top:0;z-index:4;box-sizing:border-box;height:calc(var(--pj-top) + 64px);margin-bottom:calc(-1 * (var(--pj-top) + 64px));padding:var(--pj-top) 76px 0 20px;display:flex;align-items:center;background:var(--f);border-bottom:1px solid var(--w);opacity:0;pointer-events:none}
+.pv-top b{font-size:18px;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv.deep .pv-top{opacity:1}
+@media(max-width:900px){#root#root.web .pv-tabs{top:var(--pj-top);min-height:64px;align-items:center;box-shadow:0 calc(-1 * var(--pj-top)) 0 var(--f)}.pv section{scroll-margin-top:calc(var(--pj-top) + 72px)}.pv-driver>div{padding-top:calc(var(--pj-top) + 14px)!important}}
+@media(min-width:901px){.pv-top{display:none}}
+/* Sheets stop under the camera and keep their close button on a solid strip. */
+@media(max-width:900px){#root#root.web .sheet>div{max-height:calc(100dvh - max(16px,var(--pj-top)) - 8px)}html[data-handset] #root#root.web .sheet>div{max-height:calc(100dvh - var(--pj-top) - 8px)}}
+#root#root.web .sheet>div:not(.chats>div)::before{content:"";grid-area:1/1;position:sticky;top:0;z-index:1;height:60px;margin:-12px -20px -4px;background:var(--surface)}
+#root#root.web .sheet:not(.chats) .ib{grid-area:1/1;top:8px;justify-self:end}
+/* Names inside the suggested route are buttons too. */
+#root#root.web .ai-slide li>button[data-pl]{padding-inline:8px;margin-inline:-8px 0;border-radius:10px}

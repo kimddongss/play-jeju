@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="67-note"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="68-fit"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -70,7 +70,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 .tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
 .story-link:hover{background:var(--raised);color:#ffab61}
 @media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
-</style><link rel="stylesheet" href="./navigation.css?v=67-note"></head><body>
+</style><link rel="stylesheet" href="./navigation.css?v=68-fit"></head><body>
 <dialog id="demo-panel" aria-labelledby="demo-name">
  <div class="dialog-title"><h2 id="demo-name">시연 설정</h2><button type="button" data-a="closeDemo" aria-label="닫기">×</button></div>
  <div id="demo"></div>
@@ -267,19 +267,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=67-note">
-<link rel="stylesheet" href="./transit/bus.css?v=67-note">
-<link rel="stylesheet" href="./structure.css?v=67-note">
-<link rel="stylesheet" href="./light.css?v=67-note">
-<link rel="stylesheet" href="./layout.css?v=67-note">
-<link rel="stylesheet" href="./place.css?v=67-note">
+<link rel="stylesheet" href="./service.css?v=68-fit">
+<link rel="stylesheet" href="./transit/bus.css?v=68-fit">
+<link rel="stylesheet" href="./structure.css?v=68-fit">
+<link rel="stylesheet" href="./light.css?v=68-fit">
+<link rel="stylesheet" href="./layout.css?v=68-fit">
+<link rel="stylesheet" href="./place.css?v=68-fit">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=67-note">
-<link rel="stylesheet" href="./pickup.css?v=67-note">
-<link rel="stylesheet" href="./talk.css?v=67-note">
-<link rel="stylesheet" href="./shape.css?v=67-note">
-<script defer src="./pickup.js?v=67-note"></script>
-<script defer src="./transit/bus.js?v=67-note"></script>
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=68-fit">
+<link rel="stylesheet" href="./pickup.css?v=68-fit">
+<link rel="stylesheet" href="./talk.css?v=68-fit">
+<link rel="stylesheet" href="./shape.css?v=68-fit">
+<script defer src="./pickup.js?v=68-fit"></script>
+<script defer src="./transit/bus.js?v=68-fit"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
  <defs>
@@ -349,10 +349,10 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
  </defs>
 </svg>
 <main id="root"></main>
-<script src="./places.js?v=67-note"></script>
-<script src="./book.js?v=67-note"></script>
-<script src="./talk.js?v=67-note"></script>
-<script src="./device.js?v=67-note"></script>
+<script src="./places.js?v=68-fit"></script>
+<script src="./book.js?v=68-fit"></script>
+<script src="./talk.js?v=68-fit"></script>
+<script src="./device.js?v=68-fit"></script>
 <script>if(!window.pjDevice){
 if(window!==window.top&&new URLSearchParams(location.search).has("pjScreen"))document.documentElement.setAttribute("data-handset","");
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -683,12 +683,12 @@ function aiRolling(){
 // What comes next in the plan, and how long the day is free.
 function aiHead(){
  const n=stops()[0],due=`<button type="button" class="ai-due" data-a="due">${hm(S.due.t)} ${say4(S.due.k)}<u>${say4('change2')}</u></button>`;
- return `<div class="ai-now">${n.due?`<b>${d('{n} 비어 있어요','{n} free').replace('{n}',span60(n.t-n.pad-nowAt()))}</b>`:`<b>${say4('nextUp')}</b><strong>${hm(n.t)}</strong><b>${n.name}</b>`}${due}</div>`
+ return `<div class="ai-now"><p>${n.due?`<b>${d('{n} 비어 있어요','{n} free').replace('{n}',span60(n.t-n.pad-nowAt()))}</b>`:`<b>${say4('nextUp')}</b><strong>${hm(n.t)}</strong><b>${n.name}</b>`}</p>${due}</div>`
 }
 function nowCard(){
  const visual=`<div class="match-visual" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="./assets/identity/haru-coast.webp">${art('coast-view','cover')}</picture><span class="haru-field">${haru('travel')}</span></div>`,roll=aiRoll();
- return `<section class="feature day-hero ai-hero">${visual}<div class="feature-copy"><div class="ai-head"><h1>${say4('plan')}</h1><small>${d("시연 일정","Demo")}</small></div>${aiHead()}
-  ${roll||`<p class="ai-say">${say4('full')}</p><button class="btn" data-tab="jeju">${say4('acts')}${ic('forward')}</button>`}</div></section>`
+ return `<section class="feature day-hero ai-hero">${visual}${S.tip?`<button type="button" class="haru-tip" data-a="chat">${say4('tip')}</button>`:''}<div class="feature-copy"><div class="ai-head"><h1>${say4('plan')}</h1><small>${d("시연 일정","Demo")}</small></div>${aiHead()}
+  ${roll||`<div class="ai-full"><p>${say4('full')}</p><button class="btn" data-tab="jeju">${say4('acts')}${ic('forward')}</button></div>`}</div></section>`
 }
 const tour=i=>i?{n:p(TN[i].n),sp:TN[i].sp,type:TN[i].type,g:parse(TN[i].raw).map((m,k)=>({...m,i:k,t:mi(m.h)}))}:{n:esc(nm(S.ev.name)),sp:'lax',type:S.type,g:good().map((m,k)=>({...m,i:k,t:mi(m.h)}))};
 const gst=(m,i)=>i?'soon':stat(m);
@@ -952,7 +952,7 @@ const DT={"Thinking":"กำลังคิด|考えています|正在思考|�
 // Korean and English are written where they are used; the other seven languages are looked up here.
 const d=(a,b)=>S.lang===0?a:S.lang===1?b:DT[b]?.split('|')[[0,0,0,1,2,3,4,5,6][S.lang]]??b;
 const meta=()=>[t('day',{n:dayI()+1}),t(SC[S.sc].wet?'wet':'sun'),hm(SC[S.sc].now)].join(', ');
-const fab=()=>`${!S.tip||S.tab!=='home'?'':`<div class="haru-tip"><button type="button" data-a="chat">${say4('tip')}</button><button type="button" class="tip-x" data-a="tipX" aria-label="${t('close')}">${ic('x')}</button></div>`}<button class="fab" data-a="chat" aria-label="AI ${t('ask2')}">${haru()}<em class="ai-tag" aria-hidden="true">AI</em></button>`;
+const fab=()=>`<button class="fab" data-a="chat" aria-label="AI ${t('ask2')}">${haru()}<em class="ai-tag" aria-hidden="true">AI</em></button>`;
 const bellBtn=()=>`<button class="ib" data-a="notice" aria-label="${t('news')}">${ic('bell')}${S.unread||S.nt>=0&&S.seen!==S.nt?'<i class="dot"></i>':''}</button>`;
 const toastBar=()=>S.toast?`<div class="toast" role="status"><span>${esc(S.toast)}</span>${S.undo?`<button data-a="undo">${say4('undo')}</button>`:`<button data-a="goHome">${t('goPlan')}</button>`}</div>`:'';
 
@@ -1067,7 +1067,6 @@ const A={
   lang(){over(`<h2>${t('lg')}</h2><div class="lgs">${[0,1,4,5,3,2,6,7,8].map(i=>`<button data-lg="${i}" lang="${L[i]}" aria-pressed="${i===S.lang}">${LN[i]}</button>`).join('')}</div>`)},
   pushX(){const b=booking(byBook(S.push)||{});if(b?.st==='ok')PJBook.set(b.id,{heard:1});nextPush()},
   pushPlan(){const b=booking(byBook(S.push)||{});if(b)PJBook.set(b.id,{heard:1});nextPush();A.goHome()},
-  tipX(){S.tip=false;document.querySelector('.haru-tip')?.remove()},
   due(){
    const L=[];for(let m=780;m<=1410;m+=30)L.push([m,hm(m)]);
    over(`<h2>${say4('dueQ')}</h2><div class="due-pick" role="group">${Object.keys(PAD).map(k=>`<button type="button" class="btn o" data-due="${k}" aria-pressed="${S.due.k===k}">${cap(say4(k))}</button>`).join('')}</div><label class="my-row"><span>${cap(say4(S.due.k))}</span><select id="due-t">${opt(L,S.due.t)}</select></label><button type="button" class="btn" data-a="x">${t('close')}</button>`)},
@@ -1523,7 +1522,7 @@ function placeView(i){
  const near=places().filter(y=>y.i!==i).sort((m,n)=>(n.why==='fit')-(m.why==='fit')||(Math.hypot(PXY[m.i][0]-PXY[i][0],PXY[m.i][1]-PXY[i][1])-Math.hypot(PXY[n.i][0]-PXY[i][0],PXY[n.i][1]-PXY[i][1]))).slice(0,3);
  const tab=k=>`<button type="button" class="pv-to-${k}" data-pv="${k}">${say4(k)}</button>`;
  return `<div class="pvw"><div class="pv" role="dialog" aria-modal="true" aria-label="${p(x.n)}">
-  <button class="ib pv-x" data-a="x" aria-label="${t('close')}">${ic('x')}</button>
+  <div class="pv-top" aria-hidden="true"><b>${p(x.n)}</b></div><button class="ib pv-x" data-a="x" aria-label="${t('close')}">${ic('x')}</button>
   <div class="pv-side" id="pv-side">
    <div class="pv-photos">${placePhoto(i)}${MORE[i].map(photo).join('')}</div>
    <header class="pv-head">${tyTag(i)}<h2>${p(x.n)}</h2><p class="pv-rate">${STAR}<b>${RATE[i]}</b> ${say4('rev')} ${REV[i].length} <span class="pv-tag">${say4('demo')}</span></p>
@@ -1602,7 +1601,7 @@ function detail(i,at){
  const box=document.querySelector('.pv'),side=$('pv-side');side.scrollTop=keep[0];box.scrollTop=keep[1];
  if(!again)$('ov').querySelector('.pv-x').focus({preventScroll:true});
  mountPlaceMap(i);
- const mark=()=>{let on=null;box.querySelectorAll('.pv-tabs button').forEach(b=>{const r=$('pv-'+b.dataset.pv).getBoundingClientRect();if(b.offsetParent&&r.top<box.getBoundingClientRect().top+150&&(!on||r.top>on.top))on={b,top:r.top}});
+ const mark=()=>{box.classList.toggle('deep',box.scrollTop>box.querySelector('.pv-photos').offsetHeight-70);let on=null;box.querySelectorAll('.pv-tabs button').forEach(b=>{const r=$('pv-'+b.dataset.pv).getBoundingClientRect();if(b.offsetParent&&r.top<box.getBoundingClientRect().top+150&&(!on||r.top>on.top))on={b,top:r.top}});
   const roll=getComputedStyle(side).display==='contents'?box:side,end=roll.scrollTop>20&&roll.scrollTop+roll.clientHeight>roll.scrollHeight-4;
   if(end)on={b:box.querySelector('.pv-to-near')};
   if(!on)on={b:[...box.querySelectorAll('.pv-tabs button')].filter(b=>b.offsetParent).sort((m,n)=>m.getBoundingClientRect().left-n.getBoundingClientRect().left)[0]};
