@@ -283,7 +283,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
 <link rel="stylesheet" href="./journey79.css?v=80-care">
 <link rel="stylesheet" href="./care80.css?v=80-care">
-<link rel="stylesheet" href="./plan81.css?v=81-plan">
+<link rel="stylesheet" href="./plan81.css?v=81-plan.2">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -875,6 +875,7 @@ function aiRolling(){
 function aiHead(){
  const k=stage79(),today=tripDate()===today78(),late=S.late79===tripDate();
  const clock=today?ux78('demoClock',hm(clock79())):ux78('dayN',dayNo79(tripDate()))+' · '+md79(tripDate());
+ const shortClock=today?['시연','Demo','สาธิต','デモ','演示','演示','Mô phỏng','Demo','Démo'][S.lang]+' '+hm(clock79()):clock;
  const stage=today||k===0?'<span class="phase81">'+ux78('st'+k)+'</span>':'';
  let summary=late?ux78('nextDay'):stageHead79(k),action='tripInfo';
  if(!summary){
@@ -885,7 +886,7 @@ function aiHead(){
   if(u.k!=='flight')action='due'
  }
  return `<header class="plan81">
-  <div class="plan-title81"><h1>${say4('plan')}</h1><small>${clock}</small></div>
+  <div class="plan-title81"><h1>${say4('plan')}</h1><small><span>${clock}</span><span>${shortClock}</span></small></div>
   <button class="plan-status81" type="button" data-a="${action}" title="${say4('change2')}">
    ${stage}<span class="plan-detail81">${summary}</span><span class="plan-edit81">${say4('change2')}</span>${ic('chevron')}
   </button>
