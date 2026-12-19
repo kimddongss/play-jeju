@@ -28,7 +28,7 @@ const PJPickup = (() => {
  const metres=(a,b)=>Math.hypot((a[0]-b[0])*111100,(a[1]-b[1])*93000);
  let catalog;
  function loadStops(){
-  if(!catalog)catalog=fetch('./transit/stops.json?v=32').then(r=>{
+  if(!catalog)catalog=fetch('./transit/stops.json?v=78-diet').then(r=>{
    if(!r.ok)throw Error('stops');
    return r.json()
   }).then(data=>data.filter(s=>inside([s[6],s[7]]))).catch(e=>{catalog=null;throw e});

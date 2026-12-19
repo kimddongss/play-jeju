@@ -5,6 +5,7 @@ const $ = id => document.getElementById(id);
 const langs=['ko','en','th','ja','zh-Hans','zh-Hant','vi','es','fr'];
 const requested = new URLSearchParams(location.search).get('lang');
 let storedLang;try{storedLang=localStorage.getItem('pj-lang')}catch{}
+let explicitLang=langs.includes(requested)||langs.includes(storedLang);
 let lang=langs.includes(requested)?requested:langs.includes(storedLang)?storedLang:/^ko/i.test(navigator.language)?'ko':'en';
 const tr=(ko,en)=>lang==='ko'?ko:en;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -456,8 +457,8 @@ function localize(){
  document.documentElement.lang=tr('ko','en');
  const languageLink=id=>{
   const url=new URL($(id).href);
-  if(!url.searchParams.has('v'))url.searchParams.set('v','50-map');
-  url.searchParams.set('lang',lang);
+  if(!url.searchParams.has('v'))url.searchParams.set('v','78-diet');
+  if(explicitLang)url.searchParams.set('lang',lang);else url.searchParams.delete('lang');
   $(id).href=url.href;
  };
  languageLink('word');
@@ -525,7 +526,7 @@ for(const dialog of [archive,panel])dialog.onclick=e=>{
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();
 };
 $('language').onclick=()=>{
-  lang=tr('en','ko');const u=new URL(location.href);u.searchParams.set('lang',lang);
+  explicitLang=true;lang=tr('en','ko');const u=new URL(location.href);u.searchParams.set('lang',lang);
   history.replaceState(null,'',u);localize();
 };
 $('prev').onclick=()=>jump(now-1);

@@ -5,8 +5,8 @@ if(window!==window.top&&new URLSearchParams(location.search).has('pjScreen'))doc
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L=['ko','en','th','ja','zh-Hans','zh-Hant','vi','es','fr'],LN=['한국어','영어','태국어','일본어','중국어 간체','중국어 번체','베트남어','스페인어','프랑스어'],OWN=['한국어','English','ไทย','日本語','简体中文','繁體中文','Tiếng Việt','Español','Français'];
 const li=c=>Math.max(0,L.indexOf(c)),langName=c=>LN[li(c)],hm=m=>String(m/60|0).padStart(2,0)+':'+String(m%60).padStart(2,0);
-const API='https://cesupqashxjjhsjcjhzn.supabase.co/functions/v1/harubang',PASS='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlc3VwcWFzaHhqamhzamNqaHpuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDk2ODQsImV4cCI6MjExMzE4NTY4NH0.zTwAsY6D3rb2WpyYtqxiE1b9-QgUnxRQwvyt9miRPa8';
-const translate=(text,from,to)=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+PASS},signal:AbortSignal.timeout(20000),body:JSON.stringify({mode:'translate',text:text.slice(0,300),from,to})}).then(async r=>{const o=await r.json();if(!r.ok||!o.answer)throw 0;return String(o.answer)});
+const API='https://cesupqashxjjhsjcjhzn.supabase.co/functions/v1/harubang';
+const translate=(text,from,to)=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify({mode:'translate',text:text.slice(0,300),from,to})}).then(async r=>{const o=await r.json();if(!r.ok||!o.answer)throw 0;return String(o.answer)});
 const ICON={book:'M7 3v3M17 3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 14l2 2 4-4',guest:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7',star:'M12 3l2.800 5.900 6.200.800-4.600 4.400 1.200 6.400L12 17.400 6.400 20.500l1.200-6.400L3 9.700l6.200-.800z',chart:'M4 20V11M10 20V4M16 20v-7M21 20H3',go:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',x:'M6 6l12 12M18 6 6 18',talk:'M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5',shop:'M5 4h14l3 6c0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0zM4 13v7h16v-7M9 20v-4h6v4',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11v1a6 6 0 0 0 12 0v-1M12 18v3M9 21h6',up:'M12 19V5M6 11l6-6 6 6',ok:'M5 13l4 4L19 7'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 // The sample shops are always here; a real place joins the list once the traveller app has booked it.
@@ -20,12 +20,16 @@ link();
 let shop=Number.isInteger(store.shop)&&(real(store.shop)&&PLACES[store.shop]||openNow().includes(store.shop))?store.shop:null,tab=['guests','reviews','report'].includes(asked)?asked:'home',replies=store.replies||{},samples=store.samples||{},toast=null,timer,talking=null;
 const save=()=>{try{localStorage.setItem('pj-shop',JSON.stringify({shop,replies,samples}))}catch{}};
 // With no choice made yet, open the shop that has just been booked.
-const pick=()=>shop??PJBook.all().filter(b=>b.st==='wait').pop()?.i??9;
-const name=i=>PLACES[i][0][0],price=b=>PLACES[b.i][6]==null?null:+PLACES[b.i][6].replace(/,/g,'')*b.n,won=n=>n===null?'요금 입력 전':n.toLocaleString('ko-KR')+'원',area=i=>AREA[PLACES[i][8]][0][0];
+const sk78=(k,...args)=>get78(0,k,...args);
+const todayShop=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
+const date78=b=>/^\d{4}-\d\d-\d\d$/.test(b.d)?b.d:todayShop();
+const day78=b=>date78(b)===todayShop()?sk78('today78'):new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short'}).format(new Date(date78(b)+'T12:00:00+09:00'));
+const pick=()=>shop??PJBook.chats().filter(m=>m.from==='guest'&&!m.read).pop()?.i??PJBook.all().filter(b=>b.st==='wait').pop()?.i??9;
+const name=i=>PLACES[i][0][0],price=b=>PLACES[b.i][7]===3||PLACES[b.i][6]==null?null:+PLACES[b.i][6].replace(/,/g,'')*b.n,won=n=>n===null?'요금 입력 전':n.toLocaleString('ko-KR')+'원',area=i=>AREA[PLACES[i][8]][0][0];
 const whoName=k=>({s:'혼자',f:'가족',c:'연인',m:'친구',k:'아이 동반'}[k]||'개인'),party=b=>`${whoName(b.who)} ${b.n}명`,ends=b=>b.at+PLACES[b.i][1]+PLACES[b.i][2];
 // Three sample bookings so that the screen is never empty. They carry a label.
 const seed=i=>real(i)?[]:[['ja','c',2,150,'ok'],['zh-Hant','f',4,300,'wait'],['en','m',3,30,'ok']].map(([lang,who,n,off,st],k)=>{const id=`s${i}-${k}`,len=PLACES[i][1]+PLACES[i][2],at=Math.floor(Math.min(PLACES[i][4]-len,Math.max(PLACES[i][3],780)+off)/10)*10;return{id,i,lang,who,n,at,sample:1,st,again:k===1,...samples[id]}});
-const list=i=>[...PJBook.all().filter(b=>b.i===i),...seed(i)].sort((a,b)=>a.at-b.at),find=id=>list(pick()).find(b=>b.id===id);
+const list=i=>[...PJBook.all().filter(b=>b.i===i),...seed(i)].sort((a,b)=>date78(a).localeCompare(date78(b))||a.at-b.at),find=id=>list(pick()).find(b=>b.id===id);
 function put(id,v){if(/^s\d+-/.test(id)){samples[id]={...samples[id],...v};save()}else PJBook.set(id,v)}
 const ST={wait:'답해 주세요',ok:'받았어요',no:'못 받았어요',cancel:'손님이 취소했어요'};
 const notesFor=i=>PLACES[i][7]===5?['towel','early']:PLACES[i][7]===3?['allergy','early']:['shoes','early'];
@@ -38,28 +42,28 @@ const VOICE=['ko-KR','en-US','th-TH','ja-JP','zh-CN','zh-TW','vi-VN','es-ES','fr
 const noWords=b=>[...(b.no||[]).map(k=>PEOPLETEXT['N_'+k]?.[0]).filter(Boolean),...(b.noText?[b.noText]:[])].join(', ');
 const eat=b=>noWords(b)?`<p class="noeat ${b.alg?'alg':''}">${ic('talk')}<span><b>${esc(noWords(b))} ${b.alg?'알레르기가 있어요':'못 먹어요'}.</b> 육수와 양념도 확인해 주세요.</span></p>`:'';
 const tag=b=>b.sample?'<i class="ex">예시</i>':'<i class="ex new">방금 들어옴</i>';
-const row=(b,attr,sub)=>`<button type="button" class="row ${b.st}" ${attr}><time>${hm(b.at)}</time><span><b>${party(b)}</b><small>${sub}</small></span><em class="st ${b.st}">${ST[b.st]}</em>${ic('go')}</button>`;
+const row=(b,attr,sub)=>`<button type="button" class="row ${b.st}" ${attr}><time>${hm(b.at)}</time><span><b>${day78(b)} · ${party(b)}</b><small>${sub}</small></span><em class="st ${b.st}">${ST[b.st]}</em>${ic('go')}</button>`;
 
 const V={
  // Question: what needs my answer now?
  home(i){
-  const all=list(i),wait=all.filter(b=>b.st==='wait').sort((a,b)=>!!a.sample-!!b.sample||a.at-b.at),live=all.filter(b=>b.st==='ok'||b.st==='wait'),b=wait[0],next=all.find(b=>b.st==='ok');
-  const lead=b?`<section class="lead"><p class="eyebrow"><span>새 예약이 왔어요</span>${wait.length>1?`<span class="count">1 / ${wait.length}</span>`:''}</p>
-    <h1><strong>${hm(b.at)}</strong><small>~ ${hm(ends(b))}</small></h1><p class="what"><b>${party(b)}</b> · ${langName(b.lang)} · ${won(price(b))}</p>${eat(b)}${tag(b)}
+  const all=list(i),wait=all.filter(b=>date78(b)>=todayShop()&&b.st==='wait').sort((a,b)=>!!a.sample-!!b.sample||date78(a).localeCompare(date78(b))||a.at-b.at),live=all.filter(b=>date78(b)===todayShop()&&(b.st==='ok'||b.st==='wait')),b=wait[0],next=all.find(b=>b.st==='ok'&&date78(b)>=todayShop());
+  const lead=b?`<section class="lead"><p class="eyebrow"><span>${day78(b)} · 새 예약이 왔어요</span>${wait.length>1?`<span class="count">1 / ${wait.length}</span>`:''}</p>
+    <h1><strong>${hm(b.at)}</strong><small>~ ${hm(ends(b))}</small></h1><p class="what"><b>${party(b)}</b> · ${langName(b.lang)}${PLACES[i][7]===3?'':' · '+won(price(b))}</p>${eat(b)}${tag(b)}
     <div class="acts"><button type="button" class="btn quiet" data-no="${b.id}">못 받아요</button><button type="button" class="btn main" data-ok="${b.id}">예약 받기</button></div></section>`
-   :next?`<section class="lead"><p class="eyebrow"><span>답할 예약이 없어요. 다음에 올 손님</span></p><h1><strong>${hm(next.at)}</strong><small>~ ${hm(ends(next))}</small></h1><p class="what"><b>${party(next)}</b> · ${langName(next.lang)}</p><div class="acts"><button type="button" class="btn main" data-open="${next.id}">손님 정보 보기</button></div></section>`
+   :next?`<section class="lead"><p class="eyebrow"><span>${day78(next)} · 다음에 올 손님</span></p><h1><strong>${hm(next.at)}</strong><small>~ ${hm(ends(next))}</small></h1><p class="what"><b>${party(next)}</b> · ${langName(next.lang)}</p><div class="acts"><button type="button" class="btn main" data-open="${next.id}">손님 정보 보기</button></div></section>`
    :`<section class="lead"><p class="eyebrow"><span>오늘</span></p><h1 class="say">아직 예약이 없어요</h1><p class="what">여행자용 앱에서 이 매장을 예약하면 바로 여기에 떠요.</p></section>`;
-  return `${lead}<dl class="sum"><div><dt>예약</dt><dd>${live.length}<small>건</small></dd></div><div><dt>손님</dt><dd>${live.reduce((a,b)=>a+b.n,0)}<small>명</small></dd></div>${real(i)?'':`<div><dt>오늘 받을 돈 (예상)</dt><dd>${Math.round(live.reduce((a,b)=>a+price(b),0)/1000)/10}<small>만원</small></dd></div>`}</dl>
-   ${openLine(i)}${all.length?`<section class="group"><h2>오늘 올 손님</h2><div class="rows">${all.map(b=>row(b,`data-open="${b.id}"`,langName(b.lang)+(b.moved?' · 제안한 시간으로 옮김':b.took!==undefined?' · 다른 액티비티로 바꿈':'')+(b.sample?' · 예시':''))).join('')}</div></section>`:''}`},
+  return `${lead}<dl class="sum"><div><dt>예약</dt><dd>${live.length}<small>건</small></dd></div><div><dt>손님</dt><dd>${live.reduce((a,b)=>a+b.n,0)}<small>명</small></dd></div>${real(i)||PLACES[i][7]===3?'':`<div><dt>오늘 받을 돈 (예상)</dt><dd>${Math.round(live.reduce((a,b)=>a+price(b),0)/1000)/10}<small>만원</small></dd></div>`}</dl>
+   ${openLine(i)}${[0,1,-1].map(k=>{const subset=all.filter(b=>Math.sign(date78(b).localeCompare(todayShop()))===k);return subset.length?`<section class="group"><h2>${sk78(k===0?'today78':k===1?'later78':'history78')}</h2><div class="rows">${subset.map(b=>row(b,`data-open="${b.id}"`,langName(b.lang)+(b.moved?' · 제안한 시간으로 옮김':b.took!==undefined?' · 다른 액티비티로 바꿈':'')+(b.sample?' · 예시':''))).join('')}</div></section>`:''}).join('')}`},
  // Question: who is coming, and how do I talk with them?
  guests(i){
-  const all=list(i).filter(b=>b.st==='ok'||b.st==='wait'),by={};all.forEach(b=>by[b.lang]=(by[b.lang]||0)+b.n);
+  const all=list(i).filter(b=>date78(b)===todayShop()&&(b.st==='ok'||b.st==='wait')),by={};all.forEach(b=>by[b.lang]=(by[b.lang]||0)+b.n);
   const top=Object.entries(by).sort((a,b)=>b[1]-a[1]),n=all.reduce((a,b)=>a+b.n,0),first=top[0],asks=PJBook.asks().filter(a=>a.i?.includes(i)).slice(-3).reverse();
   return `${chatList(i)}${first?`<section class="lead"><p class="eyebrow"><span>오늘 오는 손님</span></p><h1><strong>${n}</strong><small>명</small></h1>
     <div class="split" role="img" aria-label="${top.map(([k,v])=>`${langName(k)} ${v}명`).join(', ')}">${top.map(([k,v],x)=>`<i class="c${x}" style="flex:${v}"></i>`).join('')}</div>
     <ul class="key">${top.map(([k,v],x)=>`<li><i class="c${x}"></i>${langName(k)} <b>${v}명</b></li>`).join('')}</ul>
     <div class="acts"><button type="button" class="btn main" data-talk="${first[0]==='ko'?'en':first[0]}">${ic('mic')}${langName(first[0]==='ko'?'en':first[0])} 손님과 말로 통역하기</button></div></section>`:`<section class="lead"><h1 class="say">오늘 올 손님이 아직 없어요</h1><p class="what">예약을 받으면 손님의 언어를 여기서 볼 수 있어요.</p><div class="acts"><button type="button" class="btn main" data-talk="en">${ic('mic')}말로 통역하기</button></div></section>`}
-   ${all.length?`<section class="group"><h2>손님 목록</h2><div class="rows">${all.map(b=>`<button type="button" class="row" data-open="${b.id}"><time>${hm(b.at)}</time><span><b>${party(b)}</b><small>${langName(b.lang)} · ${b.again?'두 번째 방문':'첫 방문'}${b.sample?' · 예시':''}</small></span>${ic('go')}</button>`).join('')}</div></section>`:''}
+   ${all.length?`<section class="group"><h2>손님 목록</h2><div class="rows">${all.map(b=>`<button type="button" class="row" data-open="${b.id}"><time>${hm(b.at)}</time><span><b>${day78(b)} · ${party(b)}</b><small>${langName(b.lang)} · ${b.again?'두 번째 방문':'첫 방문'}${b.sample?' · 예시':''}</small></span>${ic('go')}</button>`).join('')}</div></section>`:''}
    ${asks.length||!real(i)?`<section class="group"><h2>하루방이 받은 질문</h2><p class="sub">이 매장을 두고 여행자가 물어본 말이에요.</p><div class="rows asks">${asks.map(a=>`<div class="row"><span><b>${esc(a.x)}</b><small>${langName(a.lang)} · 시연에서 방금</small></span></div>`).join('')}${ASK(i).map(([q,n])=>`<div class="row"><span><b>${q}</b><small>이번 분기 · 예시</small></span><em class="num">${n}번</em></div>`).join('')}</div></section>`:''}
    <p class="foot">손님의 이름과 연락처는 매장에 전달되지 않아요.</p>`},
  // Question: who is waiting for a reply?
@@ -94,7 +98,7 @@ function stats(i){
 }
 /* ---- how this shop takes bookings ---- */
 const ruleOf=i=>PJBook.rules()[i]||{};
-const openLine=i=>{const r=ruleOf(i);return `<button type="button" class="open-line ${r.off?'off':''}" data-tab="report"><b>${r.off?'지금은 예약을 받지 않아요':'예약을 받고 있어요'}</b><small>${hm(PLACES[i][3])}~${hm(PLACES[i][4])}${r.rest?` · 쉬는 시간 ${hm(r.rest[0])}~${hm(r.rest[1])}`:''} · 한 번에 ${r.teams??2}팀</small>${ic('go')}</button>`};
+const openLine=i=>{const r=ruleOf(i);return `<button type="button" class="open-line ${r.off?'off':''}" data-tab="report"><b>${r.off?'지금은 예약을 받지 않아요':'예약을 받고 있어요'}</b><small>${real(i)&&!infoOf(i)?sk78('estimate78')+' · ':''}${hm(PLACES[i][3])}~${hm(PLACES[i][4])}${r.rest?` · 쉬는 시간 ${hm(r.rest[0])}~${hm(r.rest[1])}`:''} · 한 번에 ${r.teams??2}팀</small>${ic('go')}</button>`};
 const ruleCard=i=>{const r=ruleOf(i),teams=r.teams??2,T=(v,from,to)=>Array.from({length:(to-from)/30+1},(_,k)=>from+k*30).map(m=>`<option value="${m}" ${m===v?'selected':''}>${hm(m)}</option>`).join('');
  return `<section class="card rules"><div class="line"><div><h3>예약 받기</h3><p class="sub">${r.off?'여행자에게 "오늘은 예약을 받지 않아요"로 보여요.':'여행자가 지금 예약할 수 있어요.'}</p></div><button type="button" class="switch" role="switch" aria-checked="${!r.off}" aria-label="예약 받기" data-off="${r.off?'':1}"><i></i></button></div>
   <div class="line"><div><h3>한 번에 받는 팀 수</h3><p class="sub">차면 그 시간은 닫혀요.</p></div><div class="step"><button type="button" data-teams="${teams-1}" aria-label="한 팀 줄이기" ${teams<2?'disabled':''}>−</button><b>${teams}팀</b><button type="button" data-teams="${teams+1}" aria-label="한 팀 늘리기" ${teams>8?'disabled':''}>+</button></div></div>
@@ -102,24 +106,30 @@ const ruleCard=i=>{const r=ruleOf(i),teams=r.teams??2,T=(v,from,to)=>Array.from(
   ${r.rest?`<div class="hours"><label class="field"><span>시작</span><select data-from>${T(r.rest[0],600,1260)}</select></label><label class="field"><span>끝</span><select data-to>${T(r.rest[1],630,1290)}</select></label></div>`:''}</section>`};
 /* ---- messages: the guest writes in their language, the shop reads and answers in Korean ---- */
 const unread=i=>PJBook.chats(i).filter(m=>m.from==='guest'&&!m.read).length;
-const lastGuest=i=>PJBook.chats(i).filter(m=>m.from==='guest').pop();
-const guestBook=(i,lang)=>PJBook.all().filter(b=>b.i===i&&b.lang===lang&&b.st!=='cancel').pop();
+let currentGuest='';
+const thread78=(i,id=currentGuest)=>PJBook.chats(i).filter(m=>!id||PJBook.thread(m)===id);
+const lastGuest=i=>thread78(i).filter(m=>m.from==='guest').pop();
+const guestBook=(i,lang)=>PJBook.all().filter(b=>b.i===i&&(b.guest?b.guest===currentGuest:b.lang===lang&&currentGuest.startsWith('legacy-'))&&b.st!=='cancel').pop();
 const koText=m=>m.from==='shop'||m.lang==='ko'?m.text:m.out||m.text;
 function chatList(i){
- const a=PJBook.chats(i),m=a.at(-1),g=lastGuest(i);if(!m||!g)return `<section class="card"><h3>손님 메시지</h3><p class="sub">여행자용 앱에서 이 가게에 메시지를 보내면 한국어로 번역되어 여기에 떠요.</p></section>`;
- const b=guestBook(i,g.lang);return `<section class="group"><h2>손님 메시지</h2><div class="rows"><button type="button" class="row" data-chat><span><b>${langName(g.lang)} 손님${b?` · ${hm(b.at)} 예약`:''}</b><small class="last">${m.from==='shop'?'나: ':''}${esc(koText(m))}</small></span>${unread(i)?`<em class="st wait">새 메시지 ${unread(i)}</em>`:''}${ic('go')}</button></div></section>`
+ const guests=[...new Set(PJBook.chats(i).filter(m=>m.from==='guest').map(PJBook.thread))];
+ if(!guests.length)return '';
+ return `<section class="group"><h2>손님 메시지</h2><div class="rows">${guests.map((id,n)=>{
+  const thread=thread78(i,id),g=thread.filter(m=>m.from==='guest').pop(),last=thread.at(-1),count=thread.filter(m=>m.from==='guest'&&!m.read).length;
+  return `<button type="button" class="row" data-chat="${esc(id)}"><span><b>${sk78('person78',n+1)} · ${langName(g.lang)}</b><small class="last">${esc(koText(last))}</small></span>${count?`<em class="st wait">${count}</em>`:''}${ic('go')}</button>`
+ }).join('')}</div></section>`
 }
 const bubble=m=>`<li class="${m.from==='shop'?'me':'guest'}"><p>${esc(koText(m))}</p>${m.wait?'<small>번역하고 있어요</small>':m.err?`<small class="bad">번역하지 못해 쓴 그대로 보냈어요</small><button type="button" data-remsg="${m.id}">다시 번역</button>`:m.lang!=='ko'||m.to?`<details><summary>${m.from==='shop'?'손님이 보는 말':'원문 보기'}</summary><small lang="${m.from==='shop'?m.to:m.lang}">${esc(m.from==='shop'?m.out||m.text:m.text)}</small></details>`:''}</li>`;
 function chat(){
- const i=pick();PJBook.seen(i,'guest');const g=lastGuest(i);if(!g)return hide();const b=guestBook(i,g.lang),closed=PJBook.shut(i);
- show(`${langName(g.lang)} 손님`,`${b?`<dl class="facts small"><div><dt>예약</dt><dd>${hm(b.at)} · ${party(b)}</dd></div></dl>${eat(b)}`:'<p class="sub">아직 예약하지 않은 손님이에요.</p>'}<ol class="chat-log" id="chat-log">${PJBook.chats(i).map(bubble).join('')}</ol>
+ const i=pick();if(!currentGuest)currentGuest=PJBook.thread(lastGuest(i)||{});PJBook.seen(i,'guest',currentGuest);const g=lastGuest(i);if(!g)return hide();const b=guestBook(i,g.lang),closed=PJBook.shut(i);
+ show(`${langName(g.lang)} 손님`,`${b?`<dl class="facts small"><div><dt>예약</dt><dd>${day78(b)} · ${hm(b.at)} · ${party(b)}</dd></div></dl>${eat(b)}`:'<p class="sub">아직 예약하지 않은 손님이에요.</p>'}<ol class="chat-log" id="chat-log">${thread78(i).map(bubble).join('')}</ol>
   ${closed?'<p class="sub">이 손님의 메시지를 막았어요.</p><button type="button" class="btn quiet" data-unshut>다시 받기</button>':`<p class="lab">눌러서 바로 보내기</p><div class="chips">${SHOPQUICK.map((q,k)=>`<button type="button" data-ready="${k}">${q[0]}</button>`).join('')}</div>
   <form id="cf"><label class="sr" for="ct">한국어로 답하기</label><textarea id="ct" rows="2" maxlength="200" placeholder="한국어로 쓰면 ${langName(g.lang)}로 가요"></textarea><div class="acts"><button type="button" class="btn quiet" data-draft>하루방 답 초안</button><button class="btn main">보내기</button></div></form>`}
   <p class="sub">손님의 이름과 연락처는 보이지 않아요. 대화는 7일 뒤 지워져요. ${closed?'':'<button type="button" class="link" data-shut>이 손님 막기</button>'}</p>`);
  const l=$('chat-log');l.scrollTop=l.scrollHeight
 }
 async function send(text,ready){
- const i=pick(),to=lastGuest(i)?.lang;if(!to)return;const id=PJBook.tell({i,from:'shop',text,lang:'ko',to,...(ready?{out:ready}:to==='ko'?{out:text}:{wait:1})});chat();draw();
+ const i=pick(),to=lastGuest(i)?.lang;if(!to)return;const id=PJBook.tell({i,guest:currentGuest,from:'shop',text,lang:'ko',to,...(ready?{out:ready}:to==='ko'?{out:text}:{wait:1})});chat();draw();
  if(!ready&&to!=='ko')await turn(id,text,'ko',to)
 }
 async function turn(id,text,from,to){
@@ -130,7 +140,7 @@ const again=()=>{if($('chat-log')){const v=$('ct')?.value,f=document.activeEleme
 async function draftReply(b){
  const i=pick(),g=lastGuest(i),v=PJBook.infos()[i]||infoOf(i),r=ruleOf(i);if(!g)return;b.disabled=true;b.textContent='쓰고 있어요';
  const facts={shop:name(i),kind:real(i)?RM[i].sub[0]:'',prices:v?v.items.map(m=>`${m.name} ${won(m.won)}`):'적어 둔 요금 없음',hours:v?`${hm(v.open)}~${hm(v.close)}`:'적어 둔 영업시간 없음',bookingToday:r.off?'받지 않음':'받는 중',rest:r.rest?r.rest.map(hm).join('~'):'없음',rule:'사장님이 손님에게 보낼 답장 초안이다. 존댓말 한두 문장으로 쓴다. 여기 적힌 사실만 쓰고, 없는 내용은 "확인해 보고 알려 드릴게요"라고 쓴다. 장소를 추천하지 않는다.',places:[]};
- try{const q=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+PASS},signal:AbortSignal.timeout(20000),body:JSON.stringify({question:`손님이 우리 가게에 이렇게 물었어요: "${koText(g).slice(0,150)}" 사장인 제가 손님에게 보낼 답장 문장만 써 주세요.`,lang:'ko',past:[],facts:JSON.stringify(facts)})}),o=await q.json();if(!q.ok||!o.answer)throw 0;if($('ct')){$('ct').value=String(o.answer).replace(/^["“]|["”]$/g,'').slice(0,200);$('ct').focus()}}
+ try{const q=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify({question:`손님이 우리 가게에 이렇게 물었어요: "${koText(g).slice(0,150)}" 사장인 제가 손님에게 보낼 답장 문장만 써 주세요.`,lang:'ko',past:[],facts:JSON.stringify(facts)})}),o=await q.json();if(!q.ok||!o.answer)throw 0;if($('ct')){$('ct').value=String(o.answer).replace(/^["“]|["”]$/g,'').slice(0,200);$('ct').focus()}}
  catch{if($('ct'))$('ct').placeholder='초안을 쓰지 못했어요. 직접 적어 주세요.'}
  const n=document.querySelector('[data-draft]');if(n){n.disabled=false;n.textContent='하루방 답 초안'}
 }
@@ -158,7 +168,7 @@ function detail(id){
  const sent=`<section class="part"><h3>${ko?'손님에게 간 안내':`손님에게 ${langName(me)}로 간 안내`}</h3><div class="bubble"><p lang="${me}">${OK[me]||OK.en}${note?' '+note[li(me)]:''}</p>${ko?'':`<small>${OK.ko}${note?' '+note[0]:''}</small>`}</div>
    <p class="lab">함께 보낼 말</p><div class="chips" role="group">${notesFor(b.i).map(k=>`<button type="button" data-note="${id}|${k}" aria-pressed="${b.msg===k}">${b.msg===k?ic('ok'):''}${SHOPMSG[k][0]}</button>`).join('')}</div></section>`;
  const hello=ko?'':`<section class="part"><h3>${langName(me)}로 인사하기</h3><div class="hello">${HELLO.map((h,k)=>`<button type="button" data-hello="${k}|${li(me)}"><span><b lang="${me}">${h[li(me)]}</b><small>${h[0]}</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg></button>`).join('')}</div></section>`;
- show(`${hm(b.at)} ${party(b)}`,`<dl class="facts"><div><dt>상태</dt><dd><em class="st ${b.st}">${ST[b.st]}</em></dd></div><div><dt>시간</dt><dd>${hm(b.at)} ~ ${hm(ends(b))}</dd></div><div><dt>언어</dt><dd>${langName(me)}</dd></div><div><dt>매장 결제</dt><dd>${won(price(b))}</dd></div></dl>${eat(b)}
+ show(`${day78(b)} ${hm(b.at)} ${party(b)}`,`<dl class="facts"><div><dt>상태</dt><dd><em class="st ${b.st}">${ST[b.st]}</em></dd></div><div><dt>시간</dt><dd>${hm(b.at)} ~ ${hm(ends(b))}</dd></div><div><dt>언어</dt><dd>${langName(me)}</dd></div>${PLACES[b.i][7]===3?'':`<div><dt>매장 결제</dt><dd>${won(price(b))}</dd></div>`}</dl>${eat(b)}
   ${b.st==='ok'?sent+hello:b.st==='wait'?'':b.st==='cancel'?'<p class="sub">손님이 예약을 취소했어요.</p>':`<section class="part"><h3>손님에게 ${langName(me)}로 간 안내</h3><div class="bubble"><p lang="${me}">${(WHY[b.why]||WHY.full)[li(me)]}</p><small>${(WHY[b.why]||WHY.full)[0]}</small>${b.times?.length?`<p class="sent-times">${b.times.map(hm).join(' · ')}</p>`:''}</div><p class="ai-line">${ic('talk')}<span>${b.took!==undefined?`손님이 같은 시간에 <b>${name(b.took)}</b>를 골랐어요.`:'AI 하루방이 다른 액티비티도 함께 추천했어요.'}</span></p></section>`}
   <div class="acts stick">${b.st==='wait'?`<button type="button" class="btn quiet" data-no="${id}">못 받아요</button><button type="button" class="btn main" data-ok="${id}">예약 받기</button>`:b.st==='ok'?`<button type="button" class="btn quiet" data-no="${id}">예약 취소</button>${ko?'':`<button type="button" class="btn main" data-talk="${me}">${ic('mic')}말로 통역하기</button>`}`:b.st==='no'?`<button type="button" class="btn main" data-ok="${id}">다시 받기</button>`:''}</div>`)
 }
@@ -167,7 +177,7 @@ function detail(id){
 const LABEL={full:'그 시간은 자리가 찼어요',many:'인원이 많아 받기 어려워요',closed:'오늘은 문을 열지 않아요',weather:'날씨가 나빠 위험해요'};
 let no=null;
 function freeTimes(b){
- const len=ends(b)-b.at,busy=list(b.i).filter(x=>x.st==='ok'&&x.id!==b.id),out=[];
+ const len=ends(b)-b.at,busy=list(b.i).filter(x=>date78(x)===date78(b)&&x.st==='ok'&&x.id!==b.id),out=[];
  for(let at=Math.max(PLACES[b.i][3],780);at+len<=PLACES[b.i][4];at+=30)if(Math.abs(at-b.at)>=30&&busy.filter(x=>at<ends(x)&&at+len>x.at).length<(ruleOf(b.i).teams??2)&&!(ruleOf(b.i).rest&&at<ruleOf(b.i).rest[1]&&at+len>ruleOf(b.i).rest[0]))out.push(at);
  return out.sort((m,n)=>Math.abs(m-b.at)-Math.abs(n-b.at)).slice(0,6).sort((m,n)=>m-n)
 }
@@ -187,18 +197,18 @@ function talk(lang){
  show('손님과 통역',`<label class="field"><span>손님의 언어</span><select id="tl">${L.slice(1).map(c=>`<option value="${c}" ${c===lang?'selected':''}>${langName(c)}</option>`).join('')}</select></label><div class="talk" id="talk"></div><form id="tf"><label class="sr" for="tt">글로 적기</label><input id="tt" maxlength="200" autocomplete="off" placeholder="글로 적어도 돼요"><button class="btn quiet">번역</button></form>`);
  talking=PJTalk($('talk'),{guest:lang,names:{[lang]:OWN[li(lang)],ko:'한국어'},word:k=>TALK[k],translate})
 }
-const shopFound=w=>{const k=w.trim().toLowerCase();return k?PLACES.map((x,i)=>i).filter(i=>real(i)&&RM[i].hay.includes(k)).slice(0,12).map(i=>`<button type="button" class="row" data-shop="${i}"><span><b>${name(i)}</b><small>${area(i)} · ${RM[i].sub[0]}</small></span>${ic('go')}</button>`).join('')||'<p class="sub">찾는 매장이 없어요.</p>':''};
+const shopFound=w=>{const k=w.toLowerCase().replace(/\s/g,'');return k?PLACES.map((x,i)=>i).filter(i=>real(i)&&(area(i)+' '+RM[i].hay).toLowerCase().replace(/\s/g,'').includes(k)).slice(0,12).map(i=>`<button type="button" class="row" data-shop="${i}"><span><b>${name(i)}</b><small>${area(i)} · ${RM[i].sub[0]}</small></span>${ic('go')}</button>`).join('')||'<p class="sub">찾는 매장이 없어요.</p>':''};
 function shops(){show('매장 고르기',`<label class="field"><span>실제 매장 900곳에서 찾기</span><input id="find-shop" type="search" autocomplete="off" placeholder="매장 이름이나 동네"></label><div class="rows shops" id="shops-found"></div><p class="lab">시연용 매장</p><div class="rows shops">${openNow().sort((a,b)=>waiting(b)-waiting(a)).map(k=>{const n=PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;return `<button type="button" class="row" data-shop="${k}" aria-current="${k===pick()}"><span><b>${name(k)}</b><small>${area(k)}</small></span>${n?`<em class="st wait">새 예약 ${n}</em>`:''}${k===pick()?ic('ok'):''}</button>`}).join('')}</div>`)}
 /* ---- page ---- */
 const waiting=k=>PJBook.all().filter(b=>b.i===k&&b.st==='wait').length;
 // The demo has many shops on one screen, so a booking for another one is pointed out.
-function elsewhere(i){const k=PJBook.all().filter(b=>b.st==='wait'&&b.i!==i).pop()?.i;return k===undefined?'':`<button type="button" class="other" data-shop="${k}"><span><b>${name(k)}에 새 예약이 왔어요</b><small>눌러서 그 매장으로 바꾸기</small></span><em class="st wait">${waiting(k)}건</em>${ic('go')}</button>`}
+function elsewhere(i){const msg=PJBook.chats().filter(m=>m.i!==i&&m.from==='guest'&&!m.read).pop();if(msg)return `<button class="other" data-shop="${msg.i}">${name(msg.i)} · 손님 메시지 ${unread(msg.i)}</button>`;const k=PJBook.all().filter(b=>b.st==='wait'&&b.i!==i).pop()?.i;return k===undefined?'':`<button type="button" class="other" data-shop="${k}"><span><b>${name(k)}에 새 예약이 왔어요</b><small>눌러서 그 매장으로 바꾸기</small></span><em class="st wait">${waiting(k)}건</em>${ic('go')}</button>`}
 function draw(top){
  const i=pick(),n=list(i).filter(b=>b.st==='wait').length,r=$('root'),y=r.scrollTop,dark=document.documentElement.dataset.theme==='dark';
  const f=document.activeElement&&r.contains(document.activeElement)?Object.entries(document.activeElement.dataset)[0]:null;
  const url=new URL(location.href);url.searchParams.set('tab',tab);history.replaceState(null,'',url);
  r.innerHTML=`<header class="pj-head"><button type="button" class="shop" data-shops aria-haspopup="dialog"><span><b>${name(i)}</b>${ic('down')}</span><small>${area(i)}${real(i)?' · 실제 장소':` · ${hm(PLACES[i][3])}~${hm(PLACES[i][4])}`}</small></button><img src="./assets/identity/play-jeju${dark?'':'-ink'}.svg" width="1316" height="318" alt="PLAY JEJU 매장용"></header>
-  <main>${elsewhere(i)}${V[tab](i)}<p class="foot">${real(i)?'실제 장소 정보로 만든 시연이에요. 이 매장과 제휴한 화면이 아니고, 예약도 전달되지 않아요.':'시연용 예시예요. 실제 매장이나 예약이 아니에요.'}</p></main>
+  <main>${elsewhere(i)}${tab==='home'?chatList(i):''}${V[tab](i)}<p class="foot">${real(i)?'실제 장소 정보로 만든 시연이에요. 이 매장과 제휴한 화면이 아니고, 예약도 전달되지 않아요.':'시연용 예시예요. 실제 매장이나 예약이 아니에요.'}</p></main>
   <nav aria-label="매장 메뉴">${[['home','book','오늘 예약'],['guests','talk','손님 대화'],['reviews','star','후기'],['report','shop','내 가게']].map(([k,c,t])=>`<button type="button" data-tab="${k}" ${k===tab?'aria-current="page"':''}>${ic(c)}<span>${t}</span>${k==='home'&&n?`<i aria-label="답할 예약 ${n}건">${n}</i>`:k==='guests'&&unread(i)?`<i aria-label="새 메시지 ${unread(i)}개">${unread(i)}</i>`:''}</button>`).join('')}</nav>
   ${toast?`<div class="toast" role="status"><span>${toast.text}</span>${toast.undo?'<button type="button" data-undo>되돌리기</button>':''}</div>`:''}`;
  r.scrollTop=top?0:y;r.onscroll=()=>r.classList.toggle('scrolled',r.scrollTop>8);r.onscroll();
@@ -211,13 +221,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('close' in x)hide();
  else if('shops' in x)shops();
  else if('undo' in x){const u=toast?.undo;toast=null;u?.();draw()}
- else if(x.shop){shop=+x.shop;save();if(b.classList.contains('other'))tab='home';hide();draw(1)}
+ else if(x.shop){shop=+x.shop;save();currentGuest='';if(b.classList.contains('other'))tab=unread(shop)?'guests':'home';hide();draw(1)}
  else if(x.tab){tab=x.tab;if(!toast?.undo)toast=null;draw(1)}
  else if('info' in x)infoSheet();
  else if('off' in x){shop=pick();save();PJBook.setRule(shop,{off:!!x.off});draw();say(x.off?'예약을 잠시 멈췄어요':'예약을 다시 받아요')}
  else if(x.teams){PJBook.setRule(pick(),{teams:+x.teams});draw();document.querySelector(`[data-teams="${x.teams}"]`)?.focus()}
  else if('rest' in x){PJBook.setRule(pick(),{rest:x.rest?[900,960]:null});draw()}
- else if('chat' in x){chat();draw()}
+ else if('chat' in x){shop=pick();currentGuest=x.chat;chat();draw()}
  else if(x.ready){const q=SHOPQUICK[+x.ready];send(q[0],q[li(lastGuest(pick())?.lang)])}
  else if('draft' in x)draftReply(b);
  else if(x.remsg){const m=PJBook.chats().find(y=>y.id===x.remsg);if(m)turn(m.id,m.text,m.lang,m.from==='shop'?m.to:'ko')}

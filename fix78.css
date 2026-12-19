@@ -1,0 +1,111 @@
+.warn78,.waves78,.note78{display:block!important;white-space:normal!important;overflow:visible!important;line-height:1.45!important;font-size:13px!important;color:#934000!important;word-break:keep-all;overflow-wrap:anywhere;margin:4px 0}.warn78 button,.note78{font-weight:700;text-decoration:underline}.foot78{display:block!important;padding:15px!important;height:auto!important}.eg78{display:inline-block;border-radius:8px;background:#e6f2ff;color:#1253a7;padding:4px 9px}.haru-note span{display:block;text-wrap:balance;word-break:keep-all}.haru-note{white-space:normal!important;line-height:1.35!important;margin:4px 0!important;height:auto!important}.my-trip>.txt{display:block}
+.pref78{display:flex;gap:9px;align-items:center;margin:12px 0;word-break:keep-all}
+#root#root .date78{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px;grid-column:1/-1;font-weight:600;font-size:14px}
+#root#root .date78 input{font:inherit;color:inherit;background:var(--weak);border:0;border-radius:9px;max-width:100%;min-width:0;padding:6px}
+#root#root .quick{grid-template-columns:repeat(4,minmax(0,1fr))}
+#root#root.web .ai-hero .course78,#root#root .course78{list-style:none;margin:0;padding:0}
+#root#root .ai-hero .ai-slide .course78 li,#root#root .course78 li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 14px;position:relative;padding:2px 0;min-width:0;line-height:1.23;font-size:16px}
+#root#root .course78 li::after,#root#root .course78 li::before{content:none!important}
+#root#root .course78 time{color:var(--soft);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#root#root.web .ai-hero .course78 li>button[data-pl],#root#root .course78 button{margin:0;padding:3px 0;background:none;border:none;display:flex;gap:8px;justify-content:space-between;align-items:center;min-width:0;text-align:start;color:inherit;font:inherit}
+#root#root .course78 button>span{min-width:0;flex:1}
+#root#root .course78 button b{display:block;text-wrap:pretty;overflow-wrap:anywhere;word-break:keep-all;white-space:normal;letter-spacing:-.028em}
+#root#root.web .ai-slide .course78 button small,#root#root .course78 button small{display:block;margin:2px 0 0;text-align:left;font-weight:500;color:var(--soft);font-size:13px}
+#root#root .course78 button img{display:block;width:46px;height:46px;object-fit:cover;flex:none;border-radius:12px}
+#root#root .course78 .waves78{grid-column:1/-1;text-align:start;margin:0}
+#root#root .cost78{font-size:12px;color:var(--soft);text-align:end;line-height:1.25}
+#root#root .ai-slide>.btn::before{display:none}
+#root#root.web .ai-hero .ai-slide>.btn{position:static!important;flex:none;white-space:normal;line-height:1.2}
+#root#root .ai-roll .ai-mid{min-width:0}
+#root#root .pv-foot.foot78{padding-bottom:max(16px,env(safe-area-inset-bottom))!important}
+#root#root .pv-pick{max-height:78dvh;overflow:auto}
+#root#root .ai-head h1{min-width:0;word-break:keep-all}
+#root#root .ai-head small{white-space:normal}
+#root#root .ai-now>*{min-width:0}
+#root#root .ai-full{margin:12px}
+#root#root .ai-full .date78{margin-top:10px}
+#root#root .haru-note span span{display:inline-block}
+#root#root .haru-note{overflow-wrap:anywhere}
+#root#root .it:has(.waves78){height:auto}
+#root#root .it .waves78{overflow-wrap:anywhere;white-space:normal}
+html:is(:lang(ja),:lang(zh)) #root :is(button,b,span,p,h1,h2,h3,li,small,strong){word-break:normal!important;line-break:strict;overflow-wrap:break-word}
+html:is(:lang(fr),:lang(es),:lang(vi)) body,html:is(:lang(fr),:lang(es),:lang(vi)) #root *:not(svg,svg *){font-family:Arial,"Segoe UI",sans-serif!important}
+@media(max-width:700px){
+ #root#root .ai-hero .ai-slide{padding-inline:15px}
+ #root#root .ai-hero .feature-copy{min-width:0;width:auto}
+ #root#root .ai-hero .ai-slide .course78 li{font-size:15px}
+ #root#root .ai-hero .ai-track{align-items:stretch}
+ #root#root .ai-hero .ai-mid{scrollbar-width:none}
+ #root#root.web .ai-hero .ai-head{padding-inline:15px;gap:5px}
+ #root#root.web .ai-hero .ai-head small{font-size:11px}
+ #root#root.web .ai-hero .ai-head h1{font-size:17px}
+ #root#root .ai-hero .ai-track .ai-slide button img{width:42px;height:42px}
+ #root#root .ai-hero .ai-slide>.btn{min-height:44px}
+}
+@media(max-width:375px),(max-height:690px){
+ #root#root .ai-hero .ai-track .ai-slide button img{width:34px;height:34px;border-radius:9px}
+ #root#root .ai-hero .ai-slide .course78 li{column-gap:9px;padding:0}
+ #root#root .ai-hero .ai-slide .course78 button small{display:none}
+ #root#root .ai-hero .ai-slide .course78 button{min-height:38px}
+ #root#root .ai-hero .ai-slide .course78 li>button[data-pl]{padding:2px 0}
+ html[data-text] #root#root .ai-hero .ai-track .ai-slide button img{width:29px;height:29px}
+ #root#root .ai-hero .ai-now{font-size:13px}
+}
+
+#root#root .ai-hero .waves78{margin:4px 0;text-align:left}
+#root#root.web .ai-hero .ai-ctl{flex:none}
+#root#root .ai-hero .ai-head small{max-width:50%;overflow-wrap:anywhere}
+#root#root .ai-hero .ai-slide .course78 li>button b{word-break:normal;overflow-wrap:anywhere}
+#root#root .ai-hero .course78 li>button span:lang(ko) b{word-break:keep-all}
+@media(max-width:375px),(max-height:690px){
+ #root#root.web .ai-hero .ai-now{margin:2px 0;padding:0 12px;font-size:calc(12px * min(1.12,var(--fs,1)))}
+ #root#root.web .ai-hero .ai-now .ai-due{min-height:30px;padding:4px 0;margin:0;gap:4px;font-size:inherit}
+ #root#root.web .ai-hero .ai-now p{margin-right:6px}
+ #root#root.web .ai-hero .ai-head{padding-inline:12px}
+ #root#root.web .ai-hero .ai-head h1{font-size:calc(16px * min(var(--fs,1),1.13))}
+ #root#root.web .ai-hero .ai-head small{font-size:calc(11px * min(1.08,var(--fs,1)));padding:3px 5px}
+ #root#root.web .ai-hero .ai-slide{padding-inline:12px}
+ #root#root.web .ai-hero .ai-slide>.btn{min-height:44px}
+ #root#root.web .ai-hero .ai-roll{margin-top:0}
+ #root#root.web .ai-hero .ai-track{margin-top:0}
+ #root#root.web .ai-hero .ai-ctl button{height:26px}
+ #root#root .ai-hero .ai-slide .course78 li{font-size:calc(14px * min(1.18,var(--fs,1)));line-height:1.16}
+ #root#root .ai-hero .ai-slide .course78 li>button[data-pl]{min-height:35px;gap:5px}
+ #root#root .ai-hero .waves78,#root#root .ai-hero .cost78{font-size:calc(12px * min(1.06,var(--fs,1)))!important;line-height:1.22!important}
+}
+@media(max-width:375px) and (max-height:620px){
+ #root#root.web .ai-hero[data-fit="3"]{--scene:78px}
+ #root#root.web .ai-hero[data-fit="3"] .ai-now p:not(:has(strong)){display:none}
+ #root#root.web .ai-hero .feature-copy:has(.ai-roll){padding-top:9px}
+}
+@media(min-width:701px){
+ #root#root.web .feature.ai-hero{grid-template-rows:auto;min-height:0;align-items:stretch;margin-top:10px}
+ #root#root.web .feature.ai-hero .feature-copy{display:flex;flex-direction:column;min-width:0;overflow:hidden;max-height:calc(100dvh - var(--head,64px) - 18px);padding:8px 0 0}
+ #root#root.web .ai-hero :is(.ai-head,.ai-now){flex:none}
+ #root#root.web .ai-hero .ai-roll,#root#root.web .ai-hero .ai-track{flex:1 1 auto;min-height:0}
+ #root#root.web .ai-hero .ai-track{margin-top:2px}
+ #root#root.web .ai-hero .ai-roll{display:flex;flex-direction:column}
+ #root#root.web .ai-hero .ai-slide{min-height:0}
+ #root#root.web .ai-hero .ai-mid{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none}
+ #root#root.web .ai-hero .ai-slide>.btn{margin-top:4px;flex:none}
+}
+
+#root#root.web .dayPhoto78{float:right;display:inline-block;width:40px;height:40px;object-fit:cover;border-radius:10px;margin:0 0 4px 8px}
+#root#root.web .it :is(.back,.why,.waves78){display:block;white-space:normal;overflow:visible;max-height:none}
+#root#root .haru-note span span:lang(ko){white-space:nowrap;font-size:calc(12px * min(var(--fs,1),1.18))}
+#root#root .haru-note span span:not(:lang(ko)){display:block}
+#root#root .haru-top h2{text-wrap:balance;word-break:keep-all}
+@media(max-width:375px){
+ html[data-text=max] #root#root.web .it{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}
+ html[data-text=max] #root#root.web .it .pic{grid-area:1/1;width:100%;height:100px;aspect-ratio:auto}
+ html[data-text=max] #root#root.web .it>div{grid-area:2/1;min-width:0}
+ html[data-text=max] #root#root.web .it b,html[data-text=max] #root#root.web .pv-head h2{word-break:keep-all;overflow-wrap:anywhere;white-space:normal;line-height:1.3}
+ html[data-text=max] #root#root.web .haru-top{gap:6px;padding-inline-end:0}
+ html[data-text=max] #root#root.web .haru-top .haru{width:40px;height:40px}
+ html[data-text=max] #root#root.web .haru-top h2{font-size:calc(18px * min(1.14,var(--fs,1)))}
+}
+@media(max-width:700px) and (max-height:480px){
+ #root#root.web .ai-hero{--scene:0px!important}
+ #root#root.web .ai-hero .match-visual,#root#root.web .ai-hero .haru-tip,#root#root.web .ai-hero .ai-now p{display:none}
+ #root#root.web .ai-hero .feature-copy:has(.ai-roll){padding-top:5px;max-height:calc(100dvh - var(--head) - var(--dock) + 4px)}
+}

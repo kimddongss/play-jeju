@@ -62,7 +62,7 @@ const tel=v=>esc(v).replace(/☏(064-\d{3}-\d{4})/g,'<a href="tel:$1">$1</a>');
 const enc=v=>encodeURIComponent(encodeURIComponent(v));
 const cache=new Map();
 function data(file){
- if(!cache.has(file))cache.set(file,fetch('./transit/'+file+'.json?v=32').then(r=>{
+ if(!cache.has(file))cache.set(file,fetch('./transit/'+file+'.json?v=78-diet').then(r=>{
    if(!r.ok)throw Error('BIS '+r.status);
    return r.json()
  }).catch(e=>{cache.delete(file);throw e}));
