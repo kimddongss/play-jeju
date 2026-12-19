@@ -1,9 +1,9 @@
 const JEJUTEXT={
  "saveDiet": [
-  "마이에 저장할까요?",
-  "Save to My profile?",
+  "여행 정보에 저장할까요?",
+  "Save to my trip details?",
   "บันทึกในโปรไฟล์ไหม",
-  "マイページに保存しますか？",
+  "旅行情報に保存しますか？",
   "保存到我的资料？",
   "儲存到我的資料？",
   "Lưu vào hồ sơ của bạn?",
@@ -230,17 +230,6 @@ const JEJUTEXT={
   "Ver historias de Jeju al abrir",
   "Afficher une histoire de Jeju à l’ouverture"
  ],
- "storyMatch": [
-  "고른 취향으로 제주 이야기 골라 보기",
-  "Pick stories using my interests",
-  "เลือกเรื่องตามความสนใจ",
-  "好みに合わせて物語を選ぶ",
-  "按兴趣选择济州故事",
-  "依興趣選擇濟州故事",
-  "Chọn chuyện theo sở thích",
-  "Historias según mis intereses",
-  "Histoires selon mes goûts"
- ],
  "adMatch": [
   "고른 취향으로 맞춤 광고 보기",
   "Use my interests for personalized ads",
@@ -273,61 +262,6 @@ const JEJUTEXT={
   "Tiếp tục",
   "Continuar",
   "Continuer"
- ],
- "preview78": [
-  "여는 화면 시연",
-  "Opening demo",
-  "ทดลองหน้าเปิด",
-  "起動画面デモ",
-  "开屏演示",
-  "開場示範",
-  "Thử màn hình mở đầu",
-  "Demo de inicio",
-  "Démo d’ouverture"
- ],
- "new78": [
-  "처음 방문",
-  "First visit",
-  "ครั้งแรก",
-  "初回訪問",
-  "首次访问",
-  "首次造訪",
-  "Lần đầu",
-  "Primera visita",
-  "Première visite"
- ],
- "seaFan": [
-  "바다를 좋아하는 재방문자",
-  "Returning sea lover",
-  "กลับมาอีกครั้ง ชอบทะเล",
-  "海好きのリピーター",
-  "喜欢大海的回访者",
-  "喜愛大海的回訪者",
-  "Khách quay lại thích biển",
-  "Vuelve un amante del mar",
-  "Retour d’un passionné de mer"
- ],
- "backMe": [
-  "내 정보로 돌아가기",
-  "Restore my information",
-  "กลับไปใช้ข้อมูลของฉัน",
-  "自分の情報に戻す",
-  "恢复我的信息",
-  "還原我的資料",
-  "Khôi phục thông tin",
-  "Restaurar mis datos",
-  "Rétablir mes données"
- ],
- "demoAsk": [
-  "여행 정보를 잠시 보관하고 시연을 시작할까요?",
-  "Save your trip temporarily and start the demo?",
-  "เก็บข้อมูลการเดินทางชั่วคราวและเริ่มทดลองไหม",
-  "旅行情報を一時保存してデモを始めますか？",
-  "暂存旅行信息并开始演示吗？",
-  "暫存旅行資料並開始示範嗎？",
-  "Tạm lưu chuyến đi và bắt đầu xem thử?",
-  "¿Guardar tu viaje temporalmente e iniciar la demo?",
-  "Conserver vos données et lancer la démo ?"
  ],
  "football1": [
   "제주를 뒤흔드는",

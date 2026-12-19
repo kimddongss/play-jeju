@@ -9,3 +9,5 @@
 #opening>img:last-child{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(5% + env(safe-area-inset-bottom));width:min(32cqw,24cqh)}
 #opening:focus-visible{outline:3px solid white;outline-offset:-5px}
 @media(orientation:landscape){#opening>img:first-child{object-position:50% 28%!important}#opening>span{bottom:10%}#opening>img:last-child{left:auto;transform:none;right:6%;bottom:10%}}
+
+#opening>i{position:absolute;top:max(18px,calc(env(safe-area-inset-top) + 10px));right:16px;padding:4px 9px;border-radius:8px;background:#02070e99;font:600 12px/1.4 var(--h,inherit);font-style:normal;letter-spacing:0}

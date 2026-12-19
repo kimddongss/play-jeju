@@ -17,7 +17,7 @@
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
   // Older cached documents can request this script before gaining data-release.
-  const release = document.documentElement.dataset.release || '78-diet';
+  const release = document.documentElement.dataset.release || '79-trip';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('device.css?v='+release+'&rev=handset2', base);
@@ -147,35 +147,18 @@
     // 앱 첫 실행 장면만 배경화면에서 시작한다. 장소 링크와 매장용 앱은 바로 연다.
     const home = scene.querySelector('.pj-home'), icon = home.querySelector('button');
     const plain = room.matches && !/shop\.html$/.test(url.pathname) && url.searchParams.get('tab') === 'home' && !url.searchParams.has('place');
+    // The handset shows the same standing clock as the app inside it.
+    const phoneClock = () => { let n = 690; try { const c = JSON.parse(localStorage.getItem('pj-me'))?.clock; if (Number.isInteger(c)) n = c; } catch {} return String(n / 60 | 0).padStart(2, 0) + ':' + String(n % 60).padStart(2, 0); };
     const open = () => { icon.disabled = true; home.classList.add('go'); try { sessionStorage.removeItem('pj-opened'); } catch {} frame.src = url.href; };
     const rest = () => { frame.removeAttribute('src'); frame.hidden = true; icon.disabled = false; home.hidden = false; home.classList.remove('go'); scene.classList.add('opening','resting');
       const demoTime=url.searchParams.get('demoTime')||'';
-      home.querySelector('time').textContent = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(demoTime) ? demoTime : new Date().toLocaleTimeString('ko', {timeZone:'Asia/Seoul',hour:'2-digit', minute:'2-digit', hour12:false}); };
+      home.querySelector('time').textContent = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(demoTime) ? demoTime : phoneClock(); };
     addEventListener('message', e => {
       if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data?.pjOpening) return;
       const m = e.data.pjOpening; if (m.startsWith('show') || m.startsWith('skip') || m === 'end') { frame.hidden = false; home.hidden = true; scene.classList.remove('resting'); }
       scene.classList.toggle('opening', m.startsWith('show'));
     });
     icon.onclick = open;
-    const set = document.createElement('div'); set.className = 'pj-visit';
-    const language=['ko','en','th','ja','zh-Hans','zh-Hant','vi','es','fr'].indexOf(url.searchParams.get('lang')||localStorage.getItem('pj-lang')||'ko');
-    const t=k=>get78(Math.max(0,language),k),backup='pj-preview-backup';
-    const keys=['pj-asked','pj-me','pj-plan','pj-open-me','pj-open-seen','pj-open-off','pj-ad-me','pj-open-use','pj-open-manual','pj-lang','pj-text','pj-saved','pj-theme','pj-bookings','pj-chat','pj-asks','pj-guest','pj-day','pj-people','pj-menu-names','pj-open-next'];
-    set.innerHTML='<b>'+t('preview78')+'</b>'+['new78','seaFan','backMe'].map(k=>'<button type="button">'+t(k)+'</button>').join('');
-    if(plain)scene.append(set);
-    const buttons=set.querySelectorAll('button'),sync=()=>buttons[2].hidden=!localStorage.getItem(backup);sync();
-    buttons.forEach((b,i)=>b.onclick=()=>{
-     if(i!==2&&!confirm(t('demoAsk')))return;
-     if(i===2){
-      const old=JSON.parse(localStorage.getItem(backup)||'null');if(!old)return;
-      rest();for(const [k,v] of Object.entries(old))v===null?localStorage.removeItem(k):localStorage.setItem(k,v);
-      localStorage.removeItem(backup);sync();open();return
-     }
-     if(!localStorage.getItem(backup))localStorage.setItem(backup,JSON.stringify(Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]))));
-     rest();keys.forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('pj-plan');
-     if(i){localStorage.setItem('pj-asked','1');localStorage.setItem('pj-open-me','1');localStorage.setItem('pj-me',JSON.stringify({age:'20',who:'c',n:2,area:'gujwa',stay:'gujwa',likes:['sea']}))}
-     sync()
-    });
     if (plain) rest(); else frame.src = url.href;
     room.addEventListener('change', e => {
       if (!e.matches && !home.hidden && !icon.disabled) open();
@@ -231,8 +214,8 @@ function mountScubaMascot() {
     // Switch the pair together. If either download fails, keep the original scene.
     if (!scubaScene) {
       const diver = new Image(), ocean = new Image();
-      diver.src = './assets/identity/haru-travel-scuba.webp?v=78-diet';
-      ocean.src = './assets/identity/haru-coast-scuba.webp?v=78-diet';
+      diver.src = './assets/identity/haru-travel-scuba.webp?v=79-trip';
+      ocean.src = './assets/identity/haru-coast-scuba.webp?v=79-trip';
       scubaScene = Promise.all([diver.decode(), ocean.decode()])
         .then(() => ({diver, ocean})).catch(() => { scubaScene = null; return null; });
     }

@@ -1,0 +1,89 @@
+/* Trip stage on the home card */
+#root#root .steps79{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;list-style:none;margin:8px 0 0;padding:0 20px;flex:none}
+#root#root .steps79 li{min-width:0;text-align:center}
+#root#root .steps79 i{display:block;height:5px;border-radius:4px;background:color-mix(in srgb,var(--soft) 22%,transparent)}
+#root#root .steps79 :is(.done,.cur79) i{background:var(--link)}
+#root#root .steps79 span{display:block;margin-top:4px;font-size:calc(12px * min(var(--fs,1),1.04));line-height:1.25;font-weight:600;color:var(--soft);word-break:keep-all;overflow-wrap:anywhere}
+#root#root .steps79 .cur79 span{color:var(--link);font-weight:800}
+/* Bags, and what to settle before leaving */
+#root#root .bag79 h2{margin:0 0 6px;word-break:keep-all;text-wrap:balance}
+#root#root .bag79 button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+#root#root .bag79 button:last-child{border:0}
+#root#root .bag79 button>span{flex:1;min-width:0}
+#root#root .bag79 b{display:block;font-size:16px;font-weight:720;line-height:1.35}
+#root#root .bag79 small{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--soft);word-break:keep-all;overflow-wrap:anywhere}
+#root#root .bag79 em{flex:none;padding:9px 13px;border-radius:11px;background:#fff0e2;color:#a63f00;font-size:14px;font-weight:750;font-style:normal;white-space:nowrap}
+#root#root .bag79 [aria-pressed=true] em{background:var(--link);color:var(--surface)}
+#root#root .bag79 .i{flex:none;width:20px;height:20px;color:var(--soft)}
+html[data-theme=dark] #root#root :is(.bag79 em,.put79){background:#4a2c12;color:#ffc08a}
+/* Days */
+#root#root .days79{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}
+#root#root .days79::-webkit-scrollbar{display:none}
+#root#root .days79 button{flex:1 0 76px;min-height:58px;padding:8px 6px;border:0;border-radius:15px;background:var(--surface);color:var(--ink);font:inherit;text-align:center;cursor:pointer}
+#root#root .days79 b{display:block;font-size:15px;font-weight:750;white-space:nowrap}
+#root#root .days79 small{display:block;margin-top:1px;font-size:13px;color:var(--soft);white-space:nowrap}
+#root#root .days79 [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--link);background:color-mix(in srgb,var(--link) 9%,var(--surface))}
+#root#root .days79 :disabled{opacity:.45;cursor:default}
+#root#root.web .my-head h1{flex:1;min-width:0}
+#root#root.web .info79{width:auto;display:flex;align-items:center;gap:7px;padding:0 16px 0 13px;border-radius:24px;font-size:15px;font-weight:700;white-space:nowrap}
+#root#root.web .info79 svg{width:21px;height:21px}
+/* Timetable */
+#root#root .line79{margin:0}
+#root#root .line79 b{word-break:keep-all;overflow-wrap:anywhere}
+#root#root .line79 :is(.fix79,.bags79)::after{background:var(--ink)}
+#root#root .line79 .fix79 button{display:flex;align-items:center;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--soft) 17%,var(--surface))}
+#root#root .line79 .fix79 b,#root#root .line79 .bags79 b{margin:0;font-size:16px}
+#root#root .line79 .bags79 .line-box{background:var(--wash)}
+#root#root .tag79{flex:none;padding:3px 8px;border-radius:7px;background:color-mix(in srgb,var(--soft) 24%,var(--surface));font-size:13px;font-style:normal;font-weight:700;white-space:nowrap}
+#root#root .line79 .gap79::after{background:var(--surface);box-sizing:border-box;border:3px solid var(--link)}
+#root#root .line79 .gap79 button{border:2px dashed color-mix(in srgb,var(--link) 50%,transparent);background:none;color:var(--link)}
+#root#root .line79 .gap79 b{font-size:16px;margin:0}#root#root .line79 .gap79 small{color:inherit}
+#root#root .line79 .own79 em{color:var(--soft)}
+#root#root .line79 .past79{opacity:.6}
+#root#root .acts79{display:flex;flex-wrap:wrap;gap:0 4px}
+#root#root .line79 .acts79 .line-out{min-height:44px;text-decoration:none;color:var(--soft)}
+#root#root .line79 .acts79 [data-ed79]{color:var(--link);font-weight:750}
+#root#root.web .add79{display:grid;gap:2px;width:100%;min-height:58px;margin-top:12px;padding:10px 14px;white-space:normal;line-height:1.35}
+#root#root.web .add79 small{font-size:13.5px;font-weight:500;color:var(--soft)}
+/* Fill a gap */
+#root#root .fill79{display:grid}
+#root#root .fill79 article{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+#root#root .open79{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:60px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+#root#root .open79 .pic{flex:none;width:56px;height:56px;border-radius:14px;overflow:hidden}
+#root#root .open79 .pic img{width:100%;height:100%;object-fit:cover}
+#root#root .open79>span:last-child{min-width:0}
+#root#root .open79 b{display:block;font-size:16px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+#root#root .open79 small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--soft)}
+#root#root .put79{flex:none;max-width:42%;min-height:44px;padding:8px 12px;border:0;border-radius:12px;background:#fff0e2;color:#a63f00;font:inherit;font-size:14px;font-weight:750;line-height:1.25;cursor:pointer;word-break:keep-all}
+/* Time of one entry */
+#root#root .time79{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:8px;align-items:end;margin:14px 0 10px}
+#root#root.web .time79 .btn{width:100%;min-height:52px;margin:0;padding:6px;font-size:14px;line-height:1.25;white-space:normal;word-break:keep-all}
+#root#root .time79 label{display:grid;gap:4px;min-width:0;text-align:center}
+#root#root .time79 label span{font-size:13px;font-weight:650;color:var(--soft)}
+#root#root .time79 select{width:100%;min-height:52px;text-align-last:center;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+#root#root .my-trip input[type=date]{width:100%;min-width:0;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;box-sizing:border-box}
+#root#root .date78 select{min-height:44px;max-width:100%}
+#root#root .ai-full .btn{width:100%;margin-top:12px}
+#root#root .sch.day h2 small{font-size:14px;font-weight:600;color:var(--soft)}
+@media(max-width:700px){
+ #root#root .steps79{padding:0 15px;margin-top:6px}
+ #root#root .my-page .sch.day{padding-inline:14px}
+ #root#root .line79 li{column-gap:26px;grid-template-columns:48px minmax(0,1fr)}
+ #root#root .line79 li::before,#root#root .line79 li::after{left:61px}
+ html[data-text] #root#root .line79 li{grid-template-columns:60px minmax(0,1fr);column-gap:24px}
+ html[data-text] #root#root .line79 li::before,html[data-text] #root#root .line79 li::after{left:72px}
+}
+@media(max-width:375px),(max-height:690px){
+ #root#root .steps79{padding:0 12px;margin-top:3px}
+ #root#root .steps79 i{height:4px}#root#root .steps79 span{margin-top:2px;font-size:11.5px}
+}
+html[data-text=max] #root#root .fill79 article{flex-wrap:wrap}html[data-text=max] #root#root .put79{max-width:none;width:100%}
+html[data-text=max] #root#root .time79{grid-template-columns:1fr 1fr}html[data-text=max] #root#root .time79 label{grid-column:1/-1;grid-row:1}
+
+#root#root .line79 .visit .dayPhoto78{order:0;margin:0 0 0 auto;float:none}
+#root#root.web #body.home .bag79{order:-1}
+#root#root .put79,#root#root .pj-dock span{text-wrap:balance}
+html[data-text=max] #root#root.web .pj-dock a span{font-size:11.5px;letter-spacing:-.03em;overflow-wrap:normal;word-break:normal}
+@media(max-width:340px){#root#root .fill79 article{flex-wrap:wrap}#root#root .put79{max-width:none;width:100%}}
+html:is(:lang(es),:lang(fr),:lang(en)) #root#root .steps79 span{overflow-wrap:normal}
+html[data-text] #root#root .steps79 span{font-size:12px;letter-spacing:-.02em}

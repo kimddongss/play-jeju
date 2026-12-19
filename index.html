@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="78-diet"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="79-trip"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -70,7 +70,7 @@ label{display:grid;gap:5px;font-size:14px;font-weight:600}select,input[type=text
 .tabs .story-link{flex-direction:column;gap:2px;font-size:13px;line-height:1.15;color:var(--soft)}
 .story-link:hover{background:var(--raised);color:#ffab61}
 @media(max-width:860px){.wh nav .story-link{flex:1}.wh nav .story-link,.wh nav button{padding-inline:5px}}
-</style><link rel="stylesheet" href="./navigation.css?v=78-diet"></head><body>
+</style><link rel="stylesheet" href="./navigation.css?v=79-trip"></head><body>
 <dialog id="demo-panel" aria-labelledby="demo-name">
  <div class="dialog-title"><h2 id="demo-name">시연 설정</h2><button type="button" data-a="closeDemo" aria-label="닫기">×</button></div>
  <div id="demo"></div>
@@ -267,22 +267,23 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
   }
 }
 </style>
-<link rel="stylesheet" href="./service.css?v=78-diet">
-<link rel="stylesheet" href="./transit/bus.css?v=78-diet">
-<link rel="stylesheet" href="./structure.css?v=78-diet">
-<link rel="stylesheet" href="./light.css?v=78-diet">
-<link rel="stylesheet" href="./layout.css?v=78-diet">
-<link rel="stylesheet" href="./place.css?v=78-diet">
+<link rel="stylesheet" href="./service.css?v=79-trip">
+<link rel="stylesheet" href="./transit/bus.css?v=79-trip">
+<link rel="stylesheet" href="./structure.css?v=79-trip">
+<link rel="stylesheet" href="./light.css?v=79-trip">
+<link rel="stylesheet" href="./layout.css?v=79-trip">
+<link rel="stylesheet" href="./place.css?v=79-trip">
 <style>.match-visual{display:contents}.phone-only{display:none}</style>
-<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=78-diet">
-<link rel="stylesheet" href="./pickup.css?v=78-diet">
-<link rel="stylesheet" href="./talk.css?v=78-diet">
-<link rel="stylesheet" href="./shape.css?v=78-diet">
-<link rel="stylesheet" href="./stays.css?v=78-diet">
-<link rel="stylesheet" href="./opening.css?v=78-diet">
-<link rel="stylesheet" href="./fix78.css?v=78-diet&amp;rev=2">
-<script defer src="./pickup.js?v=78-diet"></script>
-<script defer src="./transit/bus.js?v=78-diet"></script>
+<link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=79-trip">
+<link rel="stylesheet" href="./pickup.css?v=79-trip">
+<link rel="stylesheet" href="./talk.css?v=79-trip">
+<link rel="stylesheet" href="./shape.css?v=79-trip">
+<link rel="stylesheet" href="./stays.css?v=79-trip">
+<link rel="stylesheet" href="./opening.css?v=79-trip">
+<link rel="stylesheet" href="./fix78.css?v=79-trip&amp;rev=2">
+<link rel="stylesheet" href="./journey79.css?v=79-trip">
+<script defer src="./pickup.js?v=79-trip"></script>
+<script defer src="./transit/bus.js?v=79-trip"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
  <defs>
@@ -352,16 +353,17 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
  </defs>
 </svg>
 <main id="root"></main>
-<script src="./opening.js?v=78-diet"></script>
-<script src="./places.js?v=78-diet"></script>
-<script src="./real.js?v=78-diet"></script>
-<script src="./diet78.js?v=78-diet&amp;rev=2"></script>
-<script src="./words78.js?v=78-diet"></script>
-<script src="./people.js?v=78-diet"></script>
-<script src="./book.js?v=78-diet"></script>
-<script src="./stays.js?v=78-diet"></script>
-<script src="./talk.js?v=78-diet"></script>
-<script src="./device.js?v=78-diet&amp;rev=handset2"></script>
+<script src="./opening.js?v=79-trip"></script>
+<script src="./places.js?v=79-trip"></script>
+<script src="./real.js?v=79-trip"></script>
+<script src="./diet78.js?v=79-trip&amp;rev=2"></script>
+<script src="./words78.js?v=79-trip"></script>
+<script src="./words79.js?v=79-trip"></script>
+<script src="./people.js?v=79-trip"></script>
+<script src="./book.js?v=79-trip"></script>
+<script src="./stays.js?v=79-trip"></script>
+<script src="./talk.js?v=79-trip"></script>
+<script src="./device.js?v=79-trip&amp;rev=handset2"></script>
 <script>if(!window.pjDevice){
 if(window!==window.top&&new URLSearchParams(location.search).has("pjScreen"))document.documentElement.setAttribute("data-handset","");
 const ux78=(...a)=>get78(S.lang,...a);
@@ -396,7 +398,7 @@ const browserLang=()=>{
   return 1;
 };
 const QL=L.indexOf(launch.get('lang')),DEFAULT_LANG=browserLang();
-let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'day',...parsePage(launch),who:'',n:2,area:'all',stay:'aewol',lodge:null,no:[],noText:'',noKo:'',alg:false,tell:false,likes:[],person:'',first:[],cin:'',nights:1,stq:'',stt:'',stn:15,ask:-1,mail:null,talkTo:null,due:{k:'bed',t:1260},age:'unknown',consent:false,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plans:[],games:[],thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,tip:true,undo:null,push:null,queue:[],unread:false,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1,sky:'',month:0,temp:null,need:''};
+let S={view:'web',lang:QL<0?DEFAULT_LANG:QL,sc:'day',...parsePage(launch),who:'',n:2,area:'all',stay:'aewol',lodge:null,no:[],noText:'',noKo:'',alg:false,tell:false,likes:[],person:'',first:[],cin:'',nights:1,stq:'',stt:'',stn:15,ask:-1,mail:null,talkTo:null,due:{k:'bed',t:1260},trip:null,clock:690,own:[],mv:'',late79:'',age:'unknown',consent:false,type:'split',loc:'kr',ev:{name:'제주 국제 오픈',raw:RAW},name:'제주 국제 오픈',raw:RAW,plans:[],games:[],thanks:-1,log:[],draft:'',ot:'ov',nt:-1,ice:40,iced:false,done:[],nh:[],ok:false,chat:false,toast:'',seen:-1,tip:true,undo:null,push:null,queue:[],unread:false,gt:-1,gm:-1,mode:'list',ty:-1,mp:-1,sky:'',month:0,temp:null,need:''};
 const T={
 nb:['이웃','Neighbors','เพื่อนบ้าน','ご近所'],
 nextg:['다음 경기','Next game','แข่งนัดถัดไป','次の試合'],left:['{n}분 남음','{n} min left','เหลือ {n} นาที','残り{n}分'],
@@ -546,7 +548,7 @@ const canEat=(i,no=S.no)=>{
 const needsBroth=i=>PT[i]===3&&!!RM[i]&&/국수|찌개|죽|우동|라면|국밥|탕|육수/.test(wordsOf(i));
 const halla78=i=>/한라산 탐방/.test(RM[i]?.sub[0]||'')||/한라산.*(?:탐방|등산)/.test(PL[i]?.[0]?.[0]||'');
 const dive78=i=>/다이빙|스쿠버/.test((RM[i]?.sub[0]||'')+PL[i]?.[0]?.[0]);
-const blocked78=i=>halla78(i)?'halla':S.due.k==='flight'&&dive78(i)?'flight':'';
+const blocked78=i=>halla78(i)?'halla':dive78(i)&&(dueNow().k==='flight'||addDay79(tripDate(),1)===S.trip.d)?'flight':'';
 const stop78=i=>blocked78(i)==='halla'?'<a class="note78" href="https://visithalla.jeju.go.kr/contents/contents.do?id=49" target="_blank" rel="noopener noreferrer">'+ux78('halla')+' ↗</a>':blocked78(i)?'<span class="note78">'+ux78('flight')+'</span>':'';
 const sea78=i=>atSea(i)?'<small class="waves78">'+ux78('waves')+'</small>':'';
 function warn78(q){
@@ -554,9 +556,9 @@ function warn78(q){
  if(k.over.length)a.push(ux78('overlap'));
  if(k.leave<nowAt())a.push(ux78('past78'));
  if(k.home>k.next.t-k.next.pad||k.leave<k.prev.e&&k.prev.e>nowAt())a.push(ux78('late78'));
- if(skyBad(q.i))a.push(say4('skyWarn'));
+ if(skyBad(q.i))a.push(say4('skyWarn'));if(carry79(q.i,q.at))a.push(ux78('carryNo'));
  if(blocked78(q.i))a.push(stop78(q.i));
- return a.length?`<div class="warn78">${a.join(' ')} ${blocked78(q.i)?'':`<button type="button" data-move78="${q.i}">${ux78('reschedule')}</button>`}</div>`:''
+ return a.length?`<div class="warn78">${a.join(' ')} ${blocked78(q.i)?'':`<button type="button" data-ed79="q${q.i}">${ux78('reschedule')}</button>`}</div>`:''
 }
 const LIKE={sea:i=>PT[i]===5,walk:i=>PT[i]===0,make:i=>PT[i]===2||/감귤 농장|차 체험|커피 체험|우쿨렐레|한복/.test(RM[i].sub[0]),ride:i=>PT[i]===4,show:i=>/박물관|미술관|미디어아트|공연장|역사와|근현대사|아쿠아리움/.test(RM[i].sub[0]),cafe:i=>isCafe(i),photo:i=>NEEDS.photo(i)};
 // What does not suit this person is left out of the plans and of Harubang's answers, and sinks in the lists. A search still finds it.
@@ -580,16 +582,17 @@ const monthName=()=>S.lang&&[1,7,8].includes(S.lang)?new Intl.DateTimeFormat(L[S
 const seoul78=()=>new Date(Date.now()+32400000).toISOString(),today78=()=>seoul78().slice(0,10);
 const demo78=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(launch.get('demoTime')||'')?launch.get('demoTime'):'';
 const tripDate=()=>S.day78||today78(),md78=()=>tripDate().slice(5).replace('-','/');
-const dayControl78=()=>`<label class="date78"><span>${ux78('planDay')}</span><input type="date" min="${today78()}" value="${tripDate()}" data-day78="1"></label>`;
+const dayControl78=()=>`<label class="date78"><span>${ux78('planDay')}</span><select data-day78="1">${opt(openDays79().map(x=>[x,`${ux78('dayN',dayNo79(x))} · ${md79(x)} ${week79(x)}`]),tripDate())}</select></label>`;
 const area78=()=>S.areas78?.[S.tab]??S.area;
 function selectDay78(day){
- if(!/^\d{4}-\d\d-\d\d$/.test(day)||day<today78())return;
+ if(!/^\d{4}-\d\d-\d\d$/.test(day)||day<today78()||day<S.trip.a||day>S.trip.d)return;
  rememberPlan();restoreDay78(day);linkShops();rememberPlan();aiAt=0
 }
 function stored78(){try{return JSON.parse(localStorage.getItem('pj-plan'))||{}}catch{return {}}}
 function restoreDay78(day){
  const saved=stored78(),p=saved.days?.[day]||(!saved.days?saved:{});
  S.day78=day;S.games=Array.isArray(p.games)?p.games.filter(k=>/^(\d+|j):\d+$/.test(k)&&gameOf(k)):[];
+ S.own=Array.isArray(p.own)?p.own.filter(ownOk79):[];
  S.plans=Array.isArray(p.plans)?p.plans.filter(q=>PL[q?.i]&&Number.isInteger(q.at)):[];
  placeMemo.key=''
 }
@@ -639,7 +642,7 @@ for(let i=REAL_FROM;i<PLACES.length;i++)PLACE_PHOTOS[i]=realPhoto(i);
 const tileArt=k=>{const [a,b]=TILE[k];return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="508" height="508" viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path fill="url(#g)" d="M0 0h24v24H0z"/><g transform="translate(7.500 7.500) scale(.375)" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="${k==6?CUP:ICO['ty'+k]}"/></g></svg>`)};
 const placePhoto=i=>{const img=`<img class="place-photo" src="${photoURL(PLACE_PHOTOS[i])}" width="508" height="508" alt="" loading="lazy" decoding="async">`;return S.view==='web'?`<span class="pic">${img}</span>`:img}
 /* 아이콘: 설정(톱니바퀴), 공지(벨), AI(스파클) 추가 및 교체 */
-const ICO={
+const ICO={cal79:'M5 5h14a1.500 1.500 0 0 1 1.500 1.500v12A1.500 1.500 0 0 1 19 20H5a1.500 1.500 0 0 1-1.500-1.500v-12A1.500 1.500 0 0 1 5 5zM3.500 10h17M8 3v4M16 3v4M8 14h3M8 17h6',
   forward:'M4 12h16M13 5l7 7-7 7',chevron:'M9 5l7 7-7 7',
   horse:'M5 21c0-4 4-6 6-9l-6 2-2-3 5-6V2l4 2c6 0 9 8 9 17H5zM10 8h.01M13 4q5 5 4 12',
   mask:'M4 8h12q2 0 2 2v4q0 4-4 4h-1l-3-4-3 4H6q-4 0-4-4v-4q0-2 2-2zM22 3v11q0 8-8 8h-3M7 11l-2 2',
@@ -692,7 +695,7 @@ const SPOT={stay:['숙소','Your stay','ที่พัก','宿','住处','住�
 const PAD={bed:0,room:0,flight:90};
 const lodgeName=h=>esc(S.lang&&h.en?h.en:h.ko);
 const staySpot=()=>S.lodge?{name:lodgeName(S.lodge),ko:S.lodge.ko,xy:S.lodge.xy,addr:S.lodge.addr}:{name:p(SPOT.stay),ko:'숙소',xy:AREA[S.stay][1],addr:cityOf(S.stay)+' 예시로 1'};
-const dueSpot=()=>S.due.k==='flight'?{name:p(SPOT.air),ko:'제주국제공항',xy:[33.5070,126.4930],addr:'제주특별자치도 제주시 공항로 2'}:staySpot();
+const dueSpot=()=>dueNow().k==='flight'?airSpot79():staySpot();
 const placeSpot=i=>({name:p(PL[i][0]),ko:PL[i][0][0],xy:PXY[i],addr:ADDR[i]});
 const matchSpot=m=>m.join?{name:areaName(m.area),ko:AREA[m.area][0][0],xy:AREA[m.area][1],addr:cityOf(m.area)}:{name:esc(nm(m.v)),ko:m.v,xy:VXY[m.v]||AREA.jeju[1],addr:VADDR[m.v]||''};
 // Medium taxi: 4,300 won for 2 km, then 100 won per 126 m, 120 won past 20 km, a fifth more from 23:00 to 04:00.
@@ -703,16 +706,16 @@ function fare(a,b,at=nowAt()){
  return{text:say4('fareN',{a:low,b:high}),cars}
 }
 const cap=n=>n&&n[0].toUpperCase()+n.slice(1);
-const dur=i=>PL[i][2]+PL[i][3],nowAt=()=>tripDate()>today78()?0:tripDate()<today78()?1440:mi(demo78||seoul78().slice(11,16)),up10=n=>Math.ceil(n/10)*10;
+const dur=i=>PL[i][2]+PL[i][3],nowAt=()=>tripDate()>today78()?0:tripDate()<today78()?1440:clock79(),up10=n=>Math.ceil(n/10)*10;
 const gameOf=k=>{const [g,m]=k.split(':');
  if(g==='j'){const x=JOIN[+m];return x&&{...x,join:true,k,g,i:+m,t:mi(x.h),title:p(x.n),where:areaName(x.area)}}
  const T0=TN[g]===undefined?null:tour(+g),x=T0?.g.find(y=>y.i===+m);return x&&{...x,k,g:+g,T0,title:vs(x),where:esc(nm(x.v))}};
 const myGames=()=>S.games.map(gameOf).filter(Boolean).sort((a,b)=>a.d.localeCompare(b.d)||a.t-b.t);
 const isToday=m=>(m.join||m.g===0)&&m.d===md78();
 const planOf=i=>S.plans.find(q=>q.i===i),planEnd=q=>q.at+dur(q.i);
-const dueStop=()=>({t:S.due.t,e:1440,pad:PAD[S.due.k],spot:dueSpot(),name:say4(S.due.k),due:1});
-const stops=(plans=S.plans)=>[...plans.filter(q=>booking(q)?.st!=='no').map(q=>({t:q.at,e:planEnd(q),pad:0,spot:placeSpot(q.i),name:p(PL[q.i][0]),q})),
- ...myGames().filter(isToday).map(m=>({t:m.t,e:m.t+(m.join?90:120),pad:10,spot:matchSpot(m),name:m.title,m})),dueStop()].sort((a,b)=>a.t-b.t);
+const dueStop=()=>{const u=dueNow();return{t:u.t,e:1440,pad:PAD[u.k],spot:dueSpot(),name:say4(u.k),due:1}};
+const stops=(plans=S.plans)=>{const all=[...fixed79(),...ownStops79(),...plans.filter(q=>booking(q)?.st!=='no').map(q=>({t:q.at,e:planEnd(q),pad:0,spot:placeSpot(q.i),name:p(PL[q.i][0]),q})),
+ ...myGames().filter(isToday).map(m=>({t:m.t,e:m.t+(m.join?90:120),pad:10,spot:matchSpot(m),name:m.title,m}))].sort((a,b)=>a.t-b.t);let at=origin79().spot;for(const s of all)at=s.spot=s.spot||at;return [...all,dueStop()]};
 // A shop may be off today, on a break, or already looking after as many parties as it can.
 function closedBy(i,at,end){
  if(!bookable(i))return'';const r=rulesNow[i];if(r?.off)return'off';if(r?.rest&&at<r.rest[1]&&end>r.rest[0])return'rest';
@@ -720,13 +723,13 @@ function closedBy(i,at,end){
 }
 // One visit starting at a given time: where you come from, where you go next, and what gets in the way.
 function trip(i,at,L=stops()){
- const all=L.filter(s=>s.q?.i!==i),end=at+dur(i),prev=all.filter(s=>!s.due&&s.t<=at).pop()||{e:nowAt(),spot:staySpot()},next=all.find(s=>s.t>at||s.due);
+ const all=L.filter(s=>s.q?.i!==i),end=at+dur(i),was=all.filter(s=>!s.due&&s.t<=at).pop()||origin79(),prev={...was,e:Math.max(was.e,nowAt())},next=all.find(s=>s.t>at||s.due);
  const go=ride(prev.spot.xy,PXY[i]),on=ride(PXY[i],next.spot.xy),leave=at-go,home=end+on,over=all.filter(s=>!s.due&&s.t<end&&s.e>at);
- const why=over.length?'over':leave<prev.e?'soon':at<OPEN[i]?'open':end>PL[i][4]?'shut':home>next.t-next.pad?'late':closedBy(i,at,end);
+ const why=over.length?'over':leave<prev.e?'soon':at<OPEN[i]?'open':end>PL[i][4]?'shut':home>next.t-next.pad?'late':closedBy(i,at,end)||(carry79(i,at)?'bag':'');
  return{i,at,end,prev,next,go,on,leave,home,over,why}
 }
-const starts=(i,L=stops(),from=0)=>{const out=[];for(let at=up10(Math.max(nowAt(),OPEN[i],from));at+dur(i)<=PL[i][4]&&at<S.due.t;at+=10)if(!trip(i,at,L).why)out.push(at);return out};
-const firstAt=(i,L=stops(),from=0)=>{for(let at=up10(Math.max(nowAt(),OPEN[i],from));at+dur(i)<=PL[i][4]&&at<S.due.t;at+=10)if(!trip(i,at,L).why)return at};
+const starts=(i,L=stops(),from=0)=>{const out=[];for(let at=up10(Math.max(planFrom79(),OPEN[i],from)),end=dueNow().t;at+dur(i)<=PL[i][4]&&at<end;at+=10)if(!trip(i,at,L).why)out.push(at);return out};
+const firstAt=(i,L=stops(),from=0)=>{for(let at=up10(Math.max(planFrom79(),OPEN[i],from)),end=dueNow().t;at+dur(i)<=PL[i][4]&&at<end;at+=10)if(!trip(i,at,L).why)return at};
 // Up to four starts at least an hour apart, offered as buttons.
 const someStarts=i=>starts(i).reduce((a,v)=>a.length<4&&(!a.length||v>=a.at(-1)+60)?[...a,v]:a,[]);
 function placeOf(i,L=stops()){
@@ -736,7 +739,7 @@ function placeOf(i,L=stops()){
 // The samples stay out of sight: the traveller sees real places. Sorting 900 of them is done once per change of plan.
 let placeMemo={key:'',list:[]};
 const places=()=>{
- const key=JSON.stringify([tripDate(),nowAt(),S.plans.map(q=>[q.i,q.at,booking(q)?.st]),S.games,S.due,S.sc,S.stay,S.area,S.who,S.age,skyNow(),coldNow(),S.month,S.no,S.noKo,S.likes,S.lodge?.id]);
+ const key=JSON.stringify([tripDate(),nowAt(),S.plans.map(q=>[q.i,q.at,booking(q)?.st]),S.games,S.own,S.trip,S.due,S.sc,S.stay,S.area,S.who,S.age,skyNow(),coldNow(),S.month,S.no,S.noKo,S.likes,S.lodge?.id]);
  if(placeMemo.key!==key){const L=stops();placeMemo={key,list:PL.map((_,i)=>i).filter(real).map(i=>{const x=placeOf(i,L);x.rank=(x.why==='fit'?1000:0)+score(i)-x.mv/7;return x}).sort((a,b)=>b.rank-a.rank)}}
  return placeMemo.list};
 // Visits one after another. Anything that does not fit is left out.
@@ -752,6 +755,7 @@ function checkTime(i,at){
  if(k.why==='off')return{block:1,over:[],text:say4('offDay')};
  if(k.why==='rest')return{block:1,over:[],text:say4('offRest',{a:hm(rulesNow[i].rest[0]),b:hm(rulesNow[i].rest[1])})};
  if(k.why==='full')return{block:1,over:[],text:say4('offFull')};
+ if(k.why==='bag')return{warn:1,over:[],text:ux78('carryNo')};
  if(k.why==='over')return{block:1,over:k.over.every(s=>s.q)?over:[],text:say4('meets',{n:k.over.map(s=>`${s.name} ${hm(s.t)}`).join(', ')})};
  if(k.why==='soon')return{block:1,over:[],text:say4('past',{t:hm(up10(k.prev.e+k.go))})};
  if(real(i)&&(k.why==='open'||k.why==='shut'))return{block:1,over:[],text:ux78('planned',hm(OPEN[i]))};
@@ -772,7 +776,7 @@ function aiPlans(){
   const a=x.i;if(PT[a]===3||kinds.has(PT[a]))continue;
   const near=f=>L.map(y=>y.i).filter(i=>i!==a&&f(i)).sort((m,n)=>far(m,a)+(fed.has(m)?25:0)-score(m)-(far(n,a)+(fed.has(n)?25:0)-score(n)));
   const food=S.plans.some(q=>PT[q.i]===3&&!isCafe(q.i))?undefined:near(i=>PT[i]===3&&!isCafe(i)&&RM[i]?.cat!=='전통시장'&&OPEN[i]<=720)[0];
-  const light=near(i=>i!==food&&far(i,a)<40&&PLACES[i][11]<1&&dur(i)<=70&&OPEN[i]<1000)[0];
+  const light=near(i=>i!==food&&(PT[i]!==3||isCafe(i)||RM[i]?.cat==='전통시장')&&far(i,a)<40&&PLACES[i][11]<1&&dur(i)<=70&&OPEN[i]<1000)[0];
   const set=chain(OPEN[a]>=1000?[food,light,a]:[food,a,light]);
   if(!set.some(q=>q.i===a))continue;
   kinds.add(PT[a]);set.forEach(q=>fed.add(q.i));out.push({a,set});if(out.length===3)break
@@ -790,9 +794,9 @@ const setRows=set=>`<ol class="set">${set.map(q=>`<li><time>${hm(q.at)}</time><b
 function coursePhoto78(i){
  const key=PL[i][0][0],named={'누이밥집':'abalone-rice','카페오놀':'milk-ice-cream','중문승마공원':'saddle'}[key];
  let src=PLACE_PHOTOS[i];
- if(named)return './assets/places/'+named+'.webp?v=78-diet';
+ if(named)return './assets/places/'+named+'.webp?v=79-trip';
  if(src.startsWith('tile:')){
-  if(isCafe(i))return './assets/places/milk-ice-cream.webp?v=78-diet';
+  if(isCafe(i))return './assets/places/milk-ice-cream.webp?v=79-trip';
   src=['ridge','coast-view','@tangerine-postcard','diner-wide','ridge','coast-bay'][PT[i]]||'coast-view'
  }
  return photoURL(src)
@@ -860,7 +864,8 @@ function aiRolling(){
 }
 // What comes next in the plan, and how long the day is free.
 function aiHead(){
- const n=stops()[0],due=`<button type="button" class="ai-due" data-a="due">${hm(S.due.t)} ${say4(S.due.k)}<u>${say4('change2')}</u></button>`;
+ const stage=stageHead79();if(stage)return stage;
+ const u=dueNow(),n=stops().find(s=>s.due||s.e>nowAt()),due=`<button type="button" class="ai-due" data-a="${u.k==='flight'?'tripInfo':'due'}">${hm(u.t)} ${say4(u.k)}<u>${say4('change2')}</u></button>`;
  return `<div class="ai-now"><p>${n.due?`<b>${d('{n} 비어 있어요','{n} free').replace('{n}',span60(Math.max(0,n.t-n.pad-nowAt())))}</b>`:`<b>${say4('nextUp')}</b><strong>${hm(n.t)}</strong><b>${n.name}</b>`}</p>${due}</div>`
 }
 // Weather pictures are optional files. haru-coast-rain.webp (1440x542) and haru-travel-rain.webp (416x520, clear background)
@@ -880,8 +885,8 @@ function empty78(){
 function nowCard(){
  const coast=skyArt('haru-coast'),pose=skyArt('haru-travel');
  const visual=`<div class="match-visual ${coast==='haru-coast'?'sky-'+skyNow():''}" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="./assets/identity/${coast}.webp?v=${appRelease}">${art('coast-view','cover')}</picture><span class="haru-field">${haru(pose.slice(5))}</span></div>`,roll=aiRoll();
- return `<section class="feature day-hero ai-hero">${visual}${skyNow()?`<button type="button" class="haru-tip" data-a="sky" aria-label="${say4('skyT')}: ${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}"><b>${ic('wx'+skyNow())}${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}${S.month?`<i>${S.lang&&[1,7,8].includes(S.lang)?cap(monthName()):S.lang===2?'เดือน '+S.month:S.lang===6?'Tháng '+S.month:S.month+(S.lang?'月':'월')}</i>`:''}</b><span>${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span></button>`:skyState==='loading'?`<span class="haru-tip"><b>${ux78('pendingSky')}</b></span>`:''}<div class="feature-copy"><div class="ai-head"><h1>${say4('plan')}</h1><small>${demo78?ux78('demoClock',demo78):tripDate()+' · '+hm(nowAt())}</small></div>${aiHead()}
-  ${roll||`<div class="ai-full"><p>${empty78()}</p>${dayControl78()}</div>`}</div></section>`
+ return `<section class="feature day-hero ai-hero">${visual}${skyNow()?`<button type="button" class="haru-tip" data-a="sky" aria-label="${say4('skyT')}: ${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}"><b>${ic('wx'+skyNow())}${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}${S.month?`<i>${S.lang&&[1,7,8].includes(S.lang)?cap(monthName()):S.lang===2?'เดือน '+S.month:S.lang===6?'Tháng '+S.month:S.month+(S.lang?'月':'월')}</i>`:''}</b><span>${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span></button>`:skyState==='loading'?`<span class="haru-tip"><b>${ux78('pendingSky')}</b></span>`:''}<div class="feature-copy"><div class="ai-head"><h1>${say4('plan')}</h1><small>${tripDate()===today78()?ux78('demoClock',hm(clock79())):ux78('dayN',dayNo79(tripDate()))+' · '+md79(tripDate())}</small></div>${stageBar79()}${S.late79===tripDate()?`<div class="ai-now"><p><b>${ux78('nextDay')}</b></p></div>`:aiHead()}
+  ${roll||`<div class="ai-full"><p>${empty78()}</p>${dayControl78()}<button type="button" class="btn" data-tab="my">${ux78('mySched')}</button></div>`}</div></section>`
 }
 const tour=i=>i?{n:p(TN[i].n),sp:TN[i].sp,type:TN[i].type,g:parse(TN[i].raw).map((m,k)=>({...m,i:k,t:mi(m.h)}))}:{n:esc(nm(S.ev.name)),sp:'lax',type:S.type,g:good().map((m,k)=>({...m,i:k,t:mi(m.h)}))};
 const gst=(m,i)=>i?'soon':stat(m);
@@ -955,25 +960,10 @@ function skySheet(){
  const k=S.sky;over(`<h2>${say4('skyT')}</h2>${live?`<p class="sky-now">${ic('wx'+live.sky)}<b>${say4('sky_'+live.sky)} ${live.temp}°</b><span>${say4('skyWind',{n:live.wind})}</span></p>`:`<p class="sm">${say4('skyNone')}</p>`}<p class="sm">${say4('skyTry')}</p><div class="due-pick" role="group">${['','sun','cloud','rain','wind'].map(v=>`<button type="button" class="btn o" data-sky="${v}" aria-pressed="${k===v}">${v?say4('sky_'+v):say4('skyUse')}</button>`).join('')}</div><p class="sm">${t('src')}: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p><button type="button" class="btn" data-a="x">${t('close')}</button>`)
 }
 function line(){
- const L=stops().filter(s=>!s.due);
- return `<section class="sch day"><h2 tabindex="-1">${tripDate()===today78()?d('오늘의 내 일정','My day'):tripDate()}</h2>${refusedList()}${L.length?L.map(s=>s.q?planRow(s.q):gameRow(s.m)).join(''):noPlans(true)}</section>`
+ const L=stops().filter(s=>s.q||s.m||s.o);
+ return `<section class="sch day"><h2 tabindex="-1">${ux78('mySched')} <small>${dayLabel79()}</small></h2>${refusedList()}${L.length?L.map(s=>s.q?planRow(s.q):s.m?gameRow(s.m):`<div class="ev mine"><b>${hm(s.t)}</b><div><b class="plan-name">${s.name}</b><small>${ux78('selfTag')}</small></div><button class="btn o" data-rmown79="${s.o.id}" aria-label="${say4('out')}: ${s.name}">${say4('cancel')}</button></div>`).join(''):noPlans(true)}</section>`
 }
 const span60=n=>{if(n<60)return t('min',{n});const h=Math.floor(n/60),m=n%60,u=[['시간 ','분'],['h ','m'],[' ชม. ',' นาที'],['時間','分'],['小时','分钟'],['小時','分鐘'],[' giờ ',' phút'],[' h ',' min'],[' h ',' min']][S.lang];return (h+u[0]+(m?m+u[1]:'')).trim()};
-// My page: the whole day on one clock, from the first drive to the last stop.
-function dayLine(){
- const L=stops();if(L.length<2)return noPlans();
- const gap=n=>n>=20?`<li class="free"><span>${d('{n} 비어 있어요','{n} free').replace('{n}',span60(n))}</span></li>`:'';
- let at=nowAt(),spot=staySpot(),h=`<li class="now"><time>${hm(at)}</time><span>${spot.name}</span></li>`;
- for(const s of L){
-  const go=ride(spot.xy,s.spot.xy);h+=gap(s.t-s.pad-go-at);
-  if(String(spot.xy)!==String(s.spot.xy))h+=`<li class="free ride"><span>${say4('outAt',{t:hm(s.t-s.pad-go)})} · ${say4('car',{n:go})}</span></li>`;
-  h+=s.q?`<li class="visit"><time>${hm(s.t)}</time><div><button type="button" data-pl="${s.q.i}"><em>${t('ty'+PT[s.q.i])}</em>${bookTag(s.q)}<img class="dayPhoto78" src="${coursePhoto78(s.q.i)}" alt="${say4('photoNote')}"><b>${s.name}</b>${sea78(s.q.i)}<small>${hm(s.t)}–${hm(s.e)} · ${areaName(PA[s.q.i])}</small></button>${warn78(s.q)}<button type="button" class="line-out" data-rm="${s.q.i}">${outName(s.q)}</button></div></li>`
-   :s.m?`<li class="match"><time>${hm(s.t)}</time><div>${s.m.join?`<div class="line-box"><em>${say4('join')}</em><b>${s.name}</b><small>${s.m.where}</small></div>`:`<button type="button" data-gm="${s.m.k}"><em>${say4('watch')}</em><b>${s.name}</b><small>${s.m.where}</small></button>`}<button type="button" class="line-out" data-ungame="${s.m.k}">${say4('out')}</button></div></li>`
-   :`<li class="end"><time>${hm(s.t)}</time><div><button type="button" data-a="due"><b>${cap(s.name)}</b><small>${say4('change2')}</small></button></div></li>`;
-  at=s.e;spot=s.spot
- }
- return `<ol class="day-line">${h}</ol>${pickMore()}`
-}
 /* Shortcuts stay in one row. A taxi does not require a trip in the plan. */
 const quick=()=>`<div class="quick">${[['data-a="speak"','chat',say4('tr1')],['data-tab="game"','live',say4('ev1')],['data-a="call"','tel',t('qe')]].map(([a,i,n])=>`<button ${a}>${ic(i)}<span>${n}</span></button>`).join('')}${taxiLink(null,'quick-cab',ic('taxi')+'<span>'+say4('taxi')+'</span>')}</div>`;
 const haru=(pose='face')=>`<img class="haru" src="./assets/identity/haru-${pose}.webp?v=${appRelease}" width="${pose==='face'?160:pose==='wave'?272:416}" height="${pose==='face'?160:pose==='wave'?272:520}" alt="" draggable="false">`;
@@ -981,7 +971,7 @@ const answer=l=>l.a==='ai'?(l.wait?`<span class="haru-wait" role="status">${d('�
 const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><div class="haru-top">${haru('wave')}<h2>${t('ask2')} <em class="ai-tag">AI</em></h2></div><div class="chat" id="chat" aria-live="polite"><div class="ai">${t('ask')}</div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${l.a==='ai'&&!l.wait&&l.diet?.found.some(k=>!S.no.includes(k))&&l===S.log.at(-1)?`<button type="button" class="btn o" data-a="saveChatFood">${ux78('saveDiet')}</button>`:''}${l.a==='er'||l.a===2?emergencyActions():''}${l.again&&l===S.log.at(-1)?`<button type="button" class="btn" data-a="haruAgain">${say4('haruAgain')}</button>`:''}</div>${l.wait?'':chatCards(l)}`).join('')}</div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form>${HARU_API?`<p class="haru-note"><span>${ux78('privacy')}</span> <span>${'<span>'+ux78('foodWarn78')+'</span> <span>'+ux78('privateWarn78')+'</span>'}</span></p>`:''}</div></div>`;
 const currentGuide=()=>isGuide(S.guide)?S.guide:'contacts';
 const currentPage=()=>S.tab==='help'?currentGuide():S.tab;
-const pageTitle=()=>S.tab==='my'?d('마이페이지','My page'):S.tab==='help'?t(guideTabs[currentGuide()]):S.tab==='home'?homeLabel():S.tab==='stay'?say4('stayTab'):t(S.tab);
+const pageTitle=()=>S.tab==='my'?ux78(S.mv==='info'?'tripInfo':'mySched'):S.tab==='help'?t(guideTabs[currentGuide()]):S.tab==='home'?homeLabel():S.tab==='stay'?say4('stayTab'):t(S.tab);
 // The simulated app keeps its compact bottom navigation and topic switcher.
 function selectGuide(key,keyboard=false){
   if(S.view!=='app'||!isGuide(key))return;
@@ -1000,16 +990,16 @@ const callGrid=(guide=false)=>`<div class="call">${[[112,'police'],[119,'fire'],
 
 // Choices are kept in this browser; there is no account in the demo.
 const textSizes=[['',d0=>d('보통','Normal')],['big',d0=>d('크게','Large')],['max',d0=>d('아주 크게','Largest')]];
+const myInfo79=()=>`<section class="sch my-trip"><h2>${ux78('me79')}</h2><div>${meFields().map(([k,name,list,now])=>`<label><span>${name}</span><select data-me="${k}">${opt(list,now)}</select></label>`).join('')}</div><div class="me-rows">${[['data-a="diet"',say4('noList'),hasNo()?noNames()+(S.alg?` · ${say4('algOn')}`:''):say4('P_none')],['data-a="likes"',say4('likeList'),S.likes.length?listOf(S.likes.map(k=>'L_'+k)):'–'],['data-tab="stay"',say4('stMine'),S.lodge?lodgeName(S.lodge):areaName(S.stay)]].map(([a,n,v])=>`<button type="button" ${a}><span>${n}</span><b>${v}</b>${ic('forward')}</button>`).join('')}</div><button type="button" class="txt" data-a="askStart">${say4('q_again')}</button><button type="button" class="txt" data-a="erase78">${ux78('erase')}</button></section>`;
 const V={
   my(){
+   if(S.mv==='info')return `<div class="full my-page">${termBox79()}${myInfo79()}</div>`;
    const saved=savedPlaces.filter(i=>PL[i]),other=myGames().filter(m=>!isToday(m));
-   return `<div class="full my-page">
-    <section class="sch day"><h2 tabindex="-1">${tripDate()===today78()?d('오늘의 내 일정','My day'):t('mine')}</h2>${dayControl78()}${refusedList()}${dayLine()}</section>
+   return `<div class="full my-page">${dayChips79()}<section class="sch day"><h2 class="sr" tabindex="-1">${dayLabel79()}</h2>${refusedList()}${dayLine79()}</section>
     ${other.length?`<section class="sch day"><h2>${d('다른 날 일정','Other days')}</h2>${other.map(m=>gameRow(m,true)).join('')}</section>`:''}
-    <section class="sch my-trip"><h2>${say4('myTrip')}</h2><div>${meFields().map(([k,name,list,now])=>`<label><span>${name}</span><select data-me="${k}">${opt(list,now)}</select></label>`).join('')}</div><div class="me-rows">${[['data-a="diet"',say4('noList'),hasNo()?noNames()+(S.alg?` · ${say4('algOn')}`:''):say4('P_none')],['data-a="likes"',say4('likeList'),S.likes.length?listOf(S.likes.map(k=>'L_'+k)):'–'],['data-tab="stay"',say4('stMine'),S.lodge?lodgeName(S.lodge):areaName(S.stay)]].map(([a,n,v])=>`<button type="button" ${a}><span>${n}</span><b>${v}</b>${ic('forward')}</button>`).join('')}</div><button type="button" class="txt" data-a="askStart">${say4('q_again')}</button><button type="button" class="txt" data-a="erase78">${ux78('erase')}</button></section>
     <section class="sch"><h2>${d('저장한 곳','Saved places')}</h2>${saved.length?`<div class="my-saved">${saved.map(i=>{const x=placeOf(i);return`<button type="button" data-pl="${i}">${placePhoto(i)}<span><b>${p(x.n)}</b>${sea78(i)}<small>${areaName(PA[i])} · ${won(x)}</small></span>${ic('forward')}</button>`}).join('')}</div>`:`<p class="my-none">${d('장소에서 ‘저장’을 누르면 여기에 모여요.','Tap Save on a place to keep it here.')}</p>`}</section></div>`},
   home(){const msg=S.nt<0?0:NT[S.nt];
-    return`<div class="main">${quick()}${sits()}${line()}</div><div class="side">${msg?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>${adCard()}</div>`},
+    return`<div class="main">${stageCard79()}${quick()}${sits()}${line()}</div><div class="side">${msg?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>${adCard()}</div>`},
   game(){const T0=S.gt<0?0:tour(S.gt),m=T0&&T0.g.find(m=>m.i===S.gm);
     if(!T0)return eventsPage();
     if(!m){const D=[...new Set(T0.g.map(m=>m.d))];return`<div class="main">${crumb([[t('game'),-1],[T0.n]])}${D.map((d,k)=>`<section class="sch day"><h2>${t('day',{n:k+1})} <small>${esc(d)}</small></h2>${T0.g.filter(m=>m.d===d).sort((a,b)=>a.t-b.t).map(m=>evRow(m,S.gt)).join('')}</section>`).join('')}</div><div class="side"><section class="c"><b>${t('iB')}</b>${p(R[rk(T0.type)])}</section>${S.gt?'':`<section class="c"><b>${t('news')}</b>${noticeList()}</section>`}<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${[...new Set(T0.g.map(m=>m.v))].map(esc).join('|')}"></div><p class="sm">${t('demo')}</p></section></div>`}
@@ -1042,7 +1032,7 @@ const V={
 
 
 // Keep the public menu independent of the viewport and demo location.
-const tabs=()=>['home','stay','food','jeju','my'];
+const tabs=()=>['home','jeju','food','stay','my'];
 const homeLabel=()=>p(['홈','Home','หน้าแรก','ホーム','首页','首頁','Trang chủ','Inicio','Accueil']);
 const appRelease=document.documentElement.dataset.release;
 const tabURL=k=>`?tab=${k}&lang=${L[S.lang]}&v=${appRelease}`;
@@ -1053,7 +1043,7 @@ const arrow=()=>ic('forward');
 const demoName=()=>dd('방문 유형 고르기','Choose a visitor');
 const demoNote=()=>d('시연용 예시, 공식 서비스 아님','Demo only, not an official service');
 // Five places, same order on every screen size.
-const navItems=()=>[['home','home',homeLabel()],['stay','bedline',say4('stayTab')],['food','food',t('food')],['jeju','ty4',t('jeju')],['my','my',t('my')]];
+const navItems=()=>[['home','home',homeLabel()],['jeju','ty4',t('jeju')],['food','food',t('food')],['stay','bedline',say4('stayTab')],['my','cal79',ux78('mySched')]];
 const wordmarkSrc=()=>document.documentElement.dataset.theme==='dark'?'./assets/identity/play-jeju.svg':'./assets/identity/play-jeju-ink.svg';
 function topBar(){
  const items=navItems().map(([k,icon,name])=>
@@ -1088,7 +1078,8 @@ function feature(){
  if(tab==='home')return nowCard();
  if(tab==='help')return guideHead();
  if(tab==='stay')return `<section class="guide-head"><h1>${say4('stT')}</h1><p class="sm">${say4('stS')}</p></section>`;
- if(tab==='my')return `<section class="guide-head my-head"><h1>${d('마이페이지','My page')}</h1><button type="button" class="ib my-gear" data-a="set" aria-label="${d('설정','Settings')}" title="${d('설정','Settings')}">${ic('set')}</button></section>`;
+ if(tab==='my'&&S.mv==='info')return `<section class="guide-head my-head"><button type="button" class="ib my-gear" data-a="tripBack" aria-label="${d('뒤로','Back')}">${ic('back')}</button><h1>${ux78('tripInfo')}</h1><button type="button" class="ib my-gear" data-a="set" aria-label="${d('설정','Settings')}" title="${d('설정','Settings')}">${ic('set')}</button></section>`;
+ if(tab==='my')return `<section class="guide-head my-head"><h1>${ux78('mySched')}</h1><button type="button" class="ib my-gear info79" data-a="tripInfo">${ic('my')}<span>${ux78('tripInfo')}</span></button></section>`;
  const game=tab==='game',detail=game&&S.gt>=0;
  let image,title,copy,kicker,action='',controls='';
  if(game&&!detail)return `<section class="guide-head ev-head"><h1>${say4('events')}</h1><p>${say4('eventsS')}</p></section>`;
@@ -1123,7 +1114,7 @@ function foundList(){
 function refind(){const e=$('found');if(!e)return;e.innerHTML=foundList();if(S.mode==='map')mountMaps()}
 // Activities and food share one list; only the filters differ.
 function placeList(){
- const food=S.tab==='food',due=say4('fitsIn',{t:hm(S.due.t),n:say4(S.due.k)});
+ const food=S.tab==='food',due=say4('fitsIn',{t:hm(dueNow().t),n:say4(dueNow().k)});
  const chip=(attr,on,txt,icon='')=>`<button type="button" ${attr} aria-pressed="${on}">${icon}${txt}</button>`;
  return `<div class="full"><div class="jh"><div><h2>${say4(food?'food':'acts')}</h2><p class="sm">${due} <button type="button" class="txt" data-a="due">${say4('change2')}</button></p></div></div>
   <div class="filters"><label class="find">${ic('find')}<span class="sr">${say4('find')}</span><input type="search" id="find" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="${say4('find')}" value="${esc(S.find||'')}"></label>
@@ -1150,6 +1141,7 @@ function readMe(v){
  if(v.who===''||WHO[v.who])S.who=v.who;if([1,2,3,4,5,6,8,10].includes(v.n))S.n=v.n;
  if(v.area==='all'||AREA[v.area])S.area=v.area;if(AREA[v.stay])S.stay=v.stay;if(['unknown','m','20','40','60'].includes(v.age))S.age=v.age;
  if(v.due&&v.due.k in PAD&&v.due.t>750&&v.due.t<=1410)S.due={k:v.due.k,t:v.due.t};
+ if('trip' in v)S.trip=readTrip79(v.trip);if(Number.isInteger(v.clock)&&v.clock>=0&&v.clock<1440)S.clock=v.clock;
  if(v.no)S.no=only(v.no,NOKEYS);if(v.likes)S.likes=only(v.likes,LIKEKEYS).slice(0,3);
  for(const k of ['noText','noKo','person'])if(typeof v[k]==='string')S[k]=v[k].slice(0,60);
  for(const k of ['alg','tell'])if(k in v)S[k]=!!v[k];
@@ -1159,64 +1151,244 @@ function readMe(v){
  // Someone alone is one person; a pair is two.
  if(S.who&&S.who!==was)S.n=S.who==='s'?1:S.who==='c'?2:Math.max(v.n===was.n?0:3,S.n);else if(S.who==='s'&&S.n>1)S.who='m'
 }
-const ME=['who','n','area','stay','age','due','sky','month','temp','no','noText','noKo','alg','tell','likes','person','first','lodge'];
+const ME=['trip','clock','who','n','area','stay','age','due','sky','month','temp','no','noText','noKo','alg','tell','likes','person','first','lodge'];
 const meNow=()=>Object.fromEntries(ME.map(k=>[k,S[k]]));
 
 /* ---- visit types: one tap fills everything about the traveller ---- */
 // The panel belongs to whoever runs the demo, so it keeps that person's language when the app changes.
 const deskKo=/^ko/i.test(navigator.language||'')||L[DEFAULT_LANG]==='ko',dd=(a,b)=>deskKo?a:b;
-let mineTypes=[];try{mineTypes=JSON.parse(localStorage.getItem('pj-people'))||[]}catch{}
-const allTypes=()=>[...PEOPLE,...mineTypes],typeOf=id=>allTypes().find(x=>x.id===id);
+const typeOf=id=>PEOPLE.find(x=>x.id===id);
 const skyWord=x=>x.w?dd(x.w,x.we):`${dd(x.month+'월',new Intl.DateTimeFormat('en',{month:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2026,x.month-1,15))))}, ${PV['sky_'+x.sky][deskKo?0:1]}`;
 const typeName=x=>dd(x.ko,x.en||x.ko),typeSay=x=>dd(x.s,x.e||x.s);
 function deskPanel(){
- return `<div class="types">${allTypes().map(x=>`<button type="button" class="type" data-type="${x.id}" aria-pressed="${S.person===x.id}"><b>${esc(typeName(x))}</b><small>${esc(typeSay(x))}</small><em>${skyWord(x)} · ${AREA[x.area]?.[0][deskKo?0:1]||dd('제주 전체','All of Jeju')}</em></button>`).join('')}</div>
-  <button type="button" class="btn o" data-a="makeType">${dd('직접 만들기','Make my own')}</button><button type="button" class="btn o" data-a="versus">${dd('두 유형 비교하기','Compare two types')}</button><button type="button" class="btn o" data-a="reset">${dd('처음부터 다시','Start over')}</button><span>${dd('시연용 예시, 공식 서비스 아님','Demo only, not an official service')}</span>`
+ return `<div class="types">${PEOPLE.map(x=>`<button type="button" class="type" data-type="${x.id}" aria-pressed="${S.person===x.id}"><img class="flag79" src="./assets/flags/${x.id}.svg?v=79-trip" width="36" height="24" alt=""><b>${esc(typeName(x))}</b><small>${esc(typeSay(x))}</small><em>${skyWord(x)} · ${AREA[x.area]?.[0][deskKo?0:1]||dd('제주 전체','All of Jeju')}</em></button>`).join('')}</div>
+  <button type="button" class="btn o free79" data-a="free79" aria-pressed="${!S.person}">${dd('자유롭게 체험하기','Explore freely')}</button><span>${dd('시연용 예시, 공식 서비스 아님','Demo only, not an official service')}</span>`
 }
 // Bookings already made stay with the shops: the next type is simply another guest.
 function wear(x){
- Object.assign(S,{lodge:null,noText:'',noKo:'',alg:false,tell:!!x.no?.length,lang:L.indexOf(x.lang),plans:[],games:[],log:[],push:null,queue:[],unread:false,need:'',find:'',fd:0,ty:-1,stq:'',ask:-1,who:x.who});
- readMe({...x,person:x.id,first:x.first||[],noText:'',noKo:''});S.n=x.n;S.tab='home';S.gt=S.gm=-1;aiAt=0;wait=0;mview={};
+ Object.assign(S,{lodge:null,noText:'',noKo:'',alg:false,tell:!!x.no?.length,lang:L.indexOf(x.lang),mail:null,push:null,queue:[],unread:false,need:'',find:'',fd:0,ty:-1,stq:'',ask:-1,who:x.who});
+ clear79();readMe({...x,trip:trip79(x.trip),clock:x.clock||CLOCK79,person:x.id,first:x.first||[],noText:'',noKo:''});S.n=x.n;restoreDay78(firstDay79());nextIfLate79();S.tab='home';S.gt=S.gm=-1;aiAt=0;wait=0;mview={};
  try{localStorage.setItem('pj-lang',x.lang);localStorage.setItem('pj-asked','1')}catch{}
  $('demo-panel').open&&$('demo-panel').close();shut();linkShops();rememberPlan();draw(1)
 }
-// Work out something as if another type were using the app, then put everything back.
-function asType(x,f){
- const was={...S};try{Object.assign(S,{lodge:null,noText:'',noKo:'',alg:false,plans:[],games:[],lang:deskKo?0:1,who:x.who});readMe({...x,person:x.id,first:x.first||[]});S.n=x.n;placeMemo.key='';return f()}
- finally{for(const k in S)if(!(k in was))delete S[k];Object.assign(S,was);placeMemo.key=''}
-}
-let pair=['my','us'];
-function versus(){
- const col=id=>{const x=typeOf(id)||PEOPLE[0];return asType(x,()=>{const q=aiPlans()[0],left=[x.no?.length&&dd('못 먹는 음식: ','Avoids: ')+x.no.map(k=>say4('N_'+k)).join(', ')].filter(Boolean),out=dropped();
-  return `<div class="vs-col"><select data-pair="${pair.indexOf(id)}" aria-label="${dd('유형','Type')}">${opt(allTypes().map(y=>[y.id,esc(typeName(y))]),id)}</select><p class="vs-sky">${ic('wx'+x.sky)}${dd(x.month+'월',new Intl.DateTimeFormat('en',{month:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2026,x.month-1,15))))} · ${say4('sky_'+x.sky)}${x.temp==null?'':` ${x.temp}°`}</p><p>${esc(typeSay(x))}</p>
-   ${q?`<ol>${q.set.map(v=>`<li><time>${hm(v.at)}</time><b>${p(PL[v.i][0])}</b>${whyOf(v.i)?`<small>${whyOf(v.i)}</small>`:''}</li>`).join('')}</ol>`:`<p>${dd('맞는 일정이 없어요','No plan fits')}</p>`}<p class="vs-out"><b>${dd('추천에서 뺀 것','Left out')}</b>${[...left,...out].join('<br>')||dd('없음','Nothing')}</p></div>`})};
- over(`<h2>${dd('두 유형 비교','Two types side by side')}</h2><div class="vs">${col(pair[0])}${col(pair[1])}</div>`)
-}
-// What the rules removed, in words.
-function dropped(){
- const n={[dd('오름과 긴 산책','Hill walks')]:i=>/오름|한라산/.test(RM[i].sub[0]),[dd('바다 활동','Sea activities')]:i=>PT[i]===5,[dd('테마파크','Theme parks')]:i=>/테마파크|미로공원/.test(RM[i].sub[0]),[dd('박물관·미술관','Museums')]:i=>/박물관|미술관/.test(RM[i].sub[0]),[dd('체육시설','Sports halls')]:i=>RM[i].cat==='스포츠시설',[dd('야외','Outdoor places')]:i=>!inside(i)&&PT[i]!==3,[dd('배를 타는 섬','Islands by ferry')]:i=>!!islet(PXY[i])};
- const R=PL.map((_,i)=>i).filter(real);return Object.entries(n).filter(([,f])=>{const a=R.filter(f);return a.length&&a.filter(i=>skipped(i)||skyBad(i)).length/a.length>.85}).map(([k])=>k)
-}
-const draft={lang:'en',who:'c',n:2,age:'20',area:'all',no:[],likes:[],sky:'sun',month:5};
-function makeType(){
- const D=draft,sel=(k,name,list)=>`<label class="field-line"><span>${name}</span><select data-mk="${k}">${opt(list,D[k])}</select></label>`,w=(k,i)=>PEOPLETEXT[k][i],i=deskKo?0:1;
- const chips=(k,keys,pre)=>`<div class="opts small">${keys.map(v=>pickBtn(`data-mkset="${k}:${v}"`,D[k].includes(v),w(pre+v,i))).join('')}</div>`;
- const top=$('ov').querySelector('.sheet>div')?.scrollTop||0,name=$('mk-name')?.value??D.name??'';
- over(`<h2>${dd('방문 유형 만들기','Make a visit type')}</h2><label class="field-line"><span>${dd('이름','Name')}</span><input id="mk-name" maxlength="18" autocomplete="off" placeholder="${dd('예: 태국 자매','e.g. Thai sisters')}" value="${esc(name)}"></label>
-  <div class="two">${sel('lang',dd('언어','Language'),[0,1,4,5,3,2,6,7,8].map(k=>[L[k],LN[k]]))}${sel('who',dd('누구와','With'),Object.entries(WHO).map(([k,n])=>[k,n[i]]))}${sel('n',dd('인원','People'),[1,2,3,4,5,6,8,10].map(n=>[n,n+dd('명','')]))}${sel('age',dd('나이대','Age'),['m','20','40','60'].map((k,x)=>[k,[T.am,T.a20,T.a40,T.a60][x][i]]))}${sel('area',dd('머무는 동네','Area'),[['all',dd('제주 전체','All of Jeju')],...Object.keys(AREA).map(k=>[k,AREA[k][0][i]])])}${sel('month',dd('여행하는 달','Month'),Array.from({length:12},(_,k)=>[k+1,dd(k+1+'월',new Intl.DateTimeFormat('en',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2026,k,15))))]))}${sel('sky',dd('날씨','Weather'),['sun','cloud','rain','wind'].map(k=>[k,PV['sky_'+k][i]]))}</div>
-  <p class="lab2">${w('noList',i)}</p>${chips('no',NOKEYS,'N_')}<p class="lab2">${w('likeList',i)} (${dd('3개까지','up to 3')})</p>${chips('likes',LIKEKEYS,'L_')}
-  <button type="button" class="btn" data-a="keepType">${dd('저장하고 적용하기','Save and use')}</button>${mineTypes.length?`<p class="lab2">${dd('내가 만든 유형','My types')}</p>${mineTypes.map(x=>`<div class="my-row my-line"><span>${esc(x.ko)}</span><button type="button" class="btn o" data-dropt="${x.id}">${dd('지우기','Delete')}</button></div>`).join('')}`:''}`);
- $('ov').querySelector('.sheet>div').scrollTop=top
-}
 const TEMPS=[0,5,7,10,14,19,23,27,29,25,20,14,8];
-function keepType(){
- const D=draft,n=$('mk-name').value.trim()||dd('새 유형','New type');D.name='';
- const say=[...D.no.map(k=>say0('N_'+k)).slice(0,2).map((x,k,a)=>k===a.length-1?x+dd(' 제외',' left out'):x),...D.likes.map(k=>say0('L_'+k))].join(', ')||PV['sky_'+D.sky][deskKo?0:1];
- const x={...D,id:'u'+Date.now().toString(36),ko:n,en:n,s:say,e:say,n:+D.n,month:+D.month,temp:TEMPS[+D.month]-(D.sky==='sun'?0:2),stay:D.area==='all'?'jeju':D.area,due:{k:'bed',t:1260},no:[...D.no],likes:[...D.likes]};
- delete x.name;mineTypes=[...mineTypes,x].slice(-6);try{localStorage.setItem('pj-people',JSON.stringify(mineTypes))}catch{}
- wear(x)
+/* ---- the trip: days, fixed times, bags, timetable ---- */
+// The trip itself: which days, what is fixed on each day, where the bags are, and the day timetable.
+// The demo clock stands still, so a visitor to the demo sees a full plan at any hour. ?demoTime=HH:MM moves it.
+const CLOCK79=690,DAY79=864e5;
+const addDay79=(day,n)=>new Date(Date.parse(day+'T00:00:00Z')+n*DAY79).toISOString().slice(0,10);
+const between79=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/DAY79);
+const isDay79=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(Date.parse(x));
+// off: days since arrival. A trip made this way follows the calendar; one typed in by the traveller does not.
+const trip79=({off=0,n=2,at=660,dt=1140}={})=>{const a=addDay79(today78(),-off);return{a,d:addDay79(a,n),at,dt,inT:900,outT:660,bag:'',bag2:'',auto:today78()}};
+function readTrip79(v){
+ const ok=v&&isDay79(v.a)&&isDay79(v.d)&&v.d>=v.a&&between79(v.a,v.d)<=13&&['at','dt','inT','outT'].every(k=>Number.isInteger(v[k])&&v[k]>=0&&v[k]<1440);
+ if(!ok)return trip79();
+ const T={a:v.a,d:v.d,at:v.at,dt:v.dt,inT:v.inT,outT:v.outT,bag:['stay','air','carry'].includes(v.bag)?v.bag:'',bag2:['stay','air','carry'].includes(v.bag2)?v.bag2:'',auto:isDay79(v.auto)?v.auto:''};
+ if(T.auto&&T.auto!==today78()){const n=between79(T.auto,today78());T.a=addDay79(T.a,n);T.d=addDay79(T.d,n);T.auto=today78()}
+ return T.d<today78()?trip79():T
 }
-const say0=k=>PEOPLETEXT[k][deskKo?0:1];
+const clock79=()=>demo78?mi(demo78):S.clock??CLOCK79;
+const tripDays79=()=>Array.from({length:between79(S.trip.a,S.trip.d)+1},(_,k)=>addDay79(S.trip.a,k));
+const openDays79=()=>tripDays79().filter(x=>x>=today78());
+const firstDay79=()=>openDays79()[0]||today78();
+const isIn79=()=>tripDate()===S.trip.a,isOut79=()=>tripDate()===S.trip.d&&S.trip.a!==S.trip.d,oneDay79=()=>S.trip.a===S.trip.d;
+const dayNo79=day=>between79(S.trip.a,day)+1,md79=day=>day.slice(5).replace('-','/').replace(/^0|\/0/g,x=>x==='0'?'':'/');
+const week79=day=>new Intl.DateTimeFormat(L[S.lang],{weekday:'short',timeZone:'UTC'}).format(new Date(day+'T00:00:00Z'));
+const airSpot79=()=>({name:p(SPOT.air),ko:'제주국제공항',xy:[33.5070,126.4930],addr:'제주특별자치도 제주시 공항로 2'});
+// On the last day everything ends with the flight; on the others with the way back to the stay.
+const dueNow=()=>tripDate()===S.trip.d?{k:'flight',t:S.trip.dt}:{k:'bed',t:isIn79()?Math.max(S.due.t,S.trip.inT+60):S.due.t};
+const leaveAir79=()=>S.trip.dt-PAD.flight-ride(staySpot().xy,airSpot79().xy);
+function fixed79(){
+ const T=S.trip,stay=staySpot(),air=airSpot79(),go=ride(air.xy,stay.xy),F=[],now=nowAt();
+ const add=(k,t,len,spot,fix)=>F.push({t,e:t+len,pad:0,spot,name:ux78(k),k79:k,fix});
+ if(isIn79()){
+  add('landed',T.at,20,air,1);if(oneDay79())return F;
+  const from=up10(Math.max(now,T.at+20)),inn=Math.max(T.inT,T.at+20+go);
+  if(T.bag==='stay'&&from+go+30<=inn)add('dropStay',up10(from+go),15,stay);
+  if(T.bag==='air'&&from+go+60<=inn){add('dropAir',from,15,air);add('takeAir',inn-go-15,15,air)}
+  add('checkin',inn,20,stay,1)
+ }else if(isOut79()){
+  const end=T.dt-PAD.flight,o=Math.max(0,Math.min(T.outT,end-go-20));add('checkout',o,15,stay,1);
+  if(T.bag2==='stay'&&end-go-15>=o+60)add('takeStay',end-go-15,15,stay);
+  if(T.bag2==='air'&&o+go+30<=end)add('dropAir',o+15+go,15,air)
+ }
+ return F
+}
+const origin79=()=>isIn79()?{e:Math.max(nowAt(),S.trip.at+20),spot:airSpot79()}:{e:nowAt(),spot:staySpot()};
+// Nothing is suggested before nine on a day that has not begun.
+const planFrom79=()=>Math.max(tripDate()>today78()?540:0,origin79().e);
+// With bags in hand: no hill walks, no long walks, no sea.
+const heavy79=i=>PT[i]===5||PLACES[i][11]>=1||/오름|한라산|올레|둘레길|숲길|산책로|트레킹/.test((RM[i]?.sub[0]||'')+PL[i][0][0]);
+const carry79=(i,at)=>!oneDay79()&&(isIn79()&&S.trip.bag==='carry'&&at<S.trip.inT||isOut79()&&S.trip.bag2==='carry'&&at+dur(i)>S.trip.outT)&&heavy79(i);
+const ownOk79=o=>o&&typeof o.id==='string'&&/^o[a-z0-9]+$/.test(o.id)&&typeof o.n==='string'&&Number.isInteger(o.at)&&o.at>=0&&o.at<1440&&Number.isInteger(o.len)&&o.len>0&&o.len<=600;
+const ownSpot79=w=>w==='stay'?staySpot():w==='air'?airSpot79():AREA[w]?{name:areaName(w),ko:AREA[w][0][0],xy:AREA[w][1],addr:cityOf(w)}:null;
+const ownStops79=()=>(S.own||[]).map(o=>({t:o.at,e:o.at+o.len,pad:0,spot:ownSpot79(o.w),name:esc(o.n),o}));
+
+/* ---- stage of the trip, on the home card ---- */
+function stage79(){
+ const T=S.trip,D=today78(),c=clock79();
+ if(D<T.a||D===T.a&&c<T.at)return 0;if(D===T.d&&T.a!==T.d)return 4;
+ return D===T.a?c<T.inT&&T.a!==T.d?1:c<T.inT+60&&T.a!==T.d?2:3:3
+}
+function stageBar79(){
+ const k=stage79();return `<ol class="steps79" aria-label="${ux78('stages')}">${[0,1,2,3,4].map(i=>`<li class="${i<k?'done':i===k?'cur79':''}" ${i===k?'aria-current="step"':''}><i></i><span>${ux78('st'+i)}</span></li>`).join('')}</ol>`
+}
+function stageHead79(){
+ const k=stage79(),T=S.trip,c=clock79(),info=`<button type="button" class="ai-due" data-a="tripInfo"><u>${say4('change2')}</u></button>`;
+ if(k===0&&today78()<T.a)return `<div class="ai-now"><p><b>${ux78('dday',between79(today78(),T.a))}</b></p>${info}</div>`;
+ if(k===1&&isIn79())return `<div class="ai-now"><p><b>${ux78('untilIn',hm(T.inT),span60(Math.max(0,T.inT-c)))}</b></p>${info}</div>`;
+ if(k===2&&isIn79())return `<div class="ai-now"><p><b>${ux78('canIn')}</b></p>${info}</div>`;
+ if(k===4&&isOut79())return `<div class="ai-now"><p><b>${ux78('goAir',hm(T.dt),hm(leaveAir79()))}</b></p>${info}</div>`;
+ return ''
+}
+function stageCard79(){
+ const k=stage79(),T=S.trip;
+ if(k===0&&today78()<T.a)return `<section class="sch bag79"><h2>${ux78('ready')}</h2>${[['data-a="tripInfo"','rTerm',`${md79(T.a)}–${md79(T.d)}`],['data-tab="stay"','rStay',S.lodge?lodgeName(S.lodge):areaName(S.stay)],['data-tab="my"','rDay',`${md79(T.a)} ${week79(T.a)}`]].map(([a,n,v])=>`<button type="button" ${a}><span><b>${ux78(n)}</b><small>${v}</small></span>${ic('forward')}</button>`).join('')}</section>`;
+ if(k!==1&&k!==4)return'';
+ const now=k===1?T.bag:T.bag2;
+ return `<section class="sch bag79"><h2>${ux78(k===1?'bagQ':'bagOutQ')}</h2>${[['stay',k===1?'bagStay':'bagStay2','bagStayS'],['air','bagAir','bagAirS'],['carry','bagCarry','bagCarryS']].map(([v,n,s])=>`<button type="button" data-bag79="${v}" aria-pressed="${now===v}"><span><b>${ux78(n)}</b><small>${ux78(s)}</small></span><em>${ux78(now===v?'picked':'pick79')}</em></button>`).join('')}</section>`
+}
+
+/* ---- my plan: days, then one clock for the chosen day ---- */
+const dayChips79=()=>`<div class="days79" role="group" aria-label="${ux78('planDay')}">${tripDays79().map(x=>`<button type="button" data-day79="${x}" aria-pressed="${x===tripDate()}" ${x<today78()?'disabled':''}><b>${ux78('dayN',dayNo79(x))}</b><small>${md79(x)} ${week79(x)}</small></button>`).join('')}</div>`;
+const dayLabel79=()=>`${ux78('dayN',dayNo79(tripDate()))} <small>${md79(tripDate())} ${week79(tripDate())}</small>`;
+const timeBtn79=k=>`<button type="button" class="line-out" data-ed79="${k}">${ux78('reschedule')}</button>`;
+function dayLine79(){
+ const L=stops(),now=nowAt(),day0=planFrom79();let at=isIn79()?0:day0,spot=isIn79()?airSpot79():staySpot(),h='';
+ if(!isIn79()&&tripDate()===today78())h+=`<li class="now"><time>${hm(now)}</time><span>${ux78('now79')}</span></li>`;
+ for(const s of L){
+  const from=Math.max(at,day0),go=ride(spot.xy,s.spot.xy),same=String(spot.xy)===String(s.spot.xy),leave=s.t-s.pad-(same?0:go),n=Math.floor((leave-up10(from))/10)*10;
+  if(n>=40&&(at||!isIn79()))h+=`<li class="gap79"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${s.t}"><b>+ ${ux78('fill',span60(n))}</b><small>${ux78('fillS')}</small></button></div></li>`;
+  if(!same&&(at||!isIn79()))h+=`<li class="free ride"><span>${say4('outAt',{t:hm(Math.max(0,leave))})} · ${say4('car',{n:go})}</span></li>`;
+  const past=s.e<=now&&!s.due?' past79':'',tag=`<i class="tag79">${ux78('fixed')}</i>`;
+  h+=s.q?`<li class="visit${past}"><time>${hm(s.t)}</time><div><button type="button" data-pl="${s.q.i}"><em>${t('ty'+PT[s.q.i])}</em>${bookTag(s.q)}<img class="dayPhoto78" src="${coursePhoto78(s.q.i)}" alt="${say4('photoNote')}"><b>${s.name}</b>${sea78(s.q.i)}<small>${hm(s.t)}–${hm(s.e)} · ${areaName(PA[s.q.i])}</small></button>${warn78(s.q)}<div class="acts79">${blocked78(s.q.i)?'':timeBtn79('q'+s.q.i)}<button type="button" class="line-out" data-rm="${s.q.i}">${outName(s.q)}</button></div></div></li>`
+   :s.o?`<li class="visit own79${past}"><time>${hm(s.t)}</time><div><button type="button" data-ed79="${s.o.id}"><em>${ux78('selfTag')}</em><b>${s.name}</b><small>${hm(s.t)}–${hm(s.e)}${ownSpot79(s.o.w)?' · '+s.spot.name:''}</small></button>${clash79(s)}<div class="acts79">${timeBtn79(s.o.id)}<button type="button" class="line-out" data-rmown79="${s.o.id}">${say4('out')}</button></div></div></li>`
+   :s.m?`<li class="match${past}"><time>${hm(s.t)}</time><div>${s.m.join?`<div class="line-box"><em>${say4('join')}</em><b>${s.name}</b><small>${s.m.where}</small></div>`:`<button type="button" data-gm="${s.m.k}"><em>${say4('watch')}</em><b>${s.name}</b><small>${s.m.where}</small></button>`}<div class="acts79"><button type="button" class="line-out" data-ungame="${s.m.k}">${say4('out')}</button></div></div></li>`
+   :s.due?(dueNow().k==='flight'?`<li class="fix79"><time>${hm(s.t)}</time><div><button type="button" data-a="tripInfo"><b>${ux78('fly')}</b>${tag}</button></div></li>`:`<li class="end"><time>${hm(s.t)}</time><div><button type="button" data-a="due"><b>${cap(s.name)}</b><small>${say4('change2')}</small></button></div></li>`)
+   :s.fix?`<li class="fix79${past}"><time>${hm(s.t)}</time><div><button type="button" data-a="tripInfo"><b>${s.name}</b>${tag}</button></div></li>`
+   :`<li class="bags79${past}"><time>${hm(s.t)}</time><div><div class="line-box"><b>${s.name}</b>${/^drop/.test(s.k79)?`<small>${ux78('bagCheck')}</small>`:''}</div></div></li>`;
+  at=Math.max(at,s.e);spot=s.spot
+ }
+ return `<ol class="day-line line79">${h}</ol><button type="button" class="btn o add79" data-a="addOwn">+ ${ux78('self')}<small>${ux78('selfS')}</small></button>`
+}
+const clash79=s=>{const over=stops().filter(x=>!x.due&&x.o?.id!==s.o.id&&x.t<s.e&&x.e>s.t);return over.length?`<div class="warn78">${say4('meets',{n:over.map(x=>x.name+' '+hm(x.t)).join(', ')})}</div>`:''};
+
+/* ---- fill a gap: three places that fit, one tap each ---- */
+function gapPicks79(from,to){
+ const L=stops(),meal=w=>w.at>=640&&w.at<=810||w.at>=1020&&w.at<=1170,fed=S.plans.filter(q=>PT[q.i]===3&&!isCafe(q.i));
+ const all=places().filter(x=>!planOf(x.i)&&!blocked78(x.i)&&!RM[x.i].plain&&!skyBad(x.i)&&!skipped(x.i)).slice(0,400).map(x=>{const at=firstAt(x.i,L,from);return at===undefined||at+dur(x.i)>to?null:{i:x.i,at,go:trip(x.i,at,L).go}}).filter(Boolean)
+  .map(x=>({...x,s:score(x.i)-x.go/4-(x.at-from)/15})).sort((a,b)=>b.s-a.s);
+ const kind=x=>isCafe(x.i)?'cafe':PT[x.i]===3?'meal':'act'+PT[x.i],out=[];
+ const take=f=>{const x=all.find(y=>!out.includes(y)&&f(y));if(x)out.push(x)};
+ if(!fed.some(q=>Math.abs(q.at-from)<180))take(x=>kind(x)==='meal'&&meal(x));
+ take(x=>kind(x).startsWith('act'));take(x=>kind(x)==='cafe');
+ while(out.length<3){const n=out.length,kinds=out.map(kind);take(x=>kind(x)!=='meal'&&!kinds.includes(kind(x)));if(out.length===n)take(x=>kind(x)!=='meal');if(out.length===n)break}
+ return out.slice(0,3).sort((a,b)=>a.at-b.at)
+}
+let gap79=null;
+// A sheet that needs its lower half does not share it with an old notice.
+const hush79=()=>{S.toast='';S.undo=null;document.querySelector('.toast')?.remove()};
+function gapSheet79(from,to){
+ hush79();gap79=[from,to];const P=gapPicks79(from,to);
+ over(`<h2>${ux78('fillT',hm(up10(from)),hm(to))}</h2><p class="sm">${ux78(P.length?'fillD':'fillNone')}</p><div class="fill79">${P.map(x=>`<article><button type="button" class="open79" data-pl="${x.i}">${placePhoto(x.i)}<span><b>${p(PL[x.i][0])}</b><small>${areaName(PA[x.i])} · ${say4('car',{n:x.go})}</small>${sea78(x.i)}</span></button><button type="button" class="put79" data-put79="${x.i}|${x.at}">${ux78(bookable(x.i)?'askAt':'putAt',hm(x.at))}</button></article>`).join('')}</div><button type="button" class="btn o" data-a="ownHere">${ux78('self')}: ${ux78('selfS')}</button>`)
+}
+
+/* ---- one sheet for the time of anything, and for what the traveller adds ---- */
+let ed79=null;
+const edPlan79=()=>ed79?.k[0]==='q'?planOf(+ed79.k.slice(1)):null;
+function check79(at){
+ const q=edPlan79();if(q)return checkTime(q.i,at);
+ const end=at+ed79.len,L=stops().filter(s=>!s.due&&s.o?.id!==ed79.k),over=L.filter(s=>s.t<end&&s.e>at),due=dueNow();
+ if(over.length)return{block:1,text:say4('meets',{n:over.map(s=>`${s.name} ${hm(s.t)}`).join(', ')})};
+ const prev=L.filter(s=>s.t<=at).pop()||origin79(),next=L.find(s=>s.t>=end),here=ownSpot79(ed79.w)||prev.spot,e=Math.max(prev.e,nowAt());
+ if(at<e)return{block:1,text:say4('past',{t:hm(up10(e))})};
+ if(at<e+ride(prev.spot.xy,here.xy)&&String(prev.spot.xy)!==String(here.xy))return{warn:1,text:say4('past',{t:hm(up10(e+ride(prev.spot.xy,here.xy)))})};
+ const to=next||{t:due.t-PAD[due.k],spot:dueSpot()};
+ if(end+(String(here.xy)===String(to.spot.xy)?0:ride(here.xy,to.spot.xy))>to.t)return{warn:1,text:say4('dueLate',{t:hm(next?next.t:due.t)})};
+ return{text:ux78('okTime')}
+}
+function nearest79(at){for(let n=10;n<1440;n+=10)for(const x of[at+n,at-n])if(x>=0&&x<1430){const k=check79(x);if(!k.block&&!k.warn)return x}}
+function edSheet79(focus){
+ const e=ed79,q=edPlan79(),k=check79(e.at),near=k.block?nearest79(e.at):undefined,T=[];for(let m=0;m<1440;m+=10)T.push(m);if(!T.includes(e.at)){T.push(e.at);T.sort((a,b)=>a-b)}
+ const was=$('own-n');if(was)e.n=was.value;hush79();
+ over(`<h2>${q?p(PL[q.i][0]):ux78(e.old?'reschedule':'self')}</h2>${q?'':`<label class="field-line"><span>${ux78('ownName')}</span><input id="own-n" maxlength="40" autocomplete="off" placeholder="${ux78('ownPh')}" value="${esc(e.n)}"></label>`}
+  <div class="time79"><button type="button" class="btn o" data-shift79="-30" ${e.at<30?'disabled':''}>${ux78('early')}</button><label><span>${ux78('ownAt')}</span><select id="ed-t">${opt(T.map(m=>[m,hm(m)]),e.at)}</select></label><button type="button" class="btn o" data-shift79="30" ${e.at>1400?'disabled':''}>${ux78('later79')}</button></div>
+  ${q?'':`<div class="two"><label class="field-line"><span>${ux78('ownLen')}</span><select id="ed-l">${opt([30,60,90,120,180,240].map(m=>[m,span60(m)]),e.len)}</select></label><label class="field-line"><span>${ux78('ownWhere')}</span><select id="ed-w">${opt([['',ux78('ownNo')],['stay',p(SPOT.stay)],['air',p(SPOT.air)],...Object.keys(AREA).map(a=>[a,areaName(a)])],e.w)}</select></label></div>`}
+  <p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" id="ed-note" role="status">${k.text}</p>${near===undefined?k.block?`<p class="sm">${ux78('noNear')}</p>`:'':`<button type="button" class="btn o" data-edat79="${near}">${ux78('near79',hm(near))}</button>`}
+  ${q&&bookable(q.i)&&q.at!==e.at?`<p class="sm">${ux78('reask')}</p>`:''}<button type="button" class="btn" data-a="saveEd" ${k.block||q&&q.at===e.at?'disabled':''}>${ux78(q?'set79':'save79')}</button>`);
+ if(focus)$('ov').querySelector(focus)?.focus({preventScroll:true})
+}
+function openEd79(k){
+ const o=(S.own||[]).find(x=>x.id===k),q=k[0]==='q'&&planOf(+k.slice(1));if(!o&&!q)return;
+ ed79=q?{k,at:q.at,old:1}:{k,at:o.at,n:o.n,len:o.len,w:o.w||'',old:1};edSheet79()
+}
+function newEd79(from,to){
+ ed79={k:'o'+Date.now().toString(36),at:up10(from??planFrom79()),n:'',len:to&&to-from<60?30:60,w:''};
+ if(from===undefined){const k=check79(ed79.at);if(k.block)ed79.at=nearest79(ed79.at)??ed79.at}
+ edSheet79('#own-n')
+}
+
+/* ---- dates, flight and hours ---- */
+function termBox79(){
+ const T=S.trip,time=(k,name)=>{const A=[];for(let m=k==='dt'?360:0;m<1440;m+=10)A.push([m,hm(m)]);if(T[k]%10)A.push([T[k],hm(T[k])]);return `<label><span>${ux78(name)}</span><select data-trip79="${k}">${opt(A,T[k])}</select></label>`},day=(k,name,min,max)=>`<label><span>${ux78(name)}</span><input type="date" data-trip79="${k}" min="${min}" max="${max}" value="${T[k]}"></label>`;
+ return `<section class="sch my-trip"><h2>${ux78('rTerm')}</h2><div>${day('a','arrD',T.a<today78()?T.a:today78(),addDay79(today78(),365))}${time('at','arrT')}${day('d','depD',T.a>today78()?T.a:today78(),addDay79(T.a,13))}${time('dt','depT')}${time('inT','inT79')}${time('outT','outT79')}</div></section>`
+}
+function setTrip79(k,v){
+ const T={...S.trip,auto:''};
+ if(k==='a'||k==='d'){if(!isDay79(v))return;const n=between79(T.a,T.d);T[k]=v;if(k==='a')T.d=addDay79(v,n);if(T.d<T.a||T.d<today78()||between79(T.a,T.d)>13)return}
+ else T[k]=+v;
+ rememberPlan();S.trip=T;
+ // Days that are no longer part of the trip go, and their bookings with them.
+ try{const box=stored78(),days=box.days||{};for(const x of Object.keys(days))if(x<T.a||x>T.d){(days[x].plans||[]).forEach(q=>q.b&&PJBook.set(q.b,{st:'cancel'}));delete days[x]}localStorage.setItem('pj-plan',JSON.stringify({...box,days}))}catch{}
+ const day=tripDate()>=T.a&&tripDate()<=T.d?tripDate():firstDay79();restoreDay78(day);if(T.a>=today78()){S.cin=T.a;S.nights=Math.min(7,Math.max(1,between79(T.a,T.d)))}
+ linkShops();rememberPlan();aiAt=0
+}
+// Late in the evening there is nothing left to plan, so the next day opens.
+function nextIfLate79(){
+ S.late79='';if(tripDate()!==today78()||S.plans.length||S.games.length||S.own.length||aiPlans().length)return;
+ const next=addDay79(today78(),1);if(next>S.trip.d)return;restoreDay78(next);linkShops();S.late79=next
+}
+// Empties everything made during the demo, for every day of the trip.
+function clear79(){
+ S.plans=[];S.games=[];S.own=[];S.log=[];S.queue=[];S.push=null;S.mail=null;S.late79='';S.mv='';ALT_clear79();
+ try{localStorage.removeItem('pj-plan')}catch{}
+}
+const ALT_clear79=()=>{for(const k of Object.keys(ALT))delete ALT[k]};
+const ACTS79={
+ tripInfo(){if($('ov')?.innerHTML)shut();S.tab='my';S.mv='info';S.gt=S.gm=-1;draw(1)},
+ tripBack(){S.mv='';draw(1)},
+ addOwn(){newEd79()},ownHere(){const [a,b]=gap79||[];newEd79(a,b)},
+ saveEd(){
+  const e=ed79,q=edPlan79();if(!e||check79(e.at).block)return;
+  if(q){enter(q.i,e.at)}
+  else{const n=$('own-n').value.trim();if(!n){$('ed-note').textContent=ux78('ownNeed');$('ed-note').className='pick-note is-no';$('own-n').focus();return}
+   S.own=[...S.own.filter(o=>o.id!==e.k),{id:e.k,n:n.slice(0,40),at:e.at,len:e.len,w:e.w}].sort((a,b)=>a.at-b.at)}
+  ed79=null;shut();rememberPlan();showToast(e.old?ux78('moved79',hm(e.at)):ux78('added79'))
+ },
+ // A fresh start: first question, no type, nothing left from before.
+ free79(){
+  shutPanel();clear79();A.reset(1);S.trip=trip79();S.clock=CLOCK79;restoreDay78(firstDay79());
+  try{localStorage.removeItem('pj-asked');localStorage.removeItem('pj-me')}catch{}
+  S.ask=0;draw(1)
+ }
+};
+// Every click and change that belongs to this file. True means it was handled.
+function click79(x){
+ if(x.day79){selectDay78(x.day79);S.late79='';draw();document.querySelector(`[data-day79="${x.day79}"]`)?.focus({preventScroll:true});return true}
+ if(x.bag79){const k=stage79()===1?'bag':'bag2';S.trip={...S.trip,[k]:S.trip[k]===x.bag79?'':x.bag79};rememberPlan();draw();document.querySelector(`[data-bag79="${x.bag79}"]`)?.focus({preventScroll:true});return true}
+ if(x.gap79){gapSheet79(...x.gap79.split('|').map(Number));return true}
+ if(x.put79){const [i,at]=x.put79.split('|').map(Number);if(!planOf(i)&&!trip(i,at).why){enter(i,at);shut();rememberPlan();showToast(ux78(bookable(i)?'asked79':'added79'))}return true}
+ if(x.ed79){openEd79(x.ed79);return true}
+ if(x.rmown79){const was=keep(),o=S.own.find(y=>y.id===x.rmown79);S.own=S.own.filter(y=>y!==o);rememberPlan();showToast(plain(say4('gone',{n:esc(o?.n||'')})),was);return true}
+ if(x.shift79){ed79.at=Math.max(0,Math.min(1430,ed79.at+ +x.shift79));edSheet79(`[data-shift79="${x.shift79}"]`);return true}
+ if(x.edat79){ed79.at=+x.edat79;edSheet79('[data-a=saveEd]');return true}
+}
+function change79(e){
+ const v=e.target.value,id=e.target.id,k=e.target.dataset.trip79;
+ if(k){setTrip79(k,v);draw();document.querySelector(`[data-trip79="${k}"]`)?.focus({preventScroll:true});return true}
+ if(id==='ed-t'||id==='ed-l'||id==='ed-w'){ed79[{'ed-t':'at','ed-l':'len','ed-w':'w'}[id]]=id==='ed-w'?v:+v;edSheet79('#'+id);return true}
+}
 
 /* ---- stays ---- */
 const ST=k=>p(STAYTEXT[k]),stKind=h=>ST(h.type),stArea=h=>h.area==='chuja'?ST('chuja'):AREA[h.area]?areaName(h.area):'';
@@ -1354,7 +1526,7 @@ const d=(a,b)=>S.lang===0?a:S.lang===1?b:DT[b]?.split('|')[[0,0,0,1,2,3,4,5,6][S
 const meta=()=>[t('day',{n:dayI()+1}),skyNow()?say4('sky_'+skyNow()):'',hm(nowAt())].join(', ');
 const fab=()=>`<button class="fab" data-a="chat" aria-label="AI ${t('ask2')}">${haru()}<em class="ai-tag" aria-hidden="true">AI</em></button>`;
 const bellBtn=()=>`<button class="ib" data-a="notice" aria-label="${t('news')}">${ic('bell')}${S.unread||S.nt>=0&&S.seen!==S.nt?'<i class="dot"></i>':''}</button>`;
-const toastBar=()=>S.toast?`<div class="toast" role="status"><span>${esc(S.toast)}</span>${S.undo?`<button data-a="undo">${say4('undo')}</button>`:`<button data-a="goHome">${t('goPlan')}</button>`}</div>`:'';
+const toastBar=()=>S.toast?`<div class="toast" role="status"><span>${esc(S.toast)}</span>${S.undo?`<button data-a="undo">${say4('undo')}</button>`:S.tab==='my'?'':`<button data-a="goHome">${t('goPlan')}</button>`}</div>`:'';
 
 /* 지도: Leaflet + OpenStreetMap. 다시 그릴 때 보던 위치를 이어 준다 */
 let maps=[],mview={};
@@ -1471,8 +1643,8 @@ async function saveNoText(){
 }
 const A={
   askStart(){S.ask=0;S.tab='home';draw(1)},
-  askEnd(){try{localStorage.setItem('pj-asked','1')}catch{}S.ask=-1;S.tab='home';saveNoText();rememberPlan();$('ov').innerHTML='';draw(1)},
-  likes(){likeSheet()},makeType(){shutPanel();makeType()},keepType(){keepType()},versus(){shutPanel();versus()},compare(){compareSheet()},
+  askEnd(){try{localStorage.setItem('pj-asked','1')}catch{}S.ask=-1;S.tab='home';saveNoText();nextIfLate79();rememberPlan();$('ov').innerHTML='';draw(1)},
+  likes(){likeSheet()},compare(){compareSheet()},
   moreStays(){S.stn+=20;refindStay()},stayRetry(){refindStay();needStays()},chatDel(){const i=S.talkTo;PJBook.dropChat(i,PJBook.guestId());shopChat(i)},
   aiStop(){aiStop=!aiStop;draw()},
   demo(){shut();$('demo-panel').showModal()},
@@ -1489,10 +1661,11 @@ const A={
   pushPlan(){const b=booking(byBook(S.push)||{});if(b)PJBook.set(b.id,{heard:1});nextPush();A.goHome()},
   sky(){skySheet()},diet(){dietSheet()},askShop(){over(`<h2>${say4('s_ask')}</h2><p class="sm">${say4('askNote')}</p>${askRows(1)}<a class="btn o" href="tel:1330">${ic('tel')}${say4('call1330')}</a>`)},
   due(){
-   const L=[];for(let m=780;m<=1410;m+=30)L.push([m,hm(m)]);
-   over(`<h2>${say4('dueQ')}</h2><div class="due-pick" role="group">${Object.keys(PAD).map(k=>`<button type="button" class="btn o" data-due="${k}" aria-pressed="${S.due.k===k}">${cap(say4(k))}</button>`).join('')}</div><label class="my-row"><span>${cap(say4(S.due.k))}</span><select id="due-t">${opt(L,S.due.t)}</select></label><button type="button" class="btn" data-a="x">${t('close')}</button>`)},
-  undo(){const u=S.undo;if(!u)return;S.plans=u.plans;S.games=u.games;u.books.forEach(b=>PJBook.set(b.id,{st:b.st}));S.undo=null;S.toast='';rememberPlan();draw()},
-  reset(){S.plans.forEach(q=>q.b&&PJBook.set(q.b,{st:'cancel'}));S.plans=[];S.games=[];S.log=[];S.tip=true;S.sky=S.need=S.find=S.stq=S.stt='';Object.assign(S,{month:0,temp:null,who:'',n:2,age:'unknown',area:'all',stay:'aewol',lodge:null,no:[],noText:'',noKo:'',alg:false,tell:false,likes:[],person:'',first:[],mail:null});PJBook.clear();linkShops();S.due={k:'bed',t:1260};shut();S.tab='home';S.gt=S.gm=-1;rememberPlan();draw(1)},
+   if(dueNow().k==='flight')return A.tripInfo();
+   const L=[];for(let m=960;m<=1410;m+=30)L.push([m,hm(m)]);
+   over(`<h2>${ux78('backQ')}</h2><label class="my-row"><span>${cap(say4('bed'))}</span><select id="due-t">${opt(L,S.due.t)}</select></label><button type="button" class="btn" data-a="x">${t('close')}</button>`)},
+  undo(){const u=S.undo;if(!u)return;S.plans=u.plans;S.games=u.games;S.own=u.own;u.books.forEach(b=>PJBook.set(b.id,{st:b.st}));S.undo=null;S.toast='';rememberPlan();draw()},
+  reset(quiet){S.plans.forEach(q=>q.b&&PJBook.set(q.b,{st:'cancel'}));S.plans=[];S.games=[];S.log=[];S.tip=true;S.sky=S.need=S.find=S.stq=S.stt='';Object.assign(S,{month:0,temp:null,who:'',n:2,age:'unknown',area:'all',stay:'aewol',lodge:null,no:[],noText:'',noKo:'',alg:false,tell:false,likes:[],person:'',first:[],mail:null});PJBook.clear();linkShops();S.due={k:'bed',t:1260};shut();S.tab='home';S.gt=S.gm=-1;if(quiet!==1){rememberPlan();draw(1)}},
   cancelPlace(){const i=dt;drop(i);},
   speak(){speakSheet()},
   goHome(){
@@ -1500,7 +1673,7 @@ const A={
    // The place view keeps its own history entry, so going back returns to the list.
    pvOpen=false;pvMap?.remove();pvMap=null;dt=null;pickAt=null;$('ov').innerHTML='';
    S.toast='';S.tab='my';S.gt=S.gm=-1;draw(1);document.querySelector('.sch.day h2')?.focus({preventScroll:true})},
-  pickTime(){const i=dt;pickAt=planOf(i)?.at??firstAt(i)??up10(Math.max(nowAt(),OPEN[i]));refreshPick();$('pick-h')?.focus({preventScroll:true})},
+  pickTime(){const i=dt;pickAt=planOf(i)?.at??firstAt(i)??up10(Math.max(planFrom79(),OPEN[i]));refreshPick();$('pick-h')?.focus({preventScroll:true})},
   saveTime(){const k=checkTime(dt,pickAt);if(!k.block)putPlan(dt,pickAt)},
   swapPlan(){const i=dt,out=checkTime(i,pickAt).over;out.forEach(q=>q.b&&PJBook.set(q.b,{st:'cancel'}));S.plans=S.plans.filter(q=>!out.includes(q));putPlan(i,pickAt)},
   dropTime(){pickAt=null;refreshPick();document.querySelector('.pv-foot .pv-add')?.focus({preventScroll:true})},
@@ -1513,7 +1686,7 @@ const A={
      ${pick(d('글자 크기','Text size'),textSizes.map(([k,n],i)=>`<button type="button" class="btn o size${i}" data-text="${k}" aria-pressed="${size===k}">${n()}</button>`))}
      <div class="my-row my-line"><span>${t('lg')}</span><button type="button" class="btn o" data-a="lang">${ic('globe')}${LN[S.lang]}</button></div>
      ${pick(d('화면 밝기','Appearance'),[['light',d('밝게','Light')],['dark',d('어둡게','Dark')]].map(([k,n])=>`<button type="button" class="btn o" data-theme-set="${k}" aria-pressed="${theme===k}">${n}</button>`))}
-     ${[['pj-open-use','opening'],['pj-open-me','storyMatch'],['pj-ad-me','adMatch'],['pj-open-manual','manual']].map(([key,label])=>`<label class="chk pref78"><input type="checkbox" data-pref78="${key}" ${pref78(key,key==='pj-open-use')?'checked':''}>${ux78(label)}</label>`).join('')}</div>`)},
+     ${[['pj-open-use','opening'],['pj-ad-me','adMatch'],['pj-open-manual','manual']].map(([key,label])=>`<label class="chk pref78"><input type="checkbox" data-pref78="${key}" ${pref78(key,key==='pj-open-use')?'checked':''}>${ux78(label)}</label>`).join('')}</div>`)},
   live(){const T0=S.tab==='game'&&S.gt>=0?tour(S.gt):null,k=rk(T0?T0.type:undefined),b=k==='free'?[t('go',{p:'YouTube'})]:k==='kr'?[t('go',{p:'SOOP'})]:k==='ab'?[t('go',{p:'World Lacrosse TV'})]:k==='paid'?(S.view==='web'?[t('wsite')]:[t('open'),t('dl',{p:store()})]):[],m=T0?.g.find(y=>y.i===S.gm)||cur();over(`<h2>${d('시청 방법','How to watch')}</h2>${m?`<div class="c"><b>${esc(nm(m.a))} : ${esc(nm(m.b))}</b><span>${esc(m.d)} ${esc(m.h)} · ${esc(nm(m.v))}</span>${k==='none'?``:''}</div>`:''}<p>${p(R[k])}</p>${b.map((x,i)=>`<button class="btn ${i?'o':'t'}" data-a="x">${x}</button>`).join('')}`)},
   splash(){$('demo-panel').close();S.chat=false;const m=!customAds78();$('ov').innerHTML=`<div class="sp" role="dialog" aria-modal="true">${land()}<div class="top"><b>${m?t('cur'):t('ad')}</b><button class="btn" data-a="x">${t('skip')}</button></div><h2 ${m?'style="font-size:24px"':''}>${m?p(CU):adv()}</h2>${m?'':`<button class="btn" data-a="x">${t('cp')}</button>`}</div>`;back=0;$('ov').querySelector('button').focus()}
 };
@@ -1843,7 +2016,7 @@ function putPlan(i,at){
  const scroll=pvScroll();pickAt=null;rememberPlan();draw();detail(i,scroll);document.querySelector('.pv-foot .pv-add')?.focus({preventScroll:true})
 }
 const plain=h=>{const e=document.createElement('i');e.innerHTML=h;return e.textContent};
-const keep=()=>({plans:S.plans.map(q=>({...q})),games:[...S.games],books:S.plans.map(booking).filter(Boolean)});
+const keep=()=>({plans:S.plans.map(q=>({...q})),games:[...S.games],own:S.own.map(o=>({...o})),books:S.plans.map(booking).filter(Boolean)});
 function drop(i){
  const was=keep(),q=planOf(i),open=pvOpen,at=open&&pvScroll();if(!q)return;
  if(q.b&&booking(q)?.st!=='no')PJBook.set(q.b,{st:'cancel'});if(q.b===S.push)S.push=null;S.plans=S.plans.filter(x=>x.i!==i);rememberPlan();if($('offer-alt'))shut();
@@ -1941,7 +2114,7 @@ function openTaxi(button){
   <div class="cab-main"></div>
   <p class="cab-fare" hidden></p><p class="cab-note">${say4(previewCab?'cabNote':'warn')}</p>`;
  const price=sheet.querySelector('.cab-fare');
- const showFare=()=>{price.hidden=!trip;if(!trip)return;const f=fare(origin.xy,trip.xy,trip.i===undefined?S.due.t:visit(trip.i).leave);price.innerHTML=`<b>${f.text}</b>${f.cars>1?`<span>${say4('fareTwo')}</span>`:''}<span>${say4('farePay')}</span>`};
+ const showFare=()=>{price.hidden=!trip;if(!trip)return;const f=fare(origin.xy,trip.xy,trip.i===undefined?dueNow().t:visit(trip.i).leave);price.innerHTML=`<b>${f.text}</b>${f.cars>1?`<span>${say4('fareTwo')}</span>`:''}<span>${say4('farePay')}</span>`};
  const main=sheet.querySelector('.cab-main'),close=sheet.querySelector('.ib'),title=sheet.querySelector('h2 span');
  let timer,dispose;
  const word=k=>PJPickup.word(S.lang,k);
@@ -1972,7 +2145,7 @@ function openTaxi(button){
   const go=dueSpot(),mine=S.plans.map(q=>q.i),rest=options.filter(x=>!mine.includes(x.i));
   const row=(attr,pic,name,note)=>`<button type="button" ${attr}>${pic}<span><b>${name}</b><small>${note}</small></span>${ic('forward')}</button>`;
   main.innerHTML=`<div class="cab-options">${S.plans.map(q=>row(`data-stop="${q.i}"`,placePhoto(q.i),p(PL[q.i][0]),`<em>${t('mine')}</em> ${hm(q.at)}`)).join('')}
-   ${row('data-venue',`<i class="cab-cup">${ic('home')}</i>`,go.name,`${hm(S.due.t)} ${say4(S.due.k)}`)}
+   ${row('data-venue',`<i class="cab-cup">${ic('home')}</i>`,go.name,`${hm(dueNow().t)} ${say4(dueNow().k)}`)}
    ${rest.map(x=>row(`data-stop="${x.i}"`,placePhoto(x.i),p(x.n),say4('about',{n:x.mv}))).join('')}
    ${previewCab?'':row('data-else',`<i class="cab-cup">${ic('pin')}</i>`,say4('else'),say4('elseS'))}</div>`;
   main.querySelector('.cab-options').onclick=e=>{
@@ -2153,7 +2326,7 @@ function haruFacts(ask='',diet=PJFood.collect(ask,ask?S.log:[],S)){
  return JSON.stringify({now:hm(nowAt()),date:tripDate(),weather:`${skyNow()==='cloud'?'cloudy':skyNow()==='wind'?'strong wind, no sea or boat activities':skyNow()==='rain'?'rain, prefer indoor places':skyNow()==='sun'?'sunny':'unknown'}${tempNow()===null?'':`, ${tempNow()}C`}`,season:S.month?'month '+S.month:'now',cannotEat:diet.no.length||S.noText?[...diet.no.map(k=>PEOPLETEXT['N_'+k][1]),S.noText].filter(Boolean).join(', ')+(diet.alg?' (ALLERGY)':''):'nothing to avoid',enjoys:S.likes.map(k=>PEOPLETEXT['L_'+k][1]).join(', ')||'not told',
   note:'places is only a part of 900, chosen for this question. If the dish, kind or area asked for is not in its column, say that plainly first, then offer the nearest match. Never call a noodle or other shop a grilled pork shop. There is no halal or allergy certification: tell them to ask the staff.',
   traveller:{with:who[S.who]||'not told',people:S.n,age:{m:'under 19',20:'20s-30s',40:'40s-50s',60:'60 or over'}[S.age]||'unknown',wantsArea:area78()==='all'?'anywhere':en(area78()),staysIn:S.lodge?`${S.lodge.en||S.lodge.ko}, ${en(S.stay)}`:en(S.stay)},
-  mustBe:`${PV[S.due.k][1]} at ${hm(S.due.t)}`,
+  mustBe:`${PV[dueNow().k][1]} at ${hm(dueNow().t)}`,tripStage:`day ${dayNo79(tripDate())} of ${tripDays79().length}${isIn79()?', lands '+hm(S.trip.at)+', check-in '+hm(S.trip.inT):''}${isOut79()?', check-out '+hm(S.trip.outT)+', flight '+hm(S.trip.dt):''}${isIn79()&&S.trip.bag==='carry'||isOut79()&&S.trip.bag2==='carry'?', carrying luggage: no hills, long walks or sea':''}`,
   myPlan:L.filter(s=>!s.due).map(s=>`${hm(s.t)}-${hm(s.e)} ${s.q?PL[s.q.i][0][1]:plain(s.name)}`),
   placeColumns:'id|name|kind|what|area|minutes there|first free start|effort 0-2|won per person',prices:'a question mark means the shop has not linked its price yet; say so',hours:'not known unless stated, tell them to check before going',
   places:haruPlaces(ask,L,diet),
@@ -2234,7 +2407,7 @@ A.saveChatFood=()=>{
 };
 A.haruAgain=()=>{const l=S.log.at(-1);if(!l?.again)return;S.log.pop();askHaru(l.x,l.q<0?undefined:l.q)};
 function rememberPlan(){
- try{const days=stored78().days||{};days[tripDate()]={plans:S.plans,games:S.games};localStorage.setItem('pj-plan',JSON.stringify({day:tripDate(),days}));localStorage.setItem('pj-me',JSON.stringify(meNow()))}catch{}
+ try{const days=stored78().days||{};days[tripDate()]={plans:S.plans,games:S.games,own:S.own};localStorage.setItem('pj-plan',JSON.stringify({day:tripDate(),days}));localStorage.setItem('pj-me',JSON.stringify(meNow()))}catch{}
 }
 const setText=k=>{if(k==='big'||k==='max')document.documentElement.dataset.text=k;else delete document.documentElement.dataset.text};
 function scaleText(){
@@ -2248,10 +2421,10 @@ function scaleText(){
 function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);document.fonts?.ready.then(aiFit);try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(me)}catch{}try{
  const legacy=sessionStorage.getItem('pj-plan');if(legacy&&!localStorage.getItem('pj-plan'))localStorage.setItem('pj-plan',legacy);sessionStorage.removeItem('pj-plan')
  }catch{}
- const date=stored78().day;restoreDay78(/^\d{4}-\d\d-\d\d$/.test(date)&&date>=today78()?date:today78());
- linkShops();PJBook.watch(answered);readSky();
+ S.trip??=trip79();const date=stored78().day;restoreDay78(openDays79().includes(date)?date:firstDay79());Object.assign(A,ACTS79);
+ linkShops();nextIfLate79();PJBook.watch(answered);readSky();
  addEventListener('storage',e=>{if(e.key==='pj-plan'&&!pvOpen&&!$('ov')?.innerHTML){restoreDay78(tripDate());linkShops();draw()}});
- setInterval(()=>{if(!document.hidden&&entered78&&!S.chat&&!$('ov')?.innerHTML&&['home','my'].includes(S.tab)&&document.activeElement?.tagName!=='INPUT'){if(tripDate()<today78())selectDay78(today78());draw()}},60000);
+ setInterval(()=>{if(!document.hidden&&entered78&&!S.chat&&!$('ov')?.innerHTML&&['home','my'].includes(S.tab)&&document.activeElement?.tagName!=='INPUT'){if(tripDate()<today78())selectDay78(firstDay79());draw()}},60000);
  const shared=Number(launch.get('place'));
  let asked;try{asked=localStorage.getItem('pj-asked')}catch{asked=1}
  // 여는 화면을 보여 줄지 여기서 한 번만 정한다. 첫 질문이나 홈은 그 뒤에 그린다.
@@ -2261,8 +2434,7 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
  draw();
  if(launch.has('place')){const u=new URL(location.href);u.searchParams.delete('place');history.replaceState(null,'',u);if(PL[shared]){if(!['jeju','food'].includes(S.tab)){S.tab=PT[shared]===3?'food':'jeju';draw()}detail(shared)}}
  };
- PJOpening.begin({tab:S.tab,place:launch.has('place'),lang:S.lang,likes:S.likes,
-  match:!!asked&&adult78()&&pref78('pj-open-me')},()=>{enter();answered()});
+ PJOpening.begin({tab:S.tab,place:launch.has('place'),lang:S.lang},()=>{enter();answered()});
  $('demo-panel').addEventListener('click',e=>{if(e.target===$('demo-panel'))A.closeDemo()});
 
  // Only a deliberate sideways gesture on a featured photo changes the slide.
@@ -2287,13 +2459,14 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
   const link=e.target.closest('a[data-route]');
   if(link){
    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-   e.preventDefault();Object.assign(S,parsePage(new URL(link.href).searchParams));S.gt=S.gm=-1;S.toast='';S.chat=false;
+   e.preventDefault();Object.assign(S,parsePage(new URL(link.href).searchParams));S.gt=S.gm=-1;S.toast='';S.chat=false;S.mv='';
    draw(1);return
   }
   if(e.target.classList?.contains('sheet')||e.target.classList?.contains('pvw'))return shut();
   if(e.target.id==='pv-taxi')return A.taxiX();
   const b=e.target.closest('button');if(!b)return;
   const x=b.dataset;
+  if(click79(x))return;
   if(x.themeSet){
    document.documentElement.dataset.theme=x.themeSet;
    document.querySelectorAll('.pj-mark img,.org-logo').forEach(img=>img.src=wordmarkSrc());
@@ -2312,8 +2485,6 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
   if(x.ageis){mine();S.age=x.ageis;answeredMe(()=>{},`[data-ageis="${x.ageis}"]`);return}
   if(x.asklang){S.lang=+x.asklang;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();$('ov').querySelector(`[data-asklang="${x.asklang}"]`)?.focus({preventScroll:true});return}
   if(x.step){if($('no-text'))saveNoText();S.ask=+x.step;askPage();$('ov').querySelector('.ask-in').scrollTop=0;return}
-  if(x.mkset){const [k,v]=x.mkset.split(':');draft[k]=draft[k].includes(v)?draft[k].filter(y=>y!==v):k==='likes'?[...draft[k],v].slice(-3):[...draft[k],v];makeType();$('ov').querySelector(`[data-mkset="${x.mkset}"]`)?.focus({preventScroll:true});return}
-  if(x.dropt){mineTypes=mineTypes.filter(y=>y.id!==x.dropt);try{localStorage.setItem('pj-people',JSON.stringify(mineTypes))}catch{}if(S.person===x.dropt)mine();draw();makeType();return}
   if('lodge' in x){setLodge(x.lodge);return}
   if(x.sites){siteSheet(x.sites);return}
   if('stt' in x){S.stt=x.stt;S.stn=15;draw();return}
@@ -2334,7 +2505,7 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
    old.outerHTML=feature();
    $('root').querySelector(`[data-slide="${x.slide}"]`).focus({preventScroll:true});return
   }
-  if(x.move78){detail(+x.move78);A.pickTime();return}if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw();if(x.mode==='map'){const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=f.getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom-8}}else if('sky' in x){mine();S.temp=x.sky&&S.month?TEMPS[S.month]-(x.sky==='sun'?0:2):null;if(!x.sky)S.month=0;S.sky=x.sky;rememberPlan();draw();skySheet();document.querySelector(`[data-sky="${x.sky}"]`)?.focus()}else if('need' in x){S.need=S.tab==='jeju'&&S.need===x.need?'':x.need;S.more=30;if(S.tab!=='jeju'){S.ty=-1;S.find='';S.tab='jeju';S.gt=S.gm=-1;draw(1);const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=document.querySelector('.jh').getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom}else draw()}else if(x.ty2){S.ty=+x.ty2;S.more=30;draw()}else if(x.fd){S.fd=+x.fd;S.more=30;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;S.push=null;renderPush();if(S.chat)chatBack=true;detail(+x.pl)}else if(x.offer){offerSheet(x.offer)}else if(x.alt){const [id,i,at]=x.alt.split('|');takeAlt(id,+i,+at)}else if(x.take){const [id,at]=x.take.split('|');takeTime(id,+at)}else if(x.set){addSet(x.set.split(',').map(q=>q.split('-').map(Number)))}else if(x.due){S.due={k:x.due,t:{bed:1260,room:960,flight:1200}[x.due]};rememberPlan();draw();A.due()}else if(x.hand){handSheet(x.hand)}else if(x.at){pickAt=+x.at;refreshPick();document.querySelector(`[data-at="${x.at}"]`)?.focus({preventScroll:true})}else if(x.game){const on=S.games.includes(x.game);S.games=on?S.games.filter(k=>k!==x.game):[...S.games,x.game];rememberPlan();draw();document.querySelector(`[data-game="${x.game}"]`)?.focus({preventScroll:true})}else if(x.ungame){const was=keep(),n=gameOf(x.ungame)?.title;S.games=S.games.filter(k=>k!==x.ungame);rememberPlan();showToast(plain(say4('gone',{n})),was)}else if(x.rm){drop(+x.rm)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;if(HARU_API&&i!==2)askHaru(p(QA[i][0]),i);else{S.log.push({q:i,a:i?i:'live'});renderChat()}}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
+  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.mv='';S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw();if(x.mode==='map'){const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=f.getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom-8}}else if('sky' in x){mine();S.temp=x.sky&&S.month?TEMPS[S.month]-(x.sky==='sun'?0:2):null;if(!x.sky)S.month=0;S.sky=x.sky;rememberPlan();draw();skySheet();document.querySelector(`[data-sky="${x.sky}"]`)?.focus()}else if('need' in x){S.need=S.tab==='jeju'&&S.need===x.need?'':x.need;S.more=30;if(S.tab!=='jeju'){S.ty=-1;S.find='';S.tab='jeju';S.gt=S.gm=-1;draw(1);const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=document.querySelector('.jh').getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom}else draw()}else if(x.ty2){S.ty=+x.ty2;S.more=30;draw()}else if(x.fd){S.fd=+x.fd;S.more=30;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;S.push=null;renderPush();if(S.chat)chatBack=true;detail(+x.pl)}else if(x.offer){offerSheet(x.offer)}else if(x.alt){const [id,i,at]=x.alt.split('|');takeAlt(id,+i,+at)}else if(x.take){const [id,at]=x.take.split('|');takeTime(id,+at)}else if(x.set){addSet(x.set.split(',').map(q=>q.split('-').map(Number)))}else if(x.hand){handSheet(x.hand)}else if(x.at){pickAt=+x.at;refreshPick();document.querySelector(`[data-at="${x.at}"]`)?.focus({preventScroll:true})}else if(x.game){const on=S.games.includes(x.game);S.games=on?S.games.filter(k=>k!==x.game):[...S.games,x.game];rememberPlan();draw();document.querySelector(`[data-game="${x.game}"]`)?.focus({preventScroll:true})}else if(x.ungame){const was=keep(),n=gameOf(x.ungame)?.title;S.games=S.games.filter(k=>k!==x.ungame);rememberPlan();showToast(plain(say4('gone',{n})),was)}else if(x.rm){drop(+x.rm)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;if(HARU_API&&i!==2)askHaru(p(QA[i][0]),i);else{S.log.push({q:i,a:i?i:'live'});renderChat()}}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
  document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='chf'){const v=$('ch-in').value.trim();if(v&&S.talkTo!==null){$('ch-in').value='';sendShop(S.talkTo,v)}return}
   if(e.target.id==='sf'){const v=$('draft').value.trim();if(!v)return;S.draft='';askHaru(v)}
@@ -2343,9 +2514,9 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
   else if(e.target.id==='ef'){const m=parse(S.raw),n=m.filter(x=>!x.bad).length;if(!n||!S.name.trim()){$('evMsg').textContent='대회 이름과 읽을 수 있는 일정이 한 줄 이상 필요합니다.';return}S.ev={name:S.name.trim(),raw:S.raw};S.iced=false;$('evMsg').textContent=`${n}경기를 앱에 반영했습니다.`+(m.length>n?` ${m.length-n}줄은 확인이 필요합니다.`:'')}});
  document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='find'){S.find=v;S.more=30;clearTimeout(refind.t);refind.t=setTimeout(()=>{refind();const f=document.querySelector('.find'),r=$('root');if(f&&r&&v)r.scrollTop+=f.getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom-8},160);return}if(i==='st-find'){S.stq=v;S.stn=15;clearTimeout(refindStay.t);refindStay.t=setTimeout(()=>{refindStay();const f=document.querySelector('.find'),r=$('root');if(f&&r&&v)r.scrollTop+=f.getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom-8},180);return}if(i==='evRaw'){S.raw=v;$('pv').innerHTML=pv()}else if(i==='evName')S.name=v;else if(i==='draft')S.draft=v});
  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ai]');if(b)aiGo(+b.dataset.ai)});
- document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value,open=e.target.closest('.sheet');if(e.target.dataset.day78){if(v<today78()){e.target.value=tripDate();return}selectDay78(v);if(pvOpen){pickAt=planOf(dt)?.at??firstAt(dt)??up10(Math.min(1435,Math.max(nowAt(),OPEN[dt])));detail(dt)}else draw();return}
+ document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value,open=e.target.closest('.sheet');if(change79(e))return;if(e.target.dataset.day78){S.late79='';if(v<today78()){e.target.value=tripDate();return}selectDay78(v);if(pvOpen){pickAt=planOf(dt)?.at??firstAt(dt)??up10(Math.min(1435,Math.max(planFrom79(),OPEN[dt])));detail(dt)}else draw();return}
  if(e.target.dataset.area78){(S.areas78??={})[S.tab]=v;S.more=30;S.mp=-1;mview={};draw();return}
- if(e.target.dataset.pref78){localStorage.setItem(e.target.dataset.pref78,e.target.checked?'1':'0');return}if(e.target.dataset.flag){S[e.target.dataset.flag]=e.target.checked;if(e.target.dataset.flag==='alg'&&S.alg)S.tell=true;if($('no-more'))$('no-more').innerHTML=noMore();rememberPlan();if(S.ask<0&&$('ov').innerHTML)answeredMe(dietSheet,`[data-flag="${e.target.dataset.flag}"]`);return}if(i==='no-text'){const had=hasNo();saveNoText().then?.(()=>{if($('no-more'))$('no-more').innerHTML=noMore()});if(!!hasNo()!==!!had&&$('no-more'))$('no-more').innerHTML=noMore();return}if(e.target.dataset.mk){draft[e.target.dataset.mk]=v;return}if(e.target.dataset.pair){pair[+e.target.dataset.pair]=v;versus();return}if(e.target.dataset.st){const k=e.target.dataset.st;S[k]=k==='cin'?v||todayISO():+v;const w=e.target.closest('[data-sheet]')?.dataset.sheet||'';w==='compare'?compareSheet():siteSheet(w.slice(6));$('ov').querySelector(`[data-st="${k}"]`)?.focus({preventScroll:true});return}if(i==='pick-n'){S.n=+v;if(S.n===1)S.who='s';else if(S.who==='s'||S.who==='c'&&S.n!==2)S.who='m';rememberPlan();refreshPick();return}if(i==='pick-h'||i==='pick-m'){pickAt=+$('pick-h').value*60+ +$('pick-m').value;refreshPick();return}if(e.target.dataset.me){const k=e.target.dataset.me;if(k!=='area')mine();else S.first=[];S.stn=15;readMe({...meNow(),[k]:k==='n'?+v:v});mview={};rememberPlan();draw();const y=document.querySelector(`.my-trip [data-me="${k}"]`);if(e.target.closest('#demo')===null)y?.focus({preventScroll:true});return}if(i==='due-t'){S.due={...S.due,t:+v};rememberPlan();draw();A.due();return}if(i==='tLang'){talkLang=+v;mic?.abort();speakSheet();return}if(i==='lang')S.lang=+v;else if(i==='age')S.age=v;else if(i==='cons')S.consent=e.target.checked;else if(i==='bType'){S.type=v;return}else if(i==='ice'){S.ice=Math.min(500,Math.max(1,+v||40));S.iced=false}else return;draw();if(open){A.set();$(i)?.focus()}});
+ if(e.target.dataset.pref78){localStorage.setItem(e.target.dataset.pref78,e.target.checked?'1':'0');return}if(e.target.dataset.flag){S[e.target.dataset.flag]=e.target.checked;if(e.target.dataset.flag==='alg'&&S.alg)S.tell=true;if($('no-more'))$('no-more').innerHTML=noMore();rememberPlan();if(S.ask<0&&$('ov').innerHTML)answeredMe(dietSheet,`[data-flag="${e.target.dataset.flag}"]`);return}if(i==='no-text'){const had=hasNo();saveNoText().then?.(()=>{if($('no-more'))$('no-more').innerHTML=noMore()});if(!!hasNo()!==!!had&&$('no-more'))$('no-more').innerHTML=noMore();return}if(e.target.dataset.st){const k=e.target.dataset.st;S[k]=k==='cin'?v||todayISO():+v;const w=e.target.closest('[data-sheet]')?.dataset.sheet||'';w==='compare'?compareSheet():siteSheet(w.slice(6));$('ov').querySelector(`[data-st="${k}"]`)?.focus({preventScroll:true});return}if(i==='pick-n'){S.n=+v;if(S.n===1)S.who='s';else if(S.who==='s'||S.who==='c'&&S.n!==2)S.who='m';rememberPlan();refreshPick();return}if(i==='pick-h'||i==='pick-m'){pickAt=+$('pick-h').value*60+ +$('pick-m').value;refreshPick();return}if(e.target.dataset.me){const k=e.target.dataset.me;if(k!=='area')mine();else S.first=[];S.stn=15;readMe({...meNow(),[k]:k==='n'?+v:v});mview={};rememberPlan();draw();const y=document.querySelector(`.my-trip [data-me="${k}"]`);if(e.target.closest('#demo')===null)y?.focus({preventScroll:true});return}if(i==='due-t'){S.due={k:'bed',t:+v};rememberPlan();draw();A.due();return}if(i==='tLang'){talkLang=+v;mic?.abort();speakSheet();return}if(i==='lang')S.lang=+v;else if(i==='age')S.age=v;else if(i==='cons')S.consent=e.target.checked;else if(i==='bType'){S.type=v;return}else if(i==='ice'){S.ice=Math.min(500,Math.max(1,+v||40));S.iced=false}else return;draw();if(open){A.set();$(i)?.focus()}});
  addEventListener('keydown',e=>{
    if(document.querySelector('.cab-panel[open]'))return;
    if(e.key==='Escape'){if($('pv-taxi'))A.taxiX();else shut()}
