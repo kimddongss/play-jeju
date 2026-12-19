@@ -87,3 +87,19 @@ html[data-text=max] #root#root.web .pj-dock a span{font-size:11.5px;letter-spaci
 @media(max-width:340px){#root#root .fill79 article{flex-wrap:wrap}#root#root .put79{max-width:none;width:100%}}
 html:is(:lang(es),:lang(fr),:lang(en)) #root#root .steps79 span{overflow-wrap:normal}
 html[data-text] #root#root .steps79 span{font-size:12px;letter-spacing:-.02em}
+
+/* Keep departure choices beside checkout, also in the selected day's home plan. */
+#root#root.web .line79 li.chooser84{display:block;grid-column:1/-1;margin:1px 0 12px;padding:0;min-width:0}
+#root#root.web .line79 li.chooser84::before,#root#root.web .line79 li.chooser84::after{display:none}
+#root#root.web .luggage84{display:grid;gap:8px;min-width:0;width:100%;text-align:left;padding:12px;border-radius:16px;background:var(--wash);color:var(--ink);line-height:1.4;box-sizing:border-box}
+#root#root.web .luggage84 strong{font-size:15px;line-height:1.4;font-weight:740;word-break:keep-all;overflow-wrap:anywhere}
+#root#root.web .luggage84 .choices84{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#root#root.web .luggage84 .choices84 button{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;height:auto;margin:0;padding:7px 4px;line-height:1.3;font-size:14px;font-weight:700;letter-spacing:-.02em;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:center;text-wrap:balance;color:var(--ink);background:var(--surface);border:1px solid rgba(55,76,111,.13);border-radius:11px;box-shadow:none}
+#root#root.web .luggage84 .choices84 button[aria-pressed=true]{border-color:var(--link);color:white;background:var(--link)}
+#root#root.web .luggage84 small{display:block;white-space:normal;font-size:13px;line-height:1.45;color:var(--soft);margin:0;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+#root#root.web .ai-hero .luggage84{width:auto;margin:8px var(--plan-pad) 4px;gap:6px;padding:10px;flex:none}
+#root#root.web .line79 .gap79 b .i{display:inline-block;vertical-align:middle;width:15px;height:15px}
+html[data-text=max] #root#root.web .luggage84 .choices84{grid-template-columns:1fr}
+
+#root#root.web .ai-hero .feature-copy:has(.luggage84){max-height:none}
+#root#root.web .ai-hero .feature-copy:has(.luggage84) .ai-roll{flex:none}

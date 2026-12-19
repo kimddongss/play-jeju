@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="83-breakfast"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="84-bags"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -281,10 +281,10 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./opening.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=80-care">
+<link rel="stylesheet" href="./journey79.css?v=84-bags">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./ux83.css?v=83-breakfast">
+<link rel="stylesheet" href="./ux83.css?v=84-bags">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -362,12 +362,12 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=80-care"></script>
+<script src="./words79.js?v=84-bags"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./device.js?v=83-breakfast"></script>
+<script src="./device.js?v=84-bags"></script>
 <script>if(!window.pjDevice){
 const inHandset=window!==window.top&&new URLSearchParams(location.search).has("pjScreen");
 if(inHandset)document.documentElement.setAttribute("data-handset","");
@@ -825,7 +825,7 @@ function closedBy(i,at,end){
 function trip(i,at,L=stops()){
  const all=L.filter(s=>s.q?.i!==i),end=at+dur(i),was=all.filter(s=>!s.due&&s.t<=at).pop()||origin79(),prev={...was,e:Math.max(was.e,nowAt())},next=all.find(s=>s.t>at||s.due);
  const go=ride(prev.spot.xy,PXY[i]),on=ride(PXY[i],next.spot.xy),leave=at-go,home=end+on,over=all.filter(s=>!s.due&&s.t<end&&s.e>at);
- const why=diveBlocked80(i,at)?'flight':over.length?'over':leave<prev.e?'soon':at<(next.k79==='checkout'?opening83(i,L):OPEN[i])?'open':end>PL[i][4]?'shut':home>next.t-next.pad?'late':next.k79==='checkout'&&home+ready83>next.t?'prep83':closedBy(i,at,end)||(carry79(i,at)?'bag':'');
+ const why=diveBlocked80(i,at)?'flight':over.length?'over':leave<prev.e?'soon':at<(next.k79==='checkout'?opening83(i,L):OPEN[i])?'open':end>PL[i][4]?'shut':home>next.t-next.pad?'late':next.k79==='checkout'&&home+ready83>next.t?'prep83':closedBy(i,at,end)||(carry79(i,at,L)?'bag':'');
  return{i,at,end,prev,next,go,on,leave,home,over,why}
 }
 function initial83(i,L,from){
@@ -844,7 +844,7 @@ function placeOf(i,L=stops()){
 let placeMemo={key:'',list:[]};
 const places=()=>{
  const key=JSON.stringify([tripDate(),nowAt(),S.plans.map(q=>[q.i,q.at,booking(q)?.st]),S.games,S.own,S.trip,S.due,S.sc,S.stay,S.area,S.who,S.age,skyNow(),coldNow(),S.month,S.no,S.noKo,S.likes,S.lodge?.id]);
- if(placeMemo.key!==key){const L=stops();placeMemo={key,list:PL.map((_,i)=>i).filter(i=>real(i)&&!(dive78(i)&&blocked78(i))).map(i=>{const x=placeOf(i,L);x.rank=(x.why==='fit'?1000:0)+score(i)-x.mv/7;return x}).sort((a,b)=>b.rank-a.rank)}}
+ if(placeMemo.key!==key){const L=stops(),r=route84(L);placeMemo={key,list:PL.map((_,i)=>i).filter(i=>real(i)&&!(dive78(i)&&blocked78(i))).map(i=>{const x=placeOf(i,L);x.rank=(x.why==='fit'?1000:0)+score(i)-x.mv/7+(r?.key&&nearRoute84(i,r)?50:0);return x}).sort((a,b)=>b.rank-a.rank)}}
  return placeMemo.list};
 // Visits one after another. Anything that does not fit is left out.
 function chain(ids,from=0){
@@ -872,11 +872,60 @@ function checkTime(i,at){
 }
 // Harubang's day plans: a meal, something to do and one light stop close by.
 const byName=n=>PLACES.findIndex((x,i)=>real(i)&&x[0][0]===n);
+// Departure suggestions must fit the entire window, including the trip back for the bags.
+function nearRoute84(i,r){
+ if(!r?.key)return true;
+ if(!r.room||!real(i)||islet(PXY[i])!==islet(r.carry?r.air.xy:r.anchor.xy))return false;
+ if(!r.carry)return ride(r.anchor.xy,PXY[i])<=(r.airport?20:25);
+ return inside(i)&&!heavy79(i)&&[1,3].includes(PT[i])&&RM[i]?.cat!=='전통시장'&&dur(i)<=70&&
+  ride(r.stay.xy,PXY[i])+ride(PXY[i],r.air.xy)-r.go<=20
+}
+function outCourses84(from=0,to=1440,limit=3,L=stops()){
+ const r=route84(L);
+ if(!r?.room||conflict84(L,r))return [];
+ from=Math.max(from,r.start,planFrom79());to=Math.min(to,r.until);
+ if(to-from<40)return [];
+ const pool=places().filter(x=>x.why==='fit'&&nearRoute84(x.i,r)&&!planOf(x.i)&&!blocked78(x.i)&&!RM[x.i]?.plain&&!skyBad(x.i)&&!skipped(x.i)&&canEat(x.i))
+  .map(({i})=>({i,kind:isCafe(i)?'cafe':PT[i]===3?'meal':'visit',base:score(i)-(r.carry?ride(r.air.xy,PXY[i])*.35:ride(r.anchor.xy,PXY[i])*.7)}));
+ const maxStops=r.carry?2-L.filter(s=>s.q&&s.t>=r.start).length:3;
+ const courses=[],used=new Set();
+ for(let step=0;step<limit;step++){
+  const set=[],kinds=new Set();
+  let cursor=from,list=L;
+  while(set.length<maxStops&&cursor+30<=to){
+   const prev=list.filter(s=>s.t<=cursor&&!s.due).at(-1);
+   const fed=S.plans.some(q=>PT[q.i]===3&&!isCafe(q.i)&&Math.abs(q.at-cursor)<150);
+   const lunch=cursor>=630&&cursor<825&&!fed&&!kinds.has('meal');
+   const rank=pool.filter(x=>!used.has(x.i)&&!kinds.has(x.kind)&&(x.kind!=='meal'||lunch))
+    .map(x=>({...x,rank:x.base-ride(prev.spot.xy,PXY[x.i])*(r.carry&&set.length ? .25 : .65)+(x.kind==='meal'?35:x.kind==='visit'&&!r.carry?8:0)}))
+    .sort((a,b)=>b.rank-a.rank);
+   let chosen;
+   for(const {i,kind,rank:points} of rank){
+    if(chosen&&points<chosen.points)break;
+    if(cursor+dur(i)>to)continue;
+    const at=firstAt(i,list,cursor);
+    if(at===undefined||at+dur(i)>to||kind==='meal'&&at>850)continue;
+    const v=trip(i,at,list);
+    if(v.why||v.leave<r.start||v.home>r.until||v.home>to||v.leave<from)continue;
+    if(r.carry&&set.length&&ride(PXY[i],r.air.xy)>ride(PXY[set.at(-1).i],r.air.xy)+5)continue;
+    const value=points-(at-cursor)/5;
+    if(!chosen||value>chosen.points)chosen={i,at,go:v.go,kind,points:value}
+   }
+   if(!chosen)break;
+   const {i,at,go,kind}=chosen;
+   used.add(i);kinds.add(kind);set.push({i,at,go});cursor=at+dur(i);
+   list=stops([...S.plans,...set])
+  }
+  if(!set.length)break;
+  courses.push({a:set[0].i,set})
+ }
+ return courses
+}
 function aiPlans(){
- const after=checkout83(stops())?.e||0;
+ if(isOut79())return outCourses84();
  const out=[],kinds=new Set(),fed=new Set(),ids=S.plans.length?[]:S.first.map(byName).filter(i=>i>0);
  // A visit type opens with its own course, as long as the weather and the hours still allow it.
- if(ids.length&&!ids.some(i=>skyBad(i)||blocked78(i)||!canEat(i))){const set=chain(ids,after);if(set.length===ids.length){const a=ids.find(i=>PT[i]!==3)??ids[0];out.push({a,set});kinds.add(PT[a]);ids.forEach(i=>fed.add(i))}}
+ if(ids.length&&!ids.some(i=>skyBad(i)||blocked78(i)||!canEat(i))){const set=chain(ids);if(set.length===ids.length){const a=ids.find(i=>PT[i]!==3)??ids[0];out.push({a,set});kinds.add(PT[a]);ids.forEach(i=>fed.add(i))}}
  const L=places().filter(x=>x.why==='fit'&&!planOf(x.i)&&!fed.has(x.i)&&!blocked78(x.i)&&!RM[x.i]?.plain&&!skyBad(x.i)&&!skipped(x.i)&&(S.area==='all'||PA[x.i]===S.area||PT[x.i]===3)&&!(S.area!=='udo'&&islet(PXY[x.i]))).slice(0,260);
  const far=(a,b)=>ride(PXY[a],PXY[b]);
  for(const x of L){
@@ -884,7 +933,7 @@ function aiPlans(){
   const near=f=>L.map(y=>y.i).filter(i=>i!==a&&f(i)).sort((m,n)=>far(m,a)+(fed.has(m)?25:0)-score(m)-(far(n,a)+(fed.has(n)?25:0)-score(n)));
   const food=S.plans.some(q=>PT[q.i]===3&&!isCafe(q.i))?undefined:near(i=>PT[i]===3&&!isCafe(i)&&RM[i]?.cat!=='전통시장'&&OPEN[i]<=720)[0];
   const light=near(i=>i!==food&&(PT[i]!==3||isCafe(i)||RM[i]?.cat==='전통시장')&&far(i,a)<40&&PLACES[i][11]<1&&dur(i)<=70&&OPEN[i]<1000)[0];
-  const set=chain(OPEN[a]>=1000?[food,light,a]:[food,a,light],after);
+  const set=chain(OPEN[a]>=1000?[food,light,a]:[food,a,light]);
   if(!set.some(q=>q.i===a))continue;
   kinds.add(PT[a]);set.forEach(q=>fed.add(q.i));out.push({a,set});if(out.length===3)break
  }
@@ -1006,10 +1055,13 @@ function empty78(){
  return ux78('late78')
 }
 function nowCard(){
- const coast=skyArt('haru-coast'),pose=skyArt('haru-travel');
+ const coast=skyArt('haru-coast'),pose=skyArt('haru-travel'),out=isOut79()?stops():null;
  const visual=`<div class="match-visual ${coast==='haru-coast'?'sky-'+skyNow():''}" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="./assets/identity/${coast}.webp?v=${appRelease}">${art('coast-view','cover')}</picture><span class="haru-field">${haru(pose.slice(5))}</span></div>`,roll=aiRoll();
+ const r=out&&route84(out);
+ const empty=roll?'':!r?empty78():r.room&&nowAt()<r.until&&!conflict84(out,r)?ux78('noCourse84'):'';
  return `<section class="feature day-hero ai-hero">${visual}${skyNow()?`<button type="button" class="haru-tip" data-a="sky" aria-label="${say4('skyT')}: ${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}"><b>${ic('wx'+skyNow())}${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}${S.month?`<i>${S.lang&&[1,7,8].includes(S.lang)?cap(monthName()):S.lang===2?'เดือน '+S.month:S.lang===6?'Tháng '+S.month:S.month+(S.lang?'月':'월')}</i>`:''}</b><span>${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span></button>`:skyState==='loading'?`<span class="haru-tip"><b>${ux78('pendingSky')}</b></span>`:''}<div class="feature-copy">${aiHead()}
-  ${roll||`<div class="ai-full"><p>${empty78()}</p>${dayControl78()}<button type="button" class="btn" data-tab="my">${ux78('mySched')}</button></div>`}</div></section>`
+  ${out?bagPicker84(out,true):''}
+  ${roll||`<div class="ai-full">${empty?`<p>${empty}</p>`:''}${dayControl78()}<button type="button" class="btn" data-tab="my">${ux78('mySched')}</button></div>`}</div></section>`
 }
 const tour=i=>i?{n:p(TN[i].n),sp:TN[i].sp,type:TN[i].type,g:parse(TN[i].raw).map((m,k)=>({...m,i:k,t:mi(m.h)}))}:{n:esc(nm(S.ev.name)),sp:'lax',type:S.type,g:good().map((m,k)=>({...m,i:k,t:mi(m.h)}))};
 const gst=(m,i)=>i?'soon':stat(m);
@@ -1213,7 +1265,7 @@ const guideHead=()=>`<section class="guide-head"><h1>${p(['무엇을 도와드�
 const featured={jeju:0,food:0};
 const named=a=>a.map(n=>PLACES.findIndex(x=>x[0][0]===n)).filter(i=>i>=0),reels={jeju:named(['새별오름','월정투명카약','제이홀스클럽','귤빛정원 감귤체험농장']),food:named(['고국수','동문재래시장','카페 귤꽃다락'])};
 function eligible80(tab){
- const hits=new Set(shown().map(x=>x.i));
+ const r=isOut79()?route84(stops()):null,hits=new Set(shown().filter(x=>!r?.key||x.why==='fit'&&nearRoute84(x.i,r)).map(x=>x.i));
  return reels[tab].map((id,k)=>({id,k})).filter(({id})=>hits.has(id)&&inTab(id)&&(!S.need||tab!=='jeju'||NEEDS[S.need](id)))
 }
 function featureControls(){
@@ -1363,7 +1415,23 @@ const week79=day=>new Intl.DateTimeFormat(L[S.lang],{weekday:'short',timeZone:'U
 const airSpot79=()=>({name:p(SPOT.air),ko:'제주국제공항',xy:[33.5070,126.4930],addr:'제주특별자치도 제주시 공항로 2'});
 // On the last day everything ends with the flight; on the others with the way back to the stay.
 const dueNow=()=>tripDate()===S.trip.d?{k:'flight',t:S.trip.dt}:{k:'bed',t:isIn79()?Math.max(S.due.t,S.trip.inT+60):S.due.t};
-const leaveAir79=()=>S.trip.dt-PAD.flight-ride(staySpot().xy,airSpot79().xy);
+// A checked bag has two stops. Work back from the existing airport arrival target.
+function bagRoute84(stay,air,go){
+ const T=S.trip,key=T.bag2,handle=15,deadline=T.dt-PAD.flight,checkout=Math.max(0,Math.min(T.outT,deadline-go-20));
+ const carry=key==='carry',airport=key==='air',anchor=airport?air:stay;
+ const drop=checkout+15+(airport?go:0),start=drop+(carry?0:handle);
+ const until=deadline-(carry?0:handle+(airport?0:go)),room=!!key&&until-start-(carry?go:0)>=40;
+ return {key,carry,airport,stay,air,anchor,go,handle,deadline,checkout,drop,start,until,room}
+}
+const route84=L=>checkout83(L)?.route84;
+const leg84=(a,b)=>String(a.xy)===String(b.xy)?0:ride(a.xy,b.xy);
+function conflict84(L,r){
+ return L.some((s,j)=>{
+  const p=L[j-1];
+  return p&&s.t>=r.checkout&&(s.o||s.q||s.m||p.o||p.q||p.m)&&
+   (p.e+leg84(p.spot,s.spot)>s.t-s.pad||r.carry&&s.q&&heavy79(s.q.i))
+ })
+}
 function fixed79(){
  const T=S.trip,stay=staySpot(),air=airSpot79(),go=ride(air.xy,stay.xy),F=[],now=nowAt();
  const add=(k,t,len,spot,fix)=>F.push({t,e:t+len,pad:0,spot,name:ux78(k),k79:k,fix});
@@ -1374,9 +1442,12 @@ function fixed79(){
   if(T.bag==='air'&&from+go+60<=inn){add('dropAir',from,15,air);add('takeAir',inn-go-15,15,air)}
   add('checkin',inn,20,stay,1)
  }else if(isOut79()){
-  const end=T.dt-PAD.flight,o=Math.max(0,Math.min(T.outT,end-go-20));add('checkout',o,15,stay,1);
-  if(T.bag2==='stay'&&end-go-15>=o+60)add('takeStay',end-go-15,15,stay);
-  if(T.bag2==='air'&&o+go+30<=end)add('dropAir',o+15+go,15,air)
+  const r=bagRoute84(stay,air,go);
+  add('checkout',r.checkout,15,stay,1);F.at(-1).route84=r;
+  if(r.room&&!r.carry){
+   add(r.airport?'dropAir':'dropStay',r.drop,r.handle,r.anchor);
+   add(r.airport?'takeAir':'takeStay',r.until,r.handle,r.anchor)
+  }
  }
  return F
 }
@@ -1385,7 +1456,7 @@ const origin79=()=>isIn79()?{e:Math.max(nowAt(),S.trip.at+20),spot:airSpot79()}:
 const planFrom79=()=>Math.max(tripDate()>today78()?540:0,origin79().e);
 // With bags in hand: no hill walks, no long walks, no sea.
 const heavy79=i=>PT[i]===5||PLACES[i][11]>=1||/오름|한라산|올레|둘레길|숲길|산책로|트레킹/.test((RM[i]?.sub[0]||'')+PL[i][0][0]);
-const carry79=(i,at)=>!oneDay79()&&(isIn79()&&S.trip.bag==='carry'&&at<S.trip.inT||isOut79()&&S.trip.bag2==='carry'&&at+dur(i)>S.trip.outT)&&heavy79(i);
+const carry79=(i,at,L)=>!oneDay79()&&(isIn79()&&S.trip.bag==='carry'&&at<S.trip.inT||isOut79()&&S.trip.bag2==='carry'&&at+dur(i)>(L?checkout83(L)?.t:S.trip.outT))&&heavy79(i);
 const ownOk79=o=>o&&typeof o.id==='string'&&/^o[a-z0-9]+$/.test(o.id)&&typeof o.n==='string'&&Number.isInteger(o.at)&&o.at>=0&&o.at<1440&&Number.isInteger(o.len)&&o.len>0&&o.len<=600;
 const ownSpot79=(w,i)=>Number.isInteger(i)&&PL[i]?placeSpot(i):w==='stay'?staySpot():w==='air'?airSpot79():AREA[w]?{name:areaName(w),ko:AREA[w][0][0],xy:AREA[w][1],addr:cityOf(w)}:null;
 const ownStops79=()=>(S.own||[]).map(o=>({t:o.at,e:o.at+o.len,pad:0,spot:ownSpot79(o.w,o.place),name:esc(o.n),o}));
@@ -1401,27 +1472,45 @@ function stageBar79(){
 }
 function stageHead79(k){
  const T=S.trip;
+ if(isOut79())return ux78('target84',hm(T.dt-PAD.flight))+' · '+hm(T.dt)+' '+ux78('fly');
  if(k===0&&today78()<T.a)return ux78('dday',between79(today78(),T.a));
  if(k===1&&isIn79()){
   const left=span60(Math.max(0,T.inT-clock79()));
   return ux78('untilIn',hm(T.inT),`<strong>${left}</strong> <small class="inc83">${u83('includes')}</small>`)
  }
  if(k===2&&isIn79())return ux78('canIn');
- if(k===4&&isOut79())return ux78('goAir',hm(T.dt),hm(leaveAir79()));
  return ''
 }
 function stageCard79(){
+ if(isOut79())return '';
  const k=stage79(),T=S.trip;
  if(k===0&&today78()<T.a)return `<section class="sch bag79"><h2>${ux78('ready')}</h2>${[['data-a="tripInfo"','rTerm',`${md79(T.a)}–${md79(T.d)}`],['data-tab="stay"','rStay',S.lodge?lodgeName(S.lodge):areaName(S.stay)+' · '+u83('temp')],['data-tab="my"','rDay',`${md79(T.a)} ${week79(T.a)}`]].map(([a,n,v])=>`<button type="button" ${a}><span><b>${ux78(n)}</b><small>${v}</small></span>${ic('forward')}</button>`).join('')}</section>`;
- if(k!==1&&k!==4)return'';
- const now=k===1?T.bag:T.bag2;
- return `<section class="sch bag79"><h2>${ux78(k===1?'bagQ':'bagOutQ')}</h2>${[['stay',k===1?'bagStay':'bagStay2','bagStayS'],['air','bagAir','bagAirS'],['carry','bagCarry','bagCarryS']].map(([v,n,s])=>`<button type="button" data-bag79="${v}" aria-pressed="${now===v}"><span><b>${ux78(n)}</b><small>${ux78(s)}</small></span><em>${ux78(now===v?'picked':'pick79')}</em></button>`).join('')}<button type="button" class="store83" data-a="services80"><span>${u83('store')}</span>${ic('forward')}</button></section>`
+ if(k!==1||!isIn79())return'';
+ const now=T.bag;
+ return `<section class="sch bag79"><h2>${ux78('bagQ')}</h2>${[['stay','bagStay','bagStayS'],['air','bagAir','bagAirS'],['carry','bagCarry','bagCarryS']].map(([v,n,s])=>`<button type="button" data-bag79="${v}" aria-pressed="${now===v}"><span><b>${ux78(n)}</b><small>${ux78(s)}</small></span><em>${ux78(now===v?'picked':'pick79')}</em></button>`).join('')}<button type="button" class="store83" data-a="services80"><span>${u83('store')}</span>${ic('forward')}</button></section>`
 }
 
 /* ---- my plan: days, then one clock for the chosen day ---- */
 const dayChips79=()=>`<div class="days79" role="group" aria-label="${ux78('planDay')}">${tripDays79().map(x=>`<button type="button" data-day79="${x}" aria-pressed="${x===tripDate()}" ${x<today78()?'disabled':''}><b>${ux78('dayN',dayNo79(x))}</b><small>${md79(x)} ${week79(x)}</small></button>`).join('')}</div>`;
 const dayLabel79=()=>`${ux78('dayN',dayNo79(tripDate()))} <small>${md79(tripDate())} ${week79(tripDate())}</small>`;
 const timeBtn79=k=>`<button type="button" class="line-out" data-ed79="${k}">${ux78('reschedule')}</button>`;
+const backBy84=r=>ux78(r.carry?'target84':r.airport?'toAir84':'toStay84',hm(r.until));
+function bagPicker84(L,home=false){
+ const r=route84(L),key=r.key;
+ const hint=!key?ux78('hint84'):conflict84(L,r)?ux78('conflict84'):!r.room?ux78(r.carry?'noCourse84':'short84'):nowAt()>=r.until?ux78('noCourse84'):
+  r.carry?ux78('carryHint84'):[home?backBy84(r):'',ux78(r.airport?'airCheck84':'bagStayS')].filter(Boolean).join(' · ');
+ return `<div class="luggage84" role="group" aria-label="${ux78('bagOutQ')}">
+  <strong>${ux78(home?'bagPlan84':'bagOutQ')}</strong>
+  <div class="choices84">${['stay','air','carry'].map(v=>`<button type="button" data-bag79="${v}" aria-pressed="${v===key}">${ux78(v+'84')}</button>`).join('')}</div>
+  <small role="status">${hint}</small></div>`
+}
+function gap84(L,from,to){
+ const r=route84(L);
+ if(!r.room||from<r.start||from>=r.until||to>r.until&&!r.carry||conflict84(L,r))return '';
+ const P=outCourses84(from,to,1,L)[0]?.set;
+ if(!P)return '';
+ return `<li class="gap79"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${to}"><b>${ux78(r.key+'Course84')} ${ic('forward')}</b><small>${backBy84(r)}</small></button></div></li>`
+}
 function dayLine79(){
  const L=stops(),checkout=checkout83(L),now=nowAt(),day0=planFrom79();let at=isIn79()?0:day0,spot=isIn79()?airSpot79():staySpot(),h='';
  if(!isIn79()&&tripDate()===today78())h+=`<li class="now"><time>${hm(now)}</time><span>${ux78('now79')}</span></li>`;
@@ -1432,6 +1521,8 @@ function dayLine79(){
     const choices=breakfast83(from,s.t,L);
     h+=choices.length?`<li class="gap79 am83"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${s.t}"><b>${u83('am')}</b><small>${u83('pad')}</small></button></div></li>`:`<li class="prep83"><time>${hm(up10(from))}</time><div class="line-box">${u83('prep')}</div></li>`
    }
+  }else if(checkout){
+   if(n>=40)h+=gap84(L,from,s.t)
   }else if(n>=40&&(at||!isIn79()))h+=`<li class="gap79"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${s.t}"><b>+ ${ux78('fill',span60(n))}</b><small>${ux78('fillS')}</small></button></div></li>`;
   if(!same&&(at||!isIn79()))h+=`<li class="free ride"><span>${say4('outAt',{t:hm(Math.max(0,leave))})} · ${say4('car',{n:go})}</span></li>`;
   if(s===checkout&&!same&&leave+go<s.t)h+=`<li class="prep83"><time>${hm(leave+go)}</time><div class="line-box">${u83('prep')}</div></li>`;
@@ -1441,7 +1532,8 @@ function dayLine79(){
    :s.m?`<li class="match${past}"><time>${hm(s.t)}</time><div>${s.m.join?`<div class="line-box"><em>${say4('join')}</em><b>${s.name}</b><small>${s.m.where}</small></div>`:`<button type="button" data-gm="${s.m.k}"><em>${say4('watch')}</em><b>${s.name}</b><small>${s.m.where}</small></button>`}<div class="acts79"><button type="button" class="line-out" data-ungame="${s.m.k}">${say4('out')}</button></div></div></li>`
    :s.due?(dueNow().k==='flight'?`<li class="fix79"><time>${hm(s.t)}</time><div><button type="button" data-a="tripInfo"><b>${ux78('fly')}</b>${tag}</button></div></li>`:`<li class="end"><time>${hm(s.t)}</time><div><button type="button" data-a="due"><b>${cap(s.name)}</b><small>${say4('change2')}</small></button></div></li>`)
    :s.fix?`<li class="fix79${past}"><time>${hm(s.t)}</time><div><button type="button" data-a="tripInfo"><b>${s.name}</b>${tag}</button></div></li>`
-   :`<li class="bags79${past}"><time>${hm(s.t)}</time><div><div class="line-box"><b>${s.name}</b>${/^drop/.test(s.k79)?`<small>${ux78('bagCheck')}</small>`:''}</div></div></li>`;
+   :`<li class="bags79${past}"><time>${hm(s.t)}</time><div><div class="line-box"><b>${s.name}</b>${/^drop/.test(s.k79)?`<small>${ux78(checkout?'dropTime84':'bagCheck')}</small>`:''}</div></div></li>`;
+  if(s===checkout)h+=`<li class="chooser84">${bagPicker84(L)}</li>`;
   at=Math.max(at,s.e);spot=s.spot
  }
  return `<ol class="day-line line79">${h}</ol><button type="button" class="btn o add79" data-a="addOwn">+ ${ux78('self')}<small>${ux78('selfS')}</small></button>`
@@ -1474,6 +1566,7 @@ function breakfastSheet83(P){
 function gapPicks79(from,to){
  const L=stops(),c=checkout83(L);
  if(c&&to<=c.t)return breakfast83(from,to,L);
+ if(c&&S.trip.bag2)return outCourses84(from,to,1,L)[0]?.set||[];
  const meal=w=>w.at>=640&&w.at<=810||w.at>=1020&&w.at<=1170,fed=S.plans.filter(q=>PT[q.i]===3&&!isCafe(q.i));
  const all=places().filter(x=>!planOf(x.i)&&!blocked78(x.i)&&!RM[x.i].plain&&!skyBad(x.i)&&!skipped(x.i)).slice(0,400).map(x=>{const at=firstAt(x.i,L,from);return at===undefined||at+dur(x.i)>to?null:{i:x.i,at,go:trip(x.i,at,L).go}}).filter(Boolean)
   .map(x=>({...x,s:score(x.i)-x.go/4-(x.at-from)/15})).sort((a,b)=>b.s-a.s);
@@ -1490,6 +1583,11 @@ const hush79=()=>{S.toast='';S.undo=null;document.querySelector('.toast')?.remov
 function gapSheet79(from,to){
  hush79();gap79=[from,to];const P=gapPicks79(from,to);
  if(to<=checkout83(stops())?.t)return breakfastSheet83(P);
+ const r=route84(stops());
+ if(r?.key){
+  over(`<h2>${ux78(r.key+'Course84')}</h2><p class="sm">${P.length?backBy84(r):ux78('noCourse84')}</p><div class="fill79">${P.map(x=>`<article><button type="button" class="open79" data-pl="${x.i}">${placePhoto(x.i)}<span><b>${p(PL[x.i][0])}</b><small>${areaName(PA[x.i])} · ${say4('car',{n:x.go})}</small><small>${hm(x.at)}–${hm(x.at+dur(x.i))}</small>${sea78(x.i)}</span></button><button type="button" class="put79" data-put79="${x.i}|${x.at}">${ux78(bookable(x.i)?'askAt':'putAt',hm(x.at))}</button></article>`).join('')}</div>${P.length>1?setBtn(P):''}<button type="button" class="btn o" data-a="ownHere">${ux78('self')}</button>`);
+  return
+ }
  over(`<h2>${ux78('fillT',hm(up10(from)),hm(to))}</h2><p class="sm">${ux78(P.length?'fillD':'fillNone')}</p><div class="fill79">${P.map(x=>`<article><button type="button" class="open79" data-pl="${x.i}">${placePhoto(x.i)}<span><b>${p(PL[x.i][0])}</b><small>${areaName(PA[x.i])} · ${say4('car',{n:x.go})}</small>${sea78(x.i)}</span></button><button type="button" class="put79" data-put79="${x.i}|${x.at}">${ux78(bookable(x.i)?'askAt':'putAt',hm(x.at))}</button></article>`).join('')}</div><button type="button" class="btn o" data-a="ownHere">${ux78('self')}: ${ux78('selfS')}</button>`)
 }
 
@@ -1656,7 +1754,14 @@ function click79(x){
  if(x.step83){const k=x.step83;setTrip79(k,Math.max(k==='dt'?360:0,Math.min(1439,S.trip[k]+Number(x.min))));if(!document.querySelector('.pj80-dialog[open]')){draw();document.querySelector(`[data-step83="${k}"][data-min="${x.min}"]`)?.focus({preventScroll:true})}return true}
  if(x.own83){const i=Number(x.own83);if(!ed79||!PL[i])return true;ed79.place=i;ed79.w=PA[i];ed79.addr=RM[i]?.addr||'';if(!$('own-n').value.trim())$('own-n').value=p(PL[i][0]);edSheet79('#own-addr');return true}
  if(x.day79){selectDay78(x.day79);S.late79='';draw();document.querySelector(`[data-day79="${x.day79}"]`)?.focus({preventScroll:true});return true}
- if(x.bag79){const k=stage79()===1?'bag':'bag2';S.trip={...S.trip,[k]:S.trip[k]===x.bag79?'':x.bag79};rememberPlan();draw();document.querySelector(`[data-bag79="${x.bag79}"]`)?.focus({preventScroll:true});return true}
+ if(x.bag79){
+  if(!['stay','air','carry'].includes(x.bag79))return true;
+  const k=isOut79()?'bag2':'bag',prev=S.trip;
+  S.trip={...prev,[k]:prev[k]===x.bag79?'':x.bag79};
+  if(!rememberPlan()){S.trip=prev;fail80();return true}
+  aiAt=0;mview={};S.late79='';placeMemo.key='';draw();
+  document.querySelector(`[data-bag79="${x.bag79}"]`)?.focus({preventScroll:true});return true
+ }
  if(x.gap79){gapSheet79(...x.gap79.split('|').map(Number));return true}
   if(x.put79){const [i,at]=x.put79.split('|').map(Number);if(!planOf(i)&&!trip(i,at).why)addSet([[i,at]]);else fail80('conflict');return true}
  if(x.ed79){openEd79(x.ed79);return true}
@@ -2737,15 +2842,23 @@ const HARU_API='https://cesupqashxjjhsjcjhzn.supabase.co/functions/v1/harubang';
 const HARU_PASS='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlc3VwcWFzaHhqamhzamNqaHpuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDk2ODQsImV4cCI6MjExMzE4NTY4NH0.zTwAsY6D3rb2WpyYtqxiE1b9-QgUnxRQwvyt9miRPa8';
 // Harubang cannot read 900 places at once: it gets the ones that match the words, then the best of every kind.
 const HINT=[[/noodle|국수|麺|面|mì|fideo|nouille|ก๋วยเตี๋ยว/i,'국수'],[/pork|흑돼지|고기|豚|猪|豬|heo|cerdo|porc|หมู/i,'돼지'],[/caf|coffee|커피|카페|カフェ|咖啡|cà phê|กาแฟ|คาเฟ่?/i,'카페'],[/seafood|fish|해산물|海鮮|海鲜|hải sản|marisco|fruits de mer|ทะเล/i,'해산물'],[/museum|박물관|미술관|博物|美術|美术|bảo tàng|museo|musée|พิพิธภัณฑ์/i,'박물관'],[/waterfall|폭포|滝|瀑布|thác|cascada|cascade|น้ำตก/i,'폭포'],[/beach|해변|해수욕장|바다|海|biển|playa|plage|หาด/i,'해수욕장'],[/horse|승마|말 타|馬|马|ngựa|caballo|cheval|ม้า/i,'승마'],[/surf|서핑|冲浪|衝浪|サーフ/i,'서핑'],[/div(e|ing)|다이빙|스쿠버|潜水|潛水|ダイビング|buce|plong|ดำน้ำ/i,'다이빙'],[/kayak|카약|カヤック|皮划艇|獨木舟|คายัค/i,'카약'],[/oreum|hik|trek|오름|등산|登山|徒步|健行|leo núi|sender|randonn/i,'오름'],[/tangerine|orange|감귤|귤|みかん|橘|quýt|mandarin|ส้ม/i,'감귤'],[/market|시장|市場|市场|chợ|mercado|marché|ตลาด/i,'시장'],[/craft|workshop|공방|만들|体験|手作|手工|taller|atelier/i,'공방체험'],[/golf|골프|ゴルフ|高尔夫|高爾夫/i,'골프'],[/forest|숲|森|rừng|bosque|forêt|ป่า/i,'숲'],[/sushi|초밥|회|寿司|刺身/i,'회'],[/rain|비 오|비오|실내|indoor|雨|室内|室內|mưa|lluvia|pluie|ฝน/i,'박물관'],[/photo|scenic|view|sunset|사진|경치|데이트|写真|照片|拍照|ảnh|foto|ถ่ายรูป/i,'전망'],[/sunset|일몰|노을|夕|日落|hoàng hôn|atardecer|coucher/i,'일몰'],[/photo|scenic|view|사진|경치|写真|照片|拍照|ảnh|foto|ถ่ายรูป/i,'폭포'],[/kid|child|famil|stroller|아이|유아|子ども|孩子|trẻ em|niño|enfant|เด็ก/i,'테마파크'],[/kid|child|famil|stroller|아이|유아|子ども|孩子|trẻ em|niño|enfant|เด็ก/i,'아쿠아'],[/veg|vegan|채식|비건|素|chay|végé|มังสวิรัติ/i,'비건']];
+// A morning question keeps the existing breakfast window. Never send bag choices without consent.
+function haruRoute84(L,diet){
+ const r=route84(L);
+ return r?.key&&!(diet.from&&diet.from<r.checkout&&diet.meal)?r:null
+}
+const routeKey84=()=>isOut79()?JSON.stringify([tripDate(),S.trip.bag2,S.trip.dt,S.trip.outT,staySpot().xy]):'';
 function haruPlaces(ask='',L=stops(),diet=PJFood.collect(ask,S.log,S)){
  ask=diet.query;
- const kind={0:'nature',1:'culture',2:'crafts',3:'food',4:'outdoors',5:'sea'},all=places().filter(x=>!blocked78(x.i)&&!dive78(x.i)&&canEat(x.i,diet.no)),words=[...HINT.filter(h=>h[0].test(ask)&&PJFood.clean(h[1],diet.no).trim()).map(h=>h[1]),...ask.toLowerCase().split(/[\s,.?!~]+/).filter(w=>w.length>1).flatMap(w=>[w,w.replace(/(에서|으로|에는|이나|이랑|하고|까지|부터|은|는|이|가|을|를|에|로|도|랑)$/,'')])].filter(w=>w.length>1||w==='회');
+ const r=haruRoute84(L,diet),after=Math.max(diet.from||0,r?.start||0);
+ const kind={0:'nature',1:'culture',2:'crafts',3:'food',4:'outdoors',5:'sea'},all=places().filter(x=>!blocked78(x.i)&&!dive78(x.i)&&canEat(x.i,diet.no)&&(!r||nearRoute84(x.i,r)&&!skyBad(x.i)&&!skipped(x.i)&&!planOf(x.i)&&x.why==='fit'))
+  .map(x=>r?{...x,at:firstAt(x.i,L,after)}:x).filter(x=>!r||x.at!==undefined&&x.at+dur(x.i)<=r.until),words=[...HINT.filter(h=>h[0].test(ask)&&PJFood.clean(h[1],diet.no).trim()).map(h=>h[1]),...ask.toLowerCase().split(/[\s,.?!~]+/).filter(w=>w.length>1).flatMap(w=>[w,w.replace(/(에서|으로|에는|이나|이랑|하고|까지|부터|은|는|이|가|을|를|에|로|도|랑)$/,'')])].filter(w=>w.length>1||w==='회');
  const hits=all.filter(x=>canEat(x.i)&&!(withKids()&&skipped(x.i))).map(x=>({x,n:words.filter(w=>pjMatch80(x.i,w)).length})).filter(h=>h.n).sort((a,b)=>b.n-a.n||b.x.rank-a.x.rank).slice(0,34).map(h=>h.x),pick=new Set();
  if(diet.meal){
-  const local=area78()==='all'?S.stay:area78();
+  const local=r?.airport?'':area78()==='all'?S.stay:area78();
   const food=all.filter(x=>RM[x.i].cat==='음식점'&&!isCafe(x.i));
   const fits=new Set(food.filter(x=>diet.from?firstAt(x.i,L,diet.from)!==undefined:x.why==='fit').map(x=>x.i));
-   const by=(x,y)=>Number(fits.has(y.i))-Number(fits.has(x.i))||Number(PA[y.i]===local)-Number(PA[x.i]===local)||Number(y.why==='fit')-Number(x.why==='fit')||ride(staySpot().xy,PXY[x.i])-ride(staySpot().xy,PXY[y.i]);
+   const by=(x,y)=>Number(fits.has(y.i))-Number(fits.has(x.i))||Number(PA[y.i]===local)-Number(PA[x.i]===local)||Number(y.why==='fit')-Number(x.why==='fit')||ride((r?.anchor||staySpot()).xy,PXY[x.i])-ride((r?.anchor||staySpot()).xy,PXY[y.i]);
   // Keep explicit positive queries (e.g. pork), then fill from the nearest restaurants.
   hits.filter(x=>food.includes(x)).slice(0,6).forEach(x=>pick.add(x));
   food.sort(by).slice(0,16).forEach(x=>pick.add(x))
@@ -2755,16 +2868,16 @@ function haruPlaces(ask='',L=stops(),diet=PJFood.collect(ask,S.log,S)){
  for(const k of [0,1,2,3,4,5])all.filter(x=>PT[x.i]===k&&!skipped(x.i)&&!skyBad(x.i)&&!RM[x.i].plain&&!isCafe(x.i)).slice(0,5).forEach(x=>pick.add(x));
  all.filter(x=>isCafe(x.i)).slice(0,4).forEach(x=>pick.add(x));
  const out=[];let n=0;
- for(const x of pick){if(!x)continue;const i=x.i,r=[i,S.lang?x.n[1]:x.n[0],kind[PT[i]],(S.lang?RM[i].sub[1]:RM[i].sub[0]+(RM[i].menu?' '+RM[i].menu:''))+(inside(i)?' (indoor)':'')+(islet(PXY[i])?' (ferry)':''),AREA[PA[i]][0][S.lang?1:0],dur(i),planOf(i)?'already in plan':diet.from&&RM[i].cat==='음식점'?(firstAt(i,L,diet.from)===undefined?'no':hm(firstAt(i,L,diet.from))):x.why==='fit'?hm(x.at):'no',PLACES[i][11],PL[i][6]??'?'].join('|').slice(0,160);
-  n+=r.length+3;if(n>6600)break;out.push(r)}
+ for(const x of pick){if(!x)continue;const i=x.i,row=[i,S.lang?x.n[1]:x.n[0],kind[PT[i]],(S.lang?RM[i].sub[1]:RM[i].sub[0]+(RM[i].menu?' '+RM[i].menu:''))+(inside(i)?' (indoor)':'')+(islet(PXY[i])?' (ferry)':''),AREA[PA[i]][0][S.lang?1:0],dur(i),planOf(i)?'already in plan':r?hm(x.at):diet.from&&RM[i].cat==='음식점'?(firstAt(i,L,diet.from)===undefined?'no':hm(firstAt(i,L,diet.from))):x.why==='fit'?hm(x.at):'no',PLACES[i][11],PL[i][6]??'?'].join('|').slice(0,160);
+  n+=row.length+3;if(n>6600)break;out.push(row)}
  return out
 }
 function haruFacts(ask='',diet=PJFood.collect(ask,ask?S.log:[],S)){
- const who={s:'alone',f:'family',c:'couple',m:'friends',k:'family with young children'},en=k=>AREA[k][0][1],L=stops();
+ const who={s:'alone',f:'family',c:'couple',m:'friends',k:'family with young children'},en=k=>AREA[k][0][1],L=stops(),r=route84(L);
  return JSON.stringify({now:hm(nowAt()),date:tripDate(),weather:`${skyNow()==='cloud'?'cloudy':skyNow()==='wind'?'strong wind, no sea or boat activities':skyNow()==='rain'?'rain, prefer indoor places':skyNow()==='sun'?'sunny':'unknown'}${tempNow()===null?'':`, ${tempNow()}C`}`,season:S.month?'month '+S.month:'now',allergies:S.allergies.map(k=>PEOPLETEXT["N_"+k][1]),cannotEat:diet.no.length||S.noText?[...diet.no.map(k=>PEOPLETEXT['N_'+k][1]),S.noText].filter(Boolean).join(', '):'nothing to avoid',enjoys:S.likes.map(k=>PEOPLETEXT['L_'+k][1]).join(', ')||'not told',
   note:'places is only a part of 900, chosen for this question. If the dish, kind or area asked for is not in its column, say that plainly first, never invent another place. Never call a noodle or other shop a grilled pork shop. There is no halal or allergy certification: tell them to ask the staff.',
   traveller:{with:who[S.who]||'not told',people:S.n,age:{m:'under 19',20:'20s-30s',40:'40s-50s',60:'60 or over'}[S.age]||'unknown',wantsArea:area78()==='all'?'anywhere':en(area78()),staysIn:S.lodge?`${S.lodge.en||S.lodge.ko}, ${en(S.stay)}`:en(S.stay)},
-  mustBe:`${PV[dueNow().k][1]} at ${hm(dueNow().t)}`,tripStage:`day ${dayNo79(tripDate())} of ${tripDays79().length}${isIn79()?', lands '+hm(S.trip.at)+', check-in '+hm(S.trip.inT):''}${isOut79()?', check-out '+hm(S.trip.outT)+', flight '+hm(S.trip.dt):''}${isIn79()&&S.trip.bag==='carry'||isOut79()&&S.trip.bag2==='carry'?', carrying luggage: no hills, long walks or sea':''}`,
+  mustBe:`${PV[dueNow().k][1]} at ${hm(dueNow().t)}`,tripStage:`day ${dayNo79(tripDate())} of ${tripDays79().length}${isIn79()?', lands '+hm(S.trip.at)+', check-in '+hm(S.trip.inT):''}${isOut79()?', check-out '+hm(r.checkout)+', flight '+hm(S.trip.dt)+', airport target '+hm(r.deadline):''}${r?.room&&!r.carry?', unconfirmed luggage storage at '+(r.airport?'airport':'accommodation')+', return by '+hm(r.until):''}${isIn79()&&S.trip.bag==='carry'||isOut79()&&S.trip.bag2==='carry'?', carrying luggage: no hills, long walks or sea':''}`,
   myPlan:L.filter(s=>!s.due).map(s=>`${hm(s.t)}-${hm(s.e)} ${s.q?PL[s.q.i][0][1]:plain(s.name)}`),
   placeColumns:'id|name|kind|what|area|minutes there|first free start|effort 0-2|won per person',prices:'a question mark means the shop has not linked its price yet; say so',hours:'not known unless stated, tell them to check before going',
   places:haruPlaces(ask,L,diet),
@@ -2773,17 +2886,20 @@ function haruFacts(ask='',diet=PJFood.collect(ask,ask?S.log:[],S)){
 // The model only names places. The times on the cards are worked out here, from the traveller's own plan.
 function takePicks(l,out){
  const diet=l.diet||PJFood.collect(l.x||'',S.log,S);
- const allowed=i=>Number.isInteger(i)&&!!RM[i]&&!blocked78(i)&&!dive78(i)&&!skyBad(i)&&!skipped(i)&&l.sent?.has(i)&&canEat(i,[...new Set([...diet.no,...S.no])]);
+ const L=stops(),r=haruRoute84(L,diet);
+ l.route84=routeKey84();
+ const allowed=i=>Number.isInteger(i)&&!!RM[i]&&nearRoute84(i,r)&&!blocked78(i)&&!dive78(i)&&!skyBad(i)&&!skipped(i)&&l.sent?.has(i)&&canEat(i,[...new Set([...diet.no,...S.no])]);
  const ids=[...new Set(Array.isArray(out.picks)?out.picks:[])].filter(allowed).slice(0,4);
 
  if(!ids.length)return;
- const from=Math.max(diet.from||0,/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(out.from||'')?mi(out.from):0);
- l.order=!!out.order&&ids.length>1;l.set=l.order?chain(ids,from):ids.map(i=>({i,at:firstAt(i,undefined,from)})).filter(q=>q.at!==undefined||diet.meal);
+ const from=Math.max(diet.from||0,r?.start||0,/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(out.from||'')?mi(out.from):0);
+ l.order=!!out.order&&ids.length>1;l.set=l.order?chain(ids,from):ids.map(i=>({i,at:firstAt(i,L,from)})).filter(q=>q.at!==undefined||!r&&diet.meal);
+ if(r)l.set=l.set.filter(q=>q.at>=r.start&&q.at+dur(q.i)<=r.until);
  if(l.order&&l.set.length<2)l.order=false;
  // Keep private chat questions on the traveller side.
 }
 const chatCards=l=>{
- if(!l.set?.length)return'';
+ if(!l.set?.length||l.route84!==undefined&&l.route84!==routeKey84())return'';
  const live=l.set.filter(q=>l.sent?.has(q.i)&&!blocked78(q.i,q.at)&&canEat(q.i,[...S.no,...(l.diet?.no||[])])),left=live.filter(q=>!planOf(q.i));
  if(!live.length)return '';
  const btn=set=>set.length?setBtn(set):`<p class="in-plan">${t('added')}</p>`;
