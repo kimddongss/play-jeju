@@ -94,3 +94,46 @@
  #root#root.web .stSort83,#root#root.web .tripTime83{grid-template-columns:minmax(0,1fr)}
 }
 html[data-text=max] #root#root.web :is(.stSort83,.tripTime83){grid-template-columns:minmax(0,1fr)}
+
+/* Keep the first place in view above the phone dock. */
+#root#root.web .places83,#root#root.web .stays83{gap:8px}
+#root#root.web .places83 .jh{margin:0;padding:0 2px}
+#root#root.web .places83 .jh :is(h2,p){margin:0}
+#root#root.web .places83 .jh .sm{display:flex;align-items:center;gap:8px;justify-content:space-between;line-height:1.35}
+#root#root.web .places83 .jh .txt{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0;flex-shrink:0}
+#root#root.web .places83 .real-note,#root#root.web .stays83 .real-note{margin-block:4px 8px}
+#root#root.web .places83 .filter83 summary>span:nth-child(2){display:none}
+#root#root.web .stays83 .approx83{margin-bottom:0}
+#root#root.web .stays83 .stSort83{grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr)}
+#root#root.web .amActs83{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+#root#root.web .amActs83 .btn{flex:1 1 auto;min-width:max-content;max-width:100%;padding-inline:12px;margin:0;font-size:14px}
+#root#root.web .amActs83 a{white-space:normal}
+#root#root.web .morning83{padding:10px 12px;margin-block:12px}
+#root#root.web .morning83 .fill79 article{padding:4px 0 10px}
+#root#root.web :is(.scope83 button,.tripTime83 button,#place83 button,.try83){border:none;box-shadow:none;cursor:pointer}
+#root#root.web .tripTime83 button{border-radius:12px;min-height:44px;background:var(--weak,#eef4fc)}
+#root#root.web .tripTime83 button:active{background:#dae8fd}
+#root#root.web .tripTime83>div{padding:2px}
+#root#root.web #place83 button{background:var(--weak,#f3f6fa);border-radius:14px;margin-top:4px}
+#root#root.web .scope83 :is(button,a){background:#e5eefb}
+@media (max-width:460px){
+ #root#root.web .places83 .jh h2{position:absolute;overflow:hidden;clip-path:inset(100%);width:1px;height:1px}
+ #root#root.web .places83 .filters:has(.filter83:not([open])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.78fr);align-items:center}
+ #root#root.web .places83 .filters .find{grid-column:1/-1;min-height:46px;height:46px}
+ #root#root.web .places83 .filters .filter83:not([open]){background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+ #root#root.web .places83 .filter83:not([open]) summary{padding:6px 9px;gap:6px}
+ #root#root.web .places83 .filter83:not([open]) summary>span:first-child{display:none}
+ #root#root.web .places83 .filter83:not([open]) summary>span:nth-child(2){display:block;flex:none}
+ #root#root.web .places83 .filter83:not([open]) summary b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ #root#root.web .places83 .jh-tools{gap:5px;align-items:center}
+ #root#root.web .places83 .jh-tools select{padding-left:9px;font-size:14px}
+ #root#root.web .places83 .jh-tools .seg button{width:44px;min-width:44px;padding:0;display:grid;place-items:center}
+ #root#root.web .places83 .jh-tools .seg span{display:none}
+ #root#root.web .places83 .filters .filter83[open]{grid-column:1/-1}
+}
+@media(max-width:332px){
+ #root#root.web .places83 .filters:has(.filter83:not([open])){grid-template-columns:minmax(0,1fr)}
+ #root#root.web .places83 .filter83:not([open]) summary>span:first-child{display:block}
+ #root#root.web .places83 .filter83:not([open]) summary>span:nth-child(2){display:none}
+}
+html[data-text=max] #root#root.web .stays83 .stSort83,html[data-text=max] #root#root.web .places83 .filters:has(.filter83:not([open])){grid-template-columns:minmax(0,1fr)}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="83-ux"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="83-breakfast"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -284,7 +284,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./journey79.css?v=80-care">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./ux83.css?v=83-ux">
+<link rel="stylesheet" href="./ux83.css?v=83-breakfast">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -367,7 +367,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./device.js?v=83-ux"></script>
+<script src="./device.js?v=83-breakfast"></script>
 <script>if(!window.pjDevice){
 const inHandset=window!==window.top&&new URLSearchParams(location.search).has("pjScreen");
 if(inHandset)document.documentElement.setAttribute("data-handset","");
@@ -535,7 +535,10 @@ const labels83={
  "out": "숙소 출발|Leave your stay|ออกจากที่พัก|宿を出発|从住处出发|從住處出發|Rời chỗ ở|Salir del alojamiento|Départ du logement",
  "morningNone": "근처에 시간이 맞는 식당이 없어요. 숙소에서 여유롭게 준비하세요.|No nearby breakfast fits. Take your time getting ready.|ไม่มีร้านใกล้ ๆ ที่ทันเวลา เตรียมตัวที่ที่พักได้เลย|時間の合う店がありません。宿でゆっくりご準備ください。|附近没有时间合适的餐厅。请在住处从容准备。|附近沒有時間合適的餐廳。請在住處從容準備。|Không có quán gần phù hợp. Hãy thong thả chuẩn bị.|No hay tiempo para desayunar cerca. Prepárate con calma.|Aucun restaurant proche ne convient. Préparez-vous tranquillement.",
  "amInfo": "운영시간 확인|Check opening hours|ดูเวลาเปิด|営業時間を確認|查看营业时间|查看營業時間|Xem giờ mở cửa|Consultar horario|Vérifier les horaires",
- "round": "왕복|Round trip|ไปกลับ|往復|往返|往返|Khứ hồi|Ida y vuelta|Aller-retour"
+ "round": "왕복|Round trip|ไปกลับ|往復|往返|往返|Khứ hồi|Ida y vuelta|Aller-retour",
+ "filter": "필터|Filters|ตัวกรอง|絞り込み|筛选|篩選|Bộ lọc|Filtros|Filtres",
+ "switch": "다른 탭에 일치하는 장소가 있어요.|See matching places in the other tab.|ดูสถานที่ที่พบในอีกแท็บ|別のタブに一致する場所があります。|在其他标签中找到匹配地点。|在其他分頁找到符合的地點。|Có kết quả ở thẻ khác.|Hay resultados en otra pestaña.|Résultats dans un autre onglet.",
+ "nearby": "근처 아침 식사|Breakfast nearby|อาหารเช้าใกล้ที่พัก|近くで朝食|附近的早餐|附近的早餐|Ăn sáng gần đây|Desayuno cerca|Petit-déjeuner à proximité"
 };
 const u83=k=>labels83[k].split('|')[S.lang];
 const p=a=>a[S.lang]??X[a[1]]?.[S.lang-4]??a[1],t=(k,v={})=>p(T[k]).replace(/\{(\w)\}/g,(_,a)=>v[a]);
@@ -1256,7 +1259,7 @@ function feature(){
 function foundList(){
  const base=matches83(),all=shown(base),n=S.more||30,typed=!!S.find?.trim(),other=typed?base.filter(({i})=>!inTab(i)).length:0,more=base.length-other-all.length;
  const switcher=`<div class="scope83">${typed?`<b>${u83('scope')} · ${all.length}</b><button data-a="other83" ${other?'':'disabled'}>${t(S.tab==='food'?'jeju':'food')} · ${other} ${other?'→':''}</button><button data-a="clear83">${u83('clear')}</button>`:''}${(more>0||!all.length)?`<button data-a="reset83">${u83('reset')}${typed&&more>0?' (+'+more+')':''}</button>`:''}</div>`;
- if(!all.length)return switcher+`<p class="my-none">${say4('findNone')}</p>`;
+ if(!all.length)return switcher+`<p class="my-none">${other?u83('switch'):say4('findNone')}</p>`;
  const note=`<p class="sm real-note"><b>${all.length===1&&S.lang===1?'1 place':say4('count',{n:all.length})}</b> ${say4('realNote')} ${u83('hours')}${S.tab==='food'&&hasNo()?` ${say4('mustAsk')}`:S.tab==='jeju'&&/kid|easy|photo/.test(S.need)?` ${say4('sitNote')}`:''}</p>`;
  return (typed?switcher:'')+note+(S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div>${all.length>12?`<p class="sm">${say4('mapTop')}</p>`:''}`
   :`<div class="pl">${all.slice(0,n).map((x,k)=>`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${planOf(x.i)?`<i class="best">${t('mine')}</i>`:!k&&x.why==='fit'&&!S.find?`<i class="best">${t('best')}</i>`:''}${placeFacts(x)}</button>`).join('')}</div>${all.length>n?`<button type="button" class="btn o find-more" data-a="findMore">${say4('more30',{n:all.length-n})}</button>`:''}`)
@@ -1266,9 +1269,9 @@ function refind(){const e=$('found');if(!e)return;e.innerHTML=foundList();if(S.m
 function placeList(){
  const food=S.tab==='food',due=say4('fitsIn',{t:hm(dueNow().t),n:say4(dueNow().k)});
  const chip=(attr,on,txt,icon='')=>`<button type="button" ${attr} aria-pressed="${on}">${icon}${txt}</button>`;
- return `<div class="full"><div class="jh"><div><h2>${say4(food?'food':'acts')}</h2><p class="sm">${due} <button type="button" class="txt" data-a="due">${say4('change2')}</button></p></div></div>
+ return `<div class="full places83"><div class="jh"><div><h2>${say4(food?'food':'acts')}</h2><p class="sm">${due} <button type="button" class="txt" data-a="due">${say4('change2')}</button></p></div></div>
   <div class="filters"><label class="find">${ic('find')}<span class="sr">${say4('find')}</span><input type="search" id="find" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="${say4('find')}" value="${esc(S.find||'')}"></label>
-  <details class="filter83" ${S.exp83===S.tab?'open':''}><summary>${u83('filters')} <b>${filterLabels83(food)}</b></summary>
+  <details class="filter83" ${S.exp83===S.tab?'open':''}><summary aria-label="${esc(u83('filters')+' · '+filterLabels83(food))}"><span>${u83('filters')}</span><span>${u83('filter')}</span><b>${filterLabels83(food)}</b></summary>
   <div class="chips roll" role="group" aria-label="${say4('sitT')}">${food?chip('data-a="diet"',hasNo(),hasNo()?say4('dietOn',{n:noNames()}):say4('s_diet'),ic('ty3'))+chip('data-cam="0"',false,w80('menu'),ic('cam')):Object.keys(NEEDS).map(k=>chip(`data-need="${k}"`,S.need===k,say4('s_'+k),ic({in:'wxrain',photo:'cam',kid:'kid',easy:'seat'}[k]))).join('')}</div>
   <div class="chips roll">${food?FOODS.map(([k],i)=>chip(`data-fd="${i}"`,(S.fd||0)===i,k==='all'?t('all'):say4('fd'+k))).join(''):[-1,5,4,1,0,2].map(i=>chip(`data-ty2="${i}"`,S.ty===i,t(i<0?'all':'ty'+i),i<0?'':ic('ty'+i))).join('')}</div><button class="txt" type="button" data-a="reset83">${u83('reset')}</button></details>
   <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span><select data-area78="1">${opt(areas(),area78())}</select></label>${modeSeg()}</div></div>
@@ -1464,8 +1467,8 @@ function breakfastSheet83(P){
  ${P.map(x=>`<article class="morning83">
    <div class="fill79"><article><button type="button" class="open79" data-pl="${x.i}">${placePhoto(x.i)}<span><b>${p(PL[x.i][0])}</b><small>${p(RM[x.i].sub)} · ${u83('round')} ${say4('car',{n:x.go+x.on})}</small>${sea78(x.i)}</span></button></article></div>
    <p>${hm(x.leave)} ${u83('out')} · ${u83('stay')} ${t('min',{n:dur(x.i)})}<br><strong>${hm(x.back)} ${u83('back')}</strong></p>
-   <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${u83('amInfo')} ↗</a>
-   <button type="button" class="btn" data-put79="${x.i}|${x.at}">${ux78(bookable(x.i)?'askAt':'putAt',hm(x.at))}</button></article>`).join('')}
+   <div class="amActs83"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${u83('amInfo')} ↗</a>
+   <button type="button" class="btn" data-put79="${x.i}|${x.at}">${ux78(bookable(x.i)?'askAt':'putAt',hm(x.at))}</button></div></article>`).join('')}
    ${P.length?`<p class="sm">${u83('hours')} ${hasNo()?say4('mustAsk'):''}</p>`:''}<button type="button" class="btn o" data-a="x">${t('close')}</button>`)
 }
 function gapPicks79(from,to){
@@ -1655,7 +1658,7 @@ function click79(x){
  if(x.day79){selectDay78(x.day79);S.late79='';draw();document.querySelector(`[data-day79="${x.day79}"]`)?.focus({preventScroll:true});return true}
  if(x.bag79){const k=stage79()===1?'bag':'bag2';S.trip={...S.trip,[k]:S.trip[k]===x.bag79?'':x.bag79};rememberPlan();draw();document.querySelector(`[data-bag79="${x.bag79}"]`)?.focus({preventScroll:true});return true}
  if(x.gap79){gapSheet79(...x.gap79.split('|').map(Number));return true}
-  if(x.put79){const [i,at]=x.put79.split('|').map(Number);if(!planOf(i)&&!trip(i,at).why)addSet([[i,at]]);return true}
+  if(x.put79){const [i,at]=x.put79.split('|').map(Number);if(!planOf(i)&&!trip(i,at).why)addSet([[i,at]]);else fail80('conflict');return true}
  if(x.ed79){openEd79(x.ed79);return true}
  if(x.rmown79){const was=keep(),o=S.own.find(y=>y.id===x.rmown79);S.own=S.own.filter(y=>y!==o);rememberPlan();showToast(plain(say4('gone',{n:esc(o?.n||'')})),was);return true}
  if(x.shift79){ed79.at=Math.max(0,Math.min(1439,ed79.at+ +x.shift79));edSheet79(`[data-shift79="${x.shift79}"]`);return true}
@@ -1713,7 +1716,7 @@ function setLodge(id){
  S.first=[];S.went=null;rememberPlan();if($('ov')?.innerHTML)shut();S.tab='stay';showToast(S.lodge?say4('stMine')+': '+plain(lodgeName(S.lodge)):say4('stClear'));$('root').scrollTop=0
 }
 const nearLodge=()=>{const A=places().filter(x=>!skyBad(x.i)&&!skipped(x.i)&&!RM[x.i].plain).map(x=>({x,d:ride(staySpot().xy,PXY[x.i])-score(x.i)/4})).sort((a,b)=>a.d-b.d).map(q=>q.x);return [...A.filter(x=>PT[x.i]===3).slice(0,2),...A.filter(x=>PT[x.i]!==3).slice(0,2)]};
-const stayTab=()=>`<div class="full">${S.lodge?`<section class="sch st-mine"><h2>${say4('stMine')}</h2><div class="st-name"><b>${lodgeName(S.lodge)}</b>${S.lang&&S.lodge.en?`<small lang="ko">${esc(S.lodge.ko)}</small>`:''}</div><p class="sm">${areaName(S.lodge.area)} · ${S.lang?say4('stS'):'일정과 택시 요금을 이 숙소에 맞췄어요'}</p><div class="st-acts"><button type="button" class="btn o" data-sites="${S.lodge.id}">${say4('stPrice')}</button><button type="button" class="btn o" data-lodge="">${say4('stClear')}</button></div><h3>${say4('stNear')}</h3><div class="pv-list">${nearLodge().map(x=>tile(x)).join('')}</div></section>`:`<div class="approx83">${u83('temp')} · ${areaName(S.stay)}</div>`}
+const stayTab=()=>`<div class="full stays83">${S.lodge?`<section class="sch st-mine"><h2>${say4('stMine')}</h2><div class="st-name"><b>${lodgeName(S.lodge)}</b>${S.lang&&S.lodge.en?`<small lang="ko">${esc(S.lodge.ko)}</small>`:''}</div><p class="sm">${areaName(S.lodge.area)} · ${S.lang?say4('stS'):'일정과 택시 요금을 이 숙소에 맞췄어요'}</p><div class="st-acts"><button type="button" class="btn o" data-sites="${S.lodge.id}">${say4('stPrice')}</button><button type="button" class="btn o" data-lodge="">${say4('stClear')}</button></div><h3>${say4('stNear')}</h3><div class="pv-list">${nearLodge().map(x=>tile(x)).join('')}</div></section>`:`<div class="approx83">${u83('temp')} · ${areaName(S.stay)}</div>`}
  <div class="filters"><label class="find">${ic('find')}<span class="sr">${ST('search')}</span><input type="search" id="st-find" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="${ST('search')}" value="${esc(S.stq)}"></label>
  <div class="stSort83"><label>${ST('kinds')}<select id="stt83">${opt(['',...PJStays.TYPES].map(k=>[k,k?ST(k):t('all')]),S.stt)}</select></label><label>${u83('sort')}<select id="sort83">${opt([['air',u83('byAir')],['area',u83('byArea')],['name',u83('byName')]],S.sort83||'air')}</select></label></div>
  <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span><select data-area78="1">${opt(areas(),area78())}</select></label>${modeSeg()}</div></div>
@@ -3056,7 +3059,8 @@ function checkBatch83(){
     for(const s of [...v.over,...(v.why==='soon'?[v.prev]:v.why==='late'?[v.next]:[])]){
      const j=rows.find(m=>m.i===s?.q?.i);if(j)bad.add(j.k)
     }
-    const possible=firstAt(i,stops(),at+1);
+    const pending=rows.slice(k+1).filter(x=>Number.isInteger(x.at)&&!planOf(x.i));
+    const possible=firstAt(i,stops([...S.plans,...pending].sort((a,b)=>a.at-b.at)),at+1);
     if(possible!==undefined&&!blocked78(i,possible))tips.push(`<button type="button" class="txt" data-fix83="${k}" data-at="${hm(possible)}">${esc(p(PL[i][0]))} · ${u83('next')} ${hm(possible)}</button>`)
    }
    S.plans=[...S.plans,{i,at}].sort((a,b)=>a.at-b.at)
