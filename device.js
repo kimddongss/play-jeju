@@ -17,7 +17,7 @@
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
   // Older cached documents can request this script before gaining data-release.
-  const release = document.documentElement.dataset.release || '87-jeju.1';
+  const release = document.documentElement.dataset.release || '89-arrival';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('device.css?v='+release+'&rev=handset2', base);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="87-jeju.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="89-arrival"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,15 +277,16 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=87-jeju.1">
+<link rel="stylesheet" href="./shape.css?v=89-arrival">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./opening.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=87-jeju.1">
+<link rel="stylesheet" href="./journey79.css?v=89-arrival">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=87-jeju.1">
-<link rel="stylesheet" href="./ux83.css?v=87-jeju.1">
+<link rel="stylesheet" href="./local86.css?v=89-arrival">
+<link rel="stylesheet" href="./ux83.css?v=89-arrival">
+<link rel="stylesheet" href="./arrival89.css?v=89-arrival">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -363,13 +364,14 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=87-jeju.1"></script>
+<script src="./words79.js?v=89-arrival"></script>
+<script src="./arrival89.js?v=89-arrival"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=87-jeju.1"></script>
-<script src="./device.js?v=87-jeju.1"></script>
+<script src="./local86.js?v=89-arrival"></script>
+<script src="./device.js?v=89-arrival"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -1473,16 +1475,18 @@ function coursePhoto78(i){
  }
  return photoURL(src)
 }
-function courseRows78(set){
- const check=fixed79().find(s=>s.k79==='checkin'&&s.e>nowAt()),split=check?set.findIndex(item=>item.at>=check.t):-1;
- const boundary=check?`<li class="check83"><time>${hm(check.t)}</time><span>${ux78('checkin')}</span></li>`:'';
+function courseRows78(set,route){
+ const first=route?.first?.s;
+ if(first?.q?.suggested89)set=set.filter(q=>q.i!==first.q.i);
+ const check=first?.k79==='checkin'?null:fixed79().find(s=>s.k79==='checkin'&&s.e>nowAt()),split=check?set.findIndex(item=>item.at>=check.t):-1;
+ const boundary=check?`<li class="check83">${time89(check.t)}<span>${ux78('checkin')}<small class="stay89">${stayLabel89()}</small></span></li>`:'';
  return `<ol class="course78">${set.map(({i,at},index)=>`${index===split?boundary:""}<li><time>${hm(at)}</time><button type="button" data-pl="${i}"><span><b>${p(PL[i][0])}</b><small>${areaName(PA[i])}${needsBroth(i)?' · '+ux78('verify'):''}</small></span><img width="42" height="42" src="${coursePhoto78(i)}" alt="" decoding="async"></button></li>`).join('')}${split<0?boundary:''}</ol>`
 }
 const courseWarning81=set=>set.some(q=>atSea(q.i))?`<small class="waves78">${ux78('waves')}</small>`:'';
 function aiSlide(q,k,n,copy){
- const {set}=q,w=money(cost(set));
+ const {set}=q,w=money(cost(set)),route=beforeHotel89()?journey89(set):null;
  return `<article class="ai-slide" role="group" aria-label="${k+1} / ${n}" ${copy?'aria-hidden="true" inert':''}>
-  <div class="ai-mid">${courseRows78(set)}
+  <div class="ai-mid">${route?strip89(route,set)+'<h2 class="courseTitle89">'+say4('plan')+'</h2>':''}${courseRows78(set,route)}
    ${homeNearby86(set)}<div class="plan-notes81">${courseWarning81(set)}<div class="cost78">${w?esc(w)+' · ':''}${say4('photoNote')}</div></div>
   </div>${setBtn(set)}</article>`
 }
@@ -1537,6 +1541,7 @@ function aiRolling(){
 }
 // What comes next in the plan, and how long the day is free.
 function aiHead(){
+ if(beforeHotel89())return head89();
  const k=stage79(),today=tripDate()===today78(),late=S.late79===tripDate();
  const clock=today?ux78('demoClock',hm(clock79())):ux78('dayN',dayNo79(tripDate()))+' · '+md79(tripDate());
  const shortClock=today?['시연','Demo','สาธิต','デモ','演示','演示','Mô phỏng','Demo','Démo'][S.lang]+' '+hm(clock79()):clock;
@@ -1577,7 +1582,7 @@ function nowCard(){
  const empty=roll?'':!r?empty78():r.room&&nowAt()<r.until&&!conflict84(out,r)?ux78('noCourse84'):'';
  return `<section class="feature day-hero ai-hero">${visual}${skyNow()?`<button type="button" class="haru-tip" data-a="sky" aria-label="${say4('skyT')}: ${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}"><b>${ic('wx'+skyNow())}${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}${S.month?`<i>${S.lang&&[1,7,8].includes(S.lang)?cap(monthName()):S.lang===2?'เดือน '+S.month:S.lang===6?'Tháng '+S.month:S.month+(S.lang?'月':'월')}</i>`:''}</b><span>${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span></button>`:skyState==='loading'?`<span class="haru-tip"><b>${ux78('pendingSky')}</b></span>`:''}<div class="feature-copy">${aiHead()}
   ${out?bagPicker84(out,true):''}
-  ${roll||`<div class="ai-full">${empty?`<p>${empty}</p>`:''}${dayControl78()}<button type="button" class="btn" data-tab="my">${ux78('mySched')}</button></div>`}</div></section>`
+  ${!roll&&beforeHotel89()?`<div class="empty89">${strip89(journey89())}</div>`:''}${roll||`<div class="ai-full">${empty?`<p>${empty}</p>`:''}${dayControl78()}<button type="button" class="btn" data-tab="my">${ux78('mySched')}</button></div>`}</div></section>`
 }
 const tour=i=>i?{n:p(TN[i].n),sp:TN[i].sp,type:TN[i].type,g:parse(TN[i].raw).map((m,k)=>({...m,i:k,t:mi(m.h)}))}:{n:esc(nm(S.ev.name)),sp:'lax',type:S.type,g:good().map((m,k)=>({...m,i:k,t:mi(m.h)}))};
 const gst=(m,i)=>i?'soon':stat(m);
@@ -1917,11 +1922,11 @@ const addDay79=(day,n)=>new Date(Date.parse(day+'T00:00:00Z')+n*DAY79).toISOStri
 const between79=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/DAY79);
 const isDay79=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(Date.parse(x));
 // off: days since arrival. A trip made this way follows the calendar; one typed in by the traveller does not.
-const trip79=({off=0,n=2,at=660,dt=1140}={})=>{const a=addDay79(today78(),-off);return{a,d:addDay79(a,n),at,dt,inT:900,outT:660,bag:'',bag2:'',auto:today78()}};
+const trip79=({off=0,n=2,at=660,dt=1140}={})=>{const a=addDay79(today78(),-off);return{a,d:addDay79(a,n),at,dt,inT:900,outT:660,exitM:20,bag:'',bag2:'',auto:today78()}};
 function readTrip79(v){
  const ok=v&&isDay79(v.a)&&isDay79(v.d)&&v.d>=v.a&&between79(v.a,v.d)<=13&&['at','dt','inT','outT'].every(k=>Number.isInteger(v[k])&&v[k]>=0&&v[k]<1440);
  if(!ok)return trip79();
- const T={a:v.a,d:v.d,at:v.at,dt:v.dt,inT:v.inT,outT:v.outT,bag:['stay','air','carry'].includes(v.bag)?v.bag:'',bag2:['stay','air','carry'].includes(v.bag2)?v.bag2:'',auto:isDay79(v.auto)?v.auto:''};
+ const T={a:v.a,d:v.d,at:v.at,dt:v.dt,inT:v.inT,outT:v.outT,exitM:flight89.buffer(v),bag:['stay','air','carry'].includes(v.bag)?v.bag:'',bag2:['stay','air','carry'].includes(v.bag2)?v.bag2:'',auto:isDay79(v.auto)?v.auto:''};
  if(T.auto&&T.auto!==today78()){const n=between79(T.auto,today78());T.a=addDay79(T.a,n);T.d=addDay79(T.d,n);T.auto=today78()}
  return T.d<today78()?trip79():T
 }
@@ -1934,7 +1939,7 @@ const dayNo79=day=>between79(S.trip.a,day)+1,md79=day=>day.slice(5).replace('-',
 const week79=day=>new Intl.DateTimeFormat(L[S.lang],{weekday:'short',timeZone:'UTC'}).format(new Date(day+'T00:00:00Z'));
 const airSpot79=()=>({name:p(SPOT.air),ko:'제주국제공항',xy:[33.5070,126.4930],addr:'제주특별자치도 제주시 공항로 2'});
 // On the last day everything ends with the flight; on the others with the way back to the stay.
-const dueNow=()=>tripDate()===S.trip.d?{k:'flight',t:S.trip.dt}:{k:'bed',t:isIn79()?Math.max(S.due.t,S.trip.inT+60):S.due.t};
+const dueNow=()=>tripDate()===S.trip.d?{k:'flight',t:S.trip.dt}:{k:'bed',t:isIn79()?Math.max(S.due.t,Math.min(1439,checkAt89()+60)):S.due.t};
 // A checked bag has two stops. Work back from the existing airport arrival target.
 function bagRoute84(stay,air,go){
  const T=S.trip,key=T.bag2,handle=15,deadline=T.dt-PAD.flight,checkout=Math.max(0,Math.min(T.outT,deadline-go-20));
@@ -1956,8 +1961,8 @@ function fixed79(){
  const T=S.trip,stay=staySpot(),air=airSpot79(),go=ride(air.xy,stay.xy),F=[],now=nowAt();
  const add=(k,t,len,spot,fix)=>F.push({t,e:t+len,pad:0,spot,name:ux78(k),k79:k,fix});
  if(isIn79()){
-  add('landed',T.at,20,air,1);if(oneDay79())return F;
-  const from=up10(Math.max(now,T.at+20)),inn=Math.max(T.inT,T.at+20+go);
+  add('landed',T.at,flight89.buffer(T),air,1);if(oneDay79())return F;
+  const from=up10(Math.max(now,readyAt89())),inn=checkAt89();
   if(T.bag==='stay'&&from+go+30<=inn)add('dropStay',up10(from+go),15,stay);
   if(T.bag==='air'&&from+go+60<=inn){add('dropAir',from,15,air);add('takeAir',inn-go-15,15,air)}
   add('checkin',inn,20,stay,1)
@@ -1971,21 +1976,177 @@ function fixed79(){
  }
  return F
 }
-const origin79=()=>isIn79()?{e:Math.max(nowAt(),S.trip.at+20),spot:airSpot79()}:{e:nowAt(),spot:staySpot()};
+const origin79=()=>isIn79()?{e:Math.max(nowAt(),readyAt89()),spot:airSpot79()}:{e:nowAt(),spot:staySpot()};
 // Nothing is suggested before nine on a day that has not begun.
 const planFrom79=()=>Math.max(tripDate()>today78()?540:0,origin79().e);
 // With bags in hand: no hill walks, no long walks, no sea.
 const heavy79=i=>PT[i]===5||PLACES[i][11]>=1||/오름|한라산|올레|둘레길|숲길|산책로|트레킹/.test((RM[i]?.sub[0]||'')+PL[i][0][0]);
-const carry79=(i,at,L)=>!oneDay79()&&(isIn79()&&S.trip.bag==='carry'&&at<S.trip.inT||isOut79()&&S.trip.bag2==='carry'&&at+dur(i)>(L?checkout83(L)?.t:S.trip.outT))&&heavy79(i);
+const carry79=(i,at,L)=>!oneDay79()&&(isIn79()&&S.trip.bag==='carry'&&at<checkAt89()||isOut79()&&S.trip.bag2==='carry'&&at+dur(i)>(L?checkout83(L)?.t:S.trip.outT))&&heavy79(i);
 const ownOk79=o=>o&&typeof o.id==='string'&&/^o[a-z0-9]+$/.test(o.id)&&typeof o.n==='string'&&Number.isInteger(o.at)&&o.at>=0&&o.at<1440&&Number.isInteger(o.len)&&o.len>0&&o.len<=600;
 const ownSpot79=(w,i)=>Number.isInteger(i)&&PL[i]?placeSpot(i):w==='stay'?staySpot():w==='air'?airSpot79():AREA[w]?{name:areaName(w),ko:AREA[w][0][0],xy:AREA[w][1],addr:cityOf(w)}:null;
 const ownStops79=()=>(S.own||[]).map(o=>({t:o.at,e:o.at+o.len,pad:0,spot:ownSpot79(o.w,o.place),name:esc(o.n),o}));
+
+/* Jeju Airport arrival. The day timeline, visible recommendation and its directions share the same stops. */
+const flight89=PJArrival89,readyAt89=()=>flight89.ready(S.trip);
+const at89=m=>m>=1440?ux78('nextDate89')+' '+hm(m%1440):hm(Math.max(0,m));
+const time89=m=>m>=1440?`<time class="overMid89"><small>${ux78('nextDate89')}</small>${hm(m%1440)}</time>`:`<time>${at89(m)}</time>`;
+const koreaDay89=()=>`${md79(S.trip.a)} (${week79(S.trip.a)}) · ${ux78('zone89')}`;
+const beforeHotel89=()=>isIn79()&&(oneDay79()?nowAt()<S.trip.dt:nowAt()<checkAt89()+20);
+const checkAt89=()=>Math.max(S.trip.inT,readyAt89()+ride(airSpot79().xy,staySpot().xy));
+const areaStay89=()=>S.lodge?lodgeName(S.lodge):ux78('areaStay89',areaName(S.stay));
+const stayLabel89=()=>areaStay89()+(S.lodge?'':' · '+u83('temp'));
+const hold89=k=>k==='checkin'||k==='dropStay';
+const clockNote89=()=>`${ux78('allow89',t('min',{n:flight89.buffer(S.trip)}))} · ${ux78('ready89',time89(readyAt89()))}`;
+const outside89=(url,label,cls='')=>`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+const edit89=()=>`<button type="button" data-a="editAir89">${ux78('timeEdit89')}</button>`;
+function head89(){
+ const today=tripDate()===today78();
+ return `<header class="plan81 land89">
+  <div class="date89"><span>${koreaDay89()}</span>${today?`<small>${ux78('demoClock',hm(clock79()))}</small>`:''}</div>
+  <div class="eta89"><h1>${time89(S.trip.at)} <span>${ux78('landETA89')}</span></h1>${edit89()}</div>
+  <p>${clockNote89()}</p>
+ </header>`
+}
+function journey89(set=[]){
+ const picks=set.map(({i,at})=>({i,at,suggested89:true}));
+ const legs=flight89.tripLegs(stops([...S.plans,...picks]),leg84);
+ const drop=legs[0]?.s.k79==='dropAir'?legs[0].s:null;
+ const first=legs[drop?1:0];
+ return {legs,drop,first}
+}
+function legInfo89(g){
+ const {s,prev,drive}=g,stay=hold89(s.k79),i=s.q?.i??s.o?.place;
+ const approx=stay&&!S.lodge,atAirport=s.due&&dueNow().k==='flight'||s.k79==='takeAir'||s.k79==='dropAir';
+ const ferry=islet(prev.spot.xy)!==islet(s.spot.xy),example=Number.isInteger(i)&&!real(i);
+ const name=stay?areaStay89():atAirport?airSpot79().name:s.q?w86(i):s.name;
+ const label=stay?(approx?u83('temp')+' · ':'')+s.name:atAirport?s.name:Number.isInteger(i)?areaName(PA[i]):s.o?.w&&AREA[s.o.w]?areaName(s.o.w):'';
+ const precise=!example&&!ferry&&!approx&&!atAirport&&(stay||Number.isInteger(i));
+ const addr=precise?String(stay?S.lodge.addr||'':RM[i]?.addr||''):'';
+ const ko=precise?String(stay?S.lodge.ko:koName(i)):'';
+ const url=precise&&drive>0?`https://map.kakao.com/link/from/${encodeURIComponent(prev.spot.ko)},${prev.spot.xy}/to/${encodeURIComponent(ko)},${s.spot.xy}`:'';
+ const stale=drive>0&&g.leave<nowAt()&&String(prev.spot.xy)===String(airSpot79().xy);
+ const reason=g.clash?ux78('conflict89'):ferry?ux78('checkFerry89'):'';
+ const car=drive>0&&!ferry?ux78('estCar89',drive):'';
+ return {name,label,approx,ferry,example,ko,addr,url,reason,car,atAirport,stale}
+}
+function strip89(route,set=[]){
+ const {drop,first:g}=route;if(!g)return '';
+ const {s,drive,start,leave}=g,a=legInfo89(g),isPick=!!s.q?.suggested89;
+ const sequence=set.map(q=>q.i+'-'+q.at).join(',')||'saved';
+ const timed=drive>0&&!a.reason,showTime=!g.clash&&!a.ferry;
+ const to=`data-air89="${sequence}"`;
+ const when=a.atAirport&&s.due?ux78('fly'):a.name;
+ const title=isPick?ux78('first89'):a.atAirport?ux78('meet89'):ux78('firstSaved89');
+ const media=s.q?`<img width="42" height="42" src="${coursePhoto78(s.q.i)}" alt="">`:ic('chevron');
+ return `<div class="leg89">
+  ${drop?`<div class="bagStep89">${time89(drop.t)} <span>${drop.name} · ${span60(drop.e-drop.t)}</span></div>`:''}
+  ${a.reason?`<p class="caution89">${a.reason}</p>`:timed?`<div class="move89">${time89(leave)}<span>${ux78('exit89')} · ${a.car}</span></div>`:''}
+  <button type="button" class="to89" ${s.q&&!blocked78(s.q.i,s.t)?`data-pl="${s.q.i}"`:to}>
+   ${showTime?time89(s.t):ic('pin')}<span><small>${s.due&&a.atAirport?ux78('target84',at89(start)):title+(a.label?' · '+a.label:'')}</small><b>${when}</b></span>${media}
+  </button>
+  ${a.stale&&!a.reason?`<p class="caution89">${ux78('already89')}</p>`:''}
+  ${timed&&!a.stale?`<p class="gate89">${ux78('pickup89')}</p>`:''}
+  <div class="how89"><button type="button" ${to}>${ux78('tip89')} ${ic('chevron')}</button>
+  ${a.approx?`<button type="button" data-tab="stay">${ux78('rStay')}</button>`:a.url&&!a.reason?outside89(a.url,say4('dir')):''}</div>
+ </div>`
+}
+function travelChoices89(){
+ const rows=[['taxi89','taxiGate89','boarding'],['bus89','busGate89','bus'],['rental89','rentGate89','rental']];
+ return `<section class="rides89"><h3>${ux78('departWhere89')}</h3>${rows.map(([label,note,key],j)=>`<details ${!j?'open':''}><summary><b>${ux78(label)}</b><span>${ux78('gate89',['3','2–4','5'][j])}</span>${ic('chevron')}</summary><p>${ux78(note)}</p>${outside89(flight89.links[key],key==='bus'?ux78('bus89')+' · Jeju Bus':ux78('checkGate89')+' · CJU')}</details>`).join('')}</section>`
+}
+function waySheet89(sequence){
+ if(!isIn79())return;
+ const set=sequence==='saved'?[]:sequence.split(',').map(pair=>{const [i,at]=pair.split('-').map(Number);return {i,at}});
+ if(set.some(q=>!Number.isInteger(q.at)||!PL[q.i]||blocked78(q.i,q.at)||planOf(q.i))){fail80('conflict');return}
+ const {legs,drop,first:g}=journey89(set);if(!g)return;
+ const a=legInfo89(g),s=g.s,wait=s.q&&booking(s.q);
+ const maps=a.approx?`<button type="button" class="btn o" data-tab="stay">${ux78('rStay')}</button>`:a.url&&!a.reason?outside89(a.url,t('kmap'),'btn o'):'';
+ const rest=legs.slice(legs.indexOf(g)+1).filter(q=>!q.s.due||oneDay79());
+ const next=rest.map(r=>{
+  const x=legInfo89(r),n=r.s;
+  const how=x.reason||(x.car?ux78('rideAt89',time89(r.leave))+' · '+x.car:'');
+  return `<li>${time89(n.t)}<span><b>${x.name}</b><small>${[x.label,n.q?.suggested89?say4('plan'):''].filter(Boolean).join(' · ')}</small>${how?`<small>${how}</small>`:''}</span></li>`
+ }).join('');
+ const heading=s.q?.suggested89?ux78('first89'):ux78('firstSaved89');
+ over(`<div class="guide89">
+  <h2>${ux78('tip89')}</h2>
+  <div class="date89"><span>${koreaDay89()}</span>${edit89()}</div>
+  <div class="step89">${time89(S.trip.at)}<div><strong>${ux78('landETA89')}</strong><p>${clockNote89()}</p></div></div>
+  ${drop?`<div class="step89">${time89(drop.t)}<div><strong>${drop.name} · ${span60(drop.e-drop.t)}</strong><p>${u83('store')}</p></div></div>`:''}
+  ${a.stale&&!a.reason?`<p class="caution89">${ux78('already89')}</p>`:''}
+  ${a.reason?`<p class="caution89">${a.reason}</p>`:a.car?`<div class="step89">${time89(g.leave)}<div><strong>${ux78('exit89')}</strong><p>${a.car}</p></div></div>`:''}
+  <div class="step89"><span>${time89(g.start)}</span><div><span>${a.atAirport?ux78('target84',at89(g.start)):heading}</span><strong>${a.name}</strong><p>${a.label}</p>${wait?bookTag(s.q):''}${a.example?demo86(s.q?.i??s.o?.place):''}</div></div>
+  ${s.k79==='checkin'&&s.t!==S.trip.inT?`<p>${ux78('checkFrom89',time89(S.trip.inT))}</p>`:''}
+  ${s.k79==='dropStay'?`<p>${ux78('bagStayS')}</p>`:''}
+  ${a.approx?`<p>${ux78('stayHint89')}</p>`:''}
+  ${a.ko?`<div class="dest89"><small>${ux78('driver89')}</small><b lang="ko">${esc(a.ko)}</b>${a.addr?`<span lang="ko">${esc(a.addr)}</span>`:''}</div>`:''}
+  ${maps}
+  ${g.drive>0?travelChoices89():''}
+  <details class="terminal89"><summary>${ux78('board89')} ${ic('chevron')}</summary><p>${ux78('airportSteps89')}</p>${outside89(flight89.links.flights,ux78('board89')+' · CJU')}</details>
+  ${next?`<h3>${ux78('later89')}</h3><ol>${next}</ol>`:''}
+  <p>${ux78('road89')}</p>
+  ${set.length?setBtn(set):`<button type="button" class="btn" data-tab="my">${ux78('mySched')}</button>`}
+ </div>`)
+}
+
+const buffer89=()=>flight89.allowances.map(n=>[String(n),span60(n)]);
+function airEdit89(){
+ const T=S.trip;
+ over(`<div class="guide89 edit89"><h2>${ux78('adjust89')}</h2>
+  <p>${ux78('zone89')} · ${ux78('manual89')}</p>
+  <label>${ux78('arrD')}<input type="date" required id="airDate89" value="${T.a}" min="${T.a<today78()?T.a:today78()}" max="${addDay79(today78(),365)}"></label>
+  <label>${ux78('arrT')}<input type="time" required step="60" id="airAt89" value="${hm(T.at)}"></label>
+  <label>${ux78('airportBuffer89')}<select id="airBuffer89">${opt(buffer89(),flight89.buffer(T))}</select></label>
+  <div role="status" id="airPreview89">${ux78('ready89',time89(readyAt89()))}</div>
+  <button type="button" class="btn" data-a="commitAir89">${w80('apply')}</button>
+  ${outside89(flight89.links.flights,ux78('board89')+' · CJU')}
+  <p>${ux78('airportSteps89')}</p>
+  ${outside89(flight89.links.arrivals,ux78('meet89')+' · CJU')}
+ </div>`)
+}
+function readAir89(){
+ const T=S.trip,a=$('airDate89')?.value,at=time80($('airAt89')?.value),exitM=Number($('airBuffer89')?.value);
+ if(!isDay79(a)||a<today78()&&a!==T.a||a>addDay79(today78(),365)||!Number.isInteger(at)||!flight89.allowances.includes(exitM))return;
+ const d=addDay79(a,between79(T.a,T.d));
+ return {...T,a,d,at,exitM,auto:''}
+}
+function previewAir89(){
+ const T=readAir89(),msg=$('airPreview89');if(!msg)return;
+ const valid=T&&(T.d!==T.a||flight89.ready(T)<=T.dt-PAD.flight);
+ msg.textContent=!T?ux78('editFail89'):!valid?ux78('conflict89'):ux78('ready89',at89(flight89.ready(T)));
+ msg.className=valid?'':'caution89';return valid?T:null
+}
+for(const evt of ['input','change'])document.addEventListener(evt,e=>{
+ if(['airDate89','airAt89','airBuffer89'].includes(e.target.id))previewAir89()
+});
+function applyAir89(){
+ const T=previewAir89();if(!T)return;
+ const old=S.trip;
+ shut();
+ if(T.a===old.a&&T.at===old.at&&T.exitM===flight89.buffer(old))return;
+ changeTrip80(T)
+}
+function dayAir89(s){
+ const {first:g}=journey89(),label=g&&!g.s.due?legInfo89(g).name:'';
+ return `<li class="fix79 landed89">${time89(s.t)}<div>
+  <button type="button" class="landEdit89" data-a="editAir89"><b>${ux78('landETA89')}</b>${ic('chevron')}</button>
+  <p>${clockNote89()}</p>
+  <button type="button" class="route89" data-air89="saved"><span>${ux78('tip89')}${label?`<small>${label}</small>`:''}</span>${ic('forward')}</button>
+  ${beforeHotel89()&&(g?.s.k79==='checkin'||g?.s.due)&&aiPlans().length?`<button type="button" class="route89" data-tab="home">${ux78('preflight89')} ${ic('forward')}</button>`:''}
+ </div></li>`
+}
+function dayCheck89(s,past){
+ return `<li class="fix79 motel89${past}">${time89(s.t)}<div>
+  <button type="button" data-a="tripInfo"><span><b>${s.name}</b><small>${stayLabel89()}</small>${s.t!==S.trip.inT?`<small>${ux78('checkFrom89',time89(S.trip.inT))}</small>`:''}</span>${ic('chevron')}</button>
+  ${!S.lodge?`<button type="button" class="choose89" data-tab="stay">${ux78('rStay')} ${ic('forward')}</button>`:''}
+ </div></li>`
+}
 
 /* ---- stage of the trip, on the home card ---- */
 function stage79(){
  const T=S.trip,D=today78(),c=clock79();
  if(D<T.a||D===T.a&&c<T.at)return 0;if(D===T.d&&T.a!==T.d)return 4;
- return D===T.a?c<T.inT&&T.a!==T.d?1:c<T.inT+60&&T.a!==T.d?2:3:3
+ return D===T.a?c<checkAt89()&&T.a!==T.d?1:c<checkAt89()+60&&T.a!==T.d?2:3:3
 }
 function stageBar79(){
  const k=stage79();return `<ol class="steps79" aria-label="${ux78('stages')}">${[0,1,2,3,4].map(i=>`<li class="${i<k?'done':i===k?'cur79':''}" ${i===k?'aria-current="step"':''}><i></i><span>${ux78('st'+i)}</span></li>`).join('')}</ol>`
@@ -2035,6 +2196,7 @@ function dayLine79(){
  const L=stops(),checkout=checkout83(L),now=nowAt(),day0=planFrom79();let at=isIn79()?0:day0,spot=isIn79()?airSpot79():staySpot(),h='';
  if(!isIn79()&&tripDate()===today78())h+=`<li class="now"><time>${hm(now)}</time><span>${ux78('now79')}</span></li>`;
  for(const s of L){
+  if(s.due&&isIn79()&&!oneDay79()&&s.t<at)continue;
   const from=Math.max(at,day0),go=ride(spot.xy,s.spot.xy),same=String(spot.xy)===String(s.spot.xy),leave=s.k79==='checkout'&&!same?Math.max(at,now):s.t-s.pad-(same?0:go),n=Math.floor((leave-up10(from))/10)*10;
   if(checkout&&s.t<=checkout.t){
    if(s===checkout&&same&&up10(from)<s.t){
@@ -2044,10 +2206,14 @@ function dayLine79(){
   }else if(checkout){
    if(n>=40)h+=gap84(L,from,s.t)
   }else if(n>=40&&(at||!isIn79()))h+=`<li class="gap79"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${s.t}"><b>+ ${ux78('fill',span60(n))}</b><small>${ux78('fillS')}</small></button></div></li>`;
-  if(!same&&(at||!isIn79()))h+=`<li class="free ride"><span>${say4('outAt',{t:hm(Math.max(0,leave))})} · ${say4('car',{n:go})}</span></li>`;
+  if(!same&&(at||!isIn79())&&s.k79!=='landed'){
+   const airport=isIn79()&&String(spot.xy)===String(airSpot79().xy);
+   const txt=isIn79()&&leave<at?ux78('conflict89'):isIn79()&&islet(spot.xy)!==islet(s.spot.xy)?ux78('checkFerry89'):isIn79()?(airport?at89(leave)+' '+ux78('exit89'):ux78('rideAt89',at89(leave)))+' · '+ux78('estCar89',go):say4('outAt',{t:hm(Math.max(0,leave))})+' · '+say4('car',{n:go});
+   h+=`<li class="free ride"><span>${txt}</span></li>`
+  }
   if(s===checkout&&!same&&leave+go<s.t)h+=`<li class="prep83"><time>${hm(leave+go)}</time><div class="line-box">${u83('prep')}</div></li>`;
   const past=s.e<=now&&!s.due?' past79':'',tag=`<i class="tag79">${ux78('fixed')}</i>`;
-  h+=s.q?`<li class="visit${past}"><time>${hm(s.t)}</time><div><button type="button" data-pl="${s.q.i}"><em>${t('ty'+PT[s.q.i])}</em>${bookTag(s.q)}<img class="dayPhoto78" src="${coursePhoto78(s.q.i)}" alt="${say4('photoNote')}"><b>${s.name}</b>${sea78(s.q.i)}<small>${hm(s.t)}–${hm(s.e)} · ${areaName(PA[s.q.i])}</small></button>${warn78(s.q)}${s.e>now&&PT[s.q.i]!==3&&!blocked78(s.q.i)?departureAround86(s.q.i,s.t):''}<div class="acts79">${blocked78(s.q.i)?'':timeBtn79('q'+s.q.i)}<button type="button" class="line-out" data-rm="${s.q.i}">${outName(s.q)}</button></div></div></li>`
+  h+=s.k79==='landed'?dayAir89(s):s.k79==='checkin'?dayCheck89(s,past):s.q?`<li class="visit${past}"><time>${hm(s.t)}</time><div><button type="button" data-pl="${s.q.i}"><em>${t('ty'+PT[s.q.i])}</em>${bookTag(s.q)}<img class="dayPhoto78" src="${coursePhoto78(s.q.i)}" alt="${say4('photoNote')}"><b>${s.name}</b>${sea78(s.q.i)}<small>${hm(s.t)}–${hm(s.e)} · ${areaName(PA[s.q.i])}</small></button>${warn78(s.q)}${s.e>now&&PT[s.q.i]!==3&&!blocked78(s.q.i)?departureAround86(s.q.i,s.t):''}<div class="acts79">${blocked78(s.q.i)?'':timeBtn79('q'+s.q.i)}<button type="button" class="line-out" data-rm="${s.q.i}">${outName(s.q)}</button></div></div></li>`
    :s.o?`<li class="visit own79${past}"><time>${hm(s.t)}</time><div><button type="button" data-ed79="${s.o.id}"><em>${ux78('selfTag')}</em><b>${s.name}</b><small>${hm(s.t)}–${hm(s.e)}${ownSpot79(s.o.w,s.o.place)?' · '+s.spot.name:''}</small>${typeof s.o.addr==='string'&&s.o.addr?`<small>${esc(s.o.addr.slice(0,120))}</small>`:''}</button>${clash79(s)}<div class="acts79">${timeBtn79(s.o.id)}<button type="button" class="line-out" data-rmown79="${s.o.id}">${say4('out')}</button></div></div></li>`
    :s.m?`<li class="match${past}"><time>${hm(s.t)}</time><div>${s.m.join?`<div class="line-box"><em>${say4('join')}</em><b>${s.name}</b><small>${s.m.where}</small></div>`:`<button type="button" data-gm="${s.m.k}"><em>${say4('watch')}</em><b>${s.name}</b><small>${s.m.where}</small></button>`}<div class="acts79"><button type="button" class="line-out" data-ungame="${s.m.k}">${say4('out')}</button></div></div></li>`
    :s.due?(dueNow().k==='flight'?`<li class="fix79"><time>${hm(s.t)}</time><div><button type="button" data-a="tripInfo"><b>${ux78('fly')}</b>${tag}</button></div></li>`:`<li class="end"><time>${hm(s.t)}</time><div><button type="button" data-a="due"><b>${cap(s.name)}</b><small>${say4('change2')}</small></button></div></li>`)
@@ -2151,12 +2317,13 @@ function newEd79(from,to){
 /* ---- dates, flight and hours ---- */
 function termBox79(){
  const T=S.trip,time=(k,name)=>`<div class="tripTime83"><label for="trip83-${k}">${ux78(name)}</label><div><button type="button" data-step83="${k}" data-min="-10" aria-label="${ux78(name)} −${t('min',{n:10})}">−10</button><input type="time" required step="60" id="trip83-${k}" data-trip79="${k}" value="${hm(T[k])}" min="${k==='dt'?'06:00':'00:00'}"><button type="button" data-step83="${k}" data-min="10" aria-label="${ux78(name)} +${t('min',{n:10})}">+10</button></div></div>`,day=(k,name,min,max)=>`<label><span>${ux78(name)}</span><input type="date" data-trip79="${k}" min="${min}" max="${max}" value="${T[k]}"></label>`;
- return `<section class="sch my-trip"><h2>${ux78('rTerm')}</h2>${stageBar79()}<div>${day('a','arrD',T.a<today78()?T.a:today78(),addDay79(today78(),365))}${time('at','arrT')}${day('d','depD',T.a>today78()?T.a:today78(),addDay79(T.a,13))}${time('dt','depT')}${time('inT','inT79')}${time('outT','outT79')}</div></section>`
+ return `<section class="sch my-trip"><h2>${ux78('rTerm')}</h2>${stageBar79()}<div>${day('a','arrD',T.a<today78()?T.a:today78(),addDay79(today78(),365))}${time('at','arrT')}<label class="allow89"><span>${ux78('airportBuffer89')}</span><select data-trip79="exitM">${opt(buffer89(),flight89.buffer(T))}</select><small>${ux78('ready89',time89(readyAt89()))} · ${ux78('zone89')}</small></label>${day('d','depD',T.a>today78()?T.a:today78(),addDay79(T.a,13))}${time('dt','depT')}${time('inT','inT79')}${time('outT','outT79')}</div></section>`
 }
 function setTrip79(k,v){
  const T={...S.trip,auto:''};
  if(k==='a'||k==='d'){if(!isDay79(v))return;const n=between79(T.a,T.d);T[k]=v;if(k==='a')T.d=addDay79(v,n);if(T.d<T.a||T.d<today78()||between79(T.a,T.d)>13)return}
  else {const m=typeof v==='string'&&v.includes(':')?time80(v):+v;if(!Number.isInteger(m)||m<(k==='dt'?360:0)||m>=1440||v==='')return;T[k]=m}
+ if(k==='exitM'&&!flight89.allowances.includes(T.exitM))return;
  changeTrip80(T)
 }
 function changeTrip80(T=S.trip,n=S.n,who=S.who) {
@@ -2221,7 +2388,7 @@ function changeTrip80(T=S.trip,n=S.n,who=S.who) {
  if(!impacts.length){if(apply(null)!==true)fail80();return}
  const dialog=document.createElement('dialog');dialog.className='pj80-dialog';dialog.lang=L[S.lang];
  dialog.innerHTML=`<div class="pj80-sheet"><h2>${w80('change')}</h2>
- <p>${T.a} – ${T.d} · ${hm(T.at)} / ${hm(T.dt)} · ${say4('ppl',{n})}</p>
+ <p>${T.a} – ${T.d} · ${hm(T.at)} / ${hm(T.dt)} · ${say4('ppl',{n})}<br>${ux78('ready89',at89(flight89.ready(T)))}</p>
  ${impacts.map(({q,b,date,target,shiftDay},j)=>`<article><b>${esc(p(PL[q.i][0]))}</b><small>${date} · ${hm(q.at)} ${b?' · '+say4('ppl',{n:b.n}):''}</small>
  <div class="pj80-row"><select id="act80-${j}" aria-label="${w80('change')}">${shiftDay?`<option value="move">${b?w80('move'):w80('apply')}</option><option value="cancel">${b?say4('bkCancel'):say4('out')}</option>`:`<option value="resend">${w80('resend')}</option><option value="keep">${w80('keep')}</option>`}</select>
  ${shiftDay?`<select id="day80-${j}" aria-label="${w80('date')}">${opt(dates.map(x=>[x,x]),target)}</select><input type="time" aria-label="${say4('when')}" id="time80-${j}" value="${hm(q.at)}">`:''}</div></article>`).join('')}
@@ -2241,7 +2408,7 @@ function count80(n,who=S.who){
 }
 // Late in the evening there is nothing left to plan, so the next day opens.
 function nextIfLate79(){
- S.late79='';if(tripDate()!==today78()||S.plans.length||S.games.length||S.own.length||aiPlans().length)return;
+ S.late79='';if(beforeHotel89()||tripDate()!==today78()||S.plans.length||S.games.length||S.own.length||aiPlans().length)return;
  const next=addDay79(today78(),1);if(next>S.trip.d)return;restoreDay78(next);linkShops();S.late79=next
 }
 // Empties everything made during the demo, for every day of the trip.
@@ -2251,6 +2418,7 @@ function clear79(){
 }
 const ALT_clear79=()=>{for(const k of Object.keys(ALT))delete ALT[k]};
 const ACTS79={
+ editAir89:airEdit89,commitAir89:applyAir89,
  tripInfo(){if($('ov')?.innerHTML)shut();S.tab='my';S.mv='info';S.gt=S.gm=-1;draw(1)},
  tripBack(){S.mv='';draw(1)},
  addOwn(){newEd79()},ownHere(){const [a,b]=gap79||[];newEd79(a,b)},
@@ -2267,6 +2435,7 @@ const ACTS79={
 };
 // Every click and change that belongs to this file. True means it was handled.
 function click79(x){
+ if(x.air89){waySheet89(x.air89);return true}
  if(x.step83){const k=x.step83;setTrip79(k,Math.max(k==='dt'?360:0,Math.min(1439,S.trip[k]+Number(x.min))));if(!document.querySelector('.pj80-dialog[open]')){draw();document.querySelector(`[data-step83="${k}"][data-min="${x.min}"]`)?.focus({preventScroll:true})}return true}
  if(x.own83){const i=Number(x.own83);if(!ed79||!PL[i])return true;ed79.place=i;ed79.w=PA[i];ed79.addr=RM[i]?.addr||'';if(!$('own-n').value.trim())$('own-n').value=p(PL[i][0]);edSheet79('#own-addr');return true}
  if(x.day79){selectDay78(x.day79);S.late79='';draw();document.querySelector(`[data-day79="${x.day79}"]`)?.focus({preventScroll:true});return true}

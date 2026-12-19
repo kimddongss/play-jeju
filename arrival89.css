@@ -1,0 +1,98 @@
+/* First day. The arrival stays in place when the visitor switches suggested routes. */
+#root#root.web :is(.land89,.leg89,.guide89,.landed89,.motel89,.allow89){
+ min-width:0;max-width:100%;text-align:start;overflow-wrap:anywhere;white-space:normal;line-height:1.45;font-variant-numeric:tabular-nums
+}
+#root#root.web:lang(ko) :is(.land89,.leg89,.guide89,.landed89,.motel89){word-break:keep-all}
+#root#root.web :is(.land89,.leg89,.guide89,.landed89,.motel89) :is(time,.i){flex:none;white-space:nowrap}
+#root#root.web :is(.land89,.leg89,.guide89,.landed89,.motel89) :is(.i){width:17px;height:17px}
+#root#root.web :is(.land89,.leg89,.guide89,.landed89,.motel89) :is(button,a):not(.ib,.btn){
+ font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px;border:0;min-width:0;height:auto;min-height:44px;margin:0;box-shadow:none;
+ text-decoration:none;overflow-wrap:anywhere;white-space:normal;cursor:pointer;color:var(--link);background:none;font-size:14px;font-weight:700;line-height:1.35;padding:5px 0
+}
+#root#root.web .ai-hero:has(.land89){--scene:clamp(92px,30.5vw,156px)}
+#root#root.web .ai-hero .feature-copy:has(.land89){padding-top:14px;max-height:none}
+#root#root.web .ai-hero .plan81.land89{padding-bottom:1px;border:0}
+#root#root.web .date89,#root#root.web .eta89{display:flex;align-items:center;justify-content:space-between;gap:4px 8px}
+#root#root.web .date89{flex-wrap:wrap;font-weight:650;font-size:13px;color:var(--soft)}
+#root#root.web .date89 small{font-size:12px;font-weight:550;color:var(--soft)}
+#root#root.web .ai-hero .land89 h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-width:0;color:var(--ink);font-weight:770;font-size:18px;line-height:1.32;letter-spacing:-.03em;margin:2px 0}
+#root#root.web .ai-hero .land89 h1 time{color:#075cce;font-weight:820;font-size:1.25em;letter-spacing:-.03em}
+#root#root.web .ai-hero .land89 .eta89 button{flex-shrink:0;max-width:36%;font-size:13px}
+#root#root.web .land89 p{margin:0;color:var(--soft);font-size:13px;line-height:1.48;font-weight:550}
+#root#root.web .land89 p time{color:var(--ink);font-weight:720}
+#root#root.web .empty89{padding:8px var(--plan-pad)}
+#root#root.web .ai-hero .leg89{flex:none;width:100%;padding:11px 13px 0;background:linear-gradient(140deg,#edf5ff,#f2f7ff);border:1px solid #d9e9ff;border-radius:17px;color:#184675}
+#root#root.web .leg89 :is(.move89,.bagStep89),#root#root.web .ai-hero .leg89 button.to89{
+ display:grid;grid-template-columns:max-content minmax(0,1fr);width:100%;gap:10px;align-items:baseline;font-size:14px;font-weight:610;line-height:1.45
+}
+#root#root.web .leg89 .bagStep89{padding-bottom:6px}
+#root#root.web .leg89 time{font-size:15px;letter-spacing:-.01em;font-weight:720;min-width:5.2ch;text-align:left}
+#root#root.web .ai-hero .leg89 button.to89{grid-template-columns:max-content minmax(0,1fr) auto;align-items:center;text-align:start;color:var(--ink);min-height:54px;padding:7px 0 9px;border-radius:0}
+#root#root.web .ai-hero .to89 time{color:#075cce}
+#root#root.web .to89>span{display:flex;flex-direction:column-reverse;gap:3px;min-width:0}
+#root#root.web .to89 b,#root#root.web .to89 small{display:block;max-width:none;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.37;overflow-wrap:anywhere}
+#root#root.web .to89 b{font-size:16px;font-weight:780}
+#root#root.web .to89 small{font-size:12px;font-weight:550;color:#46607b}
+#root#root.web .ai-hero .leg89 .to89 img{display:block;position:static;flex:none;object-fit:cover;width:42px;height:42px;aspect-ratio:1;border-radius:11px}
+#root#root.web .how89{border-top:1px solid #d3e2f8;display:flex;flex-wrap:wrap;gap:0 10px;justify-content:space-between;align-items:center}
+#root#root.web .ai-hero .leg89 .how89>*{font-size:13px;color:#0759bc;max-width:100%;text-align:start}
+#root#root.web .ai-hero .ai-mid h2.courseTitle89{font-weight:720;font-size:14px;color:var(--ink);line-height:1.4;display:block;margin:14px 0 4px;padding:0}
+#root#root.web .ai-hero .ai-mid .courseTitle89:has(+.course78:empty){display:none}
+#root#root.web .ai-hero .ai-slide .course78 .check83 span{display:block;min-width:0;padding:5px 0}
+#root#root.web .ai-hero .course78 .check83 span::after{display:none}
+#root#root.web .ai-hero .course78 .check83 .stay89{display:block;margin-top:2px;font-size:12px;font-weight:550;color:var(--soft);white-space:normal;overflow-wrap:anywhere;overflow:visible}
+#root#root.web .leg89 .caution89,#root#root.web .guide89 .caution89{color:#8b4007;font-weight:650;line-height:1.5;margin:4px 0 8px;font-size:14px}
+#root#root.web .line79 .landed89>div{background:#edf5ff;border-radius:16px;padding:3px 13px}
+#root#root.web .line79 .landed89::after{background:#1462cc}
+#root#root.web .line79 .landed89>time{color:#075cce}
+#root#root.web .line79 .fix79.landed89 button,#root#root.web .line79 .motel89 button{width:100%;justify-content:space-between;text-align:start;gap:6px}
+#root#root.web .line79 .fix79.landed89 button b{color:var(--ink);font-size:15px}
+#root#root.web .line79 .landed89 .route89{margin-top:9px;border-top:1px solid #d3e2f8;border-radius:0;padding:9px 0}
+#root#root.web .landed89 p,#root#root.web .line79 .landed89 .route89 small{display:block;font-size:13px;color:#46607b;font-weight:550;line-height:1.5;margin:0}
+#root#root.web .line79 .landed89 .route89 small{margin-top:4px}
+#root#root.web .line79 .motel89 [data-a=tripInfo]{background:var(--wash,#f1f4f8);padding:12px;border-radius:13px;color:var(--ink)}
+#root#root.web .line79 .motel89 [data-a=tripInfo] small{display:block;white-space:normal;color:var(--soft);font-size:13px;line-height:1.4;margin-top:4px}
+#root#root.web .line79 .motel89 .choose89{padding:4px 8px}
+#root#root.web .allow89{grid-column:1/-1}
+#root#root.web .allow89 small{color:var(--link);font-size:13px}
+#root#root.web .sheet>div:has(.guide89){grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#root#root.web .sheet .guide89{display:block;color:var(--ink);padding:0 0 12px;width:100%}
+#root#root.web .guide89 :is(h2,h3,strong,small,p,span,a,b,button,summary,label){max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal}
+#root#root.web .guide89 h2{font-size:20px;font-weight:780;line-height:1.35;margin:0;text-align:start;padding:0}
+#root#root.web .guide89 h3{font-size:17px;line-height:1.4;font-weight:740;margin:19px 0 6px;text-align:start}
+#root#root.web .guide89 .date89{border-bottom:1px solid var(--line);margin:0 0 6px}
+#root#root.web .guide89 p,#root#root.web .guide89 small{font-size:14px;font-weight:500;line-height:1.55;color:var(--soft);text-align:start;display:block;margin:4px 0 0}
+#root#root.web .guide89 p:empty,#root#root.web .guide89 small:empty{display:none}
+#root#root.web .guide89 .btn{min-height:48px;height:auto;margin:12px 0 2px;display:flex;align-items:center;justify-content:center;padding:10px 14px;line-height:1.4;text-align:center;gap:5px;font-size:15px}
+#root#root.web .guide89 ol{list-style:none;padding:0;margin:0}
+#root#root.web .guide89 :is(.step89,li){display:grid;grid-template-columns:max(3.35em,5.6ch) minmax(0,1fr);align-items:baseline;gap:10px;padding:9px 0;line-height:1.45;font-size:15px}
+#root#root.web .guide89 :is(.step89,li)>:first-child{font-weight:750;color:var(--link)}
+#root#root.web .guide89 :is(.step89,li) strong{display:block;font-size:16px;font-weight:750}
+#root#root.web .guide89 .step89 div>span{font-size:13px;color:var(--soft)}
+#root#root.web .guide89 .dest89,#root#root.web #airPreview89{background:#eef5ff;border-radius:13px;padding:13px 15px;font-size:15px;line-height:1.47;display:grid;gap:4px;margin:4px 0}
+#root#root.web .guide89 .dest89 small{color:#145db9;margin:0;font-size:13px}
+#root#root.web .guide89 .dest89 b{font-size:18px}
+#root#root.web .guide89 .dest89 span{color:#43546a;font-size:14px}
+#root#root.web .guide89 details{border-bottom:1px solid var(--line);margin:0;padding:0}
+#root#root.web .guide89 summary{display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px;line-height:1.4;list-style:none;cursor:pointer}
+#root#root.web .guide89 summary::-webkit-details-marker{display:none}
+#root#root.web .guide89 summary span{border-radius:6px;color:var(--link);font-weight:700;font-size:14px;background:#edf5ff;min-width:27px;padding:3px 7px;text-align:center}
+#root#root.web .guide89 summary .i{margin-inline-start:auto;transform:rotate(90deg)}
+#root#root.web .guide89 details[open] summary .i{transform:rotate(-90deg)}
+#root#root.web .guide89 details p{margin:0 0 4px}
+#root#root.web .guide89 a:not(.btn){justify-content:flex-start}
+#root#root.web .guide89.edit89 label{display:grid;gap:6px;line-height:1.45;font-size:14px;color:var(--soft);font-weight:650;margin:13px 0 0}
+#root#root.web .guide89.edit89 :is(input,select){box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:48px;background:var(--surface);color:var(--ink);border-radius:12px;border:1px solid #d3dce8;padding:9px 12px;font-size:16px;line-height:1.4}
+#root#root.web #airPreview89{font-size:15px;color:var(--link);font-weight:710;margin:14px 0 0}
+#root#root.web #airPreview89.caution89{color:#934000;background:#fff4e5}
+@media(max-width:350px){
+ #root#root.web .ai-hero .leg89{padding:9px 11px 0}
+ #root#root.web .ai-hero .leg89 .to89 img{width:36px;height:36px}
+ #root#root.web .ai-hero .land89 h1{font-size:16px}
+ #root#root.web .ai-hero .leg89 button.to89,#root#root.web .leg89 :is(.move89,.bagStep89){gap:8px}
+}
+
+#root#root.web .ai-hero .leg89 .gate89{color:#395979;font-size:12px;margin:1px 0 7px;text-align:start;line-height:1.5;font-weight:560;overflow-wrap:anywhere}
+#root#root.web .overMid89{white-space:normal;display:inline-flex;flex-direction:column;letter-spacing:-.025em;min-width:0;max-width:6ch}
+#root#root.web .overMid89 small{font-size:11px;font-weight:650;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+#root#root.web :is(.guide89,.land89,.leg89,.motel89) time.overMid89 small{margin:0;color:inherit}
