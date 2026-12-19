@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="80-care"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="81-plan"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -283,6 +283,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
 <link rel="stylesheet" href="./journey79.css?v=80-care">
 <link rel="stylesheet" href="./care80.css?v=80-care">
+<link rel="stylesheet" href="./plan81.css?v=81-plan">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -811,12 +812,15 @@ function coursePhoto78(i){
  return photoURL(src)
 }
 function courseRows78(set){
- return `<ol class="course78">${set.map(({i,at})=>`<li><time>${hm(at)}</time><button type="button" data-pl="${i}"><span><b>${p(PL[i][0])}</b><small>${areaName(PA[i])}${needsBroth(i)?' · '+ux78('verify'):''}</small></span><img width="42" height="42" src="${coursePhoto78(i)}" alt="" decoding="async"></button></li>`).join('')}</ol>${set.some(q=>atSea(q.i))?`<small class="waves78">${ux78("waves")}</small>`:""}`
+ return `<ol class="course78">${set.map(({i,at})=>`<li><time>${hm(at)}</time><button type="button" data-pl="${i}"><span><b>${p(PL[i][0])}</b><small>${areaName(PA[i])}${needsBroth(i)?' · '+ux78('verify'):''}</small></span><img width="42" height="42" src="${coursePhoto78(i)}" alt="" decoding="async"></button></li>`).join('')}</ol>`
 }
+const courseWarning81=set=>set.some(q=>atSea(q.i))?`<small class="waves78">${ux78('waves')}</small>`:'';
 function aiSlide(q,k,n,copy){
  const {set}=q,w=money(cost(set));
  return `<article class="ai-slide" role="group" aria-label="${k+1} / ${n}" ${copy?'aria-hidden="true" inert':''}>
-  <div class="ai-mid">${courseRows78(set)}<div class="cost78">${w?esc(w)+' · ':''}${say4('photoNote')}</div></div>${setBtn(set)}</article>`
+  <div class="ai-mid">${courseRows78(set)}
+   <div class="plan-notes81">${courseWarning81(set)}<div class="cost78">${w?esc(w)+' · ':''}${say4('photoNote')}</div></div>
+  </div>${setBtn(set)}</article>`
 }
 const adult78=()=>['20','40','60'].includes(S.age);
 const pref78=(k,defaultOn=false)=>{try{return localStorage.getItem(k)==='1'||defaultOn&&localStorage.getItem(k)===null}catch{return defaultOn}};
@@ -869,9 +873,23 @@ function aiRolling(){
 }
 // What comes next in the plan, and how long the day is free.
 function aiHead(){
- const stage=stageHead79();if(stage)return stage;
- const u=dueNow(),n=stops().find(s=>s.due||s.e>nowAt()),due=`<button type="button" class="ai-due" data-a="${u.k==='flight'?'tripInfo':'due'}">${hm(u.t)} ${say4(u.k)}<u>${say4('change2')}</u></button>`;
- return `<div class="ai-now"><p>${n.due?`<b>${d('{n} 비어 있어요','{n} free').replace('{n}',span60(Math.max(0,n.t-n.pad-nowAt())))}</b>`:`<b>${say4('nextUp')}</b><strong>${hm(n.t)}</strong><b>${n.name}</b>`}</p>${due}</div>`
+ const k=stage79(),today=tripDate()===today78(),late=S.late79===tripDate();
+ const clock=today?ux78('demoClock',hm(clock79())):ux78('dayN',dayNo79(tripDate()))+' · '+md79(tripDate());
+ const stage=today||k===0?'<span class="phase81">'+ux78('st'+k)+'</span>':'';
+ let summary=late?ux78('nextDay'):stageHead79(k),action='tripInfo';
+ if(!summary){
+  const u=dueNow(),n=stops().find(s=>s.due||s.e>nowAt());
+  const next=n.due?d('{n} 비어 있어요','{n} free').replace('{n}',span60(Math.max(0,n.t-n.pad-nowAt()))):
+   `${say4('nextUp')} <strong>${hm(n.t)}</strong> ${n.name}`;
+  summary=`${next} <span class="limit81">· ${hm(u.t)} ${say4(u.k)}</span>`;
+  if(u.k!=='flight')action='due'
+ }
+ return `<header class="plan81">
+  <div class="plan-title81"><h1>${say4('plan')}</h1><small>${clock}</small></div>
+  <button class="plan-status81" type="button" data-a="${action}" title="${say4('change2')}">
+   ${stage}<span class="plan-detail81">${summary}</span><span class="plan-edit81">${say4('change2')}</span>${ic('chevron')}
+  </button>
+ </header>`
 }
 // Weather pictures are optional files. haru-coast-rain.webp (1440x542) and haru-travel-rain.webp (416x520, clear background)
 // replace the usual ones in rain; the same goes for cold, wind, cloud. Until a file exists the usual picture stays.
@@ -890,7 +908,7 @@ function empty78(){
 function nowCard(){
  const coast=skyArt('haru-coast'),pose=skyArt('haru-travel');
  const visual=`<div class="match-visual ${coast==='haru-coast'?'sky-'+skyNow():''}" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="./assets/identity/${coast}.webp?v=${appRelease}">${art('coast-view','cover')}</picture><span class="haru-field">${haru(pose.slice(5))}</span></div>`,roll=aiRoll();
- return `<section class="feature day-hero ai-hero">${visual}${skyNow()?`<button type="button" class="haru-tip" data-a="sky" aria-label="${say4('skyT')}: ${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}"><b>${ic('wx'+skyNow())}${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}${S.month?`<i>${S.lang&&[1,7,8].includes(S.lang)?cap(monthName()):S.lang===2?'เดือน '+S.month:S.lang===6?'Tháng '+S.month:S.month+(S.lang?'月':'월')}</i>`:''}</b><span>${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span></button>`:skyState==='loading'?`<span class="haru-tip"><b>${ux78('pendingSky')}</b></span>`:''}<div class="feature-copy"><div class="ai-head"><h1>${say4('plan')}</h1><small>${tripDate()===today78()?ux78('demoClock',hm(clock79())):ux78('dayN',dayNo79(tripDate()))+' · '+md79(tripDate())}</small></div>${stageBar79()}${S.late79===tripDate()?`<div class="ai-now"><p><b>${ux78('nextDay')}</b></p></div>`:aiHead()}
+ return `<section class="feature day-hero ai-hero">${visual}${skyNow()?`<button type="button" class="haru-tip" data-a="sky" aria-label="${say4('skyT')}: ${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}"><b>${ic('wx'+skyNow())}${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}${S.month?`<i>${S.lang&&[1,7,8].includes(S.lang)?cap(monthName()):S.lang===2?'เดือน '+S.month:S.lang===6?'Tháng '+S.month:S.month+(S.lang?'月':'월')}</i>`:''}</b><span>${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span></button>`:skyState==='loading'?`<span class="haru-tip"><b>${ux78('pendingSky')}</b></span>`:''}<div class="feature-copy">${aiHead()}
   ${roll||`<div class="ai-full"><p>${empty78()}</p>${dayControl78()}<button type="button" class="btn" data-tab="my">${ux78('mySched')}</button></div>`}</div></section>`
 }
 const tour=i=>i?{n:p(TN[i].n),sp:TN[i].sp,type:TN[i].type,g:parse(TN[i].raw).map((m,k)=>({...m,i:k,t:mi(m.h)}))}:{n:esc(nm(S.ev.name)),sp:'lax',type:S.type,g:good().map((m,k)=>({...m,i:k,t:mi(m.h)}))};
@@ -1260,12 +1278,15 @@ function stage79(){
 function stageBar79(){
  const k=stage79();return `<ol class="steps79" aria-label="${ux78('stages')}">${[0,1,2,3,4].map(i=>`<li class="${i<k?'done':i===k?'cur79':''}" ${i===k?'aria-current="step"':''}><i></i><span>${ux78('st'+i)}</span></li>`).join('')}</ol>`
 }
-function stageHead79(){
- const k=stage79(),T=S.trip,c=clock79(),info=`<button type="button" class="ai-due" data-a="tripInfo"><u>${say4('change2')}</u></button>`;
- if(k===0&&today78()<T.a)return `<div class="ai-now"><p><b>${ux78('dday',between79(today78(),T.a))}</b></p>${info}</div>`;
- if(k===1&&isIn79())return `<div class="ai-now"><p><b>${ux78('untilIn',hm(T.inT),span60(Math.max(0,T.inT-c)))}</b></p>${info}</div>`;
- if(k===2&&isIn79())return `<div class="ai-now"><p><b>${ux78('canIn')}</b></p>${info}</div>`;
- if(k===4&&isOut79())return `<div class="ai-now"><p><b>${ux78('goAir',hm(T.dt),hm(leaveAir79()))}</b></p>${info}</div>`;
+function stageHead79(k){
+ const T=S.trip;
+ if(k===0&&today78()<T.a)return ux78('dday',between79(today78(),T.a));
+ if(k===1&&isIn79()){
+  const left=span60(Math.max(0,T.inT-clock79()));
+  return ux78('untilIn',hm(T.inT),`<strong>${left}</strong>`)
+ }
+ if(k===2&&isIn79())return ux78('canIn');
+ if(k===4&&isOut79())return ux78('goAir',hm(T.dt),hm(leaveAir79()));
  return ''
 }
 function stageCard79(){
@@ -1358,7 +1379,7 @@ function newEd79(from,to){
 /* ---- dates, flight and hours ---- */
 function termBox79(){
  const T=S.trip,time=(k,name)=>{const A=[];for(let m=k==='dt'?360:0;m<1440;m+=10)A.push([m,hm(m)]);if(T[k]%10)A.push([T[k],hm(T[k])]);return `<label><span>${ux78(name)}</span><select data-trip79="${k}">${opt(A,T[k])}</select></label>`},day=(k,name,min,max)=>`<label><span>${ux78(name)}</span><input type="date" data-trip79="${k}" min="${min}" max="${max}" value="${T[k]}"></label>`;
- return `<section class="sch my-trip"><h2>${ux78('rTerm')}</h2><div>${day('a','arrD',T.a<today78()?T.a:today78(),addDay79(today78(),365))}${time('at','arrT')}${day('d','depD',T.a>today78()?T.a:today78(),addDay79(T.a,13))}${time('dt','depT')}${time('inT','inT79')}${time('outT','outT79')}</div></section>`
+ return `<section class="sch my-trip"><h2>${ux78('rTerm')}</h2>${stageBar79()}<div>${day('a','arrD',T.a<today78()?T.a:today78(),addDay79(today78(),365))}${time('at','arrT')}${day('d','depD',T.a>today78()?T.a:today78(),addDay79(T.a,13))}${time('dt','depT')}${time('inT','inT79')}${time('outT','outT79')}</div></section>`
 }
 function setTrip79(k,v){
  const T={...S.trip,auto:''};
@@ -2580,7 +2601,7 @@ const chatCards=l=>{
  const live=l.set.filter(q=>l.sent?.has(q.i)&&!blocked78(q.i,q.at)&&canEat(q.i,[...S.no,...(l.diet?.no||[])])),left=live.filter(q=>!planOf(q.i));
  if(!live.length)return '';
  const btn=set=>set.length?setBtn(set):`<p class="in-plan">${t('added')}</p>`;
- if(l.order)return `<div class="pick-card">${courseRows78(live)}<p class="pick-cost">${money(cost(live))}</p>${btn(left)}</div>`;
+ if(l.order)return `<div class="pick-card">${courseRows78(live)}${courseWarning81(live)}<p class="pick-cost">${money(cost(live))}</p>${btn(left)}</div>`;
  return `<div class="pick-cards">${live.map(q=>`<article class="pick-card"><button type="button" class="pick-open" data-pl="${q.i}">${placePhoto(q.i)}<span><b>${p(PL[q.i][0])}</b>${sea78(q.i)}${needsBroth(q.i)?`<small>${ux78('broth')}</small>`:''}<small>${areaName(PA[q.i])} · ${t('min',{n:dur(q.i)})} · ${won({i:q.i,pr:PL[q.i][6]})}</small>${q.at==null?'':`<small>${ux78('planned',hm(planOf(q.i)?.at??q.at))}</small>`}</span></button>${q.at==null?'':btn(planOf(q.i)?[]:[q])}</article>`).join('')}</div>`
 };
 /* Interpreter: speak, read it in the other language, hear it aloud. */

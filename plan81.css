@@ -1,0 +1,173 @@
+/* The home card and its itinerary share one left and right inset. */
+#root#root.web .ai-hero {
+  --plan-pad: clamp(16px,4.6vw,21px);
+  --plan-line: color-mix(in srgb,var(--soft) 16%,transparent);
+}
+#root#root.web .ai-hero .feature-copy:has(.plan81) {
+  display:flex;
+  flex-direction:column;
+  padding:var(--plan-pad) 0 2px;
+}
+#root#root.web .ai-hero .plan81 {
+  flex:none;
+  margin-inline:var(--plan-pad);
+  padding-bottom:5px;
+  border-bottom:1px solid var(--plan-line);
+}
+#root#root .plan-title81 {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 10px;
+}
+#root#root.web .ai-hero .plan-title81 h1 {
+  color:var(--ink);
+  font-size:calc(19px * min(1.2,var(--fs,1)));
+  line-height:1.32;
+  letter-spacing:-.035em;
+  font-weight:800;
+  margin:0;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+#root#root .plan-title81 small {
+  color:var(--soft);
+  font-size:calc(12px * min(1.15,var(--fs,1)));
+  font-weight:550;
+  line-height:1.4;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+#root#root .ai-hero .plan-status81 {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:44px;
+  width:100%;
+  padding:7px 0;
+  margin:2px 0 0;
+  border:0;
+  background:none;
+  color:var(--soft);
+  text-align:start;
+  font:inherit;
+  font-size:calc(14px * min(1.2,var(--fs,1)));
+  font-weight:550;
+  letter-spacing:-.018em;
+  line-height:1.45;
+  cursor:pointer;
+}
+#root#root .plan-status81 .phase81 {
+  flex:none;
+  padding:4px 8px;
+  border-radius:7px;
+  background:color-mix(in srgb,var(--link) 9%,var(--surface));
+  color:var(--link);
+  font-size:.91em;
+  font-weight:750;
+  line-height:1.25;
+  white-space:nowrap;
+}
+#root#root .plan-detail81 {
+  flex:1;
+  min-width:0;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+#root#root .plan-detail81 strong {color:var(--ink);font-weight:750;white-space:nowrap}
+#root#root .plan-detail81 .limit81 {display:inline-block;max-width:100%}
+#root#root .plan-edit81 {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#root#root .plan-status81 .i {width:17px;height:17px;flex:none;color:var(--soft);opacity:.8}
+#root#root .plan-status81:is(:hover,:focus-visible) .i {color:var(--link);opacity:1}
+#root#root .my-trip .steps79 {padding:0;margin:16px 0 20px;column-gap:6px}
+#root#root .my-trip .steps79 span {overflow-wrap:anywhere}
+
+/* Keep small screens in a single vertical page, even with larger text. */
+@media (max-width:700px) {
+  #root#root.web .feature.ai-hero .feature-copy:has(.ai-roll) {max-height:none}
+  #root#root.web .ai-hero .ai-roll {flex:none;margin-top:0}
+  #root#root.web .ai-hero .ai-track {flex:none;max-height:none}
+  #root#root.web .ai-hero .ai-track .ai-slide {max-height:none}
+  #root#root.web .ai-hero .ai-slide .ai-mid {overflow:visible;flex:1 0 auto}
+}
+#root#root.web .ai-hero .ai-roll .ai-track {margin-top:8px}
+#root#root.web .ai-hero .ai-roll .ai-slide {padding-inline:var(--plan-pad)}
+#root#root.web .ai-hero .ai-mid {display:flex;flex-direction:column}
+#root#root.web .ai-hero .ai-slide .course78 li {
+  grid-template-columns:max(3.12em,5.2ch) minmax(0,1fr);
+  gap:0 24px;
+  font-size:calc(15px * min(1.24,var(--fs,1)));
+  padding:0;
+}
+#root#root.web .ai-hero .course78 li time {
+  display:flex;
+  position:relative;
+  align-items:center;
+  align-self:stretch;
+  color:var(--soft);
+  font-size:.95em;
+  font-weight:650;
+}
+#root#root.web .ai-hero .course78 li:not(:only-child) time::before {
+  content:"";
+  position:absolute;
+  inset-inline-end:-10px;
+  width:1px;
+  top:0;
+  bottom:0;
+  background:var(--plan-line);
+}
+#root#root.web .ai-hero .course78 li:first-child time::before {top:50%}
+#root#root.web .ai-hero .course78 li:last-child time::before {bottom:50%}
+#root#root.web .ai-hero .course78 li time::after {
+  content:"";
+  position:absolute;
+  top:50%;
+  inset-inline-end:-13px;
+  width:7px;
+  height:7px;
+  margin-top:-3.5px;
+  background:color-mix(in srgb,var(--soft) 40%,var(--surface));
+  border-radius:50%;
+  box-shadow:0 0 0 3px var(--surface);
+}
+#root#root.web .ai-hero .course78 li:first-child time::after {background:var(--link)}
+#root#root.web .ai-hero .course78 li:first-child time {color:var(--link)}
+#root#root.web .ai-hero .ai-slide .course78 li>button[data-pl] {
+  padding:5px 0;
+  min-height:46px;
+  gap:10px;
+  color:var(--ink);
+}
+#root#root.web .ai-hero .ai-slide .course78 button b {font-weight:700;line-height:1.35}
+#root#root.web .ai-hero .ai-track .ai-slide .course78 button img {
+  width:40px;
+  height:40px;
+  border-radius:11px;
+}
+#root#root.web .ai-hero .plan-notes81 {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:4px 10px;
+  padding:7px 0 0;
+  margin-top:auto;
+  overflow-wrap:anywhere;
+}
+#root#root.web .ai-hero .plan-notes81 :is(.cost78,.waves78) {
+  text-align:start;
+  margin:0;
+  font-size:calc(12px * min(1.15,var(--fs,1)))!important;
+  line-height:1.4!important;
+}
+#root#root.web .ai-hero .ai-slide>.btn {margin-top:12px;min-height:48px}
+#root#root.web .ai-hero .ai-ctl button {height:30px}
+@media(max-width:375px),(max-height:690px) {
+  #root#root.web .ai-hero .plan-title81 h1 {font-size:calc(18px * min(1.2,var(--fs,1)))}
+  #root#root .ai-hero .plan-status81 {gap:7px;font-size:calc(13px * min(1.22,var(--fs,1)))}
+  #root#root.web .ai-hero .ai-track .ai-slide .course78 button img {width:36px;height:36px;border-radius:10px}
+  #root#root.web .ai-hero .ai-slide .course78 li {column-gap:21px;font-size:calc(14.5px * min(1.24,var(--fs,1)))}
+}
