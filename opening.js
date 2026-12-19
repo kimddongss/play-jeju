@@ -1,32 +1,57 @@
-// Launch is owned by start(). The story is picked at random, whoever is looking.
+// One first-screen placement. The app has already started and never waits for this poster.
 const PJOpening=(()=>{
- const get=(s,k)=>{try{return s.getItem(k)}catch{return null}};
- // Any of the three stories, but never the one shown last time.
- const ALL=['football','dive','trail'];
- function pick(){const last=get(localStorage,'pj-open-last'),L=ALL.filter(k=>k!==last);return L[Math.floor(Math.random()*L.length)]}
- async function begin(c,enter){
-  const signal=x=>parent.postMessage({pjOpening:x},location.origin);
-  const skip=c.place||c.tab!=='home'||get(sessionStorage,'pj-opened')||get(localStorage,'pj-open-use')==='0';
-  if(skip){enter();signal('skip:off');return}
-  try{sessionStorage.setItem('pj-opened','1')}catch{}
-  const id=pick(),t=key=>get78(c.lang,key),root=document.getElementById('root');
-  const el=document.createElement('button'),bg=new Image(),logo=new Image();
-  el.type='button';el.id='opening';el.className=id;root.inert=true;
-  logo.src='./assets/identity/play-jeju.svg?v=80-care';logo.alt='PLAY JEJU';
-  bg.alt='';bg.src='./assets/identity/splash-'+id+'.webp?v=80-care';
-  el.setAttribute('aria-label',[t(id+1),t(id+2),t(id+3),t('continue78')].join('. '));
-  const copy=document.createElement('span');copy.innerHTML='<span>'+t(id+1)+'</span><strong>'+t(id+2)+'</strong><small>'+t(id+3)+'</small>';
-  // The names on the posters are examples: there is no partnership behind them.
-  const note=document.createElement('i');note.textContent=PJ80.ad[c.lang];const close=document.createElement('b');close.className='pj80-close';close.textContent=PJ80.close[c.lang]+' ×';el.setAttribute('aria-label',note.textContent+' · '+close.textContent);
-  el.append(bg,copy,note,close,logo);
-  let timer,done=false;
-  function end(){if(done)return;done=true;clearTimeout(timer);removeEventListener('keydown',key,true);el.remove();root.inert=false;enter();signal('end')}
-  function key(e){if(['Escape','Enter',' '].includes(e.key)){e.stopImmediatePropagation();e.preventDefault();end()}}
-  try{await Promise.race([bg.decode(),new Promise((_,reject)=>setTimeout(reject,1800))])}catch{end();return}
-  try{localStorage.setItem('pj-open-last',id)}catch{}
-  document.body.append(el);signal('show:'+id);addEventListener('keydown',key,true);el.focus({preventScroll:true});
-  el.onclick=e=>{e.stopPropagation();end()};
-  if(get(localStorage,'pj-open-manual')!=='1'){const stop=Date.now()+3000;const count=()=>{const left=Math.ceil((stop-Date.now())/1000);if(left<=0)return end();note.textContent=PJ80.ad[c.lang]+' · '+left+'s';timer=setTimeout(count,250)};count()}
+ const duration=1500;
+ const posters=['football','dive','trail'];
+ const slot='pj-open-last';
+ let creative,shown=false;
+
+ function prepare(){
+  if(creative||shown)return;
+  let last;
+  try{last=localStorage.getItem(slot)}catch{}
+  const pool=posters.filter(id=>id!==last);
+  const id=pool[Math.floor(Math.random()*pool.length)];
+  const image=new Image(),logo=new Image();
+  image.alt=logo.alt='';
+  image.fetchPriority='high';
+  image.onerror=()=>image.remove();
+  logo.onerror=()=>logo.remove();
+  image.src='./assets/identity/splash-'+id+'.webp?v=80-care';
+  logo.src='./assets/identity/play-jeju.svg?v=80-care';
+  creative={id,image,logo}
  }
- return {begin,pick}
+
+ function show(lang){
+  if(shown||!creative)return;
+  shown=true;
+  const {id,image,logo}=creative;
+  const card=document.createElement('div'),copy=document.createElement('div');
+  card.id='opening';card.className=id;
+  card.setAttribute('role','img');
+  const lines=[1,2,3].map(n=>get78(lang,id+n));
+  const label=PJ80.ad[lang];
+  card.setAttribute('aria-label',[label,...lines].join('. '));
+  image.className='splash-photo';logo.className='splash-logo';
+  copy.className='splash-copy';
+  ['span','strong','small'].forEach((tag,i)=>{
+   const part=document.createElement(tag);part.textContent=lines[i];copy.append(part)
+  });
+  const note=document.createElement('span');
+  note.className='splash-label';note.textContent=label;
+  card.append(image,note,copy,logo);
+  const root=document.getElementById('root'),previous=root.inert;
+  // Set the deadline independently of image loading, storage and the outer device.
+  const end=()=>{
+   card.remove();
+   root.inert=previous;
+   removeEventListener('pagehide',end);
+   clearTimeout(timer)
+  };
+  const timer=setTimeout(end,duration);
+  addEventListener('pagehide',end,{once:true});
+  document.body.append(card);
+  root.inert=true;
+  try{localStorage.setItem(slot,id)}catch{}
+ }
+ return {prepare,show}
 })();

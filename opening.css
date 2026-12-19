@@ -1,13 +1,31 @@
-#opening{position:fixed;z-index:99999;inset:0;background:#06202f;color:#fff;border:0;padding:0;margin:0;width:100%;height:100%;border-radius:0;display:block;text-align:left;isolation:isolate;overflow:hidden;cursor:pointer;font-family:var(--h);container-type:size}
-#opening>img:first-child,#opening:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:44% 50%;z-index:-2}
-#opening.dive>img:first-child{object-position:43% 50%}
-#opening.trail>img:first-child{object-position:center}
-#opening:after{content:"";background:linear-gradient(transparent 40%,#02070e24 54%,#02070ea8 72%,#01060de6);z-index:-1}
-#opening>span{position:absolute;left:max(7.6%,env(safe-area-inset-left));right:5%;bottom:calc(15% + env(safe-area-inset-bottom));font-size:min(9.6cqw,5.5cqh);line-height:1.16;font-weight:480;letter-spacing:-.04em;word-break:keep-all;text-wrap:balance}
+/* One fixed splash placement. Copy and the photographic background change together. */
+#opening{
+ position:fixed;z-index:99999;inset:0;isolation:isolate;overflow:hidden;container-type:size;
+ background:linear-gradient(145deg,#005980,#133461 65%,#061628);color:#fff;
+ font-family:var(--h,system-ui),sans-serif;text-align:start;user-select:none;overscroll-behavior:contain
+}
+#opening.football{background:linear-gradient(145deg,#ff942c,#b13308 60%,#591b0d)}
+#opening.trail{background:linear-gradient(145deg,#639070,#203d39 60%,#071e2b)}
+#opening .splash-photo,#opening::after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:44% 50%;z-index:-2}
+#opening.dive .splash-photo{object-position:43% 50%}
+#opening.trail .splash-photo{object-position:center}
+#opening::after{content:"";background:linear-gradient(transparent 26%,#02070e24 44%,#02070ea8 72%,#01060de6);z-index:-1}
+#opening .splash-label{
+ position:absolute;top:max(16px,calc(env(safe-area-inset-top) + 10px));left:16px;
+ display:block;padding:5px 9px;border-radius:8px;background:#040d19b8;
+ font-size:12px;font-weight:640;line-height:1.4;max-width:calc(100% - 32px);overflow-wrap:anywhere
+}
+html[data-handset] #opening .splash-label{top:42px}
+#opening .splash-copy{
+ position:absolute;left:max(7.6%,env(safe-area-inset-left));right:6%;bottom:calc(15% + env(safe-area-inset-bottom));
+ font-size:min(9cqw,5.4cqh);line-height:1.18;font-weight:500;letter-spacing:-.035em;
+ word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 2px 12px #0005
+}
 #opening strong,#opening small{display:block;font-weight:840}
-#opening small{margin-top:2cqh;line-height:1.28;font-weight:560;letter-spacing:0;font-size:clamp(13px,4.2cqw,2.55cqh)}
-#opening>img:last-child{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(5% + env(safe-area-inset-bottom));width:min(32cqw,24cqh)}
-#opening:focus-visible{outline:3px solid white;outline-offset:-5px}
-@media(orientation:landscape){#opening>img:first-child{object-position:50% 28%!important}#opening>span{bottom:10%}#opening>img:last-child{left:auto;transform:none;right:6%;bottom:10%}}
-
-#opening>i{position:absolute;top:max(18px,calc(env(safe-area-inset-top) + 10px));right:16px;padding:4px 9px;border-radius:8px;background:#02070e99;font:600 12px/1.4 var(--h,inherit);font-style:normal;letter-spacing:0}
+#opening small{margin-top:2cqh;line-height:1.35;font-weight:580;letter-spacing:0;font-size:clamp(13px,4.1cqw,2.55cqh)}
+#opening .splash-logo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(5% + env(safe-area-inset-bottom));width:min(32cqw,24cqh)}
+@media(orientation:landscape){
+ #opening .splash-photo{object-position:50% 28%!important}
+ #opening .splash-copy{bottom:10%;right:31%}
+ #opening .splash-logo{left:auto;transform:none;right:6%;bottom:10%}
+}
