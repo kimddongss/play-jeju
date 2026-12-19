@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="90-flight"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="90-flight.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,18 +277,18 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=90-flight">
+<link rel="stylesheet" href="./shape.css?v=90-flight.1">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./opening.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=90-flight">
+<link rel="stylesheet" href="./journey79.css?v=90-flight.1">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=90-flight">
-<link rel="stylesheet" href="./ux83.css?v=90-flight">
+<link rel="stylesheet" href="./local86.css?v=90-flight.1">
+<link rel="stylesheet" href="./ux83.css?v=90-flight.1">
 
-<link rel="stylesheet" href="./arrival89.css?v=90-flight">
-<link rel="stylesheet" href="./arrival90.css?v=90-flight">
+<link rel="stylesheet" href="./arrival89.css?v=90-flight.1">
+<link rel="stylesheet" href="./arrival90.css?v=90-flight.1">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -366,16 +366,16 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=90-flight"></script>
-<script src="./arrival89.js?v=90-flight"></script>
-<script src="./words90.js?v=90-flight"></script>
-<script src="./arrival90.js?v=90-flight"></script>
+<script src="./words79.js?v=90-flight.1"></script>
+<script src="./arrival89.js?v=90-flight.1"></script>
+<script src="./words90.js?v=90-flight.1"></script>
+<script src="./arrival90.js?v=90-flight.1"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=90-flight"></script>
-<script src="./device.js?v=90-flight"></script>
+<script src="./local86.js?v=90-flight.1"></script>
+<script src="./device.js?v=90-flight.1"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -2012,8 +2012,7 @@ function flightInput90(){
  return `<label for="number90">${ux78('airNo90')}</label>
  <div class="lookup90"><input id="number90" type="text" lang="en" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="7C151" value="${f?.no||''}">
  <button type="button" data-flight90="find">${ux78('check90')}</button></div>
- <p id="result90" role="status">${f?statusLine90(f):ux78('lookup90')}</p>
- <button type="button" data-flight90="clear" ${f?'':'hidden'}>${ux78('unlink90')}</button>`
+ <p id="result90" role="status" aria-live="polite">${f?statusLine90(f):ux78('lookup90')}</p>`
 }
 function statusLine90(f){
  if(f.status==='pending')return ux78(f.date===today78()?'manual89':'date90');
@@ -2023,7 +2022,9 @@ function updateInput90(msg,warn=false){
  const el=$('result90');if(!el)return;
  el.textContent=msg;el.className=warn?'warn90':'';
  const o=$('ov');
- o.querySelector('[data-flight90="clear"]').hidden=!draft90;
+ const clear=o.querySelector('[data-flight90="clear"]');
+ clear.hidden=!draft90&&!$('number90').value.trim();
+ clear.textContent=ux78(draft90&&draft90.status!=='pending'?'unlink90':'manual90');
  o.querySelector('[data-flight90="find"]').disabled=!!checking90;
  o.querySelector('[data-a="commitAir89"]').disabled=!!checking90;
  $('auto90').hidden=!draft90||draft90.status==='landed'||draft90.status==='pending'&&msg===ux78('config90');
@@ -2245,15 +2246,19 @@ const buffer89=()=>flight89.allowances.map(n=>[String(n),span60(n)]);
 function airEdit89(){
  const T=S.trip;draft90=live90.restore(T);checking90=0;++serial90;
  over(`<div class="guide89 edit89"><h2>${ux78('adjust89')}</h2>
-  <p>${ux78('zone89')} · CJU</p>
-  <label>${ux78('arrD')}<input type="date" required id="airDate89" value="${T.a}" min="${T.a<today78()?T.a:today78()}" max="${addDay79(today78(),365)}"></label>
+  <label>${ux78('arrD')} · ${ux78('zone89')}<input type="date" required id="airDate89" value="${T.a}" min="${T.a<today78()?T.a:today78()}" max="${addDay79(today78(),365)}"></label>
   ${flightInput90()}
-  <p id="auto90" hidden>${ux78('linked90')}</p>
-  ${outside89(flight89.links.flights,ux78('board89')+' · CJU')}
-  <label>${ux78('arrT')}<input type="time" required step="60" id="airAt89" value="${hm(T.at)}"></label>
-  <label>${ux78('airportBuffer89')}<select id="airBuffer89">${opt(buffer89(),flight89.buffer(T))}</select></label>
+  <div class="twoTimes90">
+   <label>${ux78('arrT')}<input type="time" required step="60" id="airAt89" value="${hm(T.at)}"></label>
+   <label>${ux78('prep90')}<select aria-label="${ux78('airportBuffer89')}" id="airBuffer89">${opt(buffer89(),flight89.buffer(T))}</select></label>
+  </div>
   <div role="status" id="airPreview89">${ux78('ready89',time89(readyAt89()))}</div>
-  <button type="button" class="btn" data-a="commitAir89">${w80('apply')}</button>
+  <p id="auto90" hidden>${ux78('linked90')}</p>
+  <div class="flightLinks90">
+   ${outside89(flight89.links.flights,ux78('boardShort90'))}
+   <button type="button" data-flight90="clear" ${draft90?'':'hidden'}>${ux78('unlink90')}</button>
+  </div>
+  <div class="applyWrap90"><button type="button" class="btn" data-a="commitAir89">${w80('apply')}</button></div>
  </div>`);
  updateInput90(draft90?statusLine90(draft90):ux78('lookup90'),live90.hold(draft90));
  $('number90').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();findFlight90()}}

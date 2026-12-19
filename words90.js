@@ -1,5 +1,7 @@
 // ko, en, th, ja, zh-Hans, zh-Hant, vi, es, fr
 Object.assign(JEJUTEXT,{
+ prep90:["공항 준비 시간","Airport buffer","เวลาที่สนามบิน","空港での準備","机场预留时间","機場預留時間","Thời gian tại sân bay","Tiempo en el aeropuerto","Temps à l’aéroport"],
+ boardShort90:["제주공항 운항표","Jeju arrivals","เที่ยวบินถึงเชจู","済州の到着便","济州到达航班","濟州抵達航班","Chuyến đến Jeju","Llegadas a Jeju","Arrivées à Jeju"],
  airSet90:["항공편 설정","Set flight","ตั้งค่าเที่ยวบิน","便を設定","设置航班","設定航班","Đặt thông tin bay","Configurar vuelo","Régler le vol"],
  airNo90:["도착 편명","Flight number","หมายเลขเที่ยวบิน","到着便名","到达航班号","抵達航班號","Số hiệu chuyến bay","N.º de vuelo","Nº de vol"],
  check90:["조회","Check","ค้นหา","検索","查询","查詢","Tra cứu","Buscar","Chercher"],
