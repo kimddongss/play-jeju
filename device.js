@@ -20,7 +20,7 @@
   const release = document.documentElement.dataset.release || '78-diet';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = new URL('device.css?v='+release+'&rev=handset', base);
+  style.href = new URL('device.css?v='+release+'&rev=handset2', base);
   document.head.append(style);
 
   const scene = document.createElement('main');

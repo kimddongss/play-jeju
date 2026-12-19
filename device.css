@@ -4,7 +4,7 @@ html:has(#pj-device),body:has(#pj-device){
  background:#f2f7fb;overscroll-behavior:none
 }
 #pj-device{
- --cap:#e2f5ff;position:fixed;inset:0;isolation:isolate;overflow:hidden;
+ --cap:#e2f5ff;position:fixed;inset:0;isolation:isolate;overflow:hidden;overflow:clip;
  display:flex;justify-content:center;align-items:flex-start;
  background:radial-gradient(ellipse at 50% 16%,#fff 0%,transparent 62%),
  linear-gradient(155deg,#eef7ff,#e0f2ff 50%,#f6fafc)
@@ -21,7 +21,7 @@ html:has(#pj-device),body:has(#pj-device){
  filter:drop-shadow(0 18px 30px #14375522)
 }
 #pj-device .pj-glass{
- position:absolute;inset:0;overflow:hidden;isolation:isolate;
+ position:absolute;inset:0;overflow:hidden;overflow:clip;isolation:isolate;
  border-radius:13.36% / 6.56%;background:var(--cap);box-shadow:0 0 0 1.5px #0d1115,0 0 0 3px #242729;
  clip-path:inset(0 round 13.36% / 6.56%)
 }
@@ -33,7 +33,7 @@ html:has(#pj-device),body:has(#pj-device){
  content:"";position:absolute;right:8%;top:26%;height:48%;aspect-ratio:1;
  border-radius:50%;background:radial-gradient(circle at 45% 40%,#303952,#12141b 62%)
 }
-#pj-device .pj-display{position:absolute;inset:6.1% 0 0;overflow:hidden}
+#pj-device .pj-display{position:absolute;inset:6.1% 0 0;overflow:hidden;overflow:clip}
 #pj-device iframe{display:block;position:absolute;top:0;left:0;border:0;max-width:none;transform-origin:top left;color-scheme:normal}
 @media(max-width:700px){
  #pj-device .pj-hand,#pj-device .pj-camera{display:none}
