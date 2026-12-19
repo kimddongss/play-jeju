@@ -55,6 +55,142 @@ function sums83(i,live){
   return `<div><b class="${status}">${status==='ok'?'확정':'대기'}</b><span>${rows.length}건 · ${people83(rows)}명</span>${showPrice?`<strong>${won(amount)}</strong>`:''}</div>`
  }).join('')}${showPrice?'<p class="sub">예약 금액 기준 · 결제 여부는 매장에서 확인해 주세요.</p>':''}</section>`
 }
+
+// The shop and guest share the local demo history. Only demo owners can publish profiles.
+const city86=PJLocal86;
+function owner86(i){
+ const p=city86.host(i),r=city86.report(i),events=r.books,seen=r.views;
+ const inlet=(label,list)=>list.length?`<details class="rows86"><summary>${label}</summary>${list.map(([k,a,b])=>`<p><strong>${esc(k)}</strong><span>조회 ${a} · 요청 ${b}</span></p>`).join('')}</details>`:'';
+ const s=p?.slot,slot=s&&city86.capacity(i,s.day,events);
+ return `${real(i)?'':`<section class="card owner86">
+  <div class="ownerHead86"><h2>여행자에게 보이는 내 가게</h2><i class="ex">시연</i></div>
+  ${p?`<div class="person86">${p.photo?`<img src="${p.photo}" alt="">`:''}<div><b>${esc(p.name)}</b><p>${p.langs.map(n=>LN[n]).join(' · ')}</p></div></div><p class="sub">${esc(p.about)}</p>`:'<p>진행자와 준비물을 소개하고, 여행자 언어로 안내해 보세요.</p>'}
+  ${p?.to!=null?`<p class="pair86">${city86.joint(i)?'함께 만든 코스':'내 추천'} · ${esc(name(p.to))}${p.ad?' · 광고·제휴':''}</p>`:''}
+  ${Object.keys(city86.hosts()).map(Number).filter(j=>city86.host(j).to===i&&city86.host(j).joint&&(!city86.joint(i)||p.to!==j)).map(j=>`<p class="pair86">${esc(name(j))}에서 공동 코스를 제안했어요. 같은 가게를 고르시면 서로 연결돼요.</p>`).join('')}
+  <button class="btn main" data-hostedit="1">${p?'소개와 동네 추천 수정':'소개와 동네 추천 등록'}</button>
+  <button class="btn quiet" data-seat86="1">${slot?`${s.day.slice(5)} · ${hm(s.at)} 잔여 ${slot.left}명 · 변경`:'날짜별 잔여 인원 등록'}</button>
+  ${p?`<a class="hostPreview86" href="./?tab=${PLACES[i][7]===3?'food':'jeju'}&place=${i}&lang=ko&v=86-local" target="_blank" rel="noopener">여행자 화면 보기 ↗</a>`:''}</section>`}
+  <section class="card owner86"><h2>동네에서 이어진 방문</h2><p class="sub">이 기기의 시연 기록 · 예시 예약 제외</p>
+   <div class="numbers86">${[['상세 조회',seen],['추천 유입',r.via],['예약 요청',events.length],['방문 표시',r.visits.length]].map(([a,n])=>`<span>${a}<b>${n}</b></span>`).join('')}</div>
+   <p class="sub">조회 대비 요청 ${seen?Math.round(events.length*100/seen)+'%':'집계 전'} · 수락 ${events.filter(b=>b.st==='ok').length}건</p>
+   ${inlet('언어별 조회와 요청',r.inLanguage.map(([l,...rest])=>[langName(l),...rest]))}
+   ${inlet('출발 국가·지역별 조회와 요청',r.nations.map(([c,...rest])=>[city86.regionLabel(c),...rest]))||'<p class="sub">국가·지역은 여행자가 통계에 참여한 경우에만 집계해요.</p>'}
+  </section>`
+}
+const field86=(id,label,val,size=200)=>`<label class="field86">${label}<textarea id="${id}" maxlength="${size}" rows="2">${esc(val||'')}</textarea></label>`;
+let file86='',reading86=false;
+function hostForm86(i){
+ if(!city86.editable(i))return;
+ const p=city86.host(i)||{langs:[0]},partners=PLACES.map((a,j)=>j).filter(j=>city86.close(i,j)&&(real(j)||city86.editable(j))).sort((a,b)=>Number(real(a))-Number(real(b))||name(a).localeCompare(name(b),'ko'));
+ file86=p.photo||'';reading86=false;
+ show('여행자에게 보이는 내 가게',`<form id="host86" class="editor86" data-i="${i}">
+ <p>시연용 매장 · ${esc(name(i))}</p>
+ <label class="field86">진행자 또는 운영자 이름<input required id="alias86" maxlength="32" value="${esc(p.name||'')}"></label>
+ <label class="field86">활동 시작 연도 (선택)<input id="year86" type="number" min="1900" max="${new Date().getFullYear()}" value="${p.since||''}"></label>
+ <label class="field86">소개 사진 (선택)<input type="file" accept="image/jpeg,image/png,image/webp" id="photo86"></label>
+ <div id="picture86">${file86?`<img alt="소개 사진" src="${file86}"><button type="button" data-clearphoto="1">사진 빼기</button>`:''}</div>
+ ${field86('about86','소개 · 한국어로 작성',p.about)}
+ <fieldset><legend>현장에서 직접 안내 가능한 언어</legend><div class="langs86">${LN.map((l,k)=>`<label><input type="checkbox" id="ln86-${k}" ${p.langs.includes(k)?'checked':''}>${esc(l)}</label>`).join('')}</div></fieldset>
+ ${PLACES[i][7]===3?field86('ingredient86','직접 확인한 제주산 재료와 메뉴',p.ingredient,100):field86('prep86','준비물 · 난이도 · 참여 조건',p.prep)}
+ ${field86('tip86','현장 안전 수칙과 이웃을 위한 안내',p.tip)}
+ <label class="field86">내가 추천하는 이웃 가게<select id="neighbor86"><option value="">선택 안 함</option>${partners.map(j=>`<option value="${j}" ${j===p.to?'selected':''}>${real(j)?'':'[시연] '}${esc(name(j))} · ${esc(area(j))}</option>`).join('')}</select></label>
+ ${field86('why86','직접 추천하는 이유',p.why)}
+ <label class="tick86"><input type="checkbox" id="ad86" ${p.ad?'checked':''}>광고·제휴 관계가 있어요</label>
+ <label class="tick86"><input type="checkbox" id="joint86" ${p.joint?'checked':''}>서로 추천하면 공동 코스로 공개할게요</label>
+ <p class="sub">서로 동의한 두 시연 매장만 공동 코스를 만들 수 있어요. 실제 장소는 개인 추천으로 표시해요.</p>
+ <label class="tick86"><input type="checkbox" id="agree86" required>사진과 글의 공개 권한이 있으며, 이 기기에서 소개와 추천을 공개하고 글을 AI로 번역하는 데 동의해요.</label>
+ <p id="note86" role="alert"></p><button class="btn main" type="submit">저장하고 공개</button>
+ ${city86.host(i)?'<button data-unlist86="1" class="btn quiet" type="button">소개와 추천 공개 중지</button>':''}</form>`)
+}
+async function photo86(el){
+ const f=el.files?.[0],note=$('note86');if(!f)return;
+ reading86=true;note.textContent='사진 준비 중…';
+ try{
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>8388608)throw Error();
+  const bitmap=await createImageBitmap(f);if(el!==$('photo86')){bitmap.close();return}
+  const c=document.createElement('canvas');c.width=c.height=180;const side=Math.min(bitmap.width,bitmap.height);
+  c.getContext('2d').drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,180,180);bitmap.close();
+  file86=c.toDataURL('image/jpeg',.8);$('picture86').innerHTML=`<img alt="소개 사진" src="${file86}"><button type="button" data-clearphoto="1">사진 빼기</button>`;note.textContent=''
+ }catch{note.textContent='8MB 이하의 JPG, PNG, WebP 사진을 골라 주세요.'}finally{reading86=false}
+}
+function seats86(i){
+ const p=city86.host(i);if(!p)return show('잔여 인원 등록','<p>여행자가 안내를 확인하도록 먼저 매장 소개를 등록해 주세요.</p><button class="btn main" data-hostedit="1">소개 등록하기</button>');
+ const s=p.slot,a=PLACES[i];
+ show('날짜별 잔여 인원',`<form class="editor86" id="slots86" data-i="${i}"><p>${esc(name(i))} · ${hm(a[3])}~${hm(a[4])}</p><p class="sub">특정 회차 한 개의 정원을 지정해요. 요청 중인 인원과 수락한 인원은 자동으로 빼요. 다른 회차에는 기존 예약 규칙을 적용해요.</p>
+ <label class="field86">날짜<input id="sd86" type="date" required min="${todayShop()}" value="${s?.day||todayShop()}"></label>
+ <label class="field86">시작 시각<input id="st86" type="time" required step="600" value="${hm(s?.at??a[3])}"></label>
+ <label class="field86">총 정원 (0명이면 마감)<input type="number" id="sc86" min="0" max="99" required value="${s?.cap??6}"></label>
+ <p id="note86" role="alert"></p><button class="btn main" type="submit">회차 저장</button>${s?'<button type="button" class="btn quiet" data-removeslot="1">회차 설정 해제</button>':''}</form>`)
+}
+function submitHost86(form){
+ const i=+form.dataset.i,p=city86.host(i),v=k=>$(k+'86')?.value.trim()||'',checked=k=>!!$(k+'86')?.checked;
+ if(!city86.editable(i)||i!==pick())return hide();
+ const fail=m=>{$('note86').textContent=m};
+ let next;
+ if(form.id==='slots86'){
+  const day=v('sd'),at=v('st').split(':').map(Number).reduce((a,b)=>a*60+b,0),cap=+v('sc'),a=PLACES[i];
+  if(!p||day<todayShop()||!v('sc')||!v('st')||at%10||at<a[3]||at+a[1]+a[2]>a[4]||!Number.isInteger(cap)||cap<0||cap>99)return fail('영업시간 안의 10분 단위 시각과 정원을 확인해 주세요.');
+  const n=PJBook.all().filter(b=>b.i===i&&b.d===day&&b.at===at&&['wait','ok'].includes(b.st)).reduce((a,b)=>a+b.n,0);
+  if(cap<n)return fail(`이미 ${n}명이 요청 또는 확정 상태예요.`);
+  next={...p,slot:{day,at,cap}}
+ }else{
+  const to=v('neighbor')===''?null:+v('neighbor'),langs=L.map((_,k)=>k).filter(k=>$('ln86-'+k)?.checked);
+  if(!v('alias')||!v('about')||!langs.length||reading86||!checked('agree'))return fail('이름, 소개, 언어와 공개 동의를 확인해 주세요.');
+  if(to!==null&&(!city86.close(i,to)||!v('why')))return fail('가까운 가게를 선택한 뒤 추천 이유를 적어 주세요.');
+  if(checked('joint')&&!city86.editable(to))return fail('공동 코스에는 가까운 시연 매장을 선택해 주세요.');
+  next={...p,name:v('alias'),since:+v('year'),about:v('about'),langs,photo:file86,tip:v('tip'),prep:v('prep'),ingredient:v('ingredient'),why:v('why'),ad:checked('ad'),consent:true,joint:checked('joint'),to}
+ }
+ if(!city86.save(i,next))return fail('저장하지 못했어요.');hide();say('여행자 화면에 반영했어요.')
+}
+
+function feedback86(i){
+ const visits=city86.visits().filter(v=>v.i===i&&v.review);
+ return visits.length?`<section class="group"><h2>방문자가 남긴 후기</h2>
+ ${visits.map(v=>`<article class="card owner86"><small>${v.day} · ${langName(v.lang)} · 이 기기</small><p>${esc(v.ko||v.review)}</p>
+ ${v.lang!=='ko'?(v.ko?`<details><summary>AI 번역 · 원문 보기</summary><p>${esc(v.review)}</p></details>`:`<button class="link" data-translate86="${v.key}">한국어로 번역</button>`):''}
+ ${v.reply?`<p class="pair86">${esc(v.reply)}</p>`:''}
+ <button class="btn quiet" data-review86="${v.key}">${v.reply?'답글 수정':'답글 쓰기'}</button></article>`).join('')}</section>`:''
+}
+const reviewBy86=key=>city86.visits().find(v=>v.key===key&&v.i===pick()&&v.review);
+async function reviewAction86(id,mode,button){
+ const v=reviewBy86(id);if(!v)return;
+ if(mode==='open')return show('방문 후기 답글',`<div class="editor86"><p>${esc(v.ko||v.review)}</p>${field86('response86','한국어 답글',v.reply)}
+ <p class="sub">${langName(v.lang)} · ${v.lang==='ko'?'등록 전에 답글을 확인하세요.':'개인정보를 제외해 주세요. AI 번역문을 확인한 후 등록해요.'}</p>
+ <p role="status" id="resp86"></p><button class="btn main" data-post86="${id}">답글 미리보기</button></div>`);
+ const raw=mode==='guest'?v.review:$('response86')?.value.trim();
+ if(!raw)return;
+ if(mode==='reply'&&button.prepared?.raw===raw){
+  if(!city86.setVisit(v.i,v.day,{reply:raw,out:button.prepared.out}))return say('저장하지 못했어요.');
+  hide();say('답글을 등록했어요.');return
+ }
+ button.disabled=true;button.textContent='처리 중…';
+ try{
+  const out=v.lang==='ko'?raw:pjClean80(await translate(raw,mode==='guest'?v.lang:'ko',mode==='guest'?'ko':v.lang));
+  if(!out||!pjLang80(out,mode==='guest'?0:li(v.lang)))throw Error();
+  if(reviewBy86(id)?.review!==v.review)return;
+  if(mode==='guest'){if(!city86.setVisit(v.i,v.day,{ko:out}))throw Error();draw()}
+  else if($('resp86')&&$('response86')?.value.trim()===raw){button.prepared={raw,out};$('resp86').textContent=out;button.textContent='확인하고 등록'}
+ }catch{button.textContent='다시 시도';say('처리하지 못했어요. 원문을 확인해 주세요.')}finally{button.disabled=false}
+}
+function ownerAction86(x,b){
+ if(x.review86||x.translate86||x.post86){reviewAction86(x.review86||x.translate86||x.post86,x.review86?'open':x.translate86?'guest':'reply',b);return true}
+ if(!city86.editable(pick()))return false;
+ if(x.hostedit)hostForm86(pick());
+ else if(x.seat86)seats86(pick());
+ else if(x.clearphoto){file86='';$('photo86').value='';$('picture86').innerHTML=''}
+ else if(x.removeslot||x.unlist86){
+  const p=city86.host(pick());
+  if(+$((x.removeslot?'slots':'host')+'86').dataset.i!==pick()||!p)return true;
+  if(x.unlist86&&!b.dataset.confirmed){b.dataset.confirmed='1';b.textContent='한 번 더 눌러 공개 중지';return true}
+  if(!city86.save(pick(),x.removeslot?{...p,slot:null}:null)){say('저장하지 못했어요.');return true}
+  hide();say(x.removeslot?'회차 설정을 해제했어요.':'소개와 추천을 내렸어요.')
+ }else return false;
+ return true
+}
+document.addEventListener('change',e=>{if(e.target.id==='photo86')photo86(e.target)});
+document.addEventListener('input',e=>{if(e.target.id==='response86'){const b=sheet.querySelector('[data-post86]');if(b){b.prepared=null;b.textContent='답글 미리보기';$('resp86').textContent=''}}});
+window.addEventListener('storage',e=>{if([city86.key,city86.vis,city86.metrics].includes(e.key)){city86.refresh();if(!sheet.open)draw()}});
+
 const V={
  // Question: what needs my answer now?
  home(i){
@@ -79,6 +215,7 @@ const V={
    <p class="foot">손님의 이름과 연락처는 매장에 전달되지 않아요.</p>`},
  // Question: who is waiting for a reply?
  reviews(i){
+  if(real(i)&&city86.visits().some(v=>v.i===i&&v.review))return '';
   if(real(i))return none('아직 후기가 없어요','실제 매장이라 예시 후기를 넣지 않았어요. 손님이 남긴 후기가 여기에 모여요.');
   const R=REV[i],left=R.filter((_,k)=>!replies[i+':'+k]?.out).length,avg=(R.reduce((a,r)=>a+r[1],0)/R.length).toFixed(1);
   return `<section class="lead"><p class="eyebrow"><span>전체 기간 · 후기 ${R.length}개</span><i class="ex">예시</i></p><h1><strong>${avg}</strong><small>/ 5</small></h1><p class="what">${left?`<b>${left}개</b> 후기가 답글을 기다려요.`:'모든 후기에 답했어요.'}</p></section>
@@ -196,6 +333,7 @@ function detail(id){
    <p class="lab">함께 보낼 말</p><div class="chips" role="group">${notesFor(b.i).map(k=>`<button type="button" data-note="${id}|${k}" aria-pressed="${b.msg===k}">${b.msg===k?ic('ok'):''}${SHOPMSG[k][0]}</button>`).join('')}</div></section>`;
  const hello=ko?'':`<section class="part"><h3>${langName(me)}로 인사하기</h3><div class="hello">${HELLO.map((h,k)=>`<button type="button" data-hello="${k}|${li(me)}"><span><b lang="${me}">${h[li(me)]}</b><small>${h[0]}</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg></button>`).join('')}</div></section>`;
  show(`${day78(b)} ${hm(b.at)} ${party(b)}`,`<dl class="facts"><div><dt>상태</dt><dd><em class="st ${b.st}">${ST[b.st]}</em></dd></div><div><dt>시간</dt><dd>${hm(b.at)} ~ ${hm(ends(b))}</dd></div><div><dt>언어</dt><dd>${langName(me)}</dd></div>${PLACES[b.i][7]===3?'':`<div><dt>매장 결제</dt><dd>${won(price(b))}</dd></div>`}</dl>${eat(b)}
+  ${['gear','rookie','lang','local'].includes(b.request86)?`<p class="pair86">예약 질문 · ${city86.say(0,b.request86)}</p>`:''}
   ${b.st==='ok'?sent+hello:b.st==='wait'?'':b.st==='cancel'?'<p class="sub">손님이 예약을 취소했어요.</p>':`<section class="part"><h3>손님에게 ${langName(me)}로 간 안내</h3><div class="bubble"><p lang="${me}">${(WHY[b.why]||WHY.full)[li(me)]}</p><small>${(WHY[b.why]||WHY.full)[0]}</small>${b.times?.length?`<p class="sent-times">${b.times.map(hm).join(' · ')}</p>`:''}</div><p class="ai-line">${ic('talk')}<span>${b.took!==undefined?`손님이 같은 시간에 <b>${name(b.took)}</b>를 골랐어요.`:'AI 하루방이 다른 액티비티도 함께 추천했어요.'}</span></p></section>`}
   ${b.st==='wait'&&noWords(b)?`<div class="acts"><button class="btn quiet" data-unable="${id}">제외 불가</button><button class="btn main" data-omit="${id}">빼고 가능</button></div>`:''}
   <div class="acts stick">${b.st==='wait'?`<button type="button" class="btn quiet" data-no="${id}">못 받아요</button><button type="button" class="btn main" data-ok="${id}">예약 받기</button>`:b.st==='ok'?`<button type="button" class="btn quiet" data-no="${id}">예약 취소</button>${ko?'':`<button type="button" class="btn main" data-talk="${me}">${ic('mic')}말로 통역하기</button>`}`:b.st==='no'?`<button type="button" class="btn main" data-ok="${id}">다시 받기</button>`:''}</div>`)
@@ -247,7 +385,7 @@ function draw(top){
  const f=document.activeElement&&r.contains(document.activeElement)?Object.entries(document.activeElement.dataset)[0]:null;
  const url=new URL(location.href);url.searchParams.set('tab',tab);history.replaceState(null,'',url);
  r.innerHTML=`<header class="pj-head"><button type="button" class="shop" data-shops aria-haspopup="dialog"><span><b>${name(i)}</b>${ic('down')}</span><small>${area(i)}${real(i)?' · 실제 장소':` · ${hm(PLACES[i][3])}~${hm(PLACES[i][4])}`}${document.documentElement.hasAttribute('data-handset')?'':' · 시연'}</small></button><img src="./assets/identity/play-jeju${dark?'':'-ink'}.svg" width="1316" height="318" alt="PLAY JEJU 매장용"></header>
-  <main>${real(i)?`<section class="card"><h3>매장 등록 신청</h3><p>사업자 확인 전에는 요금과 영업 정보를 바꿀 수 없어요. 현재는 시연 매장만 편집할 수 있어요.</p><button class="btn main" data-shops>시연 매장 고르기</button></section>`:''}${elsewhere(i)}${tab==='home'?chatList(i):''}${real(i)&&tab==='report'?'':V[tab](i)}</main>
+  <main>${real(i)?`<section class="card"><h3>매장 등록 신청</h3><p>사업자 확인 전에는 요금과 영업 정보를 바꿀 수 없어요. 현재는 시연 매장만 편집할 수 있어요.</p><button class="btn main" data-shops>시연 매장 고르기</button></section>`:''}${elsewhere(i)}${tab==='home'?chatList(i):''}${tab==='report'?owner86(i):tab==='reviews'?feedback86(i):''}${real(i)&&tab==='report'?'':V[tab](i)}</main>
   <nav aria-label="매장 메뉴">${[['home','book','오늘 예약'],['guests','talk','손님 대화'],['reviews','star','후기'],['report','shop','내 가게']].map(([k,c,t])=>`<button type="button" data-tab="${k}" ${k===tab?'aria-current="page"':''}>${ic(c)}<span>${t}</span>${k==='home'&&n?`<i aria-label="답할 예약 ${n}건" class="pending83">대기 ${n}</i>`:k==='guests'&&unread(i)?`<i aria-label="새 메시지 ${unread(i)}개">${unread(i)}</i>`:''}</button>`).join('')}</nav>
   ${toast?`<div class="toast" role="status"><span>${toast.text}</span>${toast.undo?'<button type="button" data-undo>되돌리기</button>':''}</div>`:''}`;
  r.scrollTop=top?0:y;r.onscroll=()=>r.classList.toggle('scrolled',r.scrollTop>8);r.onscroll();
@@ -258,6 +396,7 @@ const say=(text,undo,id,st)=>{toast={text,undo,id,st};draw();clearTimeout(timer)
 const answer=(id,st,more={})=>{shop=pick();save();const b=find(id),was={st:b.st,msg:b.msg||'',why:b.why||'',times:b.times||[],told:0};if(put(id,{st,msg:'',ans:Date.now(),told:0,why:'',times:[],...more})===false)return say('저장하지 못했어요');hide();say(st==='ok'?`${hm(b.at)} 예약을 받았어요`:`${hm(b.at)} 손님에게 알렸어요`,()=>put(id,was),id,st)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
  if(real(pick())&&['info','off','teams','rest','shut','unshut','additem'].some(k=>k in x)){show('매장 등록 신청','<p>사업자 확인이 필요해요. 시연 매장에서만 편집할 수 있어요.</p>');return}
+ if(ownerAction86(x,b))return;
  if(x.omit)return answer(x.omit,'ok',{msg:'omit'});
  if(x.unable)return answer(x.unable,'no',{why:'cannot'});
  if('close' in x)hide();
@@ -301,6 +440,7 @@ document.addEventListener('input',e=>{
  if(e.target.id==='find-shop')$('shops-found').innerHTML=shopFound(e.target.value);
  if(e.target.name==='won'){const n=e.target.value.replace(/[^0-9]/g,'');e.target.value=n?(+n).toLocaleString('ko-KR'):''}});
 document.addEventListener('submit',async e=>{e.preventDefault();
+ if(['host86','slots86'].includes(e.target.id))return submitHost86(e.target);
  if(e.target.id==='info'){if(real(pick()))return hide();
   const items=[...document.querySelectorAll('#items .item')].map(r=>({name:r.children[0].value.trim(),won:r.children[1].value.replace(/[^0-9]/g,'')})).filter(m=>m.name||m.won),open=+e.target.elements.open.value,close=+e.target.elements.close.value;
   const bad=!items.length||items.some(m=>!m.name||m.won==='')?'이름과 요금을 모두 적어 주세요.':close<=open?'닫는 시간이 여는 시간보다 늦어야 해요.':'';

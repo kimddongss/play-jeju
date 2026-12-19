@@ -1,0 +1,106 @@
+/* Local visits use the existing schedule, place sheets and shop controls. */
+:is(.pairSheet86,.info86,.owner86,.editor86,.travel86,.localLinks86,.neighbor86,.region86){
+ --link86:var(--link,var(--blue,#145ac9));--wash86:var(--wash,var(--weak,#f3f5f8));
+ --hint86:color-mix(in srgb,var(--link86) 8%,var(--surface));
+ min-width:0;max-width:100%;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;line-height:1.48
+}
+#root#root.web :is(.go86,.with86,.pairLink86,.localLinks86 button,.kind86 button,.switch86 button,.pending86 button){
+ appearance:none;display:flex;min-width:0;min-height:44px;align-items:center;gap:8px;padding:10px 12px;margin:0;
+ border:none;background:var(--wash,#f1f3f6);color:var(--ink);text-align:start;font-size:14px;line-height:1.38;font-weight:700;
+ white-space:normal;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;letter-spacing:-.015em;border-radius:13px
+}
+#root#root.web :is(.go86,.with86,.pairLink86,.localLinks86 button){width:100%}
+#root#root.web :is(.go86,.with86,.pairLink86,.localLinks86 button)>.i{flex:none;width:18px;height:18px}
+#root#root.web :is(.go86,.with86,.pairLink86,.localLinks86 button)>.i:last-child{margin-inline-start:auto}
+#root#root.web .localLinks86{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+#root#root.web .localLinks86 button{flex:1 1 190px;min-height:46px;background:var(--surface);font-size:14px;padding:10px 12px}
+#root#root.web .localLinks86 button:first-child{color:var(--link86);background:var(--hint86)}
+#root#root.web .localLinks86 button>span{flex:1}
+#root#root.web .demo86{display:inline-block;vertical-align:middle;background:#fff0d8;color:#874200;border-radius:7px;padding:3px 6px;font-size:11.5px;font-weight:700;font-style:normal;line-height:1.2}
+#root#root.web .go86{color:var(--link);background:color-mix(in srgb,var(--link) 8%,var(--surface));justify-content:space-between}
+#root#root.web .dayNear86{margin:0 0 10px}
+#root#root.web .line79 .visit .go86{margin-top:5px;padding:10px 12px;font-size:14px}
+#root#root.web .ai-hero .ai-slide .with86{margin-top:6px;color:var(--link);font-size:14px;background:color-mix(in srgb,var(--link) 7%,var(--surface));padding:9px 11px}
+#root#root.web .ai-hero .feature-copy:has(.with86){max-height:none}
+#root#root.web .ai-hero .feature-copy:has(.with86) .ai-roll{flex:none}
+#root#root.web .pairSheet86{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:0 0 6px}
+#root#root.web .pairSheet86 h2{margin:0 36px 2px 0;font-size:21px;line-height:1.36}
+#root#root.web .pairSheet86 p{margin:0}
+#root#root.web .anchor86{padding:11px 14px;font-size:15px;font-weight:660;border-radius:14px;background:var(--wash86)}
+#root#root.web .anchor86 b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#root#root.web :is(.kind86,.switch86){display:flex;flex-wrap:wrap;gap:6px}
+#root#root.web .switch86{padding:4px;border-radius:16px;background:var(--wash86)}
+#root#root.web .switch86 button{flex:1 1 92px;justify-content:center;color:var(--soft);text-align:center}
+#root#root.web .switch86 button[aria-pressed=true]{color:var(--link);background:var(--surface);box-shadow:0 1px 5px #21364a12}
+#root#root.web .kind86 button{padding:9px 13px;border-radius:13px}
+#root#root.web .kind86 button[aria-pressed=true]{color:var(--surface);background:var(--link)}
+#root#root.web .pairLink86{background:none;padding:0;gap:12px}
+#root#root.web .pairLink86>:is(img,.pic){width:56px;height:56px;border-radius:14px;flex:none;object-fit:cover;margin:0}
+#root#root.web .pairLink86 .pic svg{max-width:32px;max-height:32px}
+#root#root.web .pairLink86 span{min-width:0;display:grid;gap:2px}
+#root#root.web .pairLink86 b{font-size:16px;font-weight:740}
+#root#root.web :is(.pairSheet86,.person86,.neighbor86,.visited86) small{display:block;color:var(--soft);font-size:13px;font-weight:550;line-height:1.45}
+#root#root.web .seat86{color:var(--link);display:block;margin:4px 0;font-weight:750}
+#root#root.web :is(.pairItem86,.entry86,.visited86){display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,var(--soft) 16%,transparent)}
+#root#root.web .pairItem86 .btn{min-height:44px;font-size:15px;margin:0}
+#root#root.web .info86{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 20px}
+#root#root.web .info86 p{font-size:14px;line-height:1.48;margin:0;color:var(--soft)}
+#root#root.web :is(.host86,.neighbor86){display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#root#root.web .host86{padding:14px 0 0}
+#root#root.web .host86 summary,#root#root.web .visited86 summary{
+ min-height:44px;cursor:pointer;padding:11px 0;border-top:1px solid var(--wash86);font-weight:660;font-size:14px
+}
+#root#root.web .neighbor86{padding:12px;background:var(--wash86);border-radius:14px}
+#root#root.web .neighbor86 .go86{background:var(--surface)}
+#root#root.web .respect86{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+#root#root.web .respect86>.i{flex:none;width:19px;height:19px;color:var(--link);margin-top:2px}
+#root#root.web .respect86 b{display:block;margin-bottom:3px}
+#root#root.web .question86,#root#root.web .region86{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;flex:1 0 100%;width:100%;min-width:0;max-width:100%;font-size:14px;font-weight:680}
+#root#root.web .region86{margin-block:18px}
+#root#root.web :is(.question86,.region86) select,#root#root.web #reviewText86{height:auto;min-height:44px;display:block;min-width:0;max-width:100%;width:100%;background:var(--wash);color:var(--ink);padding:12px;border:0;border-radius:12px;font:inherit;font-size:16px}
+#root#root.web .question86 select{white-space:normal;text-overflow:ellipsis;font-size:14px}
+#root#root.web .ask86{margin:10px 0 0}
+#root#root.web .travel86>:is(.sm,h2){margin-block:0 6px}
+#root#root.web .travel86 .visited86{margin-top:14px}
+#root#root.web .visited86 p{font-size:15px;margin:0}
+#root#root.web .pending86{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;padding:10px 0;font-size:14px}
+#root#root.web .pending86 button{color:var(--link)}
+#root#root.web .visited86 .hostReply86{background:var(--wash);padding:12px;border-radius:14px}
+#root#root.web .numbers86,.owner86 .numbers86{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
+#root#root.web .numbers86 span,.owner86 .numbers86 span{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;border-radius:13px;background:var(--wash86);padding:10px 12px;font-size:13px;font-weight:600;color:var(--soft)}
+#root#root.web .numbers86 b,.owner86 .numbers86 b{font-size:18px;color:var(--ink);font-weight:780}
+.person86,.ownerHead86{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.person86 img,#picture86 img{width:60px;height:60px;border-radius:18px;object-fit:cover}
+.person86>div{min-width:0;flex:1}
+.person86 b{display:block;line-height:1.4;font-size:17px}
+.owner86{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.owner86 .numbers86{margin:0}
+.owner86 h2{font-size:18px;margin:0}
+.owner86 p{margin:0;color:var(--soft);font-size:15px}
+.owner86 .btn,.editor86 .btn{width:100%;min-width:0;white-space:normal}
+.owner86 .pair86,.pair86,#resp86:not(:empty){padding:12px;background:var(--blue-bg);color:var(--blue);border-radius:12px}
+.owner86 .hostPreview86{display:block;text-align:center;font-weight:720;color:var(--blue);padding:11px 0}
+.owner86 .rows86 summary{font-weight:700;min-height:44px;cursor:pointer;padding:10px 0;border-top:1px solid var(--line)}
+.owner86 .rows86 p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:6px 0}
+#sheet .editor86{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:10px}
+#sheet .field86{display:grid;min-width:0;gap:6px;font-weight:670}
+#sheet .field86 :is(input,textarea,select){
+ max-width:100%;min-width:0;width:100%;box-sizing:border-box;background:var(--weak);color:var(--ink);padding:12px 13px;font-size:16px;border:1px solid transparent;border-radius:12px;min-height:46px;font-family:inherit
+}
+#sheet .field86 :is(input,select,textarea):focus-visible{border-color:var(--blue)}
+#sheet .editor86 fieldset{border:0;margin:0;padding:0;min-width:0}
+#sheet .editor86 legend{font-weight:700}
+#sheet .tick86,#sheet .langs86 label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px}
+#sheet .langs86{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#sheet .editor86 input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+#sheet .editor86 #note86{color:#af4316;margin:0}
+#sheet .editor86 #note86:empty,#picture86:empty{display:none}
+#sheet #picture86{display:flex;align-items:center;gap:12px}
+#sheet #picture86 button{background:var(--weak);border-radius:12px;min-height:44px;border:0;padding:12px;color:var(--ink)}
+
+#root#root.web .joint86{display:grid;gap:5px;font-size:14px;line-height:1.4}
+#root#root.web .joint86 .btn{min-height:44px;margin-top:4px;font-size:15px}
+#root#root.web .st-card .license86{display:block;color:var(--link);font-size:13px;font-weight:650;line-height:1.5;padding-block:10px;text-decoration:none}
+#root#root.web #rural86 .st-card{width:100%;min-width:0;margin:0;padding:12px;background:var(--wash86);border-radius:16px}
+#root#root.web #rural86 .st-acts{display:flex;gap:4px;flex-wrap:wrap}
+#root#root.web #rural86 .st-acts .btn{flex:1 1 90px;width:auto;padding:8px;font-size:14px}

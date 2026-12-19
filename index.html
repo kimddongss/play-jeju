@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="85-fit"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="86-local"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,14 +277,15 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=85-fit">
+<link rel="stylesheet" href="./shape.css?v=86-local">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./opening.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=85-fit">
+<link rel="stylesheet" href="./journey79.css?v=86-local">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./ux83.css?v=85-fit">
+<link rel="stylesheet" href="./local86.css?v=86-local">
+<link rel="stylesheet" href="./ux83.css?v=86-local">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -362,13 +363,371 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=85-fit"></script>
+<script src="./words79.js?v=86-local"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./device.js?v=85-fit"></script>
+<script src="./local86.js?v=86-local"></script>
+<script src="./device.js?v=86-local"></script>
 <script>if(!window.pjDevice){
+
+// Pair actual visits using the same travel, opening and reservation checks as the timetable.
+const city86=PJLocal86,u86=k=>city86.say(S.lang,k),w86=i=>esc(p(PL[i][0]));
+const kind86=i=>PT[i]!==3?'play':isCafe(i)?'cafe':'meal';
+const demo86=i=>real(i)?'':`<em class="demo86">${u86('demo')}</em>`;
+const viable86=(i,r)=>!!PL[i]&&!blocked78(i)&&!skipped(i)&&!skyBad(i)&&canEat(i)&&!RM[i]?.plain&&
+ (real(i)||!!city86.host(i)&&(!(PT[i]===3&&hasNo())))&&(!r||!!r.key&&nearRoute84(i,r));
+const areaBias86=(i,seen)=>{
+ const k=PA[i],close=seen.some(q=>PT[q.i]!==3&&ride(PXY[q.i],PXY[i])<=12);
+ return (close?3:0)-Math.min(4,seen.filter(q=>PA[q.i]===k).length*1.25)
+};
+function start86(i,list,lo=0,hi=1440){
+ const r=route84(list);if(!viable86(i,r)||r&&(!r.room||conflict84(list,r)))return;
+ const from=Math.max(lo,planFrom79(),r?.start||0),to=Math.min(hi,r?.until??1440);
+ if(from+dur(i)>to)return;
+ const s=city86.host(i)?.slot;
+ const ok=at=>{
+  if(at===undefined||at<from||at+dur(i)>to||blocked78(i,at))return;
+  const v=trip(i,at,list);if(!v.why&&v.leave>=lo&&(!r||v.leave>=r.start&&v.home<=r.until))return {i,at,go:v.go}
+ };
+ if(s?.day===tripDate()&&s.at>=lo&&s.at<hi){const q=ok(s.at);if(q)return q}
+ return ok(firstAt(i,list,from))
+}
+function pairOptions86(i,at,where='after',kind=''){
+ const base=stops(),old=planOf(i),r=route84(base);
+ if(!viable86(i,r)||r&&!r.room||old&&booking(old)?.st==='no')return [];
+ const anchor=old||{i,at};
+ if(!Number.isInteger(anchor.at)||!old&&(trip(i,at,base).why||at<planFrom79())||r&&(anchor.at<r.start||anchor.at+dur(i)>r.until))return [];
+ const list=old?base:stops([...S.plans,anchor]),start=anchor.at,end=start+dur(i);
+ const host=city86.host(i),special=host?.to;
+ const around=places().map(x=>x.i);
+ if(special!=null&&!real(special)&&city86.host(special))around.unshift(special);
+ const ranked=around.filter(j=>i!==j&&!planOf(j)&&(!kind||kind86(j)===kind)&&(!kind&&PT[i]===3?PT[j]!==3:true)&&
+  islet(PXY[j])===islet(PXY[i])&&ride(PXY[i],PXY[j])<=22&&viable86(j,r))
+  .map(j=>({i:j,min:ride(PXY[i],PXY[j]),rank:ride(PXY[i],PXY[j])-(j===special&&!host.ad?4:0)-(PA[i]===PA[j]?1:0)}))
+  .sort((a,b)=>a.rank-b.rank||a.i-b.i);
+ const out=[],kinds=new Set();
+ for(const x of ranked){
+  const j=x.i,type=kind86(j);if(!kind&&kinds.has(type))continue;
+  if(where==='after'&&end+x.min+dur(j)>dueNow().t-dueStop().pad)continue;
+  let q;
+  if(where==='after'){
+   q=start86(j,list,end,Math.min(end+120+dur(j),1440));
+   if(q&&trip(j,q.at,list).prev.q?.i!==i)q=null
+  }else{
+   const min=Math.max(OPEN[j],planFrom79(),start-dur(j)-125,r?.start||0);
+   for(let t=Math.floor((start-x.min-dur(j))/10)*10;t>=min;t-=10){
+    const v=trip(j,t,list);if(!v.why&&v.next.q?.i===i&&v.leave>=(r?.start||0)&&!blocked78(j,t)){q={i:j,at:t};break}
+   }
+  }
+  if(!q)continue;
+  const set=(old?[q]:[anchor,q]).map(({i,at})=>({i,at})).sort((a,b)=>a.at-b.at),all=stops([...S.plans,...set]);
+  if(set.some(s=>trip(s.i,s.at,all).why||blocked78(s.i,s.at))||r?.carry&&all.filter(s=>s.q&&s.t>=r.start).length>2)continue;
+  if(r?.carry&&ride(PXY[j],r.air.xy)>ride(PXY[i],r.air.xy)+5&&where==='after')continue;
+  out.push({...x,at:q.at,set,type});kinds.add(type);if(out.length===3)break
+ }
+ return out
+}
+const routeJump86=(i,at,txt=u86('side'))=>`<button type="button" class="go86" data-explore86="${i}|${at}">${txt}${ic('forward')}</button>`;
+function pairSheet86(i,at,where,kind=''){
+ if(!PL[i])return;
+ if(pvOpen){closePlace(true);dt=null}
+ let show=pairOptions86(i,at,where||'after',kind);
+ if(!where&&!show.length){where='before';show=pairOptions86(i,at,where,kind)}
+ where=where||'after';const h=city86.host(i);
+ const opt=(w,k,sel,label)=>`<button type="button" data-explore86="${i}|${at}|${w}|${k}" aria-pressed="${sel}">${label}</button>`;
+ over(`<div class="pairSheet86"><h2>${u86('area')}</h2><p class="anchor86"><b>${hm(at)}–${hm(at+dur(i))}</b> · ${w86(i)} ${demo86(i)}</p>
+ <div class="switch86">${['before','after'].map(w=>opt(w,kind,w===where,u86(w))).join('')}</div>
+ <div class="kind86">${['','meal','cafe','play'].map(k=>opt(where,k,k===kind,k?u86(k):t('all'))).join('')}</div>
+ <p class="sm">${show.length?u86('match'):u86('empty')}</p>
+ ${show.map(x=>`<article class="pairItem86">
+ <button type="button" class="pairLink86" data-ref86="${x.i}">${placePhoto(x.i)}<span><small>${hm(x.at)}–${hm(x.at+dur(x.i))} · ${say4('car',{n:x.min})}</small><b>${w86(x.i)} ${demo86(x.i)}</b><small>${areaName(PA[x.i])} · ${u86(x.type)}</small>${sea78(x.i)}</span>${ic('forward')}</button>
+ ${h?.to===x.i?`<small>${u86(city86.joint(i)?'joint':'by')} · ${esc(h.name)} ${h.ad?u86('ad'):''} ${demo86(i)}</small>`:''}
+ ${setBtn(x.set,'btn o')}</article>`).join('')}</div>`);
+}
+function localList86(context){
+ const r=isOut79()?route84(stops()):null,stay=context==='stay',food=context==='food',chosen=area78();
+ if(r&&!r.key)return '';
+ const base=stops(),a=stay?staySpot().xy:null;
+ const items=places().filter(x=>x.why==='fit'&&!planOf(x.i)&&viable86(x.i,r)&&
+   (stay?ride(a,PXY[x.i])<=20&&islet(a)===islet(PXY[x.i]):(chosen==='all'||PA[x.i]===chosen)&&(S.area==='udo'||!islet(PXY[x.i])))&&
+   (food?PT[x.i]===3:PT[x.i]!==3));
+ if(stay)items.sort((x,y)=>ride(a,PXY[x.i])-ride(a,PXY[y.i]));
+ const controls=[],areas=new Set();
+ for(const x of items){
+  if(!stay&&areas.has(PA[x.i]))continue;
+  const q=start86(x.i,base);if(!q)continue;
+  controls.push(`<article class="entry86"><button type="button" class="pairLink86" data-ref86="${q.i}">${placePhoto(q.i)}<span><small>${areaName(PA[q.i])} · ${stay?say4('car',{n:ride(a,PXY[q.i])}):p(RM[q.i].sub)}</small><b>${w86(q.i)}</b><small>${hm(q.at)}–${hm(q.at+dur(q.i))}</small></span>${ic('forward')}</button>${routeJump86(q.i,q.at,food?u86('near'):u86('side'))}</article>`);
+  areas.add(PA[x.i]);if(controls.length===3)break
+ }
+ return controls.join('')
+}
+function localSheet86(context){
+ const show=localList86(context);
+ over(`<div class="pairSheet86"><h2>${u86(context==='stay'?'stay':context==='food'?'near':'area')}</h2>${context==='stay'?`<p class="sm">${S.lodge?lodgeName(S.lodge):u83('temp')+' · '+areaName(S.stay)}</p>`:''}${show||`<p class="sm">${u86('empty')}</p><button data-tab="my" data-gomy86="1" class="btn o">${ux78('mySched')}</button>`}</div>`)
+}
+function sampleHosts86(context){
+ const food=context==='food',r=isOut79()?route84(stops()):null;
+ const ids=Object.keys(city86.hosts()).map(Number).filter(i=>(PT[i]===3)===food&&viable86(i,r)&&
+   (area78()==='all'||PA[i]===area78())&&(!food?S.ty<0||S.ty===PT[i]:!S.fd)&&(!S.need||food||NEEDS[S.need]?.(i)));
+ return ids.sort((a,b)=>Number(city86.joint(b))-Number(city86.joint(a))||Number(!!city86.host(b).slot)-Number(!!city86.host(a).slot)||a-b)
+}
+function hostsSheet86(context){
+ const ids=sampleHosts86(context),listing=ids.map(i=>{
+  const p=city86.host(i),j=p.to,paired=j!=null&&viable86(j,isOut79()?route84(stops()):null),title=paired&&city86.joint(i)?u86('joint'):u86(PT[i]===3?'maker':'host');
+  return `<article class="entry86"><small>${demo86(i)} ${title}${paired&&p.ad?' · '+u86('ad'):''}</small>
+  <button type="button" class="pairLink86" data-ref86="${i}">${p.photo?`<img src="${p.photo}" alt="">`:placePhoto(i)}<span><b>${w86(i)}</b><small>${esc(p.name)} · ${areaName(PA[i])}</small>${slot86(i)}</span>${ic('forward')}</button>
+  ${paired?`<button class="go86" data-ref86="${j}">${u86('by')} · ${w86(j)} ${ic('forward')}</button>`:''}</article>`
+ }).join('');
+ over(`<div class="pairSheet86"><h2>${u86('learn')}</h2>${listing||`<p class="sm">${u86('empty')}</p>`}</div>`)
+}
+function entry86(context){
+ const food=context==='food';
+ return `<div class="localLinks86"><button type="button" data-local86="${context}">${ic(food?'ty3':'way')}<span>${u86(context==='stay'?'stay':food?'near':'area')}</span>${ic('forward')}</button>
+ ${context!=='stay'&&sampleHosts86(context).length?`<button type="button" data-hosts86="${context}">${ic('chat')}<span>${u86('by')}</span>${demo86(2)}${ic('forward')}</button>`:''}</div>`
+}
+
+
+// Only registered demo owners have a biography. Public listings keep their original source.
+const respect86=i=>{
+ const n=PL[i][0][0]+' '+(RM[i]?.sub?.[0]||'');
+ return /해녀|시장|마을|공방/.test(n)?'photo':/농장|감귤 따기|농원|목장|과수원/.test(n)&&PT[i]!==3?'farm':atSea(i)||/바다|해변|해안|해수욕장/.test(n)?'sea':PT[i]===0||heavy79(i)?'path':'quiet'
+};
+function slot86(i){
+ const v=city86.capacity(i,tripDate(),busyNow[i]||[],planOf(i)?.b);if(!v||v.at<nowAt())return '';
+ return `<small class="seat86">${hm(v.at)} · ${u86('slots')} ${v.left}</small>`
+}
+const reqKeys86=i=>PT[i]===3?['local','lang']:['rookie','gear','lang'];
+function request86(i){
+ if(!canChat(i))return '';
+ const current=planOf(i)?.b&&booking(planOf(i))?.request86;
+ return `<label class="question86"><span>${u86('req')}</span><select id="request86-${i}">${opt([['','—'],...reqKeys86(i).map(k=>[k,u86(k)])],current||'')}</select></label>`
+}
+const requestOf86=i=>{const k=$('request86-'+i)?.value;return reqKeys86(i).includes(k)?k:''};
+const rendered86=new Map();
+function localWords86(i,k){
+ const raw=city86.host(i)?.[k];if(!raw)return '';
+ const key=[i,k,S.lang,raw].join(':'),out=rendered86.get(key);
+ if(!S.lang)return `<p>${esc(raw)}</p>`;
+ return `<div class="translate86" data-words86="${i}|${k}">${out?translated86(out,raw):`<p lang="ko">${esc(raw)}</p><small>${u86('ai')}…</small>`}</div>`
+}
+const translated86=(s,orig)=>`<p>${esc(s)}</p><details><summary>${u86('ai')} · ${u86('original')}</summary><p lang="ko">${esc(orig)}</p></details>`;
+async function translateHost86(i){
+ if(!S.lang||!city86.host(i))return;
+ const lang=S.lang,holder=document.querySelector('.pv');
+ const lines=[...document.querySelectorAll('[data-words86]')];
+ for(const node of lines){
+  if(lang!==S.lang||holder!==document.querySelector('.pv')||dt!==i)return;
+  const [id,k]=node.dataset.words86.split('|'),raw=city86.host(+id)?.[k];
+  if(!raw||!['about','prep','tip','ingredient','why'].includes(k))continue;
+  const key=[id,k,lang,raw].join(':');if(rendered86.has(key))continue;
+  try{const out=await translateText(raw,'ko',L[lang]);if(!out)throw Error();
+   rendered86.set(key,out);node.innerHTML=translated86(out,raw)
+  }catch{node.innerHTML=`<p lang="ko">${esc(raw)}</p><button data-retry86="${i}" class="txt">${u86('retry')}</button>`}
+ }
+}
+function partner86(i){
+ const h=city86.host(i),j=h?.to;
+ if(j==null||!viable86(j,isOut79()?route84(stops()):null))return '';
+ return `<div class="neighbor86"><small>${u86(city86.joint(i)?'joint':'by')} · ${esc(h.name)} ${demo86(i)} ${h.ad?u86('ad'):''}</small>
+ ${localWords86(i,'why')}<button type="button" data-ref86="${j}" class="go86">${w86(j)} · ${say4('car',{n:ride(PXY[i],PXY[j])})}${ic('forward')}</button>${jointSet86(i,j)}</div>`
+}
+function placeLocal86(i){
+ const h=city86.host(i),q=planOf(i),r=isOut79()?route84(stops()):null,base=q||start86(i,stops());
+ const food=PT[i]===3,body=h?`<div class="host86">
+ <div class="person86">${h.photo?`<img src="${h.photo}" alt="">`:''}<div><small>${u86(food?'maker':'host')} ${demo86(i)}</small><b>${esc(h.name)}${h.since?` · ${u86('since')} ${h.since}`:''}</b></div></div>
+ ${localWords86(i,'about')}${h.langs.length?`<p>${u86('languages')} · ${h.langs.map(n=>LN[n]).join(' · ')}</p>`:''}
+ ${slot86(i)}${['prep','ingredient','tip'].filter(k=>h[k]).map(k=>`<details><summary>${u86(k==='tip'?'guide':k)}</summary>${localWords86(i,k)}</details>`).join('')}
+ ${partner86(i)}</div>`:'';
+ const available=!!base&&!blocked78(i)&&(!r||r.room&&base.at>=r.start&&base.at<r.until)&&!skyBad(i);
+ const visit=city86.visits().find(v=>v.i===i&&v.day===tripDate());
+ return `<div class="info86">
+ ${available?routeJump86(i,base.at,food?u86('near'):u86('side')):''}
+ ${body}
+ <div class="respect86">${ic('ok')}<div><b>${u86('care')}</b><p>${u86(respect86(i))}</p></div></div>
+ ${!food&&!h&&!blocked78(i)?`<p class="sm">${u86('provided')}</p>`:''}
+ ${food&&RM[i]?.menu?.includes('제주산')?`<p>${u86('sourceMenu')} · <span lang="ko">${esc(RM[i].menu)}</span></p>`:''}
+ <div class="kind86">
+ ${canChat(i)&&!blocked78(i)?`<button data-chat="${i}">${u86('ask')}</button>`:''}
+ ${food?`<button data-origin86="${i}">${u86('local')}</button>`:''}
+ ${!food&&!blocked78(i)?`<button data-rural86="${i}">${u86('ruralNear')}</button>`:''}
+ <button data-talk86="1">${say4('tr1')}</button>
+ ${tripDate()<=today78()&&!visit&&!q?`<button data-visit86="${tripDate()}|${i}">${u86('visited')}</button>`:''}</div>
+ ${visit?visitRow86(visit):''}</div>`
+}
+function departureAround86(i,at){
+ const r=route84(stops());if(r&&(!r.room||at<r.start||at>=r.until))return '';
+ return routeJump86(i,at)
+}
+function linksBy86(i,x){
+ const r=isOut79()?route84(stops()):null,at=planOf(i)?.at??x.at;
+ return `<section class="pv-near" id="pv-near"><h3>${say4('near')}</h3>
+ ${at!==undefined&&!blocked78(i)&&(!r||r.room&&at>=r.start&&at<r.until)?routeJump86(i,at,PT[i]===3?u86('near'):u86('side')):''}
+ <div class="pv-list">${places().filter(y=>i!==y.i&&!planOf(y.i)&&y.why==='fit'&&viable86(y.i,r)&&islet(PXY[i])===islet(PXY[y.i])&&ride(PXY[i],PXY[y.i])<=22)
+ .sort((a,b)=>ride(PXY[i],PXY[a.i])-ride(PXY[i],PXY[b.i])).slice(0,4).map(z=>tile(z)).join('')}</div></section>`
+}
+
+
+// A reservation alone never counts as a visit. Export only the trip summary.
+function pending86(){
+ const logged=new Set(city86.visits().map(v=>v.key)),days=dayBox80(),out=[];
+ for(const [day,v] of Object.entries(days)){
+  if(!isDay79(day)||day<S.trip.a||day>S.trip.d||day>today78()||!Array.isArray(v?.plans))continue;
+  for(const q of v.plans)if(Number.isInteger(q?.i)&&PL[q.i]&&Number.isInteger(q.at)&&
+   (day<today78()||q.at+dur(q.i)<=clock79())&&(!q.b||booking(q)?.st==='ok')&&!logged.has(day+'_'+q.i))out.push({day,i:q.i})
+ }
+ return out
+}
+const recorded86=()=>city86.visits().filter(v=>v.day>=S.trip.a&&v.day<=S.trip.d);
+function stats86(records){
+ const ids=[...new Set(records.map(v=>v.i))];
+ return [['hood',new Set(ids.map(i=>PA[i])).size],['play',ids.filter(i=>PT[i]!==3).length],['spots',ids.length],['culture',ids.filter(i=>[1,2].includes(PT[i])).length]]
+}
+function visitRow86(v){
+ return `<article class="visited86"><div><b>${w86(v.i)} ${demo86(v.i)}</b><small>${md79(v.day)} · ${areaName(PA[v.i])}</small></div>
+ ${v.review?`<p lang="${v.lang}">${esc(v.review)}</p>`:''}
+ ${v.reply?`<p class="hostReply86"><b>${u86('reply')}</b> ${esc(v.out||v.reply)}</p>${v.out&&v.lang!=='ko'?`<details><summary>${u86('ai')} · ${u86('original')}</summary>${esc(v.reply)}</details>`:''}`:''}
+ <div class="kind86">${v.review?'':`<button data-write86="${v.key}">${u86('post')}</button>`}<button data-unvisit86="${v.key}">${u86('undo')}</button></div></article>`
+}
+function trail86(){
+ const visits=recorded86(),pending=pending86();
+ return `<section class="sch travel86"><h2>${u86('trail')}</h2><p class="sm">${u86('counted')}</p>
+ ${visits.length?`<div class="numbers86">${stats86(visits).map(([k,n])=>`<span>${u86(k)}<b>${n}</b></span>`).join('')}</div><div class="kind86"><button type="button" data-export86="save">${u86('save')}</button><button type="button" data-export86="share">${u86('share')}</button></div>`:''}
+ ${pending.map(v=>`<div class="pending86"><span>${md79(v.day)} · ${w86(v.i)} ${demo86(v.i)}</span><button type="button" data-visit86="${v.day}|${v.i}">${u86('visited')}</button></div>`).join('')}
+ ${visits.map(visitRow86).join('')}</section>`
+}
+function visitSheet86(day,i,undo){
+ if(!PL[i]||!isDay79(day)||day>today78()||day<S.trip.a||day>S.trip.d)return;
+ const q=dayBox80()[day]?.plans?.find?.(q=>q?.i===i);
+ if(!undo&&q&&!pending86().some(v=>v.day===day&&v.i===i))return;
+ if(!undo&&!q&&day!==today78())return;
+ if(pvOpen){closePlace(true);dt=null}
+ over(`<div class="pairSheet86"><h2>${w86(i)} ${demo86(i)}</h2>
+ <p>${day} · ${areaName(PA[i])}</p><p>${u86(undo?'erase':'confirm')}</p>
+ <button class="btn" type="button" data-confirm86="${day}|${i}|${undo?1:0}">${u86(undo?'undo':'visited')}</button>
+ <button class="btn o" type="button" data-a="x">${say4('cancel')}</button></div>`)
+}
+function writeSheet86(key){
+ const v=recorded86().find(v=>v.key===key);if(!v||v.review)return;
+ if(pvOpen){closePlace(true);dt=null}
+ over(`<div class="pairSheet86"><h2>${u86('review')} · ${w86(v.i)}</h2><p>${u86('note')}</p>
+ <textarea rows="4" id="reviewText86" aria-label="${u86('review')}" maxlength="220"></textarea>
+ <button class="btn" data-send86="${key}">${u86('post')}</button></div>`)
+}
+async function post86(key,b){
+ const v=recorded86().find(v=>v.key===key),el=$('reviewText86'),text=el?.value.trim(),lang=L[S.lang];
+ if(!v||v.review||!text){el?.focus();return}
+ b.disabled=true;el.disabled=true;
+ let ko=lang==='ko'?text:'';
+ if(!ko){b.textContent=u86('ai')+'…';try{ko=await translateText(text,lang,'ko')}catch{}}
+ if(el!==$('reviewText86')||!recorded86().some(z=>z.key===key))return;
+ if(!city86.setVisit(v.i,v.day,{review:text,lang,ko})){b.disabled=el.disabled=false;b.textContent=u86('post');return fail80()}
+ shut();draw();showToast(u86('review')+' · '+w86(v.i))
+}
+async function export86(mode){
+ const visits=recorded86();if(!visits.length)return;
+ const title='PLAY JEJU · '+u86('trail'),text=[title,S.trip.a+' – '+S.trip.d,stats86(visits).map(([k,n])=>u86(k)+' '+n).join(' · '),...visits.map(v=>v.day+' · '+areaName(PA[v.i])+' · '+p(PL[v.i][0])+(real(v.i)?'':' ('+u86('demo')+')'))].join('\n');
+ try{
+  if(mode==='share'){
+   if(navigator.share)return await navigator.share({text,title});
+   if(navigator.clipboard){await navigator.clipboard.writeText(text);showToast(say4('copied'));return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download='PLAY_JEJU_'+S.trip.a+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }catch(e){if(e.name!=='AbortError')over(`<h2>${u86('trail')}</h2><textarea rows="6" readonly>${esc(text)}</textarea>`)}
+}
+function region86(){
+ return `<label class="region86"><span>${u86('region')}</span><select id="region86">${opt(['',...city86.regions].map(c=>[c,city86.regionLabel(c,S.lang)]),city86.region())}</select></label>`
+}
+function localClick86(x,b){
+ if(x.local86)localSheet86(x.local86);
+ else if(x.hosts86)hostsSheet86(x.hosts86);
+ else if(x.explore86){const [i,at,w,k]=x.explore86.split('|');pairSheet86(+i,+at,w,k)}
+ else if(x.ref86){const i=+x.ref86;if(!PL[i])return true;pickAt=null;detail(i,[0,0],true)}
+ else if(x.gomy86){shut();S.tab='my';S.mv='';draw(1)}
+ else if(x.retry86){b.disabled=true;translateHost86(+x.retry86)}
+ else if(x.origin86){if(pvOpen){closePlace(true);dt=null}
+  over(`<div class="pairSheet86"><h2>${u86('local')}</h2><p class="anchor86" lang="ko">${city86.say(0,'local')}</p>${S.lang?`<button class="btn o" data-say="${city86.say(0,'local')}">${ic('snd')} 한국어</button>`:''}${canChat(+x.origin86)?`<button class="btn" data-chat="${x.origin86}">${u86('ask')}</button>`:''}</div>`)}
+ else if(x.rural86)ruralSheet86(+x.rural86);
+ else if(x.talk86){if(pvOpen){closePlace(true);dt=null}A.speak()}
+ else if(x.faq86&&S.talkTo!==null&&reqKeys86(S.talkTo).includes(x.faq86))sendShop(S.talkTo,u86(x.faq86),city86.say(0,x.faq86));
+ else if(x.visit86){const [d,i]=x.visit86.split('|');visitSheet86(d,+i,false)}
+ else if(x.unvisit86){const v=recorded86().find(v=>v.key===x.unvisit86);if(v)visitSheet86(v.day,v.i,true)}
+ else if(x.confirm86){
+  const [d,i,k]=x.confirm86.split('|');
+  if(!city86.setVisit(+i,d,k==='1'?null:{}))return fail80(),true;
+  shut();S.tab='my';S.mv='';draw();document.querySelector('.travel86')?.scrollIntoView?.({block:'nearest'})
+ }
+ else if(x.write86)writeSheet86(x.write86);
+ else if(x.send86)post86(x.send86,b);
+ else if(x.export86)export86(x.export86);
+ else return false;
+ return true
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='region86'){
+  const code=e.target.value;
+  if((!code||city86.regions.includes(code))&&!PJBook.commit({[city86.country]:{code}})){e.target.value=city86.region();fail80()}
+ }
+});
+window.addEventListener('storage',e=>{
+ if(e.key===city86.key){city86.refresh();linkShops();if(pvOpen&&pickAt===null)detail(dt,pvScroll());else if(!$('ov')?.innerHTML)draw()}
+ if(e.key===city86.vis&&S.tab==='my'&&!$('ov')?.innerHTML)draw()
+});
+
+
+function homeNearby86(set){
+ const a=set.find(q=>PT[q.i]!==3&&!blocked78(q.i,q.at));if(!a)return '';
+ return `<button type="button" class="with86" data-explore86="${a.i}|${a.at}">${ic('way')} <span>${areaName(PA[a.i])} · ${u86('side')}</span>${ic('forward')}</button>`
+}
+function order86(list){
+ // Widen exposure only among close fits. Explicit area and interest choices stay in effect.
+ const lead=[],seen=new Set();
+ for(const x of list){
+  if(PT[x.i]===3||seen.has(PA[x.i])||x.rank<list[0].rank-5)continue;
+  lead.push(x);seen.add(PA[x.i]);if(lead.length===4)break
+ }
+ return lead.concat(list.filter(x=>!lead.includes(x)))
+}
+function dayNear86(){
+ const L=stops(),a=L.find(s=>s.q&&PT[s.q.i]!==3&&s.e>nowAt()&&!blocked78(s.q.i,s.t));if(!a)return '';
+ return `<div class="dayNear86">${routeJump86(a.q.i,a.t,u86('side')+' · '+areaName(PA[a.q.i]))}</div>`
+}
+function guestAnswer86(text){
+ if(!/체험.{0,6}(전후|끝|주변|후에)|동네 (코스|가게)|after (my |the )?activity|nearby (shops|stops)|体験後|体验后|體驗後|หลังกิจกรรม|sau trải nghiệm|después de la actividad|après l.activity/i.test(text))return null;
+ const a=stops().find(s=>s.q&&PT[s.q.i]!==3&&s.e>nowAt()&&!blocked78(s.q.i,s.t));
+ if(!a)return null;
+ const set=pairOptions86(a.q.i,a.t).map(x=>({i:x.i,at:x.at}));
+ return {a:'ai',r:set.length?u86('after')+' · '+p(PL[a.q.i][0])+'\n'+set.map(x=>hm(x.at)+' · '+p(PL[x.i][0])).join('\n'):u86('empty'),set,order:false,sent:new Set(set.map(x=>x.i)),route84:routeKey84()}
+}
+
+const rural86=h=>h?.license_type==='농어촌민박업';
+const license86=h=>rural86(h)?`<a class="license86" href="${esc(h.license_source_url)}" target="_blank" rel="noopener">${u86('rural')} · ${u86('source')} ${esc(h.license_as_of||'')} ↗</a>`:'';
+async function ruralSheet86(i){
+ if(pvOpen){closePlace(true);dt=null}
+ over(`<div class="pairSheet86"><h2>${u86('ruralNear')}</h2><p>${w86(i)}</p><div id="rural86" class="st-list"><p>${u86('address')}</p></div></div>`);
+ const target=$('rural86');
+ try{
+  await PJStays.load();if(!target||target!==$('rural86'))return;
+  const range=h=>ride(h.xy,PXY[i]);
+  const options=PJStays.data.stays.filter(h=>rural86(h)&&h.ok&&islet(h.xy)===islet(PXY[i])&&range(h)<=20).sort((a,b)=>range(a)-range(b)).slice(0,4);
+  target.innerHTML=options.length?options.map(h=>`<div class="entry86"><small>${say4('car',{n:range(h)})}</small>${stayCard(h)}</div>`).join(''):`<p class="sm">${u86('noneAround')}</p>`
+ }catch{if(target=== $('rural86'))target.innerHTML=`<button type="button" class="btn o" data-rural86="${i}">${ST('retry')}</button>`}
+}
+function jointSet86(i,j){
+ if(!city86.joint(i)||planOf(i)&&planOf(j))return '';
+ const q=planOf(i)||start86(i,stops());if(!q)return '';
+ const find=where=>pairOptions86(i,q.at,where,kind86(j)).find(x=>x.i===j);
+ let course=find('after')||find('before');
+ if(!course&&!planOf(i)){
+  const a=planOf(j)||start86(j,stops());
+  if(a)course=pairOptions86(j,a.at,'after',kind86(i)).find(x=>x.i===i)
+ }
+ if(!course)return '';
+ const rows=course.set.map(s=>`<span>${hm(s.at)} · ${w86(s.i)}</span>`).join('');
+ return `<div class="joint86">${rows}${setBtn(course.set,'btn o')}</div>`
+}
+
 const inHandset=window!==window.top&&new URLSearchParams(location.search).has("pjScreen");
 if(inHandset)document.documentElement.setAttribute("data-handset","");
 const ux78=(...a)=>get78(S.lang,...a);
@@ -818,7 +1177,7 @@ const stops=(plans=S.plans)=>{const all=[...fixed79(),...ownStops79(),...plans.f
  ...myGames().filter(isToday).map(m=>({t:m.t,e:m.t+(m.join?90:120),pad:10,spot:matchSpot(m),name:m.title,m}))].sort((a,b)=>a.t-b.t);let at=origin79().spot;for(const s of all)at=s.spot=s.spot||at;return [...all,dueStop()]};
 // A shop may be off today, on a break, or already looking after as many parties as it can.
 function closedBy(i,at,end){
- if(!bookable(i))return'';const r=rulesNow[i];if(r?.off)return'off';if(r?.rest&&at<r.rest[1]&&end>r.rest[0])return'rest';
+ if(!bookable(i))return'';const slot=city86.capacity(i,tripDate(),busyNow[i]||[],planOf(i)?.b);if(slot&&slot.at===at&&slot.left<S.n)return'full';const r=rulesNow[i];if(r?.off)return'off';if(r?.rest&&at<r.rest[1]&&end>r.rest[0])return'rest';
  return (busyNow[i]||[]).filter(b=>at<b.at+dur(i)&&end>b.at&&!S.plans.some(q=>q.b===b.id)).length>=(r?.teams??2)?'full':''
 }
 // One visit starting at a given time: where you come from, where you go next, and what gets in the way.
@@ -844,7 +1203,7 @@ function placeOf(i,L=stops()){
 let placeMemo={key:'',list:[]};
 const places=()=>{
  const key=JSON.stringify([tripDate(),nowAt(),S.plans.map(q=>[q.i,q.at,booking(q)?.st]),S.games,S.own,S.trip,S.due,S.sc,S.stay,S.area,S.who,S.age,skyNow(),coldNow(),S.month,S.no,S.noKo,S.likes,S.lodge?.id]);
- if(placeMemo.key!==key){const L=stops(),r=route84(L);placeMemo={key,list:PL.map((_,i)=>i).filter(i=>real(i)&&!(dive78(i)&&blocked78(i))).map(i=>{const x=placeOf(i,L);x.rank=(x.why==='fit'?1000:0)+score(i)-x.mv/7+(r?.key&&nearRoute84(i,r)?50:0);return x}).sort((a,b)=>b.rank-a.rank)}}
+ if(placeMemo.key!==key){const L=stops(),r=route84(L);placeMemo={key,list:PL.map((_,i)=>i).filter(i=>real(i)&&!(dive78(i)&&blocked78(i))).map(i=>{const x=placeOf(i,L);x.rank=(x.why==='fit'?1000:0)+score(i)+areaBias86(i,S.plans)-x.mv/7+(r?.key&&nearRoute84(i,r)?50:0);return x}).sort((a,b)=>b.rank-a.rank)}}
  return placeMemo.list};
 // Visits one after another. Anything that does not fit is left out.
 function chain(ids,from=0){
@@ -928,7 +1287,7 @@ function aiPlans(){
  if(ids.length&&!ids.some(i=>skyBad(i)||blocked78(i)||!canEat(i))){const set=chain(ids);if(set.length===ids.length){const a=ids.find(i=>PT[i]!==3)??ids[0];out.push({a,set});kinds.add(PT[a]);ids.forEach(i=>fed.add(i))}}
  const L=places().filter(x=>x.why==='fit'&&!planOf(x.i)&&!fed.has(x.i)&&!blocked78(x.i)&&!RM[x.i]?.plain&&!skyBad(x.i)&&!skipped(x.i)&&(S.area==='all'||PA[x.i]===S.area||PT[x.i]===3)&&!(S.area!=='udo'&&islet(PXY[x.i]))).slice(0,260);
  const far=(a,b)=>ride(PXY[a],PXY[b]);
- for(const x of L){
+ for(const x of order86(L)){
   const a=x.i;if(PT[a]===3||kinds.has(PT[a]))continue;
   const near=f=>L.map(y=>y.i).filter(i=>i!==a&&f(i)).sort((m,n)=>far(m,a)+(fed.has(m)?25:0)-score(m)-(far(n,a)+(fed.has(n)?25:0)-score(n)));
   const food=S.plans.some(q=>PT[q.i]===3&&!isCafe(q.i))?undefined:near(i=>PT[i]===3&&!isCafe(i)&&RM[i]?.cat!=='전통시장'&&OPEN[i]<=720)[0];
@@ -967,7 +1326,7 @@ function aiSlide(q,k,n,copy){
  const {set}=q,w=money(cost(set));
  return `<article class="ai-slide" role="group" aria-label="${k+1} / ${n}" ${copy?'aria-hidden="true" inert':''}>
   <div class="ai-mid">${courseRows78(set)}
-   <div class="plan-notes81">${courseWarning81(set)}<div class="cost78">${w?esc(w)+' · ':''}${say4('photoNote')}</div></div>
+   ${homeNearby86(set)}<div class="plan-notes81">${courseWarning81(set)}<div class="cost78">${w?esc(w)+' · ':''}${say4('photoNote')}</div></div>
   </div>${setBtn(set)}</article>`
 }
 const adult78=()=>['20','40','60'].includes(S.age);
@@ -1187,16 +1546,16 @@ const callGrid=(guide=false)=>`<div class="call">${[[112,'police'],[119,'fire'],
 
 // Choices are kept in this browser; there is no account in the demo.
 const textSizes=[['',d0=>d('보통','Normal')],['big',d0=>d('크게','Large')],['max',d0=>d('아주 크게','Largest')]];
-const myInfo79=()=>`<section class="sch my-trip"><h2>${ux78('me79')}</h2><div>${meFields().map(([k,name,list,now])=>`<label><span>${name}</span><select data-me="${k}">${opt(list,now)}</select></label>`).join('')}</div><div class="me-rows">${[['data-a="diet"',say4('noList'),hasNo()?noNames()+(S.alg?` · ${say4('algOn')}`:''):say4('P_none')],['data-a="likes"',say4('likeList'),S.likes.length?listOf(S.likes.map(k=>'L_'+k)):'–'],['data-tab="stay"',say4('stMine'),S.lodge?lodgeName(S.lodge):areaName(S.stay)+' · '+u83('temp')]].map(([a,n,v])=>`<button type="button" ${a}><span>${n}</span><b>${v}</b>${ic('forward')}</button>`).join('')}</div><button type="button" class="txt" data-a="askStart">${say4('q_again')}</button><button type="button" class="txt" data-a="erase78">${ux78('erase')}</button></section>`;
+const myInfo79=()=>`<section class="sch my-trip"><h2>${ux78('me79')}</h2><div>${meFields().map(([k,name,list,now])=>`<label><span>${name}</span><select data-me="${k}">${opt(list,now)}</select></label>`).join('')}</div><div class="me-rows">${[['data-a="diet"',say4('noList'),hasNo()?noNames()+(S.alg?` · ${say4('algOn')}`:''):say4('P_none')],['data-a="likes"',say4('likeList'),S.likes.length?listOf(S.likes.map(k=>'L_'+k)):'–'],['data-tab="stay"',say4('stMine'),S.lodge?lodgeName(S.lodge):areaName(S.stay)+' · '+u83('temp')]].map(([a,n,v])=>`<button type="button" ${a}><span>${n}</span><b>${v}</b>${ic('forward')}</button>`).join('')}</div>${region86()}<button type="button" class="txt" data-a="askStart">${say4('q_again')}</button><button type="button" class="txt" data-a="erase78">${ux78('erase')}</button></section>`;
 const V={
   my(){
    if(S.mv==='info')return `<div class="full my-page">${termBox79()}${myInfo79()}</div>`;
    const saved=savedPlaces.filter(i=>PL[i]),other=myGames().filter(m=>!isToday(m));
-   return `<div class="full my-page">${dayChips79()}<section class="sch day"><h2 class="sr" tabindex="-1">${dayLabel79()}</h2>${refusedList()}${dayLine79()}</section>
+   return `<div class="full my-page">${dayChips79()}<section class="sch day"><h2 class="sr" tabindex="-1">${dayLabel79()}</h2>${refusedList()}${dayLine79()}</section>${trail86()}
     ${other.length?`<section class="sch day"><h2>${d('다른 날 일정','Other days')}</h2>${other.map(m=>gameRow(m,true)).join('')}</section>`:''}
     <section class="sch"><h2>${d('저장한 곳','Saved places')}</h2>${saved.length?`<div class="my-saved">${saved.map(i=>{const x=placeOf(i);return`<button type="button" data-pl="${i}">${placePhoto(i)}<span><b>${p(x.n)}</b>${sea78(i)}<small>${areaName(PA[i])} · ${won(x)}</small></span>${ic('forward')}</button>`}).join('')}</div>`:`<p class="my-none">${d('장소에서 ‘저장’을 누르면 여기에 모여요.','Tap Save on a place to keep it here.')}</p>`}</section></div>`},
   home(){const msg=S.nt<0?0:NT[S.nt];
-    return`<div class="main">${services80()}${quick()}${stageCard79()}${sits()}${line()}</div><div class="side">${msg?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>${adCard()}</div>`},
+    return`<div class="main">${services80()}${quick()}${stageCard79()}${dayNear86()}${sits()}${line()}</div><div class="side">${msg?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}${adCard()}</div>`},
   game(){const T0=S.gt<0?0:tour(S.gt),m=T0&&T0.g.find(m=>m.i===S.gm);
     if(!T0)return eventsPage();
     if(!m){const D=[...new Set(T0.g.map(m=>m.d))];return`<div class="main">${crumb([[t('game'),-1],[T0.n]])}${D.map((d,k)=>`<section class="sch day"><h2>${t('day',{n:k+1})} <small>${esc(d)}</small></h2>${T0.g.filter(m=>m.d===d).sort((a,b)=>a.t-b.t).map(m=>evRow(m,S.gt)).join('')}</section>`).join('')}</div><div class="side"><section class="c"><b>${t('iB')}</b>${p(R[rk(T0.type)])}</section>${S.gt?'':`<section class="c"><b>${t('news')}</b>${noticeList()}</section>`}<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${[...new Set(T0.g.map(m=>m.v))].map(esc).join('|')}"></div><p class="sm">${t('demo')}</p></section></div>`}
@@ -1313,7 +1672,7 @@ function foundList(){
  const switcher=`<div class="scope83">${typed?`<b>${u83('scope')} · ${all.length}</b><button data-a="other83" ${other?'':'disabled'}>${t(S.tab==='food'?'jeju':'food')} · ${other} ${other?'→':''}</button><button data-a="clear83">${u83('clear')}</button>`:''}${(more>0||!all.length)?`<button data-a="reset83">${u83('reset')}${typed&&more>0?' (+'+more+')':''}</button>`:''}</div>`;
  if(!all.length)return switcher+`<p class="my-none">${other?u83('switch'):say4('findNone')}</p>`;
  const note=`<p class="sm real-note"><b>${all.length===1&&S.lang===1?'1 place':say4('count',{n:all.length})}</b> ${say4('realNote')} ${u83('hours')}${S.tab==='food'&&hasNo()?` ${say4('mustAsk')}`:S.tab==='jeju'&&/kid|easy|photo/.test(S.need)?` ${say4('sitNote')}`:''}</p>`;
- return (typed?switcher:'')+note+(S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div>${all.length>12?`<p class="sm">${say4('mapTop')}</p>`:''}`
+ return (typed?switcher:!S.fd&&S.tab==='food'||S.tab==='jeju'&&!S.need&&S.ty<0?entry86(S.tab):'')+note+(S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div>${all.length>12?`<p class="sm">${say4('mapTop')}</p>`:''}`
   :`<div class="pl">${all.slice(0,n).map((x,k)=>`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${planOf(x.i)?`<i class="best">${t('mine')}</i>`:!k&&x.why==='fit'&&!S.find?`<i class="best">${t('best')}</i>`:''}${placeFacts(x)}</button>`).join('')}</div>${all.length>n?`<button type="button" class="btn o find-more" data-a="findMore">${say4('more30',{n:all.length-n})}</button>`:''}`)
 }
 function refind(){const e=$('found');if(!e)return;e.innerHTML=foundList();if(S.mode==='map')mountMaps()}
@@ -1328,7 +1687,7 @@ function placeList(){
   <div class="chips roll">${food?FOODS.map(([k],i)=>chip(`data-fd="${i}"`,(S.fd||0)===i,k==='all'?t('all'):say4('fd'+k))).join(''):[-1,5,4,1,0,2].map(i=>chip(`data-ty2="${i}"`,S.ty===i,t(i<0?'all':'ty'+i),i<0?'':ic('ty'+i))).join('')}</div><button class="txt" type="button" data-a="reset83">${u83('reset')}</button></details>
   <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span><select data-area78="1">${opt(areas(),area78())}</select></label>${modeSeg()}</div></div>
   <div id="found">${foundList()}</div>
-  ${food?`<section class="nbs"><h2>${t('nbT')}</h2><div class="pl">${NB.map((_,i)=>`<div class="c">${say(i)}</div>`).join('')}</div></section>`:`<section class="ev-strip"><h2>${say4('events')}</h2><div>${[['join','beach-volleyball'],['watch','lacrosse-day']].map(([k,img])=>`<button type="button" data-evs="${k}">${art(img)}<b>${say4(k)}</b></button>`).join('')}</div></section>`}</div>`
+  ${food?'':`<section class="ev-strip"><h2>${say4('events')}</h2><div>${[['join','beach-volleyball'],['watch','lacrosse-day']].map(([k,img])=>`<button type="button" data-evs="${k}">${art(img)}<b>${say4(k)}</b></button>`).join('')}</div></section>`}</div>`
 }
 // Fixed examples in the 2026 catalogue must not roll forward each year.
 function event80(m,T=S.trip,day){
@@ -1527,7 +1886,7 @@ function dayLine79(){
   if(!same&&(at||!isIn79()))h+=`<li class="free ride"><span>${say4('outAt',{t:hm(Math.max(0,leave))})} · ${say4('car',{n:go})}</span></li>`;
   if(s===checkout&&!same&&leave+go<s.t)h+=`<li class="prep83"><time>${hm(leave+go)}</time><div class="line-box">${u83('prep')}</div></li>`;
   const past=s.e<=now&&!s.due?' past79':'',tag=`<i class="tag79">${ux78('fixed')}</i>`;
-  h+=s.q?`<li class="visit${past}"><time>${hm(s.t)}</time><div><button type="button" data-pl="${s.q.i}"><em>${t('ty'+PT[s.q.i])}</em>${bookTag(s.q)}<img class="dayPhoto78" src="${coursePhoto78(s.q.i)}" alt="${say4('photoNote')}"><b>${s.name}</b>${sea78(s.q.i)}<small>${hm(s.t)}–${hm(s.e)} · ${areaName(PA[s.q.i])}</small></button>${warn78(s.q)}<div class="acts79">${blocked78(s.q.i)?'':timeBtn79('q'+s.q.i)}<button type="button" class="line-out" data-rm="${s.q.i}">${outName(s.q)}</button></div></div></li>`
+  h+=s.q?`<li class="visit${past}"><time>${hm(s.t)}</time><div><button type="button" data-pl="${s.q.i}"><em>${t('ty'+PT[s.q.i])}</em>${bookTag(s.q)}<img class="dayPhoto78" src="${coursePhoto78(s.q.i)}" alt="${say4('photoNote')}"><b>${s.name}</b>${sea78(s.q.i)}<small>${hm(s.t)}–${hm(s.e)} · ${areaName(PA[s.q.i])}</small></button>${warn78(s.q)}${s.e>now&&PT[s.q.i]!==3&&!blocked78(s.q.i)?departureAround86(s.q.i,s.t):''}<div class="acts79">${blocked78(s.q.i)?'':timeBtn79('q'+s.q.i)}<button type="button" class="line-out" data-rm="${s.q.i}">${outName(s.q)}</button></div></div></li>`
    :s.o?`<li class="visit own79${past}"><time>${hm(s.t)}</time><div><button type="button" data-ed79="${s.o.id}"><em>${ux78('selfTag')}</em><b>${s.name}</b><small>${hm(s.t)}–${hm(s.e)}${ownSpot79(s.o.w,s.o.place)?' · '+s.spot.name:''}</small>${typeof s.o.addr==='string'&&s.o.addr?`<small>${esc(s.o.addr.slice(0,120))}</small>`:''}</button>${clash79(s)}<div class="acts79">${timeBtn79(s.o.id)}<button type="button" class="line-out" data-rmown79="${s.o.id}">${say4('out')}</button></div></div></li>`
    :s.m?`<li class="match${past}"><time>${hm(s.t)}</time><div>${s.m.join?`<div class="line-box"><em>${say4('join')}</em><b>${s.name}</b><small>${s.m.where}</small></div>`:`<button type="button" data-gm="${s.m.k}"><em>${say4('watch')}</em><b>${s.name}</b><small>${s.m.where}</small></button>`}<div class="acts79"><button type="button" class="line-out" data-ungame="${s.m.k}">${say4('out')}</button></div></div></li>`
    :s.due?(dueNow().k==='flight'?`<li class="fix79"><time>${hm(s.t)}</time><div><button type="button" data-a="tripInfo"><b>${ux78('fly')}</b>${tag}</button></div></li>`:`<li class="end"><time>${hm(s.t)}</time><div><button type="button" data-a="due"><b>${cap(s.name)}</b><small>${say4('change2')}</small></button></div></li>`)
@@ -1785,7 +2144,7 @@ const ST=k=>p(STAYTEXT[k]),stKind=h=>ST(h.type),stArea=h=>h.area==='chuja'?ST('c
 const todayISO=today78;
 const stName=h=>`<b>${esc(S.lang&&h.name_en?h.name_en:h.name_ko)}</b>${S.lang&&h.name_en?`<small lang="ko">${esc(h.name_ko)}</small>`:''}`;
 function stayHits(){
- const rows=PJStays.search({words:S.stq,area:area78(),type:S.stt,near:null}),origin=airSpot79().xy;
+ const rows=PJStays.search({words:S.stq,area:area78(),type:S.stt==='rural86'?'':S.stt,near:null}).filter(h=>S.stt!=='rural86'||rural86(h)),origin=airSpot79().xy;
  const dist=h=>Math.hypot((h.xy[0]-origin[0])*111,(h.xy[1]-origin[1])*93);
  const coll=new Intl.Collator(L[S.lang],{numeric:true}),name=h=>S.lang&&h.name_en?h.name_en:h.name_ko,byName=(a,b)=>coll.compare(name(a),name(b));
  return rows.sort(S.sort83==='name'?byName:S.sort83==='area'?(a,b)=>coll.compare(stArea(a),stArea(b))||byName(a,b):(a,b)=>dist(a)-dist(b)||byName(a,b))
@@ -1795,7 +2154,7 @@ const stEmpty83=()=>`<section class="emptyStay83"><p role="status">${ST('empty')
 <div class="scope83"><button data-a="temp83">${u83('useArea')}</button><a id="map83" target="_blank" rel="noopener noreferrer" href="${areaURL83(area78()==='all'?S.stay:area78())}">${t('vMap')} ↗</a></div></section>`;
 const areaURL83=k=>`https://map.kakao.com/link/map/${encodeURIComponent(AREA[k][0][0])},${AREA[k][1].join(',')}`;
 const demoPrice83=()=>S.stq?'':`<button type="button" class="st-demo" data-a="compare"><i>${ic('won')}</i><span><b>${u83('compare')}</b><small>${say4('cmS')}</small></span>${ic('forward')}</button>`;
-const stayCard=h=>{const on=S.lodge?.id===h.id;return `<article class="st-card ${on?'on':''}"><span class="st-where">${stArea(h)} · ${stKind(h)}</span><div class="st-name">${stName(h)}</div><p lang="ko">${esc(h.address_ko.replace('제주특별자치도 ',''))}</p>${h.ok?'':`<p class="st-ferry">${ST('ferry')}</p>`}<div class="st-acts">${h.ok?`<button type="button" class="btn ${on?'o':''}" data-lodge="${on?'':h.id}">${say4(on?'stClear':'stHere')}</button>`:''}<button type="button" class="btn o" data-sites="${h.id}">${say4('stPrice')}</button><a class="st-map" href="${esc(h.map_url)}" target="_blank" rel="noopener noreferrer" aria-label="${ST('map')}">${ic('map')}</a></div></article>`};
+const stayCard=h=>{const on=S.lodge?.id===h.id;return `<article class="st-card ${on?'on':''}"><span class="st-where">${stArea(h)} · ${stKind(h)}</span>${license86(h)}<div class="st-name">${stName(h)}</div><p lang="ko">${esc(h.address_ko.replace('제주특별자치도 ',''))}</p>${h.ok?'':`<p class="st-ferry">${ST('ferry')}</p>`}<div class="st-acts">${h.ok?`<button type="button" class="btn ${on?'o':''}" data-lodge="${on?'':h.id}">${say4(on?'stClear':'stHere')}</button>`:''}<button type="button" class="btn o" data-sites="${h.id}">${say4('stPrice')}</button><a class="st-map" href="${esc(h.map_url)}" target="_blank" rel="noopener noreferrer" aria-label="${ST('map')}">${ic('map')}</a></div></article>`};
 function stayFound(){
  if(!PJStays.data)return `<p class="my-none" role="status">${ST('loading')}</p>`;
  const H=stayHits(),n=S.stn;if(!H.length)return stEmpty83();
@@ -1820,10 +2179,10 @@ function setLodge(id){
  const h=id&&PJStays.data?.byId.get(id);S.lodge=h&&h.ok?{id:h.id,ko:h.name_ko,en:h.name_en,xy:h.xy,area:h.area,addr:h.address_ko}:null;if(S.lodge)S.stay=h.area;
  S.first=[];S.went=null;rememberPlan();if($('ov')?.innerHTML)shut();S.tab='stay';showToast(S.lodge?say4('stMine')+': '+plain(lodgeName(S.lodge)):say4('stClear'));$('root').scrollTop=0
 }
-const nearLodge=()=>{const A=places().filter(x=>!skyBad(x.i)&&!skipped(x.i)&&!RM[x.i].plain).map(x=>({x,d:ride(staySpot().xy,PXY[x.i])-score(x.i)/4})).sort((a,b)=>a.d-b.d).map(q=>q.x);return [...A.filter(x=>PT[x.i]===3).slice(0,2),...A.filter(x=>PT[x.i]!==3).slice(0,2)]};
+const nearLodge=()=>{const r=isOut79()?route84(stops()):null,A=places().filter(x=>x.why==='fit'&&viable86(x.i,r)&&ride(staySpot().xy,PXY[x.i])<=20).map(x=>({x,d:ride(staySpot().xy,PXY[x.i])-score(x.i)/4})).sort((a,b)=>a.d-b.d).map(q=>q.x);return [...A.filter(x=>PT[x.i]===3).slice(0,2),...A.filter(x=>PT[x.i]!==3).slice(0,2)]};
 const stayTab=()=>`<div class="full stays83">${S.lodge?`<section class="sch st-mine"><h2>${say4('stMine')}</h2><div class="st-name"><b>${lodgeName(S.lodge)}</b>${S.lang&&S.lodge.en?`<small lang="ko">${esc(S.lodge.ko)}</small>`:''}</div><p class="sm">${areaName(S.lodge.area)} · ${S.lang?say4('stS'):'일정과 택시 요금을 이 숙소에 맞췄어요'}</p><div class="st-acts"><button type="button" class="btn o" data-sites="${S.lodge.id}">${say4('stPrice')}</button><button type="button" class="btn o" data-lodge="">${say4('stClear')}</button></div><h3>${say4('stNear')}</h3><div class="pv-list">${nearLodge().map(x=>tile(x)).join('')}</div></section>`:`<div class="approx83">${u83('temp')} · ${areaName(S.stay)}</div>`}
- <div class="filters"><label class="find">${ic('find')}<span class="sr">${ST('search')}</span><input type="search" id="st-find" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="${ST('search')}" value="${esc(S.stq)}"></label>
- <div class="stSort83"><label>${ST('kinds')}<select id="stt83">${opt(['',...PJStays.TYPES].map(k=>[k,k?ST(k):t('all')]),S.stt)}</select></label><label>${u83('sort')}<select id="sort83">${opt([['air',u83('byAir')],['area',u83('byArea')],['name',u83('byName')]],S.sort83||'air')}</select></label></div>
+ ${entry86('stay')}<div class="filters"><label class="find">${ic('find')}<span class="sr">${ST('search')}</span><input type="search" id="st-find" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="${ST('search')}" value="${esc(S.stq)}"></label>
+ <div class="stSort83"><label>${ST('kinds')}<select id="stt83">${opt(['','rural86',...PJStays.TYPES].map(k=>[k,k==='rural86'?u86('rural'):k?ST(k):t('all')]),S.stt)}</select></label><label>${u83('sort')}<select id="sort83">${opt([['air',u83('byAir')],['area',u83('byArea')],['name',u83('byName')]],S.sort83||'air')}</select></label></div>
  <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span><select data-area78="1">${opt(areas(),area78())}</select></label>${modeSeg()}</div></div>
  <div id="st-found">${stayFound()}</div></div>`;
 const modeSeg=()=>`<div class="seg">${[['list','vList'],['map','vMap']].map(([m,k])=>`<button data-mode="${m}" aria-pressed="${S.mode===m}" aria-label="${t(k)}">${ic(m)}<span>${say4('v_'+m)}</span></button>`).join('')}</div>`;
@@ -1856,7 +2215,7 @@ function shopChat(i){
  S.talkTo=i;PJBook.seen(i,'shop',PJBook.guestId());if(S.mail?.i===i){S.mail=null;renderPush()}
  const L0=PJBook.chats(i).filter(m=>PJBook.thread(m)===PJBook.guestId()),q=planOf(i),shut_=PJBook.shut(i);
  over(`<div class="ch-top"><h2>${p(PL[i][0])}</h2><p class="sm">${q?`${hm(q.at)} · ${say4('ppl',{n:S.n})} · `:''}${say4('chNone')}</p></div><ol class="ch-log" id="ch-log" aria-live="polite">${L0.map(chatRow).join('')}</ol>
-  ${shut_?`<p class="my-none">${say4('chShut')}</p>`:`<div class="chips roll ch-quick">${ASKS.slice(0,PT[i]===3?7:5).map((a,k)=>`<button type="button" data-quick="${k}">${S.lang?say4(a[2]):a[0]}</button>`).join('')}</div><form class="send" id="chf"><input type="text" id="ch-in" maxlength="200" autocomplete="off" aria-label="${say4('chPut')}" placeholder="${say4('chPut')}"><button class="btn">${t('snd')}</button></form>`}
+  ${shut_?`<p class="my-none">${say4('chShut')}</p>`:`<div class="chips roll ch-quick">${reqKeys86(i).map(k=>`<button type="button" data-faq86="${k}">${u86(k)}</button>`).join('')}${ASKS.slice(0,PT[i]===3?7:5).map((a,k)=>`<button type="button" data-quick="${k}">${S.lang?say4(a[2]):a[0]}</button>`).join('')}</div><form class="send" id="chf"><input type="text" id="ch-in" maxlength="200" autocomplete="off" aria-label="${say4('chPut')}" placeholder="${say4('chPut')}"><button class="btn">${t('snd')}</button></form>`}
   <p class="sm ch-note">${say4('chNote')}${L0.length?` <button type="button" class="txt" data-a="chatDel">${say4('chDel')}</button>`:''}</p>`);
  const g=$('ch-log');g.scrollTop=g.scrollHeight
 }
@@ -2073,7 +2432,7 @@ const A={
    // The place view keeps its own history entry, so going back returns to the list.
    pvOpen=false;pvMap?.remove();pvMap=null;dt=null;pickAt=null;$('ov').innerHTML='';
    S.toast='';S.tab='my';S.gt=S.gm=-1;draw(1);document.querySelector('.sch.day h2')?.focus({preventScroll:true})},
-  pickTime(){const i=dt;pickAt=planOf(i)?.at??firstAt(i)??up10(Math.max(planFrom79(),OPEN[i]));refreshPick();$('pick-h')?.focus({preventScroll:true})},
+  pickTime(){const i=dt;pickAt=planOf(i)?.at??(city86.host(i)?.slot?start86(i,stops())?.at:undefined)??firstAt(i)??up10(Math.max(planFrom79(),OPEN[i]));refreshPick();$('pick-h')?.focus({preventScroll:true})},
   saveTime(){const k=checkTime(dt,pickAt);if(!k.block)putPlan(dt,pickAt)},
   swapPlan(){const i=dt,out=checkTime(i,pickAt).over;putPlan(i,pickAt,out)},
   dropTime(){pickAt=null;refreshPick();document.querySelector('.pv-foot .pv-add')?.focus({preventScroll:true})},
@@ -2489,18 +2848,21 @@ function reserve80(items,day,n,share,remove=[],strict=true){
  if(!items.length||n<1||n>10||!Number.isInteger(n)||!openDays79().includes(day))return fail80('conflict');
  const days=dayBox80(),books=PJBook.all();
  const ok=atDay80(day,days,()=>{
+  S.n=n;
   for(const q of remove){
    const b=books.find(b=>b.id===q.b);if(b&&b.st!=='no')b.st='cancel';
    S.plans=S.plans.filter(p=>p.i!==q.i)
   }
   for(const [i,at] of items){
    if(!PL[i]||!Number.isInteger(at)||at<0||at>=1440||blocked78(i,at)||!canEat(i)||planOf(i))return false;
+   const slot=city86.capacity(i,day,books);if(slot&&slot.at===at&&slot.left<n)return false;
    const status=trip(i,at);
    if(strict?status.why:checkTime(i,at).block)return false;
    const q={i,at};
    if(bookable(i)){
     q.b=crypto.randomUUID();
     const b={id:q.b,guest:PJBook.guestId(),i,at,n,lang:L[S.lang],who:S.who,d:day,st:'wait',ts:Date.now()};
+    if(requestOf86(i))b.request86=requestOf86(i);if(city86.region())b.region86=city86.region();
     if(share&&PT[i]===3&&hasNo())Object.assign(b,{no:S.no,noText:S.noKo||S.noText,allergies:S.allergies,alg:S.alg});
     if(!PJBook.valid(b))return false;
     books.push(b)
@@ -2511,6 +2873,7 @@ function reserve80(items,day,n,share,remove=[],strict=true){
  });
  if(!ok)return fail80('conflict');
  if(!persist80(day,days,books))return fail80();
+ for(const q of days[day].plans){const b=q.b&&books.find(v=>v.id===q.b);if(b?.request86&&items.some(([i])=>i===q.i))PJBook.tell({i:q.i,lang:L[S.lang],from:'guest',text:u86(b.request86),out:city86.say(0,b.request86)})}
  restoreDay78(day);linkShops();lock80=Date.now()+800;return true
 }
 function enter(i,at,remove=[]){
@@ -2532,7 +2895,7 @@ function addSet(set){
  over(`<div class="pj80-sheet"><h2>${ux78('checkSet')}</h2>
  <label>${w80('date')}<select id="pjd80">${opt(openDays79().map(d=>[d,d]),tripDate())}</select></label>
  ${requests.length?`<label>${say4('wN')}<select id="pjn80">${opt(partySizes83.map(n=>[n,say4('ppl',{n})]),S.n)}</select></label>`:''}
- ${section(true)}${section(false)}
+ ${section(true)}${section(false)}${requests.map(([i])=>`<div class="ask86">${requests.length>1?`<small>${w86(i)}</small>`:''}${request86(i)}</div>`).join('')}
  ${food&&hasNo()?`<label><span>${w80('share')} · ${esc(dietText80())}</span><input type="checkbox" id="pjs80" ${S.tell?'checked':''}></label>`:''}
  <div id="clash83" role="status" aria-live="polite"></div><button class="btn" type="button" data-a="submit80">${batchLabel83(requests.length,items.length-requests.length)}</button></div>`);checkBatch83()
 }
@@ -2581,7 +2944,7 @@ function placeFoot(i){
    ${can.length?`<div class="pick-quick">${can.map(v=>`<button type="button" data-at="${v}" aria-pressed="${v===pickAt}">${hm(v)}</button>`).join('')}</div>`:''}
    <div class="pick-time">${list('pick-h',say4('hour'),Math.floor(nowAt()/60),23,1,h)}<b aria-hidden="true">:</b>${list('pick-m',say4('minute'),0,55,5,m)}</div>
    ${need?`<label class="pick-n"><span>${say4('wN')}</span><select id="pick-n">${opt(partySizes83.map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n)}</select></label>`:''}
-   ${need?dietNote80(i):''}<p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need&&PT[i]!==3&&PL[i][6]!=null?`<p class="pick-cost">${[money(cost([{i}])),say4('payThere')].filter(Boolean).join(' · ')}</p>`:''}
+   ${need?request86(i)+dietNote80(i):''}<p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need&&PT[i]!==3&&PL[i][6]!=null?`<p class="pick-cost">${[money(cost([{i}])),say4('payThere')].filter(Boolean).join(' · ')}</p>`:''}
    <button class="btn o" data-a="dropTime">${say4('cancel')}</button>${k.over.length?`<button class="btn pv-add" data-a="swapPlan">${say4('swap')}</button>`:`<button class="btn pv-add" data-a="saveTime" ${k.block?'disabled':''}>${say4(need?'bookAt':'useTime')}</button>`}</footer>`}
  if(q){const b=booking(q);return `<footer class="pv-foot"><p class="pv-done ${b?.st||''}" role="status"><span>${b?say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo'):t('added')}</span><button type="button" data-a="pickTime">${span(q)}<u>${say4('change')}</u></button></p>${b?.st==='wait'?`<p class="pick-cost">${say4('badge')}${real(i)?'':' · '+say4('payThere')}</p>`:''}<button class="btn o" data-a="cancelPlace">${b?.st==='no'?say4('out'):outName(q)}</button>${b?.st==='no'?`<button class="btn pv-add" data-offer="${q.b}">${say4('offSee')}</button>`:`<button class="btn pv-add" data-a="goHome">${t('goPlan')}</button>`}</footer>`}
  if(need&&rulesNow[i]?.off)return `<footer class="pv-foot">${cab}<button class="btn pv-add" disabled>${say4('offDay')}</button></footer>`;
@@ -2590,7 +2953,7 @@ function placeFoot(i){
 // Only the timetable and the footer follow the chosen time; the map and the scroll stay put.
 function refreshPick(){
  const f=document.querySelector('.pv-foot'),w=document.querySelector('.pv .pv-fit');if(!f)return;
- const id=document.activeElement?.id;f.outerHTML=placeFoot(dt);w.outerHTML=placeFit(dt);
+ const id=document.activeElement?.id,req=requestOf86(dt);f.outerHTML=placeFoot(dt);if(w)w.outerHTML=placeFit(dt);if(req&&$('request86-'+dt))$('request86-'+dt).value=req;
  if(id)$(id)?.focus({preventScroll:true})
 }
 const destOf=i=>real(i)?koName(i):DEST[i],koName=i=>PL[i][0][0].split(',')[0];
@@ -2728,7 +3091,7 @@ function placeFit(i){
   <ol>${rows.map(([m,a,b],n)=>`<li class="t${n}"><b>${hm(m)}</b> ${a}${b?`<small>${b}</small>`:''}</li>`).join('')}</ol></div>`
 }
 const sampleRev=i=>`<section class="pv-rev" id="pv-rev"><h3>${say4('rev')} ${REV[i].length}</h3><ul>${REV[i].map((r,k)=>review(r,i,k)).join('')}</ul></section>`;
-const sampleInfo=(i,x)=>`<section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span>${S.lang?`<span>${roadName(i)}</span>`:''}<span lang="ko" class="${S.lang?'addr-ko':''}">${ADDR[i]}</span> <span class="pv-tag">${say4('demo')}</span></span></li><li>${ic('clock')}<span>${t('min',{n:dur(i)})} · ${hm(OPEN[i])}–${hm(PL[i][4])}</span></li><li>${ic('won')}<span>${won(x)}${bookable(i)?` · ${money(cost([x]))}`:''}</span></li></ul></section>`;
+const sampleInfo=(i,x)=>`<section class="pv-info" id="pv-info"><h3>${say4('info')} ${demo86(i)}</h3>${placeLocal86(i)}<ul><li>${ic('way')}<span>${S.lang?`<span>${roadName(i)}</span>`:''}<span lang="ko" class="${S.lang?'addr-ko':''}">${ADDR[i]}</span> <span class="pv-tag">${say4('demo')}</span></span></li><li>${ic('clock')}<span>${t('min',{n:dur(i)})} · ${hm(OPEN[i])}–${hm(PL[i][4])}</span></li><li>${ic('won')}<span>${won(x)}${bookable(i)?` · ${money(cost([x]))}`:''}</span></li></ul></section>`;
 // A shop writes its menu in Korean; each name is translated once and kept.
 let names={};try{names=JSON.parse(localStorage.getItem('pj-menu-names'))||{}}catch{}
 const nameKey=n=>L[S.lang]+':'+n,itemName=n=>names[nameKey(n)]||n;
@@ -2742,7 +3105,7 @@ function placeView(i){
  const x=placeOf(i),v=visit(i),from=v.prev.spot.name,to=v.next.spot.name;
  const act=(attr,icon,name,cls='')=>`<button type="button" class="${cls}" ${attr}><i>${ic(icon)}</i><span>${name}</span></button>`;
  const photo=n=>`<img src="${photoURL(n)}" alt="" decoding="async">`;
- const m_=RM[i],near=m_?[m_.cafe,m_.eat].filter(k=>k>0&&k!==i).map(k=>placeOf(k)).concat(places().filter(y=>y.i!==i&&y.i!==m_.eat&&y.i!==m_.cafe&&PT[y.i]!==3&&!m_.plain).map(y=>({y,km:Math.hypot(PXY[y.i][0]-PXY[i][0],PXY[y.i][1]-PXY[i][1])})).sort((a,b)=>a.km-b.km).slice(0,2).map(x=>x.y)).slice(0,4):places().filter(y=>y.i!==i).sort((m,n)=>(n.why==='fit')-(m.why==='fit')||(Math.hypot(PXY[m.i][0]-PXY[i][0],PXY[m.i][1]-PXY[i][1])-Math.hypot(PXY[n.i][0]-PXY[i][0],PXY[n.i][1]-PXY[i][1]))).slice(0,3);
+ const m_=RM[i];
  const tab=k=>`<button type="button" class="pv-to-${k}" data-pv="${k}">${say4(k)}</button>`;
  return `<div class="pvw"><div class="pv" role="dialog" aria-modal="true" aria-label="${p(x.n)}">
   <div class="pv-top" aria-hidden="true"><b>${p(x.n)}</b></div><button class="ib pv-x" data-a="x" aria-label="${t('close')}">${ic('x')}</button>
@@ -2754,11 +3117,11 @@ function placeView(i){
     ${m_&&whyOf(i)&&!skyBad(i)&&!skipped(i)?`<p class="real-say why-line">${ic('ok')}<span>${whyOf(i)}</span></p>`:''}${m_&&islet(PXY[i])?`<p class="real-say">${ic('jeju')}<span>${say4('ferry')}</span></p>`:''}${m_&&skyBad(i)?`<p class="real-say warn">${ic('wx'+skyNow())}<span>${say4('skyWarn')}</span></p>`:''}${placeFit(i)}
    </header>
    <nav class="pv-tabs" aria-label="${p(x.n)}">${(m_?['info','map','near']:['info','map','rev','near']).map(tab).join('')}</nav>
-   ${m_?`<section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span lang="ko">${addr78(m_.addr)}</span></li>${m_.tel?`<li>${ic('tel')}<a href="tel:${m_.tel.replace(/[^0-9]/g,'')}">${m_.tel}</a></li>`:''}${m_.menu?`<li>${ic('ty3')}<span lang="ko">${esc(m_.menu)}</span></li>`:''}<li>${ic(inside(i)?'home':'wxsun')}<span>${say4(inside(i)?'indoor':'outdoor')}</span></li><li>${ic('clock')}<span>${say4('aboutStay',{n:dur(i)})}</span></li>${linked(i)?`<li>${ic('clock')}<span>${say4('openAt',{a:hm(OPEN[i]),b:hm(PL[i][4])})}</span></li><li class="menu-li">${ic('won')}<dl>${linked(i).items.map((m,k)=>`<div><dt data-item="${k}">${esc(S.lang?itemName(m.name):m.name)}${S.lang?`<small lang="ko">${esc(m.name)}</small>`:''}</dt><dd>${m.won?m.won.toLocaleString('en-US')+(S.lang?' ':'')+t('won'):t('zero')}</dd></div>`).join('')}</dl></li>`:pricing(i)?`<li>${ic('won')}<span>${say4('payWait')}</span></li>`:''}</ul>
+   ${m_?`<section class="pv-info" id="pv-info"><h3>${say4('info')}</h3>${placeLocal86(i)}<ul><li>${ic('way')}<span lang="ko">${addr78(m_.addr)}</span></li>${m_.tel?`<li>${ic('tel')}<a href="tel:${m_.tel.replace(/[^0-9]/g,'')}">${m_.tel}</a></li>`:''}${m_.menu?`<li>${ic('ty3')}<span lang="ko">${esc(m_.menu)}</span></li>`:''}<li>${ic(inside(i)?'home':'wxsun')}<span>${say4(inside(i)?'indoor':'outdoor')}</span></li><li>${ic('clock')}<span>${say4('aboutStay',{n:dur(i)})}</span></li>${linked(i)?`<li>${ic('clock')}<span>${say4('openAt',{a:hm(OPEN[i]),b:hm(PL[i][4])})}</span></li><li class="menu-li">${ic('won')}<dl>${linked(i).items.map((m,k)=>`<div><dt data-item="${k}">${esc(S.lang?itemName(m.name):m.name)}${S.lang?`<small lang="ko">${esc(m.name)}</small>`:''}</dt><dd>${m.won?m.won.toLocaleString('en-US')+(S.lang?' ':'')+t('won'):t('zero')}</dd></div>`).join('')}</dl></li>`:pricing(i)?`<li>${ic('won')}<span>${say4('payWait')}</span></li>`:''}</ul>
     ${S.lang||hasNo()?`<details class="ask-more"><summary>${ic('chat')}${say4('s_ask')}${ic('chevron')}</summary>${askRows(PT[i]===3)}</details>`:''}
     ${m_.ask?'':`<p class="real-say">${ic('ok')}<span>${say4('realOnly')}</span></p>`}<p class="sm">${say4('photoNote')} · ${t('src')}: <a href="${esc(m_.url)}" target="_blank" rel="noopener noreferrer">${esc(m_.src)}</a> <span class="keep">${REAL_ON}</span></p></section>`:sampleInfo(i,x)}
    ${m_?'':sampleRev(i)}
-   <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(x=>tile(x)).join('')}</div></section>
+   ${linksBy86(i,x)}
    ${placeFoot(i)}
   </div>
   <section class="pv-map" id="pv-map"><h3>${say4('map')}</h3><div class="pv-canvas" id="pv-canvas"></div>
@@ -2819,12 +3182,13 @@ function mountPlaceMap(i){
 }
 const addr78=address=>esc(address).replace(/([^\s]+(?:로|길))\s+(\d+(?:-\d+)?)/g,'<span style="white-space:nowrap">$1 $2</span>');
 const pvScroll=()=>[$('pv-side').scrollTop,document.querySelector('.pv').scrollTop];
-function detail(i,at){
+function detail(i,at,via=false){
  const again=pvOpen&&dt===i,keep=at||(again?pvScroll():[0,0]);
  if(!pvOpen)back=key(document.activeElement);
  dt=i;S.chat=false;$('ov').innerHTML=placeView(i);
  if(!pvOpen){pvOpen=true;history.pushState(null,'',location.href)}
  const box=document.querySelector('.pv'),side=$('pv-side');side.scrollTop=keep[0];box.scrollTop=keep[1];
+ if(!again)city86.track(i,S.lang,via);translateHost86(i);
  if(!again)$('ov').querySelector('.pv-x').focus({preventScroll:true});
  mountPlaceMap(i);nameItems(i);
  const mark=()=>{box.classList.toggle('deep',box.scrollTop>box.querySelector('.pv-photos').offsetHeight-70);let on=null;box.querySelectorAll('.pv-tabs button').forEach(b=>{const r=$('pv-'+b.dataset.pv).getBoundingClientRect();if(b.offsetParent&&r.top<box.getBoundingClientRect().top+150&&(!on||r.top>on.top))on={b,top:r.top}});
@@ -2865,6 +3229,7 @@ function haruPlaces(ask='',L=stops(),diet=PJFood.collect(ask,S.log,S)){
  }
  hits.forEach(x=>pick.add(x));
  S.plans.filter(q=>real(q.i)).forEach(q=>pick.add(all.find(x=>x.i===q.i)));
+ const related=stops().find(s=>s.q&&s.e>nowAt()&&PT[s.q.i]!==3);if(related)pairOptions86(related.q.i,related.t).forEach(y=>{const near=all.find(x=>x.i===y.i);if(near)pick.add(near)});
  for(const k of [0,1,2,3,4,5])all.filter(x=>PT[x.i]===k&&!skipped(x.i)&&!skyBad(x.i)&&!RM[x.i].plain&&!isCafe(x.i)).slice(0,5).forEach(x=>pick.add(x));
  all.filter(x=>isCafe(x.i)).slice(0,4).forEach(x=>pick.add(x));
  const out=[];let n=0;
@@ -2977,6 +3342,7 @@ async function askHaru(text,q){
  if(/^(?:안녕(?:하세요)?|하이|hello|hey|hi|hola|bonjour|こんにちは|你好|您好|สวัสดี(?:ครับ|ค่ะ)?|xin chào)[\s!！.]*$/iu.test(text.trim()))return push({notice80:'hello'});
  const risk=pjCare80.test(text)||PJFood.read(text).no.length>0||(diet.meal||/카페|디저트|café|cafe|coffee|กาแฟ|คาเฟ่?|カフェ|咖啡|cà phê/i.test(text))&&(diet.alg||hasNo()||diet.found.length>0);
  if(risk)return push({notice80:'noCheck',diet,food:diet.meal||diet.found.length||diet.alg||hasNo()||/halal|할랄|비건|veg|식단|채식|清真|ハラ|ฮาลาล|chay/i.test(text)});
+ const local=guestAnswer86(text);if(local)return push(local);
  if(!['yes','no'].includes(profile80))return push({notice80:'privacy'});
  const personalized=profile80==='yes';
  const past=personalized?S.log.filter(l=>l.personalized&&l.r&&!l.again).slice(-3).flatMap(l=>[{role:'user',content:l.x},{role:'assistant',content:l.r}]):[];
@@ -3086,7 +3452,7 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
   if(e.target.id==='pv-taxi')return A.taxiX();
   const b=e.target.closest('button');if(!b)return;
   const x=b.dataset;if((x.set||x.put79||['saveTime','submit80','swapPlan'].includes(x.a))&&Date.now()<lock80)return;
-  if(click79(x))return;
+  if(localClick86(x,b)||click79(x))return;
   if(x.themeSet){
    document.documentElement.dataset.theme=x.themeSet;
    document.querySelectorAll('.pj-mark img,.org-logo').forEach(img=>img.src=wordmarkSrc());
@@ -3133,7 +3499,7 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
    old.outerHTML=feature();
    $('root').querySelector(`[data-slide="${x.slide}"]`)?.focus({preventScroll:true});return
   }
-  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.mv='';S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw();if(x.mode==='map'){const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=f.getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom-8}}else if('sky' in x){mine();S.temp=x.sky&&S.month?TEMPS[S.month]-(x.sky==='sun'?0:2):null;if(!x.sky)S.month=0;S.sky=x.sky;rememberPlan();draw();skySheet();document.querySelector(`[data-sky="${x.sky}"]`)?.focus()}else if('need' in x){S.need=S.tab==='jeju'&&S.need===x.need?'':x.need;S.more=30;if(S.tab!=='jeju'){S.ty=-1;S.find='';S.tab='jeju';S.gt=S.gm=-1;draw(1);const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=document.querySelector('.jh').getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom}else draw()}else if(x.ty2){S.ty=+x.ty2;S.more=30;draw()}else if(x.fd){S.fd=+x.fd;S.more=30;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;S.log=[];try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;S.push=null;renderPush();if(S.chat)chatBack=true;detail(+x.pl)}else if(x.offer){offerSheet(x.offer)}else if(x.alt){const [id,i,at]=x.alt.split('|');takeAlt(id,+i,+at)}else if(x.take){const [id,at]=x.take.split('|');takeTime(id,+at)}else if(x.set){addSet(x.set.split(',').map(q=>q.split('-').map(Number)))}else if(x.hand){handSheet(x.hand)}else if(x.at){pickAt=+x.at;refreshPick();document.querySelector(`[data-at="${x.at}"]`)?.focus({preventScroll:true})}else if(x.game){const match=gameOf(x.game);if(!event80(match))return;const day='2026-'+match.d.replace('/','-');if(day!==tripDate())selectDay78(day);const on=S.games.includes(x.game);S.games=on?S.games.filter(k=>k!==x.game):[...S.games,x.game];rememberPlan();draw();document.querySelector(`[data-game="${x.game}"]`)?.focus({preventScroll:true})}else if(x.ungame){const was=keep(),n=gameOf(x.ungame)?.title;S.games=S.games.filter(k=>k!==x.ungame);rememberPlan();showToast(plain(say4('gone',{n})),was)}else if(x.rm){drop(+x.rm)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;if(HARU_API&&i!==2)askHaru(p(QA[i][0]),i);else{S.log.push({q:i,a:i?i:'live'});renderChat()}}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
+  if(x.vw){S.view=x.vw;S.chat=false;draw()}else if(x.tab){S.tab=x.tab;S.mv='';S.gt=S.gm=-1;draw(1)}else if(x.gt){S.gt=+x.gt;S.gm=-1;draw(1)}else if(x.gb){S.gt=+x.gb;S.gm=-1;draw(1)}else if(x.gm){[S.gt,S.gm]=x.gm.split(':').map(Number);S.tab='game';S.chat=false;draw(1)}else if(x.mode){S.mode=x.mode;draw();if(x.mode==='map'){const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=f.getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom-8}}else if('sky' in x){mine();S.temp=x.sky&&S.month?TEMPS[S.month]-(x.sky==='sun'?0:2):null;if(!x.sky)S.month=0;S.sky=x.sky;rememberPlan();draw();skySheet();document.querySelector(`[data-sky="${x.sky}"]`)?.focus()}else if('need' in x){S.need=S.tab==='jeju'&&S.need===x.need?'':x.need;S.more=30;if(S.tab!=='jeju'){S.ty=-1;S.find='';S.tab='jeju';S.gt=S.gm=-1;draw(1);const f=$('found'),r=$('root');if(f&&r)r.scrollTop+=document.querySelector('.jh').getBoundingClientRect().top-document.querySelector('.pj-head').getBoundingClientRect().bottom}else draw()}else if(x.ty2){S.ty=+x.ty2;S.more=30;draw()}else if(x.fd){S.fd=+x.fd;S.more=30;draw()}else if(x.say){if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}else if(x.ot){S.ot=x.ot;draw(1)}else if(x.lg){S.lang=+x.lg;S.log=[];try{localStorage.setItem('pj-lang',L[S.lang])}catch{}draw();document.querySelector('[data-a="lang"]')?.focus()}else if(x.cam)cam(+x.cam);else if(x.mi)cam(1,+x.mi);else if(x.pl){S.thanks=-1;S.push=null;renderPush();if(S.chat)chatBack=true;detail(+x.pl)}else if(x.offer){offerSheet(x.offer)}else if(x.alt){const [id,i,at]=x.alt.split('|');takeAlt(id,+i,+at)}else if(x.take){const [id,at]=x.take.split('|');takeTime(id,+at)}else if(x.set){if(pvOpen){closePlace(true);dt=null}addSet(x.set.split(',').map(q=>q.split('-').map(Number)))}else if(x.hand){handSheet(x.hand)}else if(x.at){pickAt=+x.at;refreshPick();document.querySelector(`[data-at="${x.at}"]`)?.focus({preventScroll:true})}else if(x.game){const match=gameOf(x.game);if(!event80(match))return;const day='2026-'+match.d.replace('/','-');if(day!==tripDate())selectDay78(day);const on=S.games.includes(x.game);S.games=on?S.games.filter(k=>k!==x.game):[...S.games,x.game];rememberPlan();draw();document.querySelector(`[data-game="${x.game}"]`)?.focus({preventScroll:true})}else if(x.ungame){const was=keep(),n=gameOf(x.ungame)?.title;S.games=S.games.filter(k=>k!==x.ungame);rememberPlan();showToast(plain(say4('gone',{n})),was)}else if(x.rm){drop(+x.rm)}else if(x.ty){S.thanks=+x.ty;detail(dt);$('ov').querySelector(`[data-ty="${x.ty}"]`).focus()}else if(x.q){const i=+x.q;if(HARU_API&&i!==2)askHaru(p(QA[i][0]),i);else{S.log.push({q:i,a:i?i:'live'});renderChat()}}else if(x.nt){S.nt=S.nt===+x.nt?-1:+x.nt;S.seen=-1;if(S.nt>=0)S.nh.push(S.nt);draw()}else if(x.dn){S.done.push(+x.dn);draw()}else if(x.a)A[x.a]()});
  document.addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='chf'){const v=$('ch-in').value.trim();if(v&&S.talkTo!==null){$('ch-in').value='';sendShop(S.talkTo,v)}return}
   if(e.target.id==='sf'){const v=$('draft').value.trim();if(!v)return;S.draft='';askHaru(v)}
@@ -3166,6 +3532,7 @@ function checkBatch83(){
  if(!note||!batch80||!submit||!date)return;
  const rows=batch80.map(([i],k)=>({i,k,at:time80($('pjt'+k).value)})),bad=new Set(),tips=[];
  atDay80(date.value,dayBox80(),()=>{
+  S.n=+($('pjn80')?.value||S.n);
   for(const r of rows){
    const {i,k,at}=r;
    if(!Number.isFinite(at)||planOf(i)||!canEat(i)){bad.add(k);continue}
@@ -3186,7 +3553,7 @@ function checkBatch83(){
  note.innerHTML=bad.size?`<p>${w80('conflict')}</p>${tips.join('')}`:'';
  submit.disabled=!!bad.size
 }
-for(const ev of ['input','change'])document.addEventListener(ev,e=>{if(/^(pjt\d+|pjd80)$/.test(e.target.id))checkBatch83()});
+for(const ev of ['input','change'])document.addEventListener(ev,e=>{if(/^(pjt\d+|pjd80|pjn80)$/.test(e.target.id))checkBatch83()});
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-fix83]');if(!b)return;const el=$('pjt'+b.dataset.fix83);el.value=b.dataset.at;checkBatch83();el.focus()})
 function filterLabels83(food){
  const a=[area78()!=='all'&&areaName(area78()),food?(S.fd>0&&say4('fd'+FOODS[S.fd][0])):(S.ty>=0&&t('ty'+S.ty)),food?(hasNo()&&say4('s_diet')):(S.need&&say4('s_'+S.need))].filter(Boolean);
