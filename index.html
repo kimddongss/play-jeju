@@ -1965,7 +1965,7 @@ async function findAlt(id){
  const q=byBook(id),b=q&&booking(q);if(!b||ALT[id])return;
  const can=sameHour(q,b),a=ALT[id]={wait:can.length>0,set:[],text:''};if(!can.length)return;
  try{
-  const f=JSON.parse(haruFacts()),r=await fetch(HARU_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(12000),
+  const f=JSON.parse(haruFacts()),r=await fetch(HARU_API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+HARU_PASS},signal:AbortSignal.timeout(12000),
    body:JSON.stringify({lang:L[S.lang],question:`The shop declined my booking at ${hm(q.at)}. What else could I do at that same hour? Pick up to 3 places. Answer in one sentence in this language: ${LN[S.lang]}`,
     facts:JSON.stringify({...f,declined:{place:PL[q.i][0][1],at:hm(q.at),reason:WHY[b.why]?.[1]},placeColumns:'id|name|what|area|minutes there|first free start',places:can.map(y=>[y.i,S.lang?PL[y.i][0][1]:PL[y.i][0][0],p(RM[y.i].sub),areaName(PA[y.i]),dur(y.i),hm(y.at)].join('|'))})})});
   const o=await r.json();if(!r.ok)throw 0;
@@ -2295,8 +2295,10 @@ function detail(i,at){
 }
 function closePlace(pop){pickAt=null;if(!pvOpen)return;pvOpen=false;pvMap?.remove();pvMap=null;if(!pop){pvSkip=true;history.back()}}
 function reply(x){return urgent78(x,S.alg||S.log.some(l=>l.diet?.alg))?'er':/중계|라이브|watch|stream|live|ถ่ายทอด|中継|配信|直播|转播|轉播|trực tiếp|phát sóng|en vivo|transmisi|en direct|diffus/i.test(x)?'live':/(^|[^미예기수마학무])술|맥주|소주|음주|beer|alcohol|soju|เหล้า|เบียร์|酒(?!店)|ビール|啤|rượu|\bbia\b|alcool|cerveza|bière/i.test(x)?1:/쓰레기|trash|garbage|rubbish|ขยะ|ゴミ|ごみ|垃圾|\brác\b|basura|poubelle|déchet/i.test(x)?3:'fw'}
-// The deployed endpoint manages access. Never ship credentials with the static site.
+// The model's own key stays on the server. Never put that one, a service_role key or an sb_secret_ key here.
+// HARU_PASS is the project's public browser key (role: anon). It opens nothing but this function, and without it every AI reply returns 401. Keep it.
 const HARU_API='https://cesupqashxjjhsjcjhzn.supabase.co/functions/v1/harubang';
+const HARU_PASS='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlc3VwcWFzaHhqamhzamNqaHpuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDk2ODQsImV4cCI6MjExMzE4NTY4NH0.zTwAsY6D3rb2WpyYtqxiE1b9-QgUnxRQwvyt9miRPa8';
 // Harubang cannot read 900 places at once: it gets the ones that match the words, then the best of every kind.
 const HINT=[[/noodle|국수|麺|面|mì|fideo|nouille|ก๋วยเตี๋ยว/i,'국수'],[/pork|흑돼지|고기|豚|猪|豬|heo|cerdo|porc|หมู/i,'돼지'],[/caf|coffee|커피|카페|カフェ|咖啡|cà phê|กาแฟ/i,'카페'],[/seafood|fish|해산물|海鮮|海鲜|hải sản|marisco|fruits de mer|ทะเล/i,'해산물'],[/museum|박물관|미술관|博物|美術|美术|bảo tàng|museo|musée|พิพิธภัณฑ์/i,'박물관'],[/waterfall|폭포|滝|瀑布|thác|cascada|cascade|น้ำตก/i,'폭포'],[/beach|해변|해수욕장|바다|海|biển|playa|plage|หาด/i,'해수욕장'],[/horse|승마|말 타|馬|马|ngựa|caballo|cheval|ม้า/i,'승마'],[/surf|서핑|冲浪|衝浪|サーフ/i,'서핑'],[/div(e|ing)|다이빙|스쿠버|潜水|潛水|ダイビング|buce|plong|ดำน้ำ/i,'다이빙'],[/kayak|카약|カヤック|皮划艇|獨木舟|คายัค/i,'카약'],[/oreum|hik|trek|오름|등산|登山|徒步|健行|leo núi|sender|randonn/i,'오름'],[/tangerine|orange|감귤|귤|みかん|橘|quýt|mandarin|ส้ม/i,'감귤'],[/market|시장|市場|市场|chợ|mercado|marché|ตลาด/i,'시장'],[/craft|workshop|공방|만들|体験|手作|手工|taller|atelier/i,'공방체험'],[/golf|골프|ゴルフ|高尔夫|高爾夫/i,'골프'],[/forest|숲|森|rừng|bosque|forêt|ป่า/i,'숲'],[/sushi|초밥|회|寿司|刺身/i,'회'],[/rain|비 오|비오|실내|indoor|雨|室内|室內|mưa|lluvia|pluie|ฝน/i,'박물관'],[/photo|scenic|view|sunset|사진|경치|데이트|写真|照片|拍照|ảnh|foto|ถ่ายรูป/i,'전망'],[/sunset|일몰|노을|夕|日落|hoàng hôn|atardecer|coucher/i,'일몰'],[/photo|scenic|view|사진|경치|写真|照片|拍照|ảnh|foto|ถ่ายรูป/i,'폭포'],[/kid|child|famil|stroller|아이|유아|子ども|孩子|trẻ em|niño|enfant|เด็ก/i,'테마파크'],[/kid|child|famil|stroller|아이|유아|子ども|孩子|trẻ em|niño|enfant|เด็ก/i,'아쿠아'],[/veg|vegan|채식|비건|素|chay|végé|มังสวิรัติ/i,'비건']];
 function haruPlaces(ask='',L=stops(),diet=PJFood.collect(ask,S.log,S)){
@@ -2363,7 +2365,7 @@ const chatCards=l=>{
 let talkLang=null,talking=null;
 // Two languages only: the one the app is set to, and Korean. In the Korean app the guest's language is chosen here.
 const pairLang=()=>S.lang||(talkLang??=1);
-const translateText=(text,from,to)=>fetch(HARU_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify({mode:'translate',text:text.slice(0,300),from,to})}).then(async r=>{const o=await r.json();if(!r.ok)throw 0;return String(o.answer||'')});
+const translateText=(text,from,to)=>fetch(HARU_API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+HARU_PASS},signal:AbortSignal.timeout(20000),body:JSON.stringify({mode:'translate',text:text.slice(0,300),from,to})}).then(async r=>{const o=await r.json();if(!r.ok)throw 0;return String(o.answer||'')});
 const TALK={hear:'trHear',work:'trWork',say:'trSay',wait:'trWait',first:'trFirst',end:'trStop',again:'trPlay',noMic:'trNoMic',quiet:'trAgain',fail:'trFail'};
 function speakSheet(){
  const me=pairLang();
@@ -2382,7 +2384,7 @@ async function askHaru(text,q){
  try{
   const facts=haruFacts(text,l.diet);
   l.sent=new Set(JSON.parse(facts).places.map(v=>Number(v.split('|')[0])));
-  const r=await fetch(HARU_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify({question:text,lang:L[S.lang],past,facts})});
+  const r=await fetch(HARU_API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+HARU_PASS},signal:AbortSignal.timeout(25000),body:JSON.stringify({question:text,lang:L[S.lang],past,facts})});
   const out=await r.json();if(!r.ok||!out.answer)throw 0;l.r=String(out.answer);takePicks(l,out)
  }catch{
   l.again=true;
