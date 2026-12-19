@@ -35,16 +35,23 @@ const PJFood=(()=>{
   return s
  }
  const meal=/맛집|식당|식사|아침|점심|저녁|먹|밥|restaurant|breakfast|lunch|dinner|dining|\beat\b|meal|food|ร้านอาหาร|อาหาร|กิน|ทาน|夕食|夕飯|晩ご飯|昼食|昼ご|朝食|食事|レストラン|ごはん|ご飯|食べ|餐|吃|晚饭|晚飯|午饭|午飯|饭店|飯店|ăn|bữa|comer|comida|almorzar|cena|desayun|manger|déjeuner|dîner|repas/iu;
+ // Earliest planning time for an explicitly requested meal, in Jeju local time.
+ function mealStart(s){
+  if(/저녁|석식|dinner|supper|tonight|มื้อเย็น|อาหารเย็น|ตอนเย็น|夕食|夕飯|晩ご飯|夜ご飯|晚餐|晚饭|晚飯|bữa tối|ăn tối|cenar?|d[îi]ner/iu.test(s))return 1080;
+  if(/점심|중식\s*시간|lunch|กลางวัน|เที่ยง|昼食|昼ご飯|ランチ|午餐|午饭|午飯|trưa|almorzar|almuerzo|(?<!petit[ -])déjeuner/iu.test(s))return 720;
+  if(/아침|조식|breakfast|อาหารเช้า|朝食|朝ご飯|早餐|早饭|早飯|bữa sáng|ăn sáng|desayun|petit[ -]déjeuner/iu.test(s))return 420;
+  return 0
+ }
  function collect(ask,log,profile){
   const turns=[...log.filter(l=>!l.k&&typeof l.x==='string').map(l=>l.x),ask].map(s=>read(s.normalize('NFC')));
   const found=[...new Set(turns.flatMap(v=>v.no))],no=[...new Set([...profile.no,...found])];
-  return {no,found,alg:profile.alg||turns.some(v=>v.alg),query:clean(ask,no),meal:meal.test(ask)||veg.test(ask)||vegan.test(ask)||halal.test(ask)}
+  return {no,found,from:mealStart(ask),alg:profile.alg||turns.some(v=>v.alg),query:clean(ask,no),meal:meal.test(ask)||veg.test(ask)||vegan.test(ask)||halal.test(ask)}
  }
  return {collect,read,allergy,clean}
 })();
 
 // Match descriptions of acute symptoms independently of the language selector.
-function urgent78(x){
+function urgent78(x,allergic=false){
  const acute=[
  /목(?:구멍)?[이가을]?\s*(?:조여|막혀|막히|부어|붓|부었)|숨[이를도]?\s*(?:차|찹|가쁘|가빠|막|안\s*쉬|못\s*쉬|쉴\s*수\s*없|쉬기\s*(?:힘|어려))|숨(?:이|을)?\s*(?:쉬지\s*못|쉬기\s*곤란|쉴\s*수가?\s*없)|호흡(?:곤란|이?\s*(?:곤란|어려|힘|안))|물에\s*빠[졌져지]|익사|가슴[이도]?\s*(?:아프|아파|통증|답답)|흉통|의식[이을]?\s*(?:없|잃|안)|다쳤|다침|(?:^|[^가-힣])피가\s*(?:나|흐|안|멈)|피를?\s*(?:흘|많이)|출혈|쓰러|실신/,
  /can(?:not|['’]t).{0,10}breath|(?:difficulty|trouble|difficult|hard|struggl\w*).{0,10}breath|short(?:ness)? of breath|breathless|throat.{0,14}(?:clos|swell|swollen|tight)|(?:swollen|swelling).{0,14}throat|drown|(?:fell|fallen) (?:in|into) (?:the )?(?:water|sea)|chest (?:pain|hurt|tight)|unconscious|passed out|not breathing|unresponsive|injur|bleeding|collaps|faint|anaphyla/i,
@@ -55,5 +62,5 @@ function urgent78(x){
  /(?:cuesta|puedo|dificultad|difícil|problemas).{0,12}respirar|falta el aire|garganta.{0,15}(?:hinch|cierr|inflam)|(?:hinch|inflam).{0,16}garganta|ahog|ca[ií].{0,9}agua|(?:dolor|duele).{0,12}pecho|inconsciente|sin (?:sentido|conocimiento)|perdi.{0,6}con[sc]c?iencia|desmay|herid|sangr/i,
  /(?:mal|difficult|pas|plus|peine|arrive).{0,16}respirer|essouffl|respir[ea].{0,8}(?:pas|plus|mal)|gorge.{0,14}(?:gonfl|enfl|serr|ferme)|gonflement.{0,12}gorge|noie|noyade|tomb.{0,12}eau|(?:douleur|mal).{0,16}(?:poitrine|thorax)|douleur thoracique|inconscient|perdu connaissance|blessé|saign|évanoui/i
  ];
- return acute.some(re=>re.test(x))||PJFood.allergy.test(x)&&/두드러기|hives|urticaria|ลมพิษ|蕁麻疹|じんましん|荨麻疹|mề đay|ronchas|urticaire/i.test(x)
+ return acute.some(re=>re.test(x))||(allergic||PJFood.allergy.test(x))&&/두드러기|hives|urticaria|ลมพิษ|蕁麻疹|じんましん|荨麻疹|mề đay|ronchas|urticaire/i.test(x)
 }

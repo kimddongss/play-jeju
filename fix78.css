@@ -109,3 +109,17 @@ html:is(:lang(fr),:lang(es),:lang(vi)) body,html:is(:lang(fr),:lang(es),:lang(vi
  #root#root.web .ai-hero .match-visual,#root#root.web .ai-hero .haru-tip,#root#root.web .ai-hero .ai-now p{display:none}
  #root#root.web .ai-hero .feature-copy:has(.ai-roll){padding-top:5px;max-height:calc(100dvh - var(--head) - var(--dock) + 4px)}
 }
+
+@media(min-width:701px){
+ #root#root.web .ai-hero .haru-tip{left:calc(50% + 16px);top:16px;max-width:min(38%,240px)}
+}
+@media(max-width:700px) and (min-height:481px){
+ #root#root.web .ai-hero .haru-tip{top:calc(var(--head) + 3px);max-height:calc(.87 * var(--scene) - 5px);padding:6px 9px;gap:0}
+ #root#root.web .ai-hero .haru-tip b{font-size:calc(16px * min(1,var(--fs,1)))}
+ #root#root.web .ai-hero .haru-tip span{font-size:calc(12px * min(1,var(--fs,1)));line-height:1.22}
+ #root#root.web .ai-hero[data-fit="3"] .haru-tip span{display:none}
+}
+#root#root.web .pick-card .pick-open :is(small,b){word-break:keep-all;overflow-wrap:anywhere;white-space:normal;text-wrap:pretty}
+#root#root.web .pick-card .pick-open span{min-width:0}
+#root#root.web .pick-card .pick-open small:lang(ko){text-wrap:balance}
+body .pj-thumb{display:none!important}

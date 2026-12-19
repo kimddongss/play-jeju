@@ -2121,7 +2121,7 @@ function detail(i,at){
  side.onscroll=box.onscroll=mark;mark()
 }
 function closePlace(pop){pickAt=null;if(!pvOpen)return;pvOpen=false;pvMap?.remove();pvMap=null;if(!pop){pvSkip=true;history.back()}}
-function reply(x){return urgent78(x)?'er':/중계|라이브|watch|stream|live|ถ่ายทอด|中継|配信|直播|转播|轉播|trực tiếp|phát sóng|en vivo|transmisi|en direct|diffus/i.test(x)?'live':/(^|[^미예기수마학무])술|맥주|소주|음주|beer|alcohol|soju|เหล้า|เบียร์|酒(?!店)|ビール|啤|rượu|\bbia\b|alcool|cerveza|bière/i.test(x)?1:/쓰레기|trash|garbage|rubbish|ขยะ|ゴミ|ごみ|垃圾|\brác\b|basura|poubelle|déchet/i.test(x)?3:'fw'}
+function reply(x){return urgent78(x,S.alg||S.log.some(l=>l.diet?.alg))?'er':/중계|라이브|watch|stream|live|ถ่ายทอด|中継|配信|直播|转播|轉播|trực tiếp|phát sóng|en vivo|transmisi|en direct|diffus/i.test(x)?'live':/(^|[^미예기수마학무])술|맥주|소주|음주|beer|alcohol|soju|เหล้า|เบียร์|酒(?!店)|ビール|啤|rượu|\bbia\b|alcool|cerveza|bière/i.test(x)?1:/쓰레기|trash|garbage|rubbish|ขยะ|ゴミ|ごみ|垃圾|\brác\b|basura|poubelle|déchet/i.test(x)?3:'fw'}
 // The deployed endpoint manages access. Never ship credentials with the static site.
 const HARU_API='https://cesupqashxjjhsjcjhzn.supabase.co/functions/v1/harubang';
 // Harubang cannot read 900 places at once: it gets the ones that match the words, then the best of every kind.
@@ -2131,9 +2131,10 @@ function haruPlaces(ask='',L=stops(),diet=PJFood.collect(ask,S.log,S)){
  const kind={0:'nature',1:'culture',2:'crafts',3:'food',4:'outdoors',5:'sea'},all=places().filter(x=>canEat(x.i,diet.no)),words=[...HINT.filter(h=>h[0].test(ask)&&PJFood.clean(h[1],diet.no).trim()).map(h=>h[1]),...ask.toLowerCase().split(/[\s,.?!~]+/).filter(w=>w.length>1).flatMap(w=>[w,w.replace(/(에서|으로|에는|이나|이랑|하고|까지|부터|은|는|이|가|을|를|에|로|도|랑)$/,'')])].filter(w=>w.length>1||w==='회');
  const hits=all.filter(x=>canEat(x.i)&&!(withKids()&&skipped(x.i))).map(x=>({x,n:words.filter(w=>RM[x.i].hay.includes(w)).length})).filter(h=>h.n).sort((a,b)=>b.n-a.n||b.x.rank-a.x.rank).slice(0,34).map(h=>h.x),pick=new Set();
  if(diet.meal){
-  const local=S.area==='all'?S.stay:S.area;
+  const local=area78()==='all'?S.stay:area78();
   const food=all.filter(x=>RM[x.i].cat==='음식점'&&!PJBook.shut(x.i)&&!isCafe(x.i));
-  const by=(x,y)=>Number(PA[y.i]===local)-Number(PA[x.i]===local)||Number(y.why==='fit')-Number(x.why==='fit')||ride(staySpot().xy,PXY[x.i])-ride(staySpot().xy,PXY[y.i]);
+  const fits=new Set(food.filter(x=>diet.from?firstAt(x.i,L,diet.from)!==undefined:x.why==='fit').map(x=>x.i));
+   const by=(x,y)=>Number(fits.has(y.i))-Number(fits.has(x.i))||Number(PA[y.i]===local)-Number(PA[x.i]===local)||Number(y.why==='fit')-Number(x.why==='fit')||ride(staySpot().xy,PXY[x.i])-ride(staySpot().xy,PXY[y.i]);
   // Keep explicit positive queries (e.g. pork), then fill from the nearest restaurants.
   hits.filter(x=>food.includes(x)).slice(0,6).forEach(x=>pick.add(x));
   food.sort(by).slice(0,16).forEach(x=>pick.add(x))
@@ -2143,7 +2144,7 @@ function haruPlaces(ask='',L=stops(),diet=PJFood.collect(ask,S.log,S)){
  for(const k of [0,1,2,3,4,5])all.filter(x=>PT[x.i]===k&&!skipped(x.i)&&!skyBad(x.i)&&!RM[x.i].plain&&!isCafe(x.i)).slice(0,5).forEach(x=>pick.add(x));
  all.filter(x=>isCafe(x.i)).slice(0,4).forEach(x=>pick.add(x));
  const out=[];let n=0;
- for(const x of pick){if(!x)continue;const i=x.i,r=[i,S.lang?x.n[1]:x.n[0],kind[PT[i]],(S.lang?RM[i].sub[1]:RM[i].sub[0]+(RM[i].menu?' '+RM[i].menu:''))+(inside(i)?' (indoor)':'')+(islet(PXY[i])?' (ferry)':''),AREA[PA[i]][0][S.lang?1:0],dur(i),planOf(i)?'already in plan':x.why==='fit'?hm(x.at):'no',PLACES[i][11],PL[i][6]??'?'].join('|').slice(0,160);
+ for(const x of pick){if(!x)continue;const i=x.i,r=[i,S.lang?x.n[1]:x.n[0],kind[PT[i]],(S.lang?RM[i].sub[1]:RM[i].sub[0]+(RM[i].menu?' '+RM[i].menu:''))+(inside(i)?' (indoor)':'')+(islet(PXY[i])?' (ferry)':''),AREA[PA[i]][0][S.lang?1:0],dur(i),planOf(i)?'already in plan':diet.from&&RM[i].cat==='음식점'?(firstAt(i,L,diet.from)===undefined?'no':hm(firstAt(i,L,diet.from))):x.why==='fit'?hm(x.at):'no',PLACES[i][11],PL[i][6]??'?'].join('|').slice(0,160);
   n+=r.length+3;if(n>6600)break;out.push(r)}
  return out
 }
@@ -2151,7 +2152,7 @@ function haruFacts(ask='',diet=PJFood.collect(ask,ask?S.log:[],S)){
  const who={s:'alone',f:'family',c:'couple',m:'friends',k:'family with young children'},en=k=>AREA[k][0][1],L=stops();
  return JSON.stringify({now:hm(nowAt()),date:tripDate(),weather:`${skyNow()==='cloud'?'cloudy':skyNow()==='wind'?'strong wind, no sea or boat activities':skyNow()==='rain'?'rain, prefer indoor places':skyNow()==='sun'?'sunny':'unknown'}${tempNow()===null?'':`, ${tempNow()}C`}`,season:S.month?'month '+S.month:'now',cannotEat:diet.no.length||S.noText?[...diet.no.map(k=>PEOPLETEXT['N_'+k][1]),S.noText].filter(Boolean).join(', ')+(diet.alg?' (ALLERGY)':''):'nothing to avoid',enjoys:S.likes.map(k=>PEOPLETEXT['L_'+k][1]).join(', ')||'not told',
   note:'places is only a part of 900, chosen for this question. If the dish, kind or area asked for is not in its column, say that plainly first, then offer the nearest match. Never call a noodle or other shop a grilled pork shop. There is no halal or allergy certification: tell them to ask the staff.',
-  traveller:{with:who[S.who]||'not told',people:S.n,age:{m:'under 19',20:'20s-30s',40:'40s-50s',60:'60 or over'}[S.age]||'unknown',wantsArea:S.area==='all'?'anywhere':en(S.area),staysIn:S.lodge?`${S.lodge.en||S.lodge.ko}, ${en(S.stay)}`:en(S.stay)},
+  traveller:{with:who[S.who]||'not told',people:S.n,age:{m:'under 19',20:'20s-30s',40:'40s-50s',60:'60 or over'}[S.age]||'unknown',wantsArea:area78()==='all'?'anywhere':en(area78()),staysIn:S.lodge?`${S.lodge.en||S.lodge.ko}, ${en(S.stay)}`:en(S.stay)},
   mustBe:`${PV[S.due.k][1]} at ${hm(S.due.t)}`,
   myPlan:L.filter(s=>!s.due).map(s=>`${hm(s.t)}-${hm(s.e)} ${s.q?PL[s.q.i][0][1]:plain(s.name)}`),
   placeColumns:'id|name|kind|what|area|minutes there|first free start|effort 0-2|won per person',prices:'a question mark means the shop has not linked its price yet; say so',hours:'not known unless stated, tell them to check before going',
@@ -2172,7 +2173,7 @@ function takePicks(l,out){
   ids.splice(0,ids.length,...valid)
  }
  if(!ids.length)return;
- const from=/^\d\d:\d\d$/.test(out.from||'')?mi(out.from):0;
+ const from=Math.max(diet.from||0,/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(out.from||'')?mi(out.from):0);
  l.order=!!out.order&&ids.length>1;l.set=l.order?chain(ids,from):ids.map(i=>({i,at:firstAt(i,undefined,from)})).filter(q=>q.at!==undefined||diet.meal);
  if(l.order&&l.set.length<2)l.order=false;
  // Keep private chat questions on the traveller side.
@@ -2244,20 +2245,7 @@ function scaleText(){
  }};
  for(const sheet of document.styleSheets)try{if(!sheet.href||new URL(sheet.href).origin===location.origin)walk(sheet.cssRules)}catch{}
 }
-// Like a phone: no track, only a short thumb while something scrolls.
-function scrollThumb(){
- if(!matchMedia('(pointer:fine)').matches&&!document.documentElement.hasAttribute('data-handset'))return;
- const bar=document.createElement('i');bar.className='pj-thumb';bar.setAttribute('aria-hidden','true');let timer;
- document.addEventListener('scroll',e=>{
-  const el=e.target===document?document.scrollingElement:e.target;if(!el?.getBoundingClientRect||el.scrollHeight<=el.clientHeight+2||el.closest('.leaflet-container,.ai-roll'))return;
-  const b=el.getBoundingClientRect(),root=el.id==='root',css=getComputedStyle(el),top=b.top+(root?parseFloat(css.scrollPaddingTop)||0:8),low=b.bottom-(root?parseFloat(css.paddingBottom)||0:8),room=low-top;
-  if(room<60)return;const size=Math.max(36,room*el.clientHeight/el.scrollHeight),y=top+(room-size)*el.scrollTop/(el.scrollHeight-el.clientHeight);
-  const home=el.closest('dialog[open]')||document.body;if(bar.parentNode!==home)home.append(bar);
-  bar.style.cssText=`left:${b.right-7}px;height:${size}px;top:${Math.min(Math.max(y,top),low-size)}px`;bar.classList.add('on');
-  clearTimeout(timer);timer=setTimeout(()=>bar.classList.remove('on'),800)
- },{capture:true,passive:true})
-}
-function start(d){scaleText();scrollThumb();aiRolling();addEventListener('resize',aiFit);document.fonts?.ready.then(aiFit);try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(me)}catch{}try{
+function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);document.fonts?.ready.then(aiFit);try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(me)}catch{}try{
  const legacy=sessionStorage.getItem('pj-plan');if(legacy&&!localStorage.getItem('pj-plan'))localStorage.setItem('pj-plan',legacy);sessionStorage.removeItem('pj-plan')
  }catch{}
  const date=stored78().day;restoreDay78(/^\d{4}-\d\d-\d\d$/.test(date)&&date>=today78()?date:today78());
