@@ -94,3 +94,5 @@ textarea,input,select{width:100%;border:1px solid var(--line);background:var(--s
 .noeat.alg{background:#fde8e6;color:#8f1d12}[data-theme=dark] .noeat.alg{background:#4a1c17;color:#ffc9c2}
 #root nav button{letter-spacing:-.03em}
 #sheet form .acts{margin-bottom:14px}#cf~.sub,#sheet .sub{position:static}
+/* 짧은 낱말이 마지막 줄에 혼자 남지 않게 */
+.sub,.back,.it b,.bubble p,.foot,.sm,.talk-state,#reply .chips button{text-wrap:pretty}

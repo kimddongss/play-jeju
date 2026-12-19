@@ -78,3 +78,11 @@
 #root#root .st-mine .pv-list{grid-template-columns:minmax(0,1fr)}
 #root#root.web .ch-quick button{background:var(--wash)}
 #root#root .ch-quick{margin-inline:0!important;padding-inline:0!important}
+/* 한국어 줄바꿈과 좁은 칸 */
+.keep{white-space:nowrap}.ai [data-a=haruAgain]{display:block;margin-top:10px}
+.ai{white-space:pre-line}.ai,.me{font-size:16px}
+.ai,.ai p,.sm,.real-say span,.my-none,.talk-state,.haru-note,.pv-info li span,.pv-fit b,.todo small,.bubble p,.foot,.sub,.back,.it b,#reply .chips button,.pick-cost,.vs p,.join-card span{text-wrap:pretty}
+#root#root.web .my-trip>.me-rows{grid-template-columns:minmax(0,1fr)}
+.bd div{flex-wrap:wrap;gap:0 10px}.bd div>span:first-child{word-break:keep-all;overflow-wrap:normal}.bd div>span:last-child{margin-left:auto}.bd div>span:last-child{flex:none;white-space:nowrap}
+#root#root .vs li b{font-size:14px;letter-spacing:-.02em}
+#root#root .vs-col{padding:10px 8px}#root#root .vs li{padding:9px 7px}

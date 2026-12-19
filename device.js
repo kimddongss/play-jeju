@@ -23,7 +23,7 @@
   scene.innerHTML = `<nav class="pj-out"><a data-to="start.html"></a><a data-to="brand/"></a></nav><nav class="pj-apps"><a data-app="index.html"></a><a data-app="shop.html"></a></nav><details class="pj-demo"><summary></summary><div></div></details><div class="pj-handset">
     <img class="pj-hand" alt="" draggable="false" width="1024" height="1536" fetchpriority="high">
     <div class="pj-glass"><div class="pj-camera" aria-hidden="true"></div>
-      <div class="pj-display"><iframe title="PLAY JEJU" allow="web-share; clipboard-write; geolocation; microphone; autoplay"></iframe></div>
+      <div class="pj-display"><div class="pj-home" hidden><time></time><button type="button"><img src="./assets/identity/ticket-180.png" alt=""><span>PLAY JEJU</span></button></div><iframe title="PLAY JEJU" allow="web-share; clipboard-write; geolocation; microphone; autoplay"></iframe></div>
     </div>
   </div>`;
   const frame = scene.querySelector('iframe');
@@ -137,7 +137,26 @@
     // The handset caches its HTML separately. Tie it to the shell's deployment.
     url.searchParams.set('v', release);
     url.searchParams.set('pjScreen', String(Date.parse(document.lastModified) || Date.now()));
-    frame.src = url.href;
+    // 앱 첫 실행 장면만 배경화면에서 시작한다. 장소 링크와 매장용 앱은 바로 연다.
+    const home = scene.querySelector('.pj-home'), icon = home.querySelector('button');
+    const plain = !/shop\.html$/.test(url.pathname) && url.searchParams.get('tab') === 'home' && !url.searchParams.has('place');
+    const open = () => { icon.disabled = true; home.classList.add('go'); try { sessionStorage.removeItem('pj-opened'); } catch {} frame.src = url.href; };
+    const rest = () => { frame.removeAttribute('src'); frame.hidden = true; icon.disabled = false; home.hidden = false; home.classList.remove('go'); scene.classList.add('opening','resting');
+      home.querySelector('time').textContent = new Date().toLocaleTimeString('ko', {hour:'2-digit', minute:'2-digit', hour12:false}); };
+    addEventListener('message', e => {
+      if (e.origin !== location.origin || !e.data?.pjOpening) return;
+      const m = e.data.pjOpening; if (m.startsWith('show') || m.startsWith('skip') || m === 'end') { frame.hidden = false; home.hidden = true; scene.classList.remove('resting'); }
+      scene.classList.toggle('opening', m.startsWith('show'));
+    });
+    icon.onclick = open;
+    const set = document.createElement('div'); set.className = 'pj-visit';
+    set.innerHTML = '<b>여는 화면 시연</b><button type="button">처음 방문</button><button type="button">바다를 좋아하는 재방문자</button>';
+    scene.append(set);
+    set.querySelectorAll('button').forEach((b, i) => b.onclick = () => {
+      ['pj-asked','pj-me','pj-open-me','pj-open-seen','pj-open-off'].forEach(k => localStorage.removeItem(k));
+      if (i) { localStorage.setItem('pj-asked','1'); localStorage.setItem('pj-open-me','1'); localStorage.setItem('pj-me', JSON.stringify({who:'c',n:2,area:'gujwa',stay:'gujwa',likes:['sea']})); }
+      rest(); });
+    if (plain) rest(); else frame.src = url.href;
   }
   if (style.sheet) mount();
   else {
