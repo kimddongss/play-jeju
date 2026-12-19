@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="81-plan"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="82-notice"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -359,16 +359,17 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./places.js?v=80-care"></script>
 <script src="./real.js?v=80-care"></script>
 <script src="./diet78.js?v=80-care&amp;rev=2"></script>
-<script src="./care80.js?v=80-care"></script>
+<script src="./care80.js?v=82-notice"></script>
 <script src="./words78.js?v=80-care"></script>
 <script src="./words79.js?v=80-care"></script>
-<script src="./people.js?v=80-care"></script>
+<script src="./people.js?v=82-notice"></script>
 <script src="./book.js?v=80-care"></script>
 <script src="./stays.js?v=80-care"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./device.js?v=80-care&amp;rev=handset2"></script>
+<script src="./device.js?v=82-notice"></script>
 <script>if(!window.pjDevice){
-if(window!==window.top&&new URLSearchParams(location.search).has("pjScreen"))document.documentElement.setAttribute("data-handset","");
+const inHandset=window!==window.top&&new URLSearchParams(location.search).has("pjScreen");
+if(inHandset)document.documentElement.setAttribute("data-handset","");
 const ux78=(...a)=>get78(S.lang,...a);
 const w80=k=>PJ80[k][S.lang];
 SHOPMSG.omit=PJ80.omit;WHY.cannot=PJ80.cannot;
@@ -1075,7 +1076,8 @@ const images=['lacrosse-day','beach-volleyball','strike'];
 const art=(name,cls='')=>`<img class="${cls}" src="./brand/media/${name}.webp" alt="" decoding="async">`;
 const arrow=()=>ic('forward');
 const demoName=()=>dd('방문 유형 고르기','Choose a visitor');
-const demoNote=()=>d('시연용 예시, 공식 서비스 아님','Demo only, not an official service');
+// The desktop shell gives the booking notice once, outside the handset.
+const demoPrefix=()=>inHandset?'':w80('sim')+' · ';
 // Five places, same order on every screen size.
 const navItems=()=>[['home','home',homeLabel()],['jeju','ty4',t('jeju')],['food','food',t('food')],['stay','bedline',say4('stayTab')],['my','cal79',ux78('mySched')]];
 const wordmarkSrc=()=>document.documentElement.dataset.theme==='dark'?'./assets/identity/play-jeju.svg':'./assets/identity/play-jeju-ink.svg';
@@ -1207,7 +1209,7 @@ const skyWord=x=>x.w?dd(x.w,x.we):`${dd(x.month+'월',new Intl.DateTimeFormat('e
 const typeName=x=>dd(x.ko,x.en||x.ko),typeSay=x=>dd(x.s,x.e||x.s);
 function deskPanel(){
  return `<div class="types">${PEOPLE.map(x=>`<button type="button" class="type" data-type="${x.id}" aria-pressed="${S.person===x.id}"><img class="flag79" src="./assets/flags/${x.id}.svg?v=80-care" width="36" height="24" alt=""><b>${esc(typeName(x))}</b><small>${esc(typeSay(x))}</small><em>${skyWord(x)} · ${AREA[x.area]?.[0][deskKo?0:1]||dd('제주 전체','All of Jeju')}</em></button>`).join('')}</div>
-  <button type="button" class="btn o free79" data-a="free79" aria-pressed="${!S.person}">${dd('자유롭게 체험하기','Explore freely')}</button><span>${dd('시연용 예시, 공식 서비스 아님','Demo only, not an official service')}</span>`
+  <button type="button" class="btn o free79" data-a="free79" aria-pressed="${!S.person}">${dd('자유롭게 체험하기','Explore freely')}</button>${inHandset?'':`<span>${w80('demoTitle')} · ${w80('demo')}</span>`}`
 }
 // Bookings already made stay with the shops: the next type is simply another guest.
 function wear(x){
@@ -1449,7 +1451,7 @@ function changeTrip80(T=S.trip,n=S.n,who=S.who) {
  };
  if(!impacts.length){if(apply(null)!==true)fail80();return}
  const dialog=document.createElement('dialog');dialog.className='pj80-dialog';dialog.lang=L[S.lang];
- dialog.innerHTML=`<div class="pj80-sheet"><h2>${w80('change')}</h2><p class="pj80-note">${w80('demo')}</p>
+ dialog.innerHTML=`<div class="pj80-sheet"><h2>${w80('change')}</h2>
  <p>${T.a} – ${T.d} · ${hm(T.at)} / ${hm(T.dt)} · ${say4('ppl',{n})}</p>
  ${impacts.map(({q,b,date,target,shiftDay},j)=>`<article><b>${esc(p(PL[q.i][0]))}</b><small>${date} · ${hm(q.at)} ${b?' · '+say4('ppl',{n:b.n}):''}</small>
  <div class="pj80-row"><select id="act80-${j}" aria-label="${w80('change')}">${shiftDay?`<option value="move">${b?w80('move'):w80('apply')}</option><option value="cancel">${b?say4('bkCancel'):say4('out')}</option>`:`<option value="resend">${w80('resend')}</option><option value="keep">${w80('keep')}</option>`}</select>
@@ -1598,11 +1600,10 @@ async function turnMsg(id,text,from,to){
 const mailCard=()=>{const m=S.mail;return `<section class="push ok" role="status">${pushTop()}<h2>${say4('chNew',{n:p(PL[m.i][0])})}</h2><p class="shop-said">${esc(m.lang==='ko'||!m.out?m.text:m.out)}</p><button type="button" class="btn" data-chat="${m.i}">${say4('chOpen')}</button></section>`};
 function drawSite(body){
  const guide=S.tab==='help';
- const foot=guide?`<div><small>${demoNote()}</small></div>`:
-   `<div><strong>PLAY JEJU</strong> · ${meta()}<small>${demoNote()}</small></div>
-    <button class="btn o" data-a="demo">${ic('set')}${demoName()}</button>`;
+ const foot=guide?'':`<footer class="public-foot"><div><strong>PLAY JEJU</strong> · ${meta()}</div>
+    <button class="btn o" data-a="demo">${ic('set')}${demoName()}</button></footer>`;
  return `${topBar()}${feature()}${body}
-   <footer class="public-foot">${foot}</footer>
+   ${foot}
    ${fab()}${toastBar()}<div id="ov"></div><div id="push">${pushCard()}</div>`
 }
 function syncLocation(replace=false){
@@ -1930,7 +1931,7 @@ const PV={
  tr:['번역','Translated','แปล','翻訳','翻译','翻譯','Đã dịch','Traducido','Traduit'],
  demo:['예시','Sample','ตัวอย่าง','例','示例','範例','Mẫu','Ejemplo','Exemple'],
  stay:['머무는 시간','At the place','อยู่ที่นั่น','滞在','停留','停留','Ở lại','Allí','Sur place']
-},say4=(k,v={})=>(['bkWait','bkOk','bkNo','bookDone','okNote','okT','offT'].includes(k)?w80('sim')+' · ':'')+p(PV[k]).replace(/\{(\w)\}/g,(_,a)=>v[a]);
+},say4=(k,v={})=>(['bkWait','bkOk','bkNo','bookDone','okNote','okT','offT'].includes(k)?demoPrefix():'')+p(PV[k]).replace(/\{(\w)\}/g,(_,a)=>v[a]);
 Object.assign(PV,PEOPLETEXT);
 Object.assign(PV,{
  book:['예약하기','Book','จอง','予約する','预约','預約','Đặt chỗ','Reservar','Réserver'],
@@ -2070,7 +2071,6 @@ Object.assign(PV,{
  aboutStay:['머무는 시간 약 {n}분 (예상)','About {n} min there (estimate)','อยู่ประมาณ {n} นาที (คาดการณ์)','滞在は約{n}分（目安）','停留约{n}分钟（预计）','停留約{n}分鐘（預計）','Ở lại khoảng {n} phút (ước tính)','Unos {n} min allí (estimado)','Environ {n} min sur place (estimation)'],
  span:['{a}~{b} 사이로 골라 주세요. 영업시간은 가기 전에 확인하세요.','Pick a time from {a} to {b}. Check the hours before you go.','เลือกเวลา {a}–{b} และตรวจสอบเวลาเปิดกับร้าน','{a}〜{b}で選んでください。営業時間はお店に確認してください。','请选择{a}至{b}，营业时间请向店家确认。','請選擇{a}至{b}，營業時間請向店家確認。','Chọn giờ từ {a} đến {b}. Hãy hỏi quán giờ mở cửa.','Elige entre {a} y {b}. Confirma el horario con el local.','Choisissez entre {a} et {b}. Vérifiez les horaires sur place.'],
  haruAgain:['다시 시도','Try again','ลองอีกครั้ง','もう一度試す','重试','重試','Thử lại','Intentar de nuevo','Réessayer'],
- realBook:['시연이라 매장에 예약이 전달되지 않아요','Demo: the booking is not sent to the real shop','เดโม: การจองไม่ได้ส่งถึงร้านจริง','デモのため実際のお店に予約は送られません','演示：预约不会发送给真实店家','示範：預約不會傳送給真實店家','Bản demo: không gửi đặt chỗ đến quán thật','Demo: la reserva no llega al local real','Démo : la réservation n’est pas envoyée au vrai lieu'],
  realOnly:['예약 없이 내 일정에 넣는 곳이에요','No booking here, just add it to your plan','ไม่ต้องจอง เพิ่มในแผนได้เลย','予約なしで予定に入れる場所です','无需预约，直接加入行程','無需預約，直接加入行程','Không cần đặt chỗ, chỉ thêm vào lịch','Sin reserva: añádelo a tu plan','Sans réservation : ajoutez-le au programme'],
  ferry:['섬이라 배를 타고 가요. 배 시간을 먼저 확인하세요.','On an island. Check the ferry times first.','อยู่บนเกาะ ตรวจสอบเวลาเรือก่อน','島なので船で行きます。先に船の時間を確認してください。','位于小岛，请先确认船班。','位於小島，請先確認船班。','Trên đảo. Hãy xem giờ phà trước.','Está en una isla. Mira antes el ferry.','Sur une île. Vérifiez d’abord les bateaux.']
 });
@@ -2255,19 +2255,19 @@ function addSet(set){
   if(!group.length)return '';
   return `<h3>${ux78(flag?'request78':'planOnly')} · ${group.length}</h3>${group.map(({i,at,index})=>`<label><span>${esc(p(PL[i][0]))}</span><input type="time" step="60" required id="pjt${index}" value="${hm(at)}"></label>`).join('')}`
  };
- over(`<div class="pj80-sheet"><h2>${ux78('checkSet')}</h2>${requests.length?`<p class="pj80-note">${w80('demo')}</p>`:''}
+ over(`<div class="pj80-sheet"><h2>${ux78('checkSet')}</h2>
  <label>${w80('date')}<select id="pjd80">${opt(openDays79().map(d=>[d,d]),tripDate())}</select></label>
  ${requests.length?`<label>${say4('wN')}<select id="pjn80">${opt(Array.from({length:10},(_,k)=>[k+1,say4('ppl',{n:k+1})]),S.n)}</select></label>`:''}
  ${section(true)}${section(false)}
  ${food&&hasNo()?`<label><span>${w80('share')} · ${esc(dietText80())}</span><input type="checkbox" id="pjs80" ${S.tell?'checked':''}></label>`:''}
- <button class="btn" type="button" data-a="submit80">${requests.length?w80('sim')+' · '+say4('book'):say4('joinAdd')}</button></div>`)
+ <button class="btn" type="button" data-a="submit80">${requests.length?demoPrefix()+say4('book'):say4('joinAdd')}</button></div>`)
 }
 A.submit80=()=>{
  if(!batch80||Date.now()<lock80||!$('pjd80'))return;
  const rows=batch80.map(([i],k)=>[i,time80($('pjt'+k).value)]);
  if(!reserve80(rows,$('pjd80').value,+($('pjn80')?.value||S.n),!!$('pjs80')?.checked))return;
  const count=rows.filter(([i])=>bookable(i)).length;batch80=null;chatBack=false;shut();
- showToast([count?w80('sim')+' · '+ux78('request78')+' '+count:'',count<rows.length?ux78('planOnly')+' '+(rows.length-count):''].filter(Boolean).join(' · '))
+ showToast([count?demoPrefix()+ux78('request78')+' '+count:'',count<rows.length?ux78('planOnly')+' '+(rows.length-count):''].filter(Boolean).join(' · '))
 }
 function putPlan(i,at,remove=[]){
  if(at===undefined||!enter(i,at,remove))return;
@@ -2307,11 +2307,11 @@ function placeFoot(i){
    ${can.length?`<div class="pick-quick">${can.map(v=>`<button type="button" data-at="${v}" aria-pressed="${v===pickAt}">${hm(v)}</button>`).join('')}</div>`:''}
    <div class="pick-time">${list('pick-h',say4('hour'),Math.floor(nowAt()/60),23,1,h)}<b aria-hidden="true">:</b>${list('pick-m',say4('minute'),0,55,5,m)}</div>
    ${need?`<label class="pick-n"><span>${say4('wN')}</span><select id="pick-n">${opt([1,2,3,4,5,6,8,10].map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n)}</select></label>`:''}
-   ${need?dietNote80(i):''}<p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need?`<p class="pick-cost">${w80('demo')} ${PT[i]===3||PL[i][6]==null?'':money(cost([{i}]))+' · '+say4('payThere')}${real(i)?`${PL[i][6]==null?'':'<br>'}${say4('realBook')}`:''}</p>`:''}
+   ${need?dietNote80(i):''}<p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need&&PT[i]!==3&&PL[i][6]!=null?`<p class="pick-cost">${[money(cost([{i}])),say4('payThere')].filter(Boolean).join(' · ')}</p>`:''}
    <button class="btn o" data-a="dropTime">${say4('cancel')}</button>${k.over.length?`<button class="btn pv-add" data-a="swapPlan">${say4('swap')}</button>`:`<button class="btn pv-add" data-a="saveTime" ${k.block?'disabled':''}>${say4(need?'bookAt':'useTime')}</button>`}</footer>`}
- if(q){const b=booking(q);return `<footer class="pv-foot"><p class="pv-done ${b?.st||''}" role="status"><span>${b?say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo'):t('added')}</span><button type="button" data-a="pickTime">${span(q)}<u>${say4('change')}</u></button></p>${b?.st==='wait'?`<p class="pick-cost">${say4('badge')} · ${say4(real(i)?'realBook':'payThere')}</p>`:''}<button class="btn o" data-a="cancelPlace">${b?.st==='no'?say4('out'):outName(q)}</button>${b?.st==='no'?`<button class="btn pv-add" data-offer="${q.b}">${say4('offSee')}</button>`:`<button class="btn pv-add" data-a="goHome">${t('goPlan')}</button>`}</footer>`}
+ if(q){const b=booking(q);return `<footer class="pv-foot"><p class="pv-done ${b?.st||''}" role="status"><span>${b?say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo'):t('added')}</span><button type="button" data-a="pickTime">${span(q)}<u>${say4('change')}</u></button></p>${b?.st==='wait'?`<p class="pick-cost">${say4('badge')}${real(i)?'':' · '+say4('payThere')}</p>`:''}<button class="btn o" data-a="cancelPlace">${b?.st==='no'?say4('out'):outName(q)}</button>${b?.st==='no'?`<button class="btn pv-add" data-offer="${q.b}">${say4('offSee')}</button>`:`<button class="btn pv-add" data-a="goHome">${t('goPlan')}</button>`}</footer>`}
  if(need&&rulesNow[i]?.off)return `<footer class="pv-foot">${cab}<button class="btn pv-add" disabled>${say4('offDay')}</button></footer>`;
- return `<footer class="pv-foot">${cab}<button class="btn pv-add" data-a="pickTime">${need?w80('sim')+' · '+say4('book'):t('add')}</button></footer>`
+ return `<footer class="pv-foot">${cab}<button class="btn pv-add" data-a="pickTime">${need?demoPrefix()+say4('book'):t('add')}</button></footer>`
 }
 // Only the timetable and the footer follow the chosen time; the map and the scroll stay put.
 function refreshPick(){
@@ -2466,7 +2466,7 @@ function placeView(i){
    <nav class="pv-tabs" aria-label="${p(x.n)}">${(m_?['info','map','near']:['info','map','rev','near']).map(tab).join('')}</nav>
    ${m_?`<section class="pv-info" id="pv-info"><h3>${say4('info')}</h3><ul><li>${ic('way')}<span lang="ko">${addr78(m_.addr)}</span></li>${m_.tel?`<li>${ic('tel')}<a href="tel:${m_.tel.replace(/[^0-9]/g,'')}">${m_.tel}</a></li>`:''}${m_.menu?`<li>${ic('ty3')}<span lang="ko">${esc(m_.menu)}</span></li>`:''}<li>${ic(inside(i)?'home':'wxsun')}<span>${say4(inside(i)?'indoor':'outdoor')}</span></li><li>${ic('clock')}<span>${say4('aboutStay',{n:dur(i)})}</span></li>${linked(i)?`<li>${ic('clock')}<span>${say4('openAt',{a:hm(OPEN[i]),b:hm(PL[i][4])})}</span></li><li class="menu-li">${ic('won')}<dl>${linked(i).items.map((m,k)=>`<div><dt data-item="${k}">${esc(S.lang?itemName(m.name):m.name)}${S.lang?`<small lang="ko">${esc(m.name)}</small>`:''}</dt><dd>${m.won?m.won.toLocaleString('en-US')+(S.lang?' ':'')+t('won'):t('zero')}</dd></div>`).join('')}</dl></li>`:pricing(i)?`<li>${ic('won')}<span>${say4('payWait')}</span></li>`:''}</ul>
     ${S.lang||hasNo()?`<details class="ask-more"><summary>${ic('chat')}${say4('s_ask')}${ic('chevron')}</summary>${askRows(PT[i]===3)}</details>`:''}
-    <p class="real-say">${ic('ok')}<span>${say4(m_.ask?'realBook':'realOnly')}</span></p><p class="sm">${say4('photoNote')} · ${t('src')}: <a href="${esc(m_.url)}" target="_blank" rel="noopener noreferrer">${esc(m_.src)}</a> <span class="keep">${REAL_ON}</span></p></section>`:sampleInfo(i,x)}
+    ${m_.ask?'':`<p class="real-say">${ic('ok')}<span>${say4('realOnly')}</span></p>`}<p class="sm">${say4('photoNote')} · ${t('src')}: <a href="${esc(m_.url)}" target="_blank" rel="noopener noreferrer">${esc(m_.src)}</a> <span class="keep">${REAL_ON}</span></p></section>`:sampleInfo(i,x)}
    ${m_?'':sampleRev(i)}
    <section class="pv-near" id="pv-near">${NBP[i]>=0?`<div class="pv-note"><h3>${t('nbT')}</h3>${say(NBP[i])}<p class="sm">${t('ty')}</p><div class="q">${TY.map((y,k)=>`<button data-ty="${k}">${p(y[0])}</button>`).join('')}</div>${S.thanks<0?'':`<div class="pv-thanks" role="status"><b>${t('tyK')}</b><span lang="ko">${TY[S.thanks][1]}</span></div>`}</div>`:''}<h3>${say4('near')}</h3><div class="pv-list">${near.map(x=>tile(x)).join('')}</div></section>
    ${placeFoot(i)}

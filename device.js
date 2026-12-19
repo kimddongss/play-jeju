@@ -17,7 +17,7 @@
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
   // Older cached documents can request this script before gaining data-release.
-  const release = document.documentElement.dataset.release || '80-care';
+  const release = document.documentElement.dataset.release || '82-notice';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('device.css?v='+release+'&rev=handset2', base);
@@ -25,7 +25,13 @@
 
   const scene = document.createElement('main');
   scene.id = 'pj-device';
-  scene.innerHTML = `<nav class="pj-out"><a data-to="start.html"></a><a data-to="brand/"></a></nav><nav class="pj-apps"><a data-app="index.html"></a><a data-app="shop.html"></a></nav><details class="pj-demo"><summary></summary><div></div></details><div class="pj-handset">
+  scene.innerHTML = `<nav class="pj-out"><a data-to="start.html"></a><a data-to="brand/"></a></nav><div class="pj-desk" hidden>
+    <nav class="pj-apps"><a data-app="index.html"></a><a data-app="shop.html"></a></nav>
+    <aside class="pj-notice" aria-labelledby="pj-notice-title">
+      <strong id="pj-notice-title"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9.2v4.5M10 6.2v.1"/></svg><span></span></strong>
+      <p></p><p class="pj-partner" lang="ko" hidden>표시된 매장과의 제휴를 의미하지 않아요.</p>
+    </aside>
+  </div><details class="pj-demo"><summary></summary><div></div></details><div class="pj-handset">
     <img class="pj-hand" alt="" draggable="false" width="1024" height="1536" fetchpriority="high">
     <div class="pj-glass"><div class="pj-camera" aria-hidden="true"></div>
       <div class="pj-display"><div class="pj-home" hidden><time></time><button type="button"><img src="./assets/identity/ticket-180.png" alt=""><span>PLAY JEJU</span></button></div><iframe title="PLAY JEJU" allow="web-share; clipboard-write; geolocation; microphone; autoplay"></iframe></div>
@@ -33,6 +39,9 @@
   </div>`;
   const frame = scene.querySelector('iframe');
   const display = scene.querySelector('.pj-display');
+  const desk = scene.querySelector('.pj-desk');
+  const notice = desk.querySelector('.pj-notice');
+  const languages = ['ko','en','th','ja','zh-Hans','zh-Hant','vi','es','fr'];
   const hand = scene.querySelector('.pj-hand');
   hand.src = new URL('assets/identity/hand-hd.webp', base);
   scene.hidden = true;
@@ -99,6 +108,15 @@
     });
     // The same demo has two sides: the traveller's app and the shop's app.
     const shop = /shop\.html$/.test(doc.location.pathname);
+    const locale = languages.indexOf(lang);
+    const idx = locale < 0 ? 1 : locale;
+    if (notice.lang !== languages[idx]) {
+      notice.lang = languages[idx];
+      notice.querySelector('strong span').textContent = PJ80.demoTitle[idx];
+      notice.querySelector('p').textContent = PJ80.demo[idx];
+    }
+    notice.querySelector('.pj-partner').hidden = !shop;
+    desk.hidden = false;
     scene.querySelectorAll('.pj-apps a').forEach((a, i) => {
       a.href = new URL(i ? 'shop.html?tab=home' : './?tab=home', base).href + '&lang=' + lang + '&v=' + release;
       a.textContent = [ko ? '여행자용' : 'Traveller app', ko ? '매장용' : 'Shop app'][i];
