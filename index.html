@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="92-easy.2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="92-easy.3"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,19 +277,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=92-easy.2">
+<link rel="stylesheet" href="./shape.css?v=92-easy.3">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=92-easy.2">
+<link rel="stylesheet" href="./journey79.css?v=92-easy.3">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=92-easy.2">
-<link rel="stylesheet" href="./ux83.css?v=92-easy.2">
+<link rel="stylesheet" href="./local86.css?v=92-easy.3">
+<link rel="stylesheet" href="./ux83.css?v=92-easy.3">
 
-<link rel="stylesheet" href="./arrival89.css?v=92-easy.2">
-<link rel="stylesheet" href="./village91.css?v=92-easy.2">
-<link rel="stylesheet" href="./arrival90.css?v=92-easy.2">
-<link rel="stylesheet" href="./easy92.css?v=92-easy.2">
+<link rel="stylesheet" href="./arrival89.css?v=92-easy.3">
+<link rel="stylesheet" href="./village91.css?v=92-easy.3">
+<link rel="stylesheet" href="./arrival90.css?v=92-easy.3">
+<link rel="stylesheet" href="./easy92.css?v=92-easy.3">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -366,19 +366,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=92-easy.2"></script>
-<script src="./arrival89.js?v=92-easy.2"></script>
-<script src="./words90.js?v=92-easy.2"></script>
-<script src="./words92.js?v=92-easy.2"></script>
-<script src="./island92.js?v=92-easy.2"></script>
-<script src="./village91.js?v=92-easy.2"></script>
-<script src="./arrival90.js?v=92-easy.2"></script>
+<script src="./words79.js?v=92-easy.3"></script>
+<script src="./arrival89.js?v=92-easy.3"></script>
+<script src="./words90.js?v=92-easy.3"></script>
+<script src="./words92.js?v=92-easy.3"></script>
+<script src="./island92.js?v=92-easy.3"></script>
+<script src="./village91.js?v=92-easy.3"></script>
+<script src="./arrival90.js?v=92-easy.3"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=92-easy.2"></script>
-<script src="./device.js?v=92-easy.2"></script>
+<script src="./local86.js?v=92-easy.3"></script>
+<script src="./device.js?v=92-easy.3"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -4244,6 +4244,8 @@ function start(d){scaleText();try{setText(localStorage.getItem('pj-text'))}catch
  if(launch.has('place')){const u=new URL(location.href);u.searchParams.delete('place');history.replaceState(null,'',u);if(PL[shared]){if(!['jeju','food'].includes(S.tab)){S.tab=PT[shared]===3?'food':'jeju';draw()}detail(shared)}}
  };
  enter();answered();
+ // Older cached phone shells still listen for pjOpening on launch.
+ if(inHandset)parent.postMessage({pjReady:true,pjOpening:'end'},location.origin);
  $('demo-panel').addEventListener('click',e=>{if(e.target===$('demo-panel'))A.closeDemo()});
 
  // Only a deliberate sideways gesture on a featured photo changes the slide.

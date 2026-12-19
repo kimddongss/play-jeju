@@ -17,7 +17,7 @@
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
   // Older cached documents can request this script before gaining data-release.
-  const release = document.documentElement.dataset.release || '92-easy.2';
+  const release = document.documentElement.dataset.release || '92-easy.3';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('device.css?v='+release+'&rev=handset2', base);
@@ -168,17 +168,51 @@
     const plain = room.matches && !/shop\.html$/.test(url.pathname) && url.searchParams.get('tab') === 'home' && url.searchParams.get('explore') !== '1' && !url.searchParams.has('place');
     // The handset shows the same standing clock as the app inside it.
     const phoneClock = () => { let n = 690; try { const c = JSON.parse(localStorage.getItem('pj-me'))?.clock; if (Number.isInteger(c)) n = c; } catch {} return String(n / 60 | 0).padStart(2, 0) + ':' + String(n % 60).padStart(2, 0); };
-    const open = () => { icon.disabled = true; home.classList.add('go'); try { sessionStorage.removeItem('pj-opened'); } catch {} frame.src = url.href; };
-    const rest = () => { frame.removeAttribute('src'); frame.hidden = true; icon.disabled = false; home.hidden = false; home.classList.remove('go'); scene.classList.add('opening','resting');
-      const demoTime=url.searchParams.get('demoTime')||'';
-      home.querySelector('time').textContent = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(demoTime) ? demoTime : phoneClock(); };
+    if (!plain) { frame.src = url.href; return; }
+
+    const demoTime = url.searchParams.get('demoTime') || '';
+    home.querySelector('time').textContent = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(demoTime) ? demoTime : phoneClock();
+    home.hidden = false;
+    frame.hidden = true;
+    scene.classList.add('opening','resting');
+
+    // The first rendered app screen, including the language picker, is enough to open the phone.
+    // The load event also covers a cached child that doesn't send a ready message.
+    let retryTimer;
+    const label = icon.querySelector('span');
+    const reveal = () => {
+      if (home.hidden || !frame.contentDocument?.getElementById('root')?.firstElementChild) return;
+      clearTimeout(retryTimer);
+      icon.removeAttribute('aria-busy');
+      home.hidden = true;
+      frame.hidden = false;
+      scene.classList.remove('resting','opening');
+      reflect();
+      fit();
+    };
+    const open = () => {
+      if (home.hidden || icon.disabled) return;
+      icon.disabled = true;
+      icon.setAttribute('aria-busy','true');
+      label.textContent = 'PLAY JEJU';
+      home.classList.add('go');
+      retryTimer = setTimeout(() => {
+        reveal();
+        if (home.hidden) return;
+        icon.disabled = false;
+        icon.removeAttribute('aria-busy');
+        home.classList.remove('go');
+        const lang = url.searchParams.get('lang') || document.documentElement.lang;
+        const retry = typeof PJWords92 !== 'undefined' && PJWords92.retry[languages.indexOf(lang)];
+        label.textContent = '↻ ' + (retry || 'Retry');
+      }, 12000);
+      frame.src = url.href;
+    };
+    frame.addEventListener('load', reveal);
     addEventListener('message', e => {
-      if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data?.pjOpening) return;
-      const m = e.data.pjOpening; if (m.startsWith('show') || m.startsWith('skip') || m === 'end') { frame.hidden = false; home.hidden = true; scene.classList.remove('resting'); }
-      scene.classList.toggle('opening', m.startsWith('show'));
+      if (e.origin === location.origin && e.source === frame.contentWindow && e.data?.pjReady === true) reveal();
     });
     icon.onclick = open;
-    if (plain) rest(); else frame.src = url.href;
     room.addEventListener('change', e => {
       if (!e.matches && !home.hidden && !icon.disabled) open();
     });
