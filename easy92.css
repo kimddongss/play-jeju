@@ -97,3 +97,25 @@ html[data-text] #root#root.web #body:not(.help){padding-bottom:calc(134px + env(
 #root#root.web .eventMore92 svg{width:18px;height:18px}
 #root#root.web .edit92{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;color:var(--soft);font-size:13px}
 #root#root.web .edit92 button{color:var(--link);border:none;background:none;font:inherit;font-weight:700;min-height:36px;margin-left:auto}
+/* Long official titles stay readable in the confirmation and the saved timeline. */
+#root#root.web .eventName92,#root#root.web .own79 button[data-ed79]>b{display:block;height:auto;max-height:none;white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:keep-all;text-overflow:clip;line-height:1.4;-webkit-line-clamp:unset}
+#root#root.web .eventName92{font-size:16px;font-weight:750;padding:11px 14px;margin:8px 0;background:var(--wash);border-radius:14px}
+#root#root.web .source92{min-width:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere;align-content:center;color:var(--soft)}
+#root#root.web .sheet>div:has(>.eventName92)::before{display:none}
+#root#root.web .sheet>div:has(>.eventName92){grid-auto-rows:max-content;overflow-y:auto}
+#root#root.web .next92 h1>button span{min-width:0;white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+#root#root.web .web-list .own79 button{min-width:0}
+@media(max-height:730px) and (max-width:700px){
+ #root#root.web .feature.day-hero.ai-hero .feature-copy{gap:6px;padding-block:12px}
+ #root#root.web .ai-hero .course92 .course78 li{min-height:42px}
+ #root#root.web .ai-hero .course92 .course78 li>button{padding-block:3px;min-height:44px}
+ #root#root.web .feature-copy .go92{margin-top:6px}
+}
+@media(max-height:670px) and (max-width:700px){
+ #root#root.web .feature.day-hero.ai-hero{--scene:85px}
+ #root#root.web .feature.day-hero.ai-hero .feature-copy{gap:5px;padding-block:10px}
+ #root#root.web .feature-copy .course92 .title92{min-height:34px}
+ #root#root.web .feature-copy .course92 .plan-notes81{margin:0}
+ #root#root.web .feature-copy .course92 .go92{margin-top:4px}
+ #root#root.web .feature-copy .course92 .go92>*{min-height:44px;padding-block:9px}
+}

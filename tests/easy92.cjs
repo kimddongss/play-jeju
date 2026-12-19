@@ -58,6 +58,13 @@ test('Wi-Fi lookup works locally and never invents coordinates or a signal',()=>
  const a=app.nearby(d,'',[33.5567,126.7951],dist);
  assert.equal(a.ko,'월정해수욕장 샤워탈의장');assert.ok(a.ap&&a.distance<.5)
 });
+test('long event names stay intact and a name shared by multiple Wi-Fi sites keeps each address',()=>{
+ const h=read('index.html');
+ assert.match(h,/n:e\.title,at,len:45/);
+ assert.match(h,/n:n\.slice\(0,e\.eid92\?199:40\)/);
+ const sites={venues:[['공원','제주시 A'],['공원','제주시 A'],['공원','제주시 B']]};
+ assert.equal(app.search(sites,'공원').length,2)
+});
 test('feed normalizes Korean dates and rejects unrelated, paid and malformed records',async()=>{
  const {event,handler}=await import('../supabase/functions/jeju-culture/index.ts');
  const input={name:'전시',time:'11:00~15:00',addr1:e.address,category:'010',seq:'7',start:Date.parse('2026-12-19T15:00:00Z'),end:Date.parse('2026-12-31T14:00:00Z'),x:33.5,y:126.4,locTag:'IN',payTag:'FREE'};

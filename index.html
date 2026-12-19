@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="92-easy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="92-easy.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,19 +277,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=92-easy">
+<link rel="stylesheet" href="./shape.css?v=92-easy.1">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=92-easy">
+<link rel="stylesheet" href="./journey79.css?v=92-easy.1">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=92-easy">
-<link rel="stylesheet" href="./ux83.css?v=92-easy">
+<link rel="stylesheet" href="./local86.css?v=92-easy.1">
+<link rel="stylesheet" href="./ux83.css?v=92-easy.1">
 
-<link rel="stylesheet" href="./arrival89.css?v=92-easy">
-<link rel="stylesheet" href="./village91.css?v=92-easy">
-<link rel="stylesheet" href="./arrival90.css?v=92-easy">
-<link rel="stylesheet" href="./easy92.css?v=92-easy">
+<link rel="stylesheet" href="./arrival89.css?v=92-easy.1">
+<link rel="stylesheet" href="./village91.css?v=92-easy.1">
+<link rel="stylesheet" href="./arrival90.css?v=92-easy.1">
+<link rel="stylesheet" href="./easy92.css?v=92-easy.1">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -366,19 +366,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=92-easy"></script>
-<script src="./arrival89.js?v=92-easy"></script>
-<script src="./words90.js?v=92-easy"></script>
-<script src="./words92.js?v=92-easy"></script>
-<script src="./island92.js?v=92-easy"></script>
-<script src="./village91.js?v=92-easy"></script>
-<script src="./arrival90.js?v=92-easy"></script>
+<script src="./words79.js?v=92-easy.1"></script>
+<script src="./arrival89.js?v=92-easy.1"></script>
+<script src="./words90.js?v=92-easy.1"></script>
+<script src="./words92.js?v=92-easy.1"></script>
+<script src="./island92.js?v=92-easy.1"></script>
+<script src="./village91.js?v=92-easy.1"></script>
+<script src="./arrival90.js?v=92-easy.1"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=92-easy"></script>
-<script src="./device.js?v=92-easy"></script>
+<script src="./local86.js?v=92-easy.1"></script>
+<script src="./device.js?v=92-easy.1"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -1684,7 +1684,7 @@ function focus92(m){
  const exact=air||stay&&S.lodge||Number.isInteger(i)&&real(i)||PJNearby92.coord(s.o?.xy92);
  const late=!active&&(mins<0||prev.e>leave),name=stay?stayLabel89():air?airSpot79().name:s.name;
  const label=stay||air?s.name:active?w92('now'):w92('next');
- const status=safety?(safety==='flight'?w80('flight'):safety==='halla'?stop78(i):w92('bad')):ferry?ux78('checkFerry89'):late?w92('late'):active?w92('now'):!drive?'':mins<=0?w92('go'):mins<=60&&tripDate()===today78()?w92('leave',mins):w92('depart',hm(leave));
+ const status=safety?(safety==='flight'?w80('flight'):safety==='halla'?stop78(i):w92('bad')):ferry?ux78('checkFerry89'):late?w92('late'):active?w92('now'):!drive?label:mins<=0?w92('go'):mins<=60&&tripDate()===today78()?w92('leave',mins):w92('depart',hm(leave));
  const note=active?hm(s.t)+' – '+hm(s.e):[drive&&!ferry&&!active&&!safety&&leave>=0&&mins>=0&&mins<=60?w92('depart',hm(leave)):'',drive&&!ferry?ux78('estCar89',drive):'',flight?ux78('target84',hm(s.t-s.pad)):''].filter(Boolean).join(' · ');
  const mapkey=stay&&S.lodge?'stay':Number.isInteger(i)&&real(i)?String(i):'';
  const primary=safety||ferry?mainBtn92('data-tab="my"',w92('check')):approx?mainBtn92('data-tab="stay"',ux78('rStay')):exact&&!active?outside89(directions92(s.spot),say4('dir'),'btn prime92'):mainBtn92(tag,(s.o||Number.isInteger(i))?w92('check'):ux78('mySched'));
@@ -1702,7 +1702,7 @@ function course92(land,m){
  const set=plans[choice92]?.set||[],route=land?journey89(set):null;
  const first=route?strip89(route,set):'',map=mapBtn90(geoList90(route,set));
  if(!set.length)return first?first+map:`<div class="empty92"><p>${m.r?ux78('noCourse84'):empty78()}</p>${mainBtn92('data-tab="my"',ux78('mySched'))}</div>`;
- const price=cost(set)>0?money(cost(set)):'';
+ const total=cost(set),price=total==null?'':money(total);
  return first+`<section class="course92"><div class="title92"><h2>${say4('plan')}</h2>${plans.length>1?`<button data-choice92="next">${w92('other')} ${choice92+1}/${plans.length} ${ic('chevron')}</button>`:''}</div>
   ${courseRows78(set,route)}
   <div class="plan-notes81">${courseWarning81(set)}<div class="cost78">${price?esc(price)+' · ':''}${say4('photoNote')}</div></div>
@@ -1715,15 +1715,16 @@ function homeFocus92(){
  let top=land?head89():day92()+(isIn79()&&beforeHotel89()?`<div class="edit92">${time89(S.trip.at)} ${landTitle90()} ${edit89()}</div>`:'');
  if(!s||now>=s.t&&s.due)return top+`<p>${w92('done')}</p>`+mainBtn92('data-tab="my"',ux78('mySched'));
  if(land){
-  if(safety)return top+mainBtn92('data-tab="my"',w92('check'));
+  if(safety)return top+focus92(m);
   if(fixed)return top+strip89(journey89())+mainBtn92('data-tab="my"',ux78('mySched'));
   if(journey89().legs.some(g=>g.clash&&(g.s.q||g.s.o||g.s.m)))return top+strip89(journey89())+mainBtn92('data-tab="my"',w92('check'));
   const bags=stage79()===1&&checkAt89()-Math.max(now,readyAt89())>60?fold92(ux78('bagQ'),stageCard79()):'';
   return top+course92(true,m)+bags
  }
  if(fixed||urgent&&!c||flight&&urgent||s.k79==='checkin'||urgent&&['takeAir','takeStay','dropStay','dropAir'].includes(s.k79)||r&&now>=r.until)return top+focus92(m)+(r&&now<c.e?fold92(ux78('bagPlan84'),bagPicker84(L,true)):'');
+ if(c&&now<c.t&&s===c&&String(c.spot.xy)!==String(m.prev.spot.xy))return top+focus92(m);
  if(c&&now<c.t){
-  const from=Math.max(planFrom79(),m.prev.e),can=s===c&&breakfast83(from,c.t,L).length;
+  const from=Math.max(planFrom79(),m.prev.e),can=s===c&&String(c.spot.xy)===String(m.prev.spot.xy)&&breakfast83(from,c.t,L).length;
   return top+`<div class="next92"><div class="badge92">${stayLabel89()}</div><h1>${time89(c.t)} ${c.name}</h1>
    ${can?`<p>${u83('pad')}</p>`+mainBtn92(`data-gap79="${from}|${c.t}"`,u83('am')):mainBtn92('data-tab="my"',ux78('mySched'))}</div>`+fold92(ux78('bagPlan84')+(r.key?' · '+ux78(r.key+'84'):''),bagPicker84(L,true)+(r.key&&r.room&&!conflict84(L,r)?course92(false,m):''))
  }
@@ -1738,7 +1739,7 @@ function context92(){
  if(held90())return '';
  const m=moment92(),{L,s,now,r,c,urgent,safety}=m;
  if(!s||safety||urgent||now>=s.t||c&&now<c.e||r&&(!r.key||!r.room||conflict84(L,r)))return '';
- const gap=windows92(m)[0],rain=skyNow()==='rain',delayed=(S.trip.flight90?.status==='delayed'||S.trip.flight90?.at>S.trip.flight90?.scheduled)&&isIn79();
+ const gap=windows92(m).find(g=>g.to===s.t),rain=skyNow()==='rain',delayed=(S.trip.flight90?.status==='delayed'||S.trip.flight90?.at>S.trip.flight90?.scheduled)&&isIn79();
  const show=gap&&(rain||delayed||m.fixed&&gap.end-gap.start>=100&&gap.end-gap.start<=240);
  return (show?`<div data-events-slot92="home"></div>`:'')+(m.fixed&&gap?fold92(w92('free'),`<button class="btn o" data-gap79="${gap.start}|${gap.to}">${hm(gap.start)} – ${hm(gap.end)} ${ic('forward')}</button>`,'sch'):'')
 }
@@ -1822,7 +1823,7 @@ function review92(token){
  if(!e||S.own.some(o=>o.eid92===id))return fail80('conflict');
  const win=PJNearby92.windowFor(e,tripDate());
  if(!win?.length||!Number.isInteger(at))return fail80('conflict');
- ed79={k:'o'+Date.now().toString(36),n:e.title.slice(0,40),at,len:45,w:'',addr:e.address,xy92:e.xy,eid92:e.id,window92:win,eventDay92:tripDate()};
+ ed79={k:'o'+Date.now().toString(36),n:e.title,at,len:45,w:'',addr:e.address,xy92:e.xy,eid92:e.id,window92:win,eventDay92:tripDate()};
  if(check79(at).block){ed79=null;return fail80('conflict')}
  edSheet79()
 }
@@ -1850,15 +1851,15 @@ async function fillWifi92(el,name,xy){
  el.innerHTML=fold92(w92(x.same?'wifi':'wifiNear')+(x.same?'':' · '+km91(x.distance)),`<p>${loc}</p>${x.addr?`<p lang="ko">${esc(x.addr)}</p>`:''}${x.same?'':`<small>${w92('distance')} ${km91(x.distance)}</small>`}${wifiNote92(x.ap)}`,'wifi92')
 }
 let directory92=null;
-function wifiFind92(term){
+function wifiFind92(term,visible=20){
  const host=$('wifiResults92');if(!host||!directory92)return;
  const list=PJNearby92.search(directory92,term);
  if(!term.trim()){host.innerHTML=`<p>${w92('airport')}</p>`;return}
- host.innerHTML=list.length?`<p>${list.length===1&&S.lang===1?'1 place':say4('count',{n:list.length})}</p>`+list.slice(0,20).map(([ko,addr,,en,y,x])=>{
+ host.innerHTML=list.length?`<p>${list.length===1&&S.lang===1?'1 place':say4('count',{n:list.length})}</p>`+list.slice(0,visible).map(([ko,addr,,en,y,x])=>{
   const link=PJNearby92.coord([y,x])?directions92({ko,xy:[y,x]}):'https://map.kakao.com/link/search/'+encodeURIComponent(addr||ko);
   const title=ko==='제주국제공항'?w92('airport'):S.lang&&en?en:ko;
   return `<article>${outside89(link,esc(title))}<p lang="ko">${esc(addr)}</p></article>`
- }).join(''):`<p>${say4('findNone')}</p>`
+ }).join('')+(list.length>visible?`<button type="button" class="btn o" data-wifi-more92="${visible+20}">${say4('more30',{n:list.length-visible})}</button>`:''):`<p>${say4('findNone')}</p>`
 }
 async function wifiSheet92(){
  over(`<div class="sheet92"><h2>${w92('wifi')}</h2><label class="wifiSearch92">${ic('find')}<input type="search" id="wifiFind92" maxlength="60" autocomplete="off" aria-label="${w92('search')}" placeholder="${w92('search')}"></label>${wifiNote92()}<div id="wifiResults92" aria-live="polite">${ST('loading')}</div></div>`);
@@ -1871,6 +1872,7 @@ function click92(x){
  if(x.choice92){choice92++;draw();const button=document.querySelector('[data-choice92]'),fold=button?.closest('details');if(fold)fold.open=true;button?.focus({preventScroll:true});return true}
  if(x.events92){eventSheet92();return true}
  if(x.event92){review92(x.event92);return true}
+ if(x.wifiMore92){wifiFind92($('wifiFind92').value,+x.wifiMore92);return true}
  if(x.wifi92){wifiSheet92();return true}
  return false
 }
@@ -2772,7 +2774,7 @@ function nearest79(at){for(let n=10;n<1440;n+=10)for(const x of[at+n,at-n])if(x>
 function edSheet79(focus){
  const e=ed79,q=edPlan79(),k=check79(e.at),near=k.block?nearest79(e.at):undefined;
  const was=$('own-n');if(was)e.n=was.value;hush79();
- over(`<h2>${q?p(PL[q.i][0]):ux78(e.old?'reschedule':'self')}</h2>${q?'':`<label class="field-line"><span>${ux78('ownName')}</span><input id="own-n" maxlength="40" autocomplete="off" placeholder="${ux78('ownPh')}" value="${esc(e.n)}"></label>`}
+ over(`<h2>${q?p(PL[q.i][0]):e.eid92?w92('events'):ux78(e.old?'reschedule':'self')}</h2>${q?'':e.eid92?`<div class="eventName92" lang="ko">${esc(e.n)}</div><input type="hidden" id="own-n" value="${esc(e.n)}">`:`<label class="field-line"><span>${ux78('ownName')}</span><input id="own-n" maxlength="40" autocomplete="off" placeholder="${ux78('ownPh')}" value="${esc(e.n)}"></label>`}
   <div class="time79 exact83"><button type="button" class="btn o" data-shift79="-10" ${e.at<10?'disabled':''}>−${t('min',{n:10})}</button><label><span>${ux78('ownAt')}</span><input type="time" id="ed-t" step="60" required value="${hm(e.at)}"></label><button type="button" class="btn o" data-shift79="10" ${e.at>1429?'disabled':''}>+${t('min',{n:10})}</button></div>
   ${q?'':`<div class="two"><label class="field-line"><span>${u83('end')}</span><input type="time" step="60" id="ed-l" required value="${e.len>0&&e.at+e.len<1440?hm(e.at+e.len):''}"></label>${e.eid92?`<div class="source92"><span>${md78()}</span>${outside89(PJNearby92.link(e.eid92),w92('info'))}</div>`:`<label class="field-line"><span>${ux78('ownWhere')}</span><select id="ed-w">${opt([['',ux78('ownNo')],['stay',p(SPOT.stay)],['air',p(SPOT.air)],...Object.keys(AREA).map(a=>[a,areaName(a)])],e.w)}</select></label>`}</div>
   ${e.eid92?`<p class="sm">${w92('confirm')}</p>`:`<label class="field-line"><span>${u83('address')}</span><input type="search" id="own-place" autocomplete="off" maxlength="70" value="${Number.isInteger(e.place)&&PL[e.place]?esc(p(PL[e.place][0])):''}"></label>
@@ -2905,7 +2907,7 @@ const ACTS79={
   const e=ed79,q=edPlan79();if(!e||check79(e.at).block)return;
   if(q){if(!enter(q.i,e.at))return}
   else{const oldOwn=S.own,n=$('own-n').value.trim();if(!n){$('ed-note').textContent=ux78('ownNeed');$('ed-note').className='pick-note is-no';$('own-n').focus();return}
-   S.own=[...S.own.filter(o=>o.id!==e.k),{id:e.k,n:n.slice(0,40),at:e.at,len:e.len,w:e.w,addr:($('own-addr')?.value||'').trim().slice(0,120),place:e.place,...eventMeta92(e)}].sort((a,b)=>a.at-b.at);
+   S.own=[...S.own.filter(o=>o.id!==e.k),{id:e.k,n:n.slice(0,e.eid92?199:40),at:e.at,len:e.len,w:e.w,addr:($('own-addr')?.value||'').trim().slice(0,120),place:e.place,...eventMeta92(e)}].sort((a,b)=>a.at-b.at);
    if(!rememberPlan()){S.own=oldOwn;return fail80()}}
   ed79=null;shut();if(q)rememberPlan();showToast(e.old?ux78('moved79',hm(e.at)):ux78('added79'))
  },

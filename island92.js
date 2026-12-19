@@ -83,7 +83,7 @@ const PJNearby92=(()=>{
   if(!d||!q)return [];
   const seen=new Set();
   return d.venues.filter(([n,a,c,en])=>{
-   const k=simplify(n);if(seen.has(k)||!simplify([n,a,c,en,n==='제주국제공항'?'CJU Jeju Airport':''].join(' ')).includes(q))return false;
+   const k=simplify(n)+'|'+simplify(a);if(seen.has(k)||!simplify([n,a,c,en,n==='제주국제공항'?'CJU Jeju Airport':''].join(' ')).includes(q))return false;
    seen.add(k);return true
   }).sort((a,b)=>Number(simplify(b[0])===q)-Number(simplify(a[0])===q))
  }
