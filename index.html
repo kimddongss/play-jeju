@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="89-arrival.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="90-flight"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,16 +277,18 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=89-arrival.1">
+<link rel="stylesheet" href="./shape.css?v=90-flight">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./opening.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=89-arrival.1">
+<link rel="stylesheet" href="./journey79.css?v=90-flight">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=89-arrival.1">
-<link rel="stylesheet" href="./ux83.css?v=89-arrival.1">
-<link rel="stylesheet" href="./arrival89.css?v=89-arrival.1">
+<link rel="stylesheet" href="./local86.css?v=90-flight">
+<link rel="stylesheet" href="./ux83.css?v=90-flight">
+
+<link rel="stylesheet" href="./arrival89.css?v=90-flight">
+<link rel="stylesheet" href="./arrival90.css?v=90-flight">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -364,14 +366,16 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=89-arrival.1"></script>
-<script src="./arrival89.js?v=89-arrival.1"></script>
+<script src="./words79.js?v=90-flight"></script>
+<script src="./arrival89.js?v=90-flight"></script>
+<script src="./words90.js?v=90-flight"></script>
+<script src="./arrival90.js?v=90-flight"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=89-arrival.1"></script>
-<script src="./device.js?v=89-arrival.1"></script>
+<script src="./local86.js?v=90-flight"></script>
+<script src="./device.js?v=90-flight"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -1440,6 +1444,7 @@ function outCourses84(from=0,to=1440,limit=3,L=stops()){
  return courses
 }
 function aiPlans(){
+ if(held90())return [];
  if(isOut79())return outCourses84();
  const out=[],kinds=new Set(),fed=new Set(),ids=S.plans.length?[]:S.first.map(byName).filter(i=>i>0);
  // A visit type opens with its own course, as long as the weather and the hours still allow it.
@@ -1486,7 +1491,7 @@ const courseWarning81=set=>set.some(q=>atSea(q.i))?`<small class="waves78">${ux7
 function aiSlide(q,k,n,copy){
  const {set}=q,w=money(cost(set)),route=beforeHotel89()?journey89(set):null;
  return `<article class="ai-slide" role="group" aria-label="${k+1} / ${n}" ${copy?'aria-hidden="true" inert':''}>
-  <div class="ai-mid">${route?strip89(route,set)+'<h2 class="courseTitle89">'+say4('plan')+'</h2>':''}${courseRows78(set,route)}
+  <div class="ai-mid">${route?strip89(route,set)+courseTitle90(route,set):''}${courseRows78(set,route)}
    ${homeNearby86(set)}<div class="plan-notes81">${courseWarning81(set)}<div class="cost78">${w?esc(w)+' · ':''}${say4('photoNote')}</div></div>
   </div>${setBtn(set)}</article>`
 }
@@ -1541,10 +1546,10 @@ function aiRolling(){
 }
 // What comes next in the plan, and how long the day is free.
 function aiHead(){
- if(beforeHotel89())return head89();
+ if(held90()||beforeHotel89())return head89();
  const k=stage79(),today=tripDate()===today78(),late=S.late79===tripDate();
- const clock=today?ux78('demoClock',hm(clock79())):ux78('dayN',dayNo79(tripDate()))+' · '+md79(tripDate());
- const shortClock=today?['시연','Demo','สาธิต','デモ','演示','演示','Mô phỏng','Demo','Démo'][S.lang]+' '+hm(clock79()):clock;
+ const clock=today?(hasClock90()?hm(clock79())+' KST':ux78('demoClock',hm(clock79()))):ux78('dayN',dayNo79(tripDate()))+' · '+md79(tripDate());
+ const shortClock=today&&!hasClock90()?['시연','Demo','สาธิต','デモ','演示','演示','Mô phỏng','Demo','Démo'][S.lang]+' '+hm(clock79()):clock;
  const stage=today||k===0?'<span class="phase81">'+ux78('st'+k)+'</span>':'';
  let summary=late?ux78('nextDay'):stageHead79(k),action='tripInfo';
  if(!summary){
@@ -1579,10 +1584,10 @@ function nowCard(){
  const coast=skyArt('haru-coast'),pose=skyArt('haru-travel'),out=isOut79()?stops():null;
  const visual=`<div class="match-visual ${coast==='haru-coast'?'sky-'+skyNow():''}" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="./assets/identity/${coast}.webp?v=${appRelease}">${art('coast-view','cover')}</picture><span class="haru-field">${haru(pose.slice(5))}</span></div>`,roll=aiRoll();
  const r=out&&route84(out);
- const empty=roll?'':!r?empty78():r.room&&nowAt()<r.until&&!conflict84(out,r)?ux78('noCourse84'):'';
+ const empty=held90()||roll?'':!r?empty78():r.room&&nowAt()<r.until&&!conflict84(out,r)?ux78('noCourse84'):'';
  return `<section class="feature day-hero ai-hero">${visual}${skyNow()?`<button type="button" class="haru-tip" data-a="sky" aria-label="${say4('skyT')}: ${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}"><b>${ic('wx'+skyNow())}${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}${S.month?`<i>${S.lang&&[1,7,8].includes(S.lang)?cap(monthName()):S.lang===2?'เดือน '+S.month:S.lang===6?'Tháng '+S.month:S.month+(S.lang?'月':'월')}</i>`:''}</b><span>${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span></button>`:skyState==='loading'?`<span class="haru-tip"><b>${ux78('pendingSky')}</b></span>`:''}<div class="feature-copy">${aiHead()}
   ${out?bagPicker84(out,true):''}
-  ${!roll&&beforeHotel89()?`<div class="empty89">${strip89(journey89())}</div>`:''}${roll||`<div class="ai-full">${empty?`<p>${empty}</p>`:''}${dayControl78()}<button type="button" class="btn" data-tab="my">${ux78('mySched')}</button></div>`}</div></section>`
+  ${!roll&&!held90()&&beforeHotel89()?`<div class="empty89">${strip89(journey89())}${mapBtn90(geoList90(journey89(),[]))}</div>`:''}${roll||`<div class="ai-full">${empty?`<p>${empty}</p>`:''}${dayControl78()}<button type="button" class="btn" data-tab="my">${ux78('mySched')}</button></div>`}</div></section>`
 }
 const tour=i=>i?{n:p(TN[i].n),sp:TN[i].sp,type:TN[i].type,g:parse(TN[i].raw).map((m,k)=>({...m,i:k,t:mi(m.h)}))}:{n:esc(nm(S.ev.name)),sp:'lax',type:S.type,g:good().map((m,k)=>({...m,i:k,t:mi(m.h)}))};
 const gst=(m,i)=>i?'soon':stat(m);
@@ -1928,9 +1933,10 @@ function readTrip79(v){
  if(!ok)return trip79();
  const T={a:v.a,d:v.d,at:v.at,dt:v.dt,inT:v.inT,outT:v.outT,exitM:flight89.buffer(v),bag:['stay','air','carry'].includes(v.bag)?v.bag:'',bag2:['stay','air','carry'].includes(v.bag2)?v.bag2:'',auto:isDay79(v.auto)?v.auto:''};
  if(T.auto&&T.auto!==today78()){const n=between79(T.auto,today78());T.a=addDay79(T.a,n);T.d=addDay79(T.d,n);T.auto=today78()}
+ const f=PJFlight90.restore(v);if(f&&f.date===T.a){T.flight90=f;T.auto=''}
  return T.d<today78()?trip79():T
 }
-const clock79=()=>demo78?mi(demo78):S.clock??CLOCK79;
+const clock79=()=>hasClock90()?mi(seoul78().slice(11,16)):demo78?mi(demo78):S.clock??CLOCK79;
 const tripDays79=()=>Array.from({length:between79(S.trip.a,S.trip.d)+1},(_,k)=>addDay79(S.trip.a,k));
 const openDays79=()=>tripDays79().filter(x=>x>=today78());
 const firstDay79=()=>openDays79()[0]||today78();
@@ -1987,6 +1993,141 @@ const ownSpot79=(w,i)=>Number.isInteger(i)&&PL[i]?placeSpot(i):w==='stay'?staySp
 const ownStops79=()=>(S.own||[]).map(o=>({t:o.at,e:o.at+o.len,pad:0,spot:ownSpot79(o.w,o.place),name:esc(o.n),o}));
 
 /* Jeju Airport arrival. The day timeline, visible recommendation and its directions share the same stops. */
+const live90=PJFlight90;
+const query90=data=>live90.request(HARU_API,HARU_PASS,data);
+const held90=()=>isIn79()&&live90.hold(S.trip.flight90);
+const hasClock90=()=>S.trip?.flight90?.checked&&today78()===S.trip.a;
+const landTitle90=()=>ux78(S.trip.flight90?.status==='landed'?'landed90':'landETA89');
+const checkTime90=f=>ux78('checked90',new Date(f.checked+32400000).toISOString().slice(11,16));
+const label90=f=>f.status==='tight'?ux78('conflict89'):live90.hold(f)?ux78(f.status+'90'):f.status==='pending'?ux78('manual90'):f.at>f.scheduled?ux78('delay90',f.at-f.scheduled):f.status==='landed'?ux78('landed90'):ux78('landETA89');
+let draft90,checking90=0,polling90=false,tryAfter90=0,miss90='';
+function status90(f){
+ if(!f)return '';
+ const old=f.status!=='pending'&&miss90===f.date+f.no||(f.checked&&f.status!=='landed'&&Date.now()-f.checked>600000);
+ const delay=f.status==='pending'||f.at>f.scheduled||live90.hold(f);
+ return `<p class="flightState90${old||delay?' warn90':''}">${[f.no,delay?label90(f):'',f.checked?checkTime90(f):''].filter(Boolean).join(' · ')}${old?' · '+ux78('retry90'):''}</p>`
+}
+function flightInput90(){
+ const f=draft90;
+ return `<label for="number90">${ux78('airNo90')}</label>
+ <div class="lookup90"><input id="number90" type="text" lang="en" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="7C151" value="${f?.no||''}">
+ <button type="button" data-flight90="find">${ux78('check90')}</button></div>
+ <p id="result90" role="status">${f?statusLine90(f):ux78('lookup90')}</p>
+ <button type="button" data-flight90="clear" ${f?'':'hidden'}>${ux78('unlink90')}</button>`
+}
+function statusLine90(f){
+ if(f.status==='pending')return ux78(f.date===today78()?'manual89':'date90');
+ return [f.no,f.scheduled!==null&&f.at!==null&&f.scheduled!==f.at?hm(f.scheduled)+' → '+hm(f.at):f.at!==null?hm(f.at):'',label90(f),checkTime90(f)].filter(Boolean).join(' · ')+(live90.hold(f)?' '+ux78('pause90'):'')
+}
+function updateInput90(msg,warn=false){
+ const el=$('result90');if(!el)return;
+ el.textContent=msg;el.className=warn?'warn90':'';
+ const o=$('ov');
+ o.querySelector('[data-flight90="clear"]').hidden=!draft90;
+ o.querySelector('[data-flight90="find"]').disabled=!!checking90;
+ o.querySelector('[data-a="commitAir89"]').disabled=!!checking90;
+ $('auto90').hidden=!draft90||draft90.status==='landed'||draft90.status==='pending'&&msg===ux78('config90');
+ $('airAt89').readOnly=!!draft90&&draft90.status!=='pending';
+ previewAir89()
+}
+let serial90=0;
+function clearFlight90(alsoNo=true){
+ ++serial90;checking90=0;draft90=null;if(alsoNo)$('number90').value='';
+ updateInput90(ux78(alsoNo?'manual89':'lookup90'))
+}
+async function findFlight90(){
+ const el=$('number90'),no=live90.clean(el?.value),date=$('airDate89')?.value;
+ if(!el||checking90)return;
+ if(!live90.valid(no)){updateInput90(ux78('invalid90'),true);el.focus();return}
+ if(!isDay79(date)||date<today78()||date>addDay79(today78(),365)){updateInput90(ux78('editFail89'),true);return}
+ el.value=no;
+ const token=checking90=++serial90;
+ updateInput90(ux78('busy90'));
+ const answer=date===today78()?await query90({action:'flight',date,no}):{error:'date'};
+ if(token!==serial90||el!==$('number90')||no!==live90.clean(el.value)||date!==$('airDate89')?.value)return;
+ checking90=0;
+ const f=live90.checked(answer,no,date);
+ if(!f){
+  const code=answer?.error,why=['config','date'].includes(code)?code+'90':['missing','ambiguous'].includes(code)?'missing90':'retry90';
+  if(!draft90||draft90.date!==date||draft90.no!==no)draft90={no,date,status:'pending'};
+  updateInput90(ux78(why),true);return
+ }
+ draft90=f;
+ if(f.at!==null)$('airAt89').value=hm(f.at);
+ updateInput90(statusLine90(f),live90.hold(f))
+}
+function installFlight90(T){
+ // Write only the profile. Never move, cancel, or re-send a saved booking in the background.
+ if(!PJBook.commit({'pj-me':{...meNow(),trip:T}})){fail80();return false}
+ S.trip=T;aiAt=0;placeMemo.key='';mview={};S.late79='';tryAfter90=0;miss90='';
+ draw();return true
+}
+const idle90=()=>entered78&&S.view!=='org'&&!document.hidden&&!pvOpen&&!S.chat&&S.ask<0&&!$('ov')?.innerHTML&&!document.querySelector('dialog[open]')&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName);
+async function refresh90(){
+ const T=S.trip,f=T?.flight90;
+ if(!f||f.date!==today78()||f.date!==T.a||f.status==='landed'||polling90||Date.now()<Math.max(tryAfter90,(f.checked||0)+180000)||!idle90())return;
+ polling90=true;
+ try{
+  const res=await query90({action:'flight',no:f.no,date:f.date});
+  if(T!==S.trip||T.flight90!==f||today78()!==f.date||!idle90())return;
+  tryAfter90=Date.now()+180000;
+  const next=live90.checked(res,f.no,f.date);
+  if(!next||next.checked<=(f.checked||0)){
+   miss90=f.date+f.no;
+   if(res?.error==='config')tryAfter90=Date.now()+900000;
+   if(isIn79())draw();
+   return
+  }
+  const clash=T.d===T.a&&next.at!==null&&next.at+flight89.buffer(T)>T.dt-PAD.flight;
+  if(clash)next.status='tight'
+  const at=next.at??T.at;
+  const changed=f.status!==next.status||at!==T.at;
+  if(installFlight90({...T,at,flight90:next})&&changed&&isIn79())showToast(live90.hold(next)?ux78('pause90'):f.no+' · '+(at!==T.at?hm(T.at)+' → '+hm(at):label90(next)))
+ }finally{polling90=false}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh90()});
+addEventListener('focus',()=>refresh90());
+setInterval(refresh90,15000);
+
+function points90(sequence){
+ const rows=sequence.split(',').slice(0,12),out=[];
+ for(const row of rows){
+  const [key,min]=row.split('-'),stay=key==='stay',i=Number(key),h=stay?S.lodge:null;
+  if(stay?!h:!Number.isInteger(i)||!PL[i]||!real(i))continue;
+  const xy=h?h.xy:PXY[i];if(!PJView90.safe(xy)||out.some(v=>v.key===key))continue;
+  const name=h?String(S.lang&&h.en?h.en:h.ko):plain(w86(i)),ko=h?h.ko:koName(i);
+  const addr=h?h.addr:RM[i]?.addr;
+  out.push({key,xy,name,ko,addr,time:min&&Number.isInteger(+min)&&+min>=0&&+min<2880?at89(+min):''})
+ }
+ return out
+}
+function geoList90(route,set){
+ const stops=route?route.legs.map(({s})=>({key:hold89(s.k79)?'stay':s.q?.i??s.o?.place,at:s.t})):set.map(q=>({key:q.i,at:q.at}));
+ return stops.filter(s=>s.key!==undefined&&(s.key==='stay'?S.lodge:real(s.key))).map(s=>s.key+'-'+s.at).join(',')
+}
+const mapBtn90=(seq,cls='')=>seq&&points90(seq).length?`<button type="button" class="openMap90 ${cls}" data-map90="${esc(seq)}">${ic('pin')}${ux78('map90')}</button>`:'';
+function courseTitle90(route,set){
+ const seq=geoList90(route,set);
+ return `<div class="courseBar90"><h2 class="courseTitle89">${say4('plan')}</h2>${mapBtn90(seq)}</div>`
+}
+function mapSheet90(sequence,idx=0){
+ const places=points90(sequence),z=places[idx];if(!z)return;
+ const href='https://map.kakao.com/link/',xy=z.xy.join(',');
+ const road=href+'roadview/'+xy,go=href+'to/'+encodeURIComponent(z.ko)+','+xy;
+ over(`<section class="guide89 geo90" id="geo90">
+  <h2>${ux78('map90')}</h2>
+  ${places.length>1?`<label class="pickPlace90"><select aria-label="${say4('plan')}" id="place90">${places.map((p,j)=>`<option value="${j}" ${j===idx?'selected':''}>${esc((p.time?p.time+' · ':'')+p.name)}</option>`).join('')}</select></label>`:''}
+  <div class="destTitle90">${z.time?`<time>${esc(z.time)}</time>`:''}<b>${esc(z.name)}</b></div>
+  ${z.addr?`<p lang="ko">${esc(z.addr)}</p>`:''}
+  <div class="geoStage90"><div class="mapPane90"></div><div class="panoPane90" hidden></div>
+   <button type="button" hidden class="switch90">${ux78('street90')}</button></div>
+  <p class="mapStatus90" role="status">${ux78('pin90')}</p>
+  <div class="mapLinks90">${outside89(road,'Kakao · '+ux78('street90'),'btn o')}${outside89(go,say4('dir'),'btn')}</div>
+ </section>`);
+ if($('place90'))$('place90').onchange=e=>{mapSheet90(sequence,+e.target.value);$('place90')?.focus({preventScroll:true})};
+ PJView90.mount($('geo90'),z,()=>query90({action:'map'}),k=>k==='map'?say4('map'):ux78(k))
+}
+
 const flight89=PJArrival89,readyAt89=()=>flight89.ready(S.trip);
 const at89=m=>m>=1440?ux78('nextDate89')+' '+hm(m%1440):hm(Math.max(0,m));
 const time89=m=>m>=1440?`<time class="overMid89"><small>${ux78('nextDate89')}</small>${hm(m%1440)}</time>`:`<time>${at89(m)}</time>`;
@@ -2003,11 +2144,14 @@ const clockNote89=()=>`${ux78('allow89',t('min',{n:flight89.buffer(S.trip)}))} �
 const outside89=(url,label,cls='')=>`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 const edit89=()=>`<button type="button" data-a="editAir89">${ux78('timeEdit89')}</button>`;
 function head89(){
- const today=tripDate()===today78();
+ const today=tripDate()===today78(),f=S.trip.flight90,paused=held90();
+ const issue=f&&!paused&&journey89().legs.find(g=>g.clash&&(g.s.q||g.s.o||g.s.m||g.s.due));
  return `<header class="plan81 land89">
-  <div class="date89"><span>${koreaDay89(true)}</span>${today?`<small>${ux78('demo89',hm(clock79()))}</small>`:''}</div>
-  <div class="eta89"><h1>${time89(S.trip.at)} <span>${ux78('landETA89')}</span></h1>${edit89()}</div>
-  <p>${clockNote89()}</p>
+  <div class="date89"><span>${koreaDay89(true)}</span>${today&&!hasClock90()?`<small>${ux78('demo89',hm(clock79()))}</small>`:''}</div>
+  <div class="eta89"><h1>${paused?`<span>${ux78('airNo90')} · ${f.no}</span>`:`${time89(S.trip.at)} <span>${landTitle90()}</span>`}</h1><button type="button" data-a="editAir89">${ux78(f?'timeEdit89':'airSet90')} ${ic('chevron')}</button></div>
+  ${status90(f)}
+  ${paused?`<p class="warn90">${ux78('pause90')}</p>${outside89(flight89.links.flights,ux78('board89')+' · CJU')}`:readyAt89()>=1440?`<p>${ux78('ready89',time89(readyAt89()))}</p>`:''}
+  ${issue?`<button type="button" class="warn90" data-tab="my">${time89(issue.s.t)} ${issue.s.name} · ${ux78('conflict89')} ${ic('chevron')}</button>`:''}
  </header>`
 }
 function journey89(set=[]){
@@ -2040,17 +2184,21 @@ function strip89(route,set=[]){
  const to=`data-air89="${sequence}"`;
  const when=a.atAirport&&s.due?ux78('fly'):a.name;
  const title=isPick?ux78('first89'):a.atAirport?ux78('meet89'):ux78('firstSaved89');
- const media=s.q?`<img width="42" height="42" src="${coursePhoto78(s.q.i)}" alt="">`:ic('chevron');
- return `<div class="leg89">
+ const target=s.q&&!blocked78(s.q.i,s.t)?`data-pl="${s.q.i}"`:to;
+ const short=a.approx?u83('temp')+' · '+s.name:a.label||title;
+ return `<div class="leg89 simple90">
   ${drop?`<div class="bagStep89">${time89(drop.t)} <span>${drop.name} · ${span60(drop.e-drop.t)}</span></div>`:''}
-  ${a.reason?`<p class="caution89">${a.reason}</p>`:timed?`<div class="move89">${time89(leave)}<span>${ux78('exit89')} · ${a.car}</span></div>`:''}
-  <button type="button" class="to89" ${s.q&&!blocked78(s.q.i,s.t)?`data-pl="${s.q.i}"`:to}>
-   ${showTime?time89(s.t):ic('pin')}<span><small>${s.due&&a.atAirport?ux78('target84',at89(start)):title+(a.label?' · '+a.label:'')}</small><b>${when}</b></span>${media}
+  ${a.reason?`<p class="caution89">${a.reason}</p>`:''}
+  <button type="button" class="depart90" ${to} aria-label="${esc((timed?at89(leave)+' · '+ux78('exit89')+' · '+a.car+' · ':'')+ux78('tip89'))}">
+   ${timed?time89(leave):ic('pin')}<span>${timed?ux78('exit89')+' · '+a.car:ux78('tip89')}</span>${ic('chevron')}
   </button>
+  <div class="next90">
+   <button type="button" class="to89" ${target} aria-label="${esc([title,showTime?at89(s.t):'',plain(when),short].join(' · '))}">
+    ${showTime?time89(s.t):ic('pin')}<span><small>${s.due&&a.atAirport?ux78('target84',at89(start)):short}</small><b>${when}</b></span>
+   </button>
+   ${a.approx?`<button type="button" data-tab="stay">${ux78('rStay')}</button>`:a.url&&!a.reason?outside89(a.url,say4('dir')):`<button type="button" ${to}>${ux78('tip89')}</button>`}
+  </div>
   ${a.stale&&!a.reason?`<p class="caution89">${ux78('already89')}</p>`:''}
-  ${timed&&!a.stale?`<p class="gate89">${ux78('pickup89')}</p>`:''}
-  <div class="how89"><button type="button" ${to}>${ux78('tip89')} ${ic('chevron')}</button>
-  ${a.approx?`<button type="button" data-tab="stay">${ux78('rStay')}</button>`:a.url&&!a.reason?outside89(a.url,say4('dir')):''}</div>
  </div>`
 }
 function travelChoices89(){
@@ -2074,7 +2222,7 @@ function waySheet89(sequence){
  over(`<div class="guide89">
   <h2>${ux78('tip89')}</h2>
   <div class="date89"><span>${koreaDay89()}</span>${edit89()}</div>
-  <div class="step89">${time89(S.trip.at)}<div><strong>${ux78('landETA89')}</strong><p>${clockNote89()}</p></div></div>
+  <div class="step89">${time89(S.trip.at)}<div><strong>${landTitle90()}</strong>${status90(S.trip.flight90)}<p>${clockNote89()}</p></div></div>
   ${drop?`<div class="step89">${time89(drop.t)}<div><strong>${drop.name} · ${span60(drop.e-drop.t)}</strong><p>${u83('store')}</p></div></div>`:''}
   ${a.stale&&!a.reason?`<p class="caution89">${ux78('already89')}</p>`:''}
   ${a.reason?`<p class="caution89">${a.reason}</p>`:a.car?`<div class="step89">${time89(g.leave)}<div><strong>${ux78('exit89')}</strong><p>${a.car}</p></div></div>`:''}
@@ -2084,6 +2232,7 @@ function waySheet89(sequence){
   ${a.approx?`<p>${ux78('stayHint89')}</p>`:''}
   ${a.ko?`<div class="dest89"><small>${ux78('driver89')}</small><b lang="ko">${esc(a.ko)}</b>${a.addr?`<span lang="ko">${esc(a.addr)}</span>`:''}</div>`:''}
   ${maps}
+  ${mapBtn90(geoList90({legs},set))}
   ${g.drive>0?travelChoices89():''}
   <details class="terminal89"><summary>${ux78('board89')} ${ic('chevron')}</summary><p>${ux78('airportSteps89')}</p>${outside89(flight89.links.flights,ux78('board89')+' · CJU')}</details>
   ${next?`<h3>${ux78('later89')}</h3><ol>${next}</ol>`:''}
@@ -2094,45 +2243,57 @@ function waySheet89(sequence){
 
 const buffer89=()=>flight89.allowances.map(n=>[String(n),span60(n)]);
 function airEdit89(){
- const T=S.trip;
+ const T=S.trip;draft90=live90.restore(T);checking90=0;++serial90;
  over(`<div class="guide89 edit89"><h2>${ux78('adjust89')}</h2>
-  <p>${ux78('zone89')} · ${ux78('manual89')}</p>
+  <p>${ux78('zone89')} · CJU</p>
   <label>${ux78('arrD')}<input type="date" required id="airDate89" value="${T.a}" min="${T.a<today78()?T.a:today78()}" max="${addDay79(today78(),365)}"></label>
+  ${flightInput90()}
+  <p id="auto90" hidden>${ux78('linked90')}</p>
+  ${outside89(flight89.links.flights,ux78('board89')+' · CJU')}
   <label>${ux78('arrT')}<input type="time" required step="60" id="airAt89" value="${hm(T.at)}"></label>
   <label>${ux78('airportBuffer89')}<select id="airBuffer89">${opt(buffer89(),flight89.buffer(T))}</select></label>
   <div role="status" id="airPreview89">${ux78('ready89',time89(readyAt89()))}</div>
   <button type="button" class="btn" data-a="commitAir89">${w80('apply')}</button>
-  ${outside89(flight89.links.flights,ux78('board89')+' · CJU')}
-  <p>${ux78('airportSteps89')}</p>
-  ${outside89(flight89.links.arrivals,ux78('meet89')+' · CJU')}
- </div>`)
+ </div>`);
+ updateInput90(draft90?statusLine90(draft90):ux78('lookup90'),live90.hold(draft90));
+ $('number90').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();findFlight90()}}
 }
 function readAir89(){
  const T=S.trip,a=$('airDate89')?.value,at=time80($('airAt89')?.value),exitM=Number($('airBuffer89')?.value);
  if(!isDay79(a)||a<today78()&&a!==T.a||a>addDay79(today78(),365)||!Number.isInteger(at)||!flight89.allowances.includes(exitM))return;
  const d=addDay79(a,between79(T.a,T.d));
- return {...T,a,d,at,exitM,auto:''}
+ const next={...T,a,d,at,exitM,auto:''};delete next.flight90;
+ if(draft90&&draft90.date===a&&draft90.no===live90.clean($('number90')?.value)&&(draft90.status==='pending'||draft90.at===at||live90.hold(draft90)))next.flight90=draft90;
+ return next
 }
 function previewAir89(){
  const T=readAir89(),msg=$('airPreview89');if(!msg)return;
+ if(T?.flight90?.status==='tight'&&(T.d!==T.a||flight89.ready(T)<=T.dt-PAD.flight))T.flight90={...T.flight90,status:T.at>T.flight90.scheduled?'delayed':'eta'};
+ if(live90.hold(T?.flight90)){msg.textContent=ux78('pause90');msg.className='caution89';return T}
  const valid=T&&(T.d!==T.a||flight89.ready(T)<=T.dt-PAD.flight);
  msg.textContent=!T?ux78('editFail89'):!valid?ux78('conflict89'):ux78('ready89',at89(flight89.ready(T)));
  msg.className=valid?'':'caution89';return valid?T:null
 }
 for(const evt of ['input','change'])document.addEventListener(evt,e=>{
+ if(e.target.id==='number90'||e.target.id==='airDate89')clearFlight90(false);
  if(['airDate89','airAt89','airBuffer89'].includes(e.target.id))previewAir89()
 });
 function applyAir89(){
+ if(checking90)return;
  const T=previewAir89();if(!T)return;
  const old=S.trip;
+ if($('number90')?.value.trim()&&!T.flight90){findFlight90();return}
  shut();
+ if(T.a===old.a&&(T.flight90||old.flight90)){installFlight90(T);return}
  if(T.a===old.a&&T.at===old.at&&T.exitM===flight89.buffer(old))return;
- changeTrip80(T)
+ tryAfter90=0;miss90='';changeTrip80(T)
 }
 function dayAir89(s){
+ if(held90())return `<li class="fix79 landed89"><b>CJU</b><div>${status90(S.trip.flight90)}<p>${ux78('pause90')}</p>${edit89()}</div></li>`;
  const {first:g}=journey89(),label=g&&!g.s.due?legInfo89(g).name:'';
  return `<li class="fix79 landed89">${time89(s.t)}<div>
-  <button type="button" class="landEdit89" data-a="editAir89"><b>${ux78('landETA89')}</b>${ic('chevron')}</button>
+  <button type="button" class="landEdit89" data-a="editAir89"><b>${landTitle90()}</b>${ic('chevron')}</button>
+  ${status90(S.trip.flight90)}
   <p>${clockNote89()}</p>
   <button type="button" class="route89" data-air89="saved"><span>${ux78('tip89')}${label?`<small>${label}</small>`:''}</span>${ic('forward')}</button>
   ${beforeHotel89()&&(g?.s.k79==='checkin'||g?.s.due)&&aiPlans().length?`<button type="button" class="route89" data-tab="home">${ux78('preflight89')} ${ic('forward')}</button>`:''}
@@ -2196,7 +2357,7 @@ function gap84(L,from,to){
  return `<li class="gap79"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${to}"><b>${ux78(r.key+'Course84')} ${ic('forward')}</b><small>${backBy84(r)}</small></button></div></li>`
 }
 function dayLine79(){
- const L=stops(),checkout=checkout83(L),now=nowAt(),day0=planFrom79();let at=isIn79()?0:day0,spot=isIn79()?airSpot79():staySpot(),h='';
+ const L=stops().filter(s=>!held90()||!s.k79||s.k79==='landed'),checkout=checkout83(L),now=nowAt(),day0=planFrom79();let at=isIn79()?0:day0,spot=isIn79()?airSpot79():staySpot(),h='';
  if(!isIn79()&&tripDate()===today78())h+=`<li class="now"><time>${hm(now)}</time><span>${ux78('now79')}</span></li>`;
  for(const s of L){
   if(s.due&&isIn79()&&!oneDay79()&&s.t<at)continue;
@@ -2208,8 +2369,8 @@ function dayLine79(){
    }
   }else if(checkout){
    if(n>=40)h+=gap84(L,from,s.t)
-  }else if(n>=40&&(at||!isIn79()))h+=`<li class="gap79"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${s.t}"><b>+ ${ux78('fill',span60(n))}</b><small>${ux78('fillS')}</small></button></div></li>`;
-  if(!same&&(at||!isIn79())&&s.k79!=='landed'){
+  }else if(!held90()&&n>=40&&(at||!isIn79()))h+=`<li class="gap79"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${s.t}"><b>+ ${ux78('fill',span60(n))}</b><small>${ux78('fillS')}</small></button></div></li>`;
+  if(!held90()&&!same&&(at||!isIn79())&&s.k79!=='landed'){
    const airport=isIn79()&&String(spot.xy)===String(airSpot79().xy);
    const txt=isIn79()&&leave<at?ux78('conflict89'):isIn79()&&islet(spot.xy)!==islet(s.spot.xy)?ux78('checkFerry89'):isIn79()?(airport?at89(leave)+' '+ux78('exit89'):ux78('rideAt89',at89(leave)))+' · '+ux78('estCar89',go):say4('outAt',{t:hm(Math.max(0,leave))})+' · '+say4('car',{n:go});
    h+=`<li class="free ride"><span>${txt}</span></li>`
@@ -2320,13 +2481,15 @@ function newEd79(from,to){
 /* ---- dates, flight and hours ---- */
 function termBox79(){
  const T=S.trip,time=(k,name)=>`<div class="tripTime83"><label for="trip83-${k}">${ux78(name)}</label><div><button type="button" data-step83="${k}" data-min="-10" aria-label="${ux78(name)} −${t('min',{n:10})}">−10</button><input type="time" required step="60" id="trip83-${k}" data-trip79="${k}" value="${hm(T[k])}" min="${k==='dt'?'06:00':'00:00'}"><button type="button" data-step83="${k}" data-min="10" aria-label="${ux78(name)} +${t('min',{n:10})}">+10</button></div></div>`,day=(k,name,min,max)=>`<label><span>${ux78(name)}</span><input type="date" data-trip79="${k}" min="${min}" max="${max}" value="${T[k]}"></label>`;
- return `<section class="sch my-trip"><h2>${ux78('rTerm')}</h2>${stageBar79()}<div>${day('a','arrD',T.a<today78()?T.a:today78(),addDay79(today78(),365))}${time('at','arrT')}<label class="allow89"><span>${ux78('airportBuffer89')}</span><select data-trip79="exitM">${opt(buffer89(),flight89.buffer(T))}</select><small>${ux78('ready89',time89(readyAt89()))} · ${ux78('zone89')}</small></label>${day('d','depD',T.a>today78()?T.a:today78(),addDay79(T.a,13))}${time('dt','depT')}${time('inT','inT79')}${time('outT','outT79')}</div></section>`
+ return `<section class="sch my-trip"><h2>${ux78('rTerm')}</h2>${stageBar79()}<div>${day('a','arrD',T.a<today78()?T.a:today78(),addDay79(today78(),365))}${time('at','arrT')}<div class="termFlight90"><button type="button" data-a="editAir89">${ux78('airSet90')} ${ic('chevron')}</button>${status90(T.flight90)}</div><label class="allow89"><span>${ux78('airportBuffer89')}</span><select data-trip79="exitM">${opt(buffer89(),flight89.buffer(T))}</select><small>${live90.hold(T.flight90)?ux78('pause90'):ux78('ready89',time89(readyAt89()))+' · '+ux78('zone89')}</small></label>${day('d','depD',T.a>today78()?T.a:today78(),addDay79(T.a,13))}${time('dt','depT')}${time('inT','inT79')}${time('outT','outT79')}</div></section>`
 }
 function setTrip79(k,v){
  const T={...S.trip,auto:''};
  if(k==='a'||k==='d'){if(!isDay79(v))return;const n=between79(T.a,T.d);T[k]=v;if(k==='a')T.d=addDay79(v,n);if(T.d<T.a||T.d<today78()||between79(T.a,T.d)>13)return}
  else {const m=typeof v==='string'&&v.includes(':')?time80(v):+v;if(!Number.isInteger(m)||m<(k==='dt'?360:0)||m>=1440||v==='')return;T[k]=m}
  if(k==='exitM'&&!flight89.allowances.includes(T.exitM))return;
+ if(T.flight90?.status==='tight'&&(T.d!==T.a||flight89.ready(T)<=T.dt-PAD.flight))T.flight90={...T.flight90,status:T.at>T.flight90.scheduled?'delayed':'eta'};
+ if(['at','a'].includes(k)&&T[k]!==S.trip[k]){delete T.flight90;tryAfter90=0;miss90=''}
  changeTrip80(T)
 }
 function changeTrip80(T=S.trip,n=S.n,who=S.who) {
@@ -2411,7 +2574,7 @@ function count80(n,who=S.who){
 }
 // Late in the evening there is nothing left to plan, so the next day opens.
 function nextIfLate79(){
- S.late79='';if(beforeHotel89()||tripDate()!==today78()||S.plans.length||S.games.length||S.own.length||aiPlans().length)return;
+ S.late79='';if(held90()||beforeHotel89()||tripDate()!==today78()||S.plans.length||S.games.length||S.own.length||aiPlans().length)return;
  const next=addDay79(today78(),1);if(next>S.trip.d)return;restoreDay78(next);linkShops();S.late79=next
 }
 // Empties everything made during the demo, for every day of the trip.
@@ -2438,6 +2601,8 @@ const ACTS79={
 };
 // Every click and change that belongs to this file. True means it was handled.
 function click79(x){
+ if(x.map90){mapSheet90(x.map90);return true}
+ if(x.flight90){if(x.flight90==='find')findFlight90();else clearFlight90();return true}
  if(x.air89){waySheet89(x.air89);return true}
  if(x.step83){const k=x.step83;setTrip79(k,Math.max(k==='dt'?360:0,Math.min(1439,S.trip[k]+Number(x.min))));if(!document.querySelector('.pj80-dialog[open]')){draw();document.querySelector(`[data-step83="${k}"][data-min="${x.min}"]`)?.focus({preventScroll:true})}return true}
  if(x.own83){const i=Number(x.own83);if(!ed79||!PL[i])return true;ed79.place=i;ed79.w=PA[i];ed79.addr=RM[i]?.addr||'';if(!$('own-n').value.trim())$('own-n').value=p(PL[i][0]);edSheet79('#own-addr');return true}
@@ -2691,6 +2856,7 @@ addEventListener('load',()=>{mountMaps();if(pvOpen)mountPlaceMap(dt)});
 let last='',dt=null,tTimer=null;
 function showToast(msg,undo=null){S.toast=msg;S.undo=undo;clearTimeout(tTimer);draw();tTimer=setTimeout(()=>{S.toast='';S.undo=null;document.querySelector('.toast')?.remove()},undo?7000:4000)}
 function draw(top){if(!entered78)return;
+  PJView90.close();
   syncLocation();
   $('demo-name').textContent=demoName();
   $('demo-panel').querySelector('button').ariaLabel=t('close');
@@ -2711,7 +2877,7 @@ let back;
 function sheetHistory78(){
  if(!pvOpen&&S.ask<0&&!history.state?.sheet78)history.pushState({sheet78:1},'',location.href)
 }
-function over(h){sheetHistory78();S.chat=false;if(!$('ov').innerHTML)back=key(document.activeElement);$('ov').innerHTML=`<div class="sheet"><div role="dialog" aria-modal="true"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button>${h}</div></div>`;$('ov').querySelector('.ib').focus()}
+function over(h){PJView90.close();sheetHistory78();S.chat=false;if(!$('ov').innerHTML)back=key(document.activeElement);$('ov').innerHTML=`<div class="sheet"><div role="dialog" aria-modal="true"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button>${h}</div></div>`;$('ov').querySelector('.ib').focus()}
 // Do not rebuild the timetable, map or open panels behind a chat.
 function renderChat(){sheetHistory78();
   $('ov').innerHTML=chatBox();
@@ -2720,7 +2886,7 @@ function renderChat(){sheetHistory78();
   if(ask&&S.log.at(-1)?.set)log.scrollTop=ask.offsetTop-log.offsetTop-8;
   $('ov').querySelector('.ib').focus({preventScroll:true})
 }
-function shut(pop){if(!pop&&!pvOpen&&history.state?.sheet78){pvSkip=true;history.back()}S.talkTo=null;if(S.ask>=0)return A.askEnd();if($('no-text')){saveNoText();setTimeout(()=>{if(!$('ov').innerHTML)draw()},0)}const again=chatBack&&pvOpen;chatBack=false;closePlace(pop===true);dt=null;S.chat=false;mic?.abort?.();if($('ov')?.innerHTML){$('ov').innerHTML='';if(back)document.querySelector(back)?.focus()}if(again)A.chat()}
+function shut(pop){PJView90.close();if(!pop&&!pvOpen&&history.state?.sheet78){pvSkip=true;history.back()}S.talkTo=null;if(S.ask>=0)return A.askEnd();if($('no-text')){saveNoText();setTimeout(()=>{if(!$('ov').innerHTML)draw()},0)}const again=chatBack&&pvOpen;chatBack=false;closePlace(pop===true);dt=null;S.chat=false;mic?.abort?.();if($('ov')?.innerHTML){$('ov').innerHTML='';if(back)document.querySelector(back)?.focus()}if(again)A.chat()}
 let chatBack=false,mic=null;
 const shutPanel=()=>{if($('demo-panel').open)$('demo-panel').close()};
 // The shop reads Korean, so a typed food is translated once.
@@ -3454,6 +3620,7 @@ function placeView(i){
    ${placeFoot(i)}
   </div>
   <section class="pv-map" id="pv-map"><h3>${say4('map')}</h3><div class="pv-canvas" id="pv-canvas"></div>
+   ${real(i)&&PJView90.safe(PXY[i])?outside89('https://map.kakao.com/link/roadview/'+PXY[i].join(','),'Kakao · '+ux78('street90'),'roadLink90'):''}
    <div class="pv-route"><div><b>${from} → ${p(x.n)}</b><span>${say4('about',{n:v.go})} · ${fare(v.prev.spot.xy,PXY[i],v.leave).text}</span><b>${p(x.n)} → ${to}</b><span>${say4('about',{n:v.on})} · ${fare(PXY[i],v.next.spot.xy,v.end).text}</span></div><div class="pv-go">${taxiLink(i,'btn pv-add',ic('taxi')+cabAction())}<button class="btn o" data-a="taxiShow">${say4('show')}</button>${cabPhones()}</div></div></section>
  </div></div>`
 }
@@ -3530,7 +3697,7 @@ function detail(i,at,via=false){
 function closePlace(pop){pickAt=null;if(!pvOpen)return;pvOpen=false;pvMap?.remove();pvMap=null;if(!pop){pvSkip=true;history.back()}}
 function reply(x){return urgent78(x,S.alg||S.log.some(l=>l.diet?.alg))?'er':/중계|라이브|watch|stream|live|ถ่ายทอด|中継|配信|直播|转播|轉播|trực tiếp|phát sóng|en vivo|transmisi|en direct|diffus/i.test(x)?'live':/(^|[^미예기수마학무])술|맥주|소주|음주|beer|alcohol|soju|เหล้า|เบียร์|酒(?!店)|ビール|啤|rượu|\bbia\b|alcool|cerveza|bière/i.test(x)?1:/쓰레기|trash|garbage|rubbish|ขยะ|ゴミ|ごみ|垃圾|\brác\b|basura|poubelle|déchet/i.test(x)?3:'fw'}
 // The model's own key stays on the server. Never put that one, a service_role key or an sb_secret_ key here.
-// HARU_PASS is the project's public browser key (role: anon). It opens nothing but this function, and without it every AI reply returns 401. Keep it.
+// Project public anon key for browser calls to the authenticated edge functions.
 const HARU_API='https://cesupqashxjjhsjcjhzn.supabase.co/functions/v1/harubang';
 const HARU_PASS='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlc3VwcWFzaHhqamhzamNqaHpuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDk2ODQsImV4cCI6MjExMzE4NTY4NH0.zTwAsY6D3rb2WpyYtqxiE1b9-QgUnxRQwvyt9miRPa8';
 // Harubang cannot read 900 places at once: it gets the ones that match the words, then the best of every kind.
@@ -3944,4 +4111,5 @@ document.addEventListener('input',e=>{
 });
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
+
 

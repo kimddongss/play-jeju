@@ -17,7 +17,7 @@
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
   // Older cached documents can request this script before gaining data-release.
-  const release = document.documentElement.dataset.release || '89-arrival.1';
+  const release = document.documentElement.dataset.release || '90-flight';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('device.css?v='+release+'&rev=handset2', base);
@@ -253,4 +253,5 @@ function mountScubaMascot() {
 if (!window.pjDevice && typeof RM !== 'undefined') {
   document.addEventListener('DOMContentLoaded', mountScubaMascot, {once:true});
 }
+
 
