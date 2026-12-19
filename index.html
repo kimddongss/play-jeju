@@ -983,7 +983,7 @@ const span60=n=>{if(n<60)return t('min',{n});const h=Math.floor(n/60),m=n%60,u=[
 const quick=()=>`<div class="quick">${[['data-a="speak"','chat',say4('tr1')],['data-tab="game"','live',say4('ev1')],['data-a="call"','tel',t('qe')]].map(([a,i,n])=>`<button ${a}>${ic(i)}<span>${n}</span></button>`).join('')}${taxiLink(null,'quick-cab',ic('taxi')+'<span>'+say4('taxi')+'</span>')}</div>`;
 const haru=(pose='face')=>`<img class="haru" src="./assets/identity/haru-${pose}.webp?v=${appRelease}" width="${pose==='face'?160:pose==='wave'?272:416}" height="${pose==='face'?160:pose==='wave'?272:520}" alt="" draggable="false">`;
 const answer=l=>l.notice80?notice80(l):l.a==='ai'?(l.wait?`<span class="haru-wait" role="status">${d('갈 만한 곳을 찾고 있어요','Thinking')}<i></i><i></i><i></i></span>`:esc(l.r).replace(/\n/g,'<br>')):l.a==='live'?p(R[rk()]):l.a>=0?p(QA[l.a][1]):t(l.a);
-const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><div class="haru-top">${haru('wave')}<h2>${t('ask2')} <em class="ai-tag">AI</em></h2></div><div class="chat" id="chat" aria-live="polite"><div class="ai">${t('ask')}</div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${(l.a==='ai'||l.notice80==='noCheck')&&!l.wait&&l.diet?.found.some(k=>!S.no.includes(k))&&l===S.log.at(-1)?`<button type="button" class="btn o" data-a="saveChatFood">${ux78('saveDiet')}</button>`:''}${l.a==='er'||l.a===2?emergencyActions():''}${l.again&&l===S.log.at(-1)?`<button type="button" class="btn" data-a="haruAgain">${say4('haruAgain')}</button>`:''}</div>${l.wait||S.log.at(-1)?.notice80||S.log.at(-1)?.a==='er'?'':chatCards(l)}`).join('')}</div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form>${HARU_API?`<p class="haru-note"><button type="button" class="txt" data-a="aiPrivacy80">${w80('prefs')} ⓘ</button> <span>${'<span>'+ux78('foodWarn78')+'</span> <span>'+ux78('privateWarn78')+'</span>'}</span></p>`:''}</div></div>`;
+const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><div class="haru-top">${haru('wave')}<h2>${t('ask2')} <em class="ai-tag">AI</em></h2></div><div class="chat" id="chat" aria-live="polite"><div class="ai">${t('ask')}</div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${l.a==='ai'&&!l.wait&&l.diet?.found.some(k=>!S.no.includes(k))&&l===S.log.at(-1)?`<button type="button" class="btn o" data-a="saveChatFood">${ux78('saveDiet')}</button>`:''}${l.a==='er'||l.a===2?emergencyActions():''}${l.again&&l===S.log.at(-1)?`<button type="button" class="btn" data-a="haruAgain">${say4('haruAgain')}</button>`:''}</div>${l.wait||l!==S.log.at(-1)?'':chatCards(l)}`).join('')}</div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form>${HARU_API?`<p class="haru-note"><button type="button" class="txt" data-a="aiPrivacy80">${w80('prefs')} ⓘ</button> <span>${'<span>'+ux78('foodWarn78')+'</span> <span>'+ux78('privateWarn78')+'</span>'}</span></p>`:''}</div></div>`;
 const currentGuide=()=>isGuide(S.guide)?S.guide:'contacts';
 const currentPage=()=>S.tab==='help'?currentGuide():S.tab;
 const pageTitle=()=>S.tab==='my'?ux78(S.mv==='info'?'tripInfo':'mySched'):S.tab==='help'?t(guideTabs[currentGuide()]):S.tab==='home'?homeLabel():S.tab==='stay'?say4('stayTab'):t(S.tab);
@@ -1164,7 +1164,7 @@ const meFields=()=>[['who',say4('wWho'),[...(S.who?[]:[['','–']]),...Object.en
 const only=(a,ok)=>Array.isArray(a)?[...new Set(a)].filter(k=>ok.includes(k)):[];
 function readMe(v){
  const was=S.who;if(['','sun','cloud','rain','wind'].includes(v.sky))S.sky=v.sky;
- if(v.who===''||WHO[v.who])S.who=v.who;if([1,2,3,4,5,6,8,10].includes(v.n))S.n=v.n;
+ if(v.who===''||WHO[v.who])S.who=v.who;if(Number.isInteger(v.n)&&v.n>=1&&v.n<=10)S.n=v.n;
  if(v.area==='all'||AREA[v.area])S.area=v.area;if(AREA[v.stay])S.stay=v.stay;if(['unknown','m','20','40','60'].includes(v.age))S.age=v.age;
  if(v.due&&v.due.k in PAD&&v.due.t>750&&v.due.t<=1410)S.due={k:v.due.k,t:v.due.t};
  if('trip' in v)S.trip=readTrip79(v.trip);if(Number.isInteger(v.clock)&&v.clock>=0&&v.clock<1440)S.clock=v.clock;
@@ -2529,7 +2529,7 @@ function reply(x){return urgent78(x,S.alg||S.log.some(l=>l.diet?.alg))?'er':/중
 const HARU_API='https://cesupqashxjjhsjcjhzn.supabase.co/functions/v1/harubang';
 const HARU_PASS='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlc3VwcWFzaHhqamhzamNqaHpuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MDk2ODQsImV4cCI6MjExMzE4NTY4NH0.zTwAsY6D3rb2WpyYtqxiE1b9-QgUnxRQwvyt9miRPa8';
 // Harubang cannot read 900 places at once: it gets the ones that match the words, then the best of every kind.
-const HINT=[[/noodle|국수|麺|面|mì|fideo|nouille|ก๋วยเตี๋ยว/i,'국수'],[/pork|흑돼지|고기|豚|猪|豬|heo|cerdo|porc|หมู/i,'돼지'],[/caf|coffee|커피|카페|カフェ|咖啡|cà phê|กาแฟ/i,'카페'],[/seafood|fish|해산물|海鮮|海鲜|hải sản|marisco|fruits de mer|ทะเล/i,'해산물'],[/museum|박물관|미술관|博物|美術|美术|bảo tàng|museo|musée|พิพิธภัณฑ์/i,'박물관'],[/waterfall|폭포|滝|瀑布|thác|cascada|cascade|น้ำตก/i,'폭포'],[/beach|해변|해수욕장|바다|海|biển|playa|plage|หาด/i,'해수욕장'],[/horse|승마|말 타|馬|马|ngựa|caballo|cheval|ม้า/i,'승마'],[/surf|서핑|冲浪|衝浪|サーフ/i,'서핑'],[/div(e|ing)|다이빙|스쿠버|潜水|潛水|ダイビング|buce|plong|ดำน้ำ/i,'다이빙'],[/kayak|카약|カヤック|皮划艇|獨木舟|คายัค/i,'카약'],[/oreum|hik|trek|오름|등산|登山|徒步|健行|leo núi|sender|randonn/i,'오름'],[/tangerine|orange|감귤|귤|みかん|橘|quýt|mandarin|ส้ม/i,'감귤'],[/market|시장|市場|市场|chợ|mercado|marché|ตลาด/i,'시장'],[/craft|workshop|공방|만들|体験|手作|手工|taller|atelier/i,'공방체험'],[/golf|골프|ゴルフ|高尔夫|高爾夫/i,'골프'],[/forest|숲|森|rừng|bosque|forêt|ป่า/i,'숲'],[/sushi|초밥|회|寿司|刺身/i,'회'],[/rain|비 오|비오|실내|indoor|雨|室内|室內|mưa|lluvia|pluie|ฝน/i,'박물관'],[/photo|scenic|view|sunset|사진|경치|데이트|写真|照片|拍照|ảnh|foto|ถ่ายรูป/i,'전망'],[/sunset|일몰|노을|夕|日落|hoàng hôn|atardecer|coucher/i,'일몰'],[/photo|scenic|view|사진|경치|写真|照片|拍照|ảnh|foto|ถ่ายรูป/i,'폭포'],[/kid|child|famil|stroller|아이|유아|子ども|孩子|trẻ em|niño|enfant|เด็ก/i,'테마파크'],[/kid|child|famil|stroller|아이|유아|子ども|孩子|trẻ em|niño|enfant|เด็ก/i,'아쿠아'],[/veg|vegan|채식|비건|素|chay|végé|มังสวิรัติ/i,'비건']];
+const HINT=[[/noodle|국수|麺|面|mì|fideo|nouille|ก๋วยเตี๋ยว/i,'국수'],[/pork|흑돼지|고기|豚|猪|豬|heo|cerdo|porc|หมู/i,'돼지'],[/caf|coffee|커피|카페|カフェ|咖啡|cà phê|กาแฟ|คาเฟ่?/i,'카페'],[/seafood|fish|해산물|海鮮|海鲜|hải sản|marisco|fruits de mer|ทะเล/i,'해산물'],[/museum|박물관|미술관|博物|美術|美术|bảo tàng|museo|musée|พิพิธภัณฑ์/i,'박물관'],[/waterfall|폭포|滝|瀑布|thác|cascada|cascade|น้ำตก/i,'폭포'],[/beach|해변|해수욕장|바다|海|biển|playa|plage|หาด/i,'해수욕장'],[/horse|승마|말 타|馬|马|ngựa|caballo|cheval|ม้า/i,'승마'],[/surf|서핑|冲浪|衝浪|サーフ/i,'서핑'],[/div(e|ing)|다이빙|스쿠버|潜水|潛水|ダイビング|buce|plong|ดำน้ำ/i,'다이빙'],[/kayak|카약|カヤック|皮划艇|獨木舟|คายัค/i,'카약'],[/oreum|hik|trek|오름|등산|登山|徒步|健行|leo núi|sender|randonn/i,'오름'],[/tangerine|orange|감귤|귤|みかん|橘|quýt|mandarin|ส้ม/i,'감귤'],[/market|시장|市場|市场|chợ|mercado|marché|ตลาด/i,'시장'],[/craft|workshop|공방|만들|体験|手作|手工|taller|atelier/i,'공방체험'],[/golf|골프|ゴルフ|高尔夫|高爾夫/i,'골프'],[/forest|숲|森|rừng|bosque|forêt|ป่า/i,'숲'],[/sushi|초밥|회|寿司|刺身/i,'회'],[/rain|비 오|비오|실내|indoor|雨|室内|室內|mưa|lluvia|pluie|ฝน/i,'박물관'],[/photo|scenic|view|sunset|사진|경치|데이트|写真|照片|拍照|ảnh|foto|ถ่ายรูป/i,'전망'],[/sunset|일몰|노을|夕|日落|hoàng hôn|atardecer|coucher/i,'일몰'],[/photo|scenic|view|사진|경치|写真|照片|拍照|ảnh|foto|ถ่ายรูป/i,'폭포'],[/kid|child|famil|stroller|아이|유아|子ども|孩子|trẻ em|niño|enfant|เด็ก/i,'테마파크'],[/kid|child|famil|stroller|아이|유아|子ども|孩子|trẻ em|niño|enfant|เด็ก/i,'아쿠아'],[/veg|vegan|채식|비건|素|chay|végé|มังสวิรัติ/i,'비건']];
 function haruPlaces(ask='',L=stops(),diet=PJFood.collect(ask,S.log,S)){
  ask=diet.query;
  const kind={0:'nature',1:'culture',2:'crafts',3:'food',4:'outdoors',5:'sea'},all=places().filter(x=>!blocked78(x.i)&&!dive78(x.i)&&canEat(x.i,diet.no)),words=[...HINT.filter(h=>h[0].test(ask)&&PJFood.clean(h[1],diet.no).trim()).map(h=>h[1]),...ask.toLowerCase().split(/[\s,.?!~]+/).filter(w=>w.length>1).flatMap(w=>[w,w.replace(/(에서|으로|에는|이나|이랑|하고|까지|부터|은|는|이|가|을|를|에|로|도|랑)$/,'')])].filter(w=>w.length>1||w==='회');
@@ -2566,7 +2566,7 @@ function haruFacts(ask='',diet=PJFood.collect(ask,ask?S.log:[],S)){
 // The model only names places. The times on the cards are worked out here, from the traveller's own plan.
 function takePicks(l,out){
  const diet=l.diet||PJFood.collect(l.x||'',S.log,S);
- const allowed=i=>Number.isInteger(i)&&!!RM[i]&&!blocked78(i)&&!dive78(i)&&l.sent?.has(i)&&canEat(i,[...new Set([...diet.no,...S.no])]);
+ const allowed=i=>Number.isInteger(i)&&!!RM[i]&&!blocked78(i)&&!dive78(i)&&!skyBad(i)&&!skipped(i)&&!PJBook.shut(i)&&l.sent?.has(i)&&canEat(i,[...new Set([...diet.no,...S.no])]);
  const ids=[...new Set(Array.isArray(out.picks)?out.picks:[])].filter(allowed).slice(0,4);
 
  if(!ids.length)return;
@@ -2624,9 +2624,12 @@ function notice80(l){
 function publicFacts80(text){
  const keys=HINT.filter(([re])=>re.test(text)).map(h=>h[1]);
  const words=text.toLowerCase().split(/\s+/).filter(x=>x.length>1);
- const places=PL.map((_,i)=>i).filter(i=>real(i)&&!dive78(i)&&!halla78(i))
- .map(i=>[i,keys.concat(words).filter(w=>pjMatch80(i,w)).length]).sort((a,b)=>b[1]-a[1]).slice(0,36)
- .map(([i])=>[i,PL[i][0][1],RM[i].sub[1],AREA[PA[i]][0][1]].join('|'));
+ const catalog=PL.map((_,i)=>i).filter(i=>real(i)&&!dive78(i)&&!halla78(i));
+ const hits=catalog.map(i=>[i,keys.concat(words).filter(w=>w==='카페'?isCafe(i):pjMatch80(i,w)).length])
+  .filter(([,n])=>n).sort((a,b)=>b[1]-a[1]).map(([i])=>i);
+ // When there is no keyword match, sample each kind instead of taking the first block of records.
+ const sample=hits.length?hits:[0,1,2,3,4,5,6].flatMap(k=>catalog.filter(i=>(isCafe(i)?6:PT[i])===k).slice(0,5));
+ const places=sample.slice(0,36).map(i=>[i,PL[i][0][1],RM[i].sub[1],AREA[PA[i]][0][1]].join('|'));
  return JSON.stringify({placeColumns:'id|name|category|area',places})
 }
 function accept80(out,sent,lang){
@@ -2649,7 +2652,7 @@ async function askHaru(text,q){
  }
  if(/환전|짐\s*보관|물품보관|교통카드|money exchange|exchange rate|currency|luggage|locker|t-?money|transit card|荷物|両替|行李|[換换][匯汇]|交通[卡カ]|แลกเงิน|ฝากกระเป๋า|đổi tiền|gửi đồ|consigne|consigna/i.test(text))return push({notice80:'services'});
  if(/^(?:안녕(?:하세요)?|하이|hello|hey|hi|hola|bonjour|こんにちは|你好|您好|สวัสดี(?:ครับ|ค่ะ)?|xin chào)[\s!！.]*$/iu.test(text.trim()))return push({notice80:'hello'});
- const risk=pjCare80.test(text)||PJFood.read(text).no.length>0||(diet.meal||/카페|디저트|café|cafe|coffee|กาแฟ|カフェ|咖啡|cà phê/i.test(text))&&(diet.alg||hasNo()||diet.found.length>0);
+ const risk=pjCare80.test(text)||PJFood.read(text).no.length>0||(diet.meal||/카페|디저트|café|cafe|coffee|กาแฟ|คาเฟ่?|カフェ|咖啡|cà phê/i.test(text))&&(diet.alg||hasNo()||diet.found.length>0);
  if(risk)return push({notice80:'noCheck',diet,food:diet.meal||diet.found.length||diet.alg||hasNo()||/halal|할랄|비건|veg|식단|채식|清真|ハラ|ฮาลาล|chay/i.test(text)});
  if(!['yes','no'].includes(profile80))return push({notice80:'privacy'});
  const personalized=profile80==='yes';
