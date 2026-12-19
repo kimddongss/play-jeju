@@ -1,6 +1,9 @@
 // UI strings follow the same locale order as places.js. State belongs to a single trip.
 const PJTrips93=(()=>{
  const strings={
+ saveHint:"장소에서 ‘저장’을 누르면 여기에 모여요.|Tap Save on a place to keep it here.|กดบันทึกในหน้าสถานที่เพื่อเก็บไว้ที่นี่|場所の詳細で保存すると、ここに表示されます。|在地点页面点“收藏”，即可在这里查看。|在地點頁面按「收藏」，就能在這裡查看。|Nhấn Lưu trên trang địa điểm để xem ở đây.|Pulsa Guardar en un lugar para verlo aquí.|Enregistrez un lieu pour le retrouver ici.",
+ optional:"시간은 나중에 입력해도 돼요. 비워 두면 도착 11:00, 출발 19:00로 계산해요.|Times are optional. Blank fields use 11:00 for arrival and 19:00 for departure.|ระบุเวลาทีหลังได้ หากเว้นว่างจะใช้เวลาถึง 11:00 และออก 19:00|時刻は後で入力できます。未入力なら到着11:00、出発19:00で計算します。|时间可稍后填写。留空时按11:00到达、19:00出发计算。|時間可稍後填寫。空白時以11:00抵達、19:00出發計算。|Có thể nhập giờ sau. Nếu để trống, giờ đến là 11:00 và giờ đi là 19:00.|Puedes indicar las horas después. Si se dejan en blanco, se usan las 11:00 de llegada y las 19:00 de salida.|Horaires facultatifs. Par défaut, arrivée à 11 h et départ à 19 h.",
+
  invalid:"도착·출발 시각을 다시 확인해 주세요. 공항 이동 시간도 필요해요.|Check both times and allow time to return to the airport.|ตรวจสอบเวลาและเผื่อเวลาไปสนามบิน|到着・出発時刻と空港への移動時間をご確認ください。|请确认时间并预留去机场的时间。|請確認時間並預留去機場的時間。|Kiểm tra giờ và dành thời gian ra sân bay.|Revisa los horarios y deja tiempo para ir al aeropuerto.|Vérifiez les horaires et prévoyez le trajet vers l’aéroport.",
  conflict:"보관 시간이 부족해요. 마감 시각이나 보관 방법을 바꿔 주세요.|Not enough time. Check the deadline or change your luggage plan.|เวลาไม่พอ ตรวจสอบเวลาหรือเปลี่ยนวิธีฝากกระเป๋า|時間が足りません。締切か荷物の預け方を確認してください。|时间不够，请检查截止时间或更改寄存方式。|時間不足，請檢查截止時間或更改寄存方式。|Không đủ thời gian. Hãy kiểm tra giờ hoặc đổi cách giữ đồ.|Falta tiempo. Revisa la hora o cambia la consigna.|Temps insuffisant. Vérifiez l’heure ou changez de consigne.",
  cancel:"취소됨|Cancelled|ยกเลิกแล้ว|キャンセル済み|已取消|已取消|Đã hủy|Cancelado|Annulé",

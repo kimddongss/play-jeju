@@ -11,16 +11,16 @@
 #root#root.web .pj-head .pj-mark img{max-width:100%;height:auto}
 #root#root.web .lang93{display:flex;gap:6px;justify-content:space-between;align-items:center}
 #root#root.web .lang93 button{background:#edf4ff;color:#1354aa}
-#root#root.web .intro93 h1{font-size:1.38em;line-height:1.3;letter-spacing:-.04em;margin:0;color:#14233a}
+#root#root.web .intro93 h2{font-size:1.38em;line-height:1.3;letter-spacing:-.04em;margin:0;color:#14233a}
 #root#root.web .intro93 p,#root#root.web .flow93 p{color:#506078;margin:6px 0 14px;font-size:.93em}
 #root#root.web :is(.intro93,.flow93) button.primary93{display:block;box-sizing:border-box;width:100%;margin:12px 0 0;padding:15px 12px;background:#145cce;color:#fff;font-size:1.05em;border:none}
 #root#root.web .flow93 button,#root#root.web .lang93 button,#root#root.web button.link93,#root#root.web button.hint93,#root#root.web .tools .font93,#opening button.launchSOS{border:none}
 #root#root.web .flow93 button.link93{margin-top:6px;background:#f2f6fc;color:#1655a7}
 #root#root.web .flow93 :is(.period93,.opts93) button{border:1px solid #dfe7f2}
 #root#root.web .intro93 .primary93:focus-visible,#root#root.web .flow93 button:focus-visible{outline:3px solid #de7929;outline-offset:2px}
-#root#root.web .intro93>div,#root#root.web .tripbar93,#root#root.web .period93,#root#root.web .hot93{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#root#root.web .intro93>.other93,#root#root.web .tripbar93,#root#root.web .period93,#root#root.web .hot93{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 #root#root.web .hot93{padding:0;margin:0;width:100%}
-#root#root.web :is(.intro93>div,.tripbar93,.hot93) button{display:flex;align-items:center;justify-content:center;gap:7px;background:white;color:#183252;font-size:.94em;border:1px solid #dee5ef;box-shadow:0 2px 5px #294f8105}
+#root#root.web :is(.intro93>.other93,.tripbar93,.hot93) button{display:flex;align-items:center;justify-content:center;gap:7px;background:white;color:#183252;font-size:.94em;border:1px solid #dee5ef;box-shadow:0 2px 5px #294f8105}
 #root#root.web .hot93 button{min-height:56px;padding:10px 6px}
 #root#root.web :is(.hot93,.tripbar93) svg{width:22px;height:22px;flex:none;color:#165fc4}
 #root#root.web :is(.hot93,.lang93) button.sos93{color:#af242d;background:#fff1f1;border-color:#ffdadd}
@@ -79,6 +79,46 @@ html[data-theme=dark] #root#root.web .tools .font93{color:#cce3ff}
  #root#root.web .pj-head .tools .lang-code svg{display:none!important}
  #root#root.web .sheet>div:has(.flow93){padding-inline:12px}
 }
-html[data-text=max] #root#root.web :is(.period93,.tripbar93,.intro93>div){grid-template-columns:1fr}
+html[data-text=max] #root#root.web :is(.period93,.tripbar93,.intro93>.other93){grid-template-columns:1fr}
 html[data-text=max] #root#root.web .hot93 button{flex-direction:column}
 html[data-text=max]{--fs:1.5}
+
+/* Keep the first travel action and emergency help within reach as labels grow. */
+#root#root.web .intro93{display:flex;flex-direction:column;align-items:stretch}
+#root#root.web .intro93>.hot93{margin-top:10px}
+#root#root.web .intro93 h2{color:#14233a;text-align:start;text-wrap:balance}
+#root#root.web .intro93 :is(h2,p,button):lang(ko){word-break:keep-all}
+#root#root.web .intro93 p{margin-bottom:0}
+#root#root.web .intro93 .primary93{flex:none}
+#root#root.web .my-head:has(.info79){flex-wrap:wrap;row-gap:8px}
+#root#root.web .my-head:has(.info79) h1{flex:1 1 max-content;max-width:100%;line-height:1.22;word-break:normal;text-wrap:balance}
+#root#root.web .my-head .info79{max-width:100%;height:auto;min-height:46px;white-space:normal;line-height:1.35;overflow-wrap:anywhere;padding-block:8px}
+#root#root.web .my-head .info79 svg{flex:none}
+#root#root.web .days79 button{flex:1 0 max-content;min-width:76px;scroll-snap-align:start}
+#root#root.web .days79{scroll-snap-type:x proximity}
+#root#root.web .line79 li time{white-space:nowrap;font-variant-numeric:tabular-nums}
+#root#root.web .flow93 .period93 label{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+#root#root.web .flow93 .period93 label input{min-height:48px;max-width:100%}
+#root#root.web .flow93 .month93 b{text-align:center;line-height:1.3}
+#root#root.web .flow93 .month93 button{flex:none}
+#root#root.web .flow93 .cal93 button{font-size:min(1em,5.9vw)}
+#root#root.web .flow93 .cal93 small{font-size:min(.87em,5vw);white-space:nowrap}
+html[data-text] #root#root.web .my-head:has(.info79) h1{flex-basis:100%}
+html[data-text] #root#root.web .my-head .info79{width:100%;justify-content:center}
+html[data-text] #root#root.web .intro93>.other93{order:4}
+html[data-text] #root#root.web .intro93>p{order:5}
+html[data-text] #root#root.web .hot93 .sos93{grid-row:1;grid-column:2}
+html[data-text] #root#root.web .line79 li:not(.chooser84){--clock-col:max(70px,calc(54px * var(--fs,1)));column-gap:24px}
+html[data-text] #root#root.web .period93:has(input){grid-template-columns:1fr}
+html[data-text=max] #root#root.web .flow93 .month93{font-size:.9em}
+@media(max-width:355px){
+ #root#root.web .period93:has(input){grid-template-columns:1fr}
+ #root#root.web .hot93 button{flex-direction:column;gap:4px}
+ #root#root.web .my-head .info79{padding-inline:10px}
+ #root#root.web .cal93 button{min-height:40px}
+}
+@media(max-height:650px){
+ #root#root.web .intro93>.other93{order:4}
+ #root#root.web .intro93>p{order:5}
+ #root#root.web .hot93 .sos93{grid-row:1;grid-column:2}
+}
