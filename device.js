@@ -1,13 +1,17 @@
 // A real, responsive mobile viewport inside the high-resolution hand mockup.
 (() => {
-  if (window !== window.top) return;
+  // Inside the handset, run the app itself. A touch screen alone doesn't identify a phone.
+  if (window !== window.top && new URLSearchParams(location.search).has('pjScreen')) return;
+  const mobile = navigator.userAgentData?.mobile ||
+    /Android|iPhone|iPad|iPod|Mobile|Silk\//i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (mobile) return;
   const wide = matchMedia('(min-width: 701px)');
-  if (navigator.maxTouchPoints>0||matchMedia('(any-pointer:coarse)').matches||innerHeight<600)return;
-  if (!wide.matches) {
-    // A phone in landscape should keep the same session.
-    if (!matchMedia('(pointer: coarse)').matches) {
-      wide.addEventListener('change', e => { if (e.matches) location.reload(); }, {once:true});
-    }
+  const tall = matchMedia('(min-height: 600px)');
+  const room = matchMedia('(min-width: 701px) and (min-height: 600px)');
+  if (!wide.matches || (!tall.matches && matchMedia('(pointer: coarse)').matches)) {
+    // A small desktop window may later be maximized.
+    room.addEventListener('change', e => { if (e.matches) location.reload(); }, {once:true});
     return;
   }
   window.pjDevice = true;
@@ -16,7 +20,7 @@
   const release = document.documentElement.dataset.release || '78-diet';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = new URL('device.css?v='+release, base);
+  style.href = new URL('device.css?v='+release+'&rev=handset', base);
   document.head.append(style);
 
   const scene = document.createElement('main');
@@ -38,7 +42,9 @@
   function fit() {
     const {width, height} = display.getBoundingClientRect();
     if (!width || !height) return;
-    const scale = wide.matches ? width / Math.min(438, Math.max(350, width)) : 1;
+    const scale = !wide.matches ? 1 : tall.matches
+      ? width / Math.min(438, Math.max(350, width))
+      : Math.min(1, width / 350, height / 680);
     frame.style.width = Math.ceil(width / scale) + 'px';
     frame.style.height = Math.ceil(height / scale) + 'px';
     frame.style.transform = 'scale(' + scale + ')';
@@ -140,12 +146,13 @@
     url.searchParams.set('pjScreen', String(Date.parse(document.lastModified) || Date.now()));
     // 앱 첫 실행 장면만 배경화면에서 시작한다. 장소 링크와 매장용 앱은 바로 연다.
     const home = scene.querySelector('.pj-home'), icon = home.querySelector('button');
-    const plain = !/shop\.html$/.test(url.pathname) && url.searchParams.get('tab') === 'home' && !url.searchParams.has('place');
+    const plain = room.matches && !/shop\.html$/.test(url.pathname) && url.searchParams.get('tab') === 'home' && !url.searchParams.has('place');
     const open = () => { icon.disabled = true; home.classList.add('go'); try { sessionStorage.removeItem('pj-opened'); } catch {} frame.src = url.href; };
     const rest = () => { frame.removeAttribute('src'); frame.hidden = true; icon.disabled = false; home.hidden = false; home.classList.remove('go'); scene.classList.add('opening','resting');
-      home.querySelector('time').textContent = new Date().toLocaleTimeString('ko', {timeZone:'Asia/Seoul',hour:'2-digit', minute:'2-digit', hour12:false}); };
+      const demoTime=url.searchParams.get('demoTime')||'';
+      home.querySelector('time').textContent = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(demoTime) ? demoTime : new Date().toLocaleTimeString('ko', {timeZone:'Asia/Seoul',hour:'2-digit', minute:'2-digit', hour12:false}); };
     addEventListener('message', e => {
-      if (e.origin !== location.origin || !e.data?.pjOpening) return;
+      if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data?.pjOpening) return;
       const m = e.data.pjOpening; if (m.startsWith('show') || m.startsWith('skip') || m === 'end') { frame.hidden = false; home.hidden = true; scene.classList.remove('resting'); }
       scene.classList.toggle('opening', m.startsWith('show'));
     });
@@ -170,6 +177,9 @@
      sync()
     });
     if (plain) rest(); else frame.src = url.href;
+    room.addEventListener('change', e => {
+      if (!e.matches && !home.hidden && !icon.disabled) open();
+    });
   }
   if (style.sheet) mount();
   else {

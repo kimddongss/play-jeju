@@ -112,3 +112,23 @@ html:has(#pj-device),body:has(#pj-device){
 #pj-device[data-mode=dark] .pj-visit b{color:#fff}
 #pj-device .pj-visit{position:absolute;z-index:3;left:28px;bottom:24px;display:grid;gap:8px;width:230px;font:600 15px/1.35 "SUIT Variable",system-ui,sans-serif}
 #pj-device .pj-visit button{min-height:46px;border:0;border-radius:13px;background:#fff;color:#15181d;font:inherit;cursor:pointer}
+
+/* Keep the side controls outside the glass on narrow desktop windows. */
+@media (min-width:701px) and (min-height:600px){
+ #pj-device .pj-handset{width:min(41dvh,100vw - 360px)}
+ #pj-device .pj-visit{left:clamp(12px,2vw,28px);width:min(230px,50vw - min(20.5dvh,50vw - 180px) - 38px)}
+ #pj-device .pj-visit button{padding:8px;word-break:keep-all;overflow-wrap:anywhere}
+ #pj-device .pj-apps{left:clamp(12px,2vw,28px);max-width:calc(50vw - min(20.5dvh,50vw - 180px) - 38px);flex-wrap:wrap}
+ #pj-device .pj-apps a{flex:1;justify-content:center}
+ #pj-device .pj-demo{max-width:calc(50vw - min(20.5dvh,50vw - 180px) - 38px)}
+ #pj-device .pj-demo summary{white-space:normal}
+}
+@media (max-width:700px),(max-height:599px){
+ #pj-device :is(.pj-hand,.pj-camera,.pj-visit,.pj-demo,.pj-apps,.pj-out){display:none}
+ #pj-device .pj-handset{margin:0;height:100dvh;aspect-ratio:auto}
+ #pj-device .pj-glass{inset:0;border-radius:0;box-shadow:none;clip-path:none}
+ #pj-device .pj-display{inset:0}
+}
+@media (min-width:701px) and (max-height:599px){
+ #pj-device .pj-handset{width:min(438px,51.47dvh)}
+}
