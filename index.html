@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="87-jeju"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="87-jeju.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,15 +277,15 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=87-jeju">
+<link rel="stylesheet" href="./shape.css?v=87-jeju.1">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./opening.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=87-jeju">
+<link rel="stylesheet" href="./journey79.css?v=87-jeju.1">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=87-jeju">
-<link rel="stylesheet" href="./ux83.css?v=87-jeju">
+<link rel="stylesheet" href="./local86.css?v=87-jeju.1">
+<link rel="stylesheet" href="./ux83.css?v=87-jeju.1">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -363,13 +363,13 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=87-jeju"></script>
+<script src="./words79.js?v=87-jeju.1"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=87-jeju"></script>
-<script src="./device.js?v=87-jeju"></script>
+<script src="./local86.js?v=87-jeju.1"></script>
+<script src="./device.js?v=87-jeju.1"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -506,15 +506,16 @@ document.addEventListener('toggle',e=>{
  if(e.target.open)folded87.add(k);else folded87.delete(k)
 },true);
 const linked87=(i,j)=>j!=null&&viable86(j,isOut79()?route84(stops()):null)&&islet(PXY[i])===islet(PXY[j]);
+const targetLink87=j=>`<button type="button" class="target87" data-ref86="${j}"><span><small>${u86('from87')}</small><b>${w86(j)}</b></span>${forward87()}</button>`;
 function stories87(ctx){
  const ids=sampleHosts86(ctx);
  return ids.map(i=>{
   const h=city86.host(i),j=h.to,paired=linked87(i,j),tag=paired&&city86.joint(i)?u86('joint'):u86(PT[i]===3?'maker':'host');
-  const k=paired&&h.why?'why':h.tip?'tip':'about';
+  const k=paired&&h.why?'why':h.about?'about':'tip';
   return `<article class="entry86 personRow87">
    <button type="button" class="pairLink86" data-ref86="${i}">${photo87(i,h)}<span><b>${w86(i)}</b><small>${hostLabel86(i,h.name)} · ${areaName(PA[i])}</small>${slot86(i)}</span>${forward87()}</button>
    <div class="quote87"><small>${demo86(i)} ${tag}${paired&&h.ad?' · '+u86('ad'):''}</small>${localWords86(i,k)}
-   ${paired?`<button type="button" class="target87" data-ref86="${j}"><span><small>${u86('from87')}</small><b>${w86(j)}</b></span>${forward87()}</button>`:''}</div></article>`
+   ${paired?targetLink87(j):''}</div></article>`
  }).join('')
 }
 function hostsSheet86(context){
@@ -529,12 +530,14 @@ function voice87(ctx){
  if(!eligible.length)return '';
  const near=staySpot().xy;
  const day=Math.max(0,openDays79().indexOf(tripDate()));
- const selected=eligible.sort((a,b)=>Number(PA[b]===S.stay)-Number(PA[a]===S.stay)||ride(near,PXY[a])-ride(near,PXY[b]));
- const i=selected[(day+(ctx==='home'?1:0))%selected.length],h=city86.host(i),paired=linked87(i,h.to)&&!!h.why;
- const target=PT[i]===3?'food':'jeju',k=paired?'why':h.tip?'tip':'about';
+ const links=new Set(eligible.filter(i=>{const h=city86.host(i);return h.why&&linked87(i,h.to)}));
+ const selected=eligible.sort((a,b)=>Number(links.has(b))-Number(links.has(a))||Number(PA[b]===S.stay)-Number(PA[a]===S.stay)||ride(near,PXY[a])-ride(near,PXY[b]));
+ const i=selected[(day+(ctx==='home'?1:0))%selected.length],h=city86.host(i),paired=links.has(i);
+ const target=PT[i]===3?'food':'jeju',k=paired?'why':h.about?'about':'tip';
  return `<aside class="voice87"><div class="vhead87">${ic('chat')}<strong>${u86('voice87')}</strong>${demo86(i)}${paired&&h.ad?`<em>${u86('ad')}</em>`:''}</div>
  ${localWords86(i,k)}
  <button type="button" class="by87" data-ref86="${i}"><span>${hostLabel86(i,h.name)} · ${areaName(PA[i])}</span>${forward87()}</button>
+ ${paired?targetLink87(h.to):''}
  <button type="button" class="voices87" data-hosts86="${target}">${u86('voices87')} ${forward87()}</button></aside>`
 }
 function kindButtons87(items,select,chosen=''){
@@ -632,7 +635,7 @@ const reqKeys86=i=>PT[i]===3?['local','lang']:['rookie','gear','lang'];
 // A native selector handles keyboard, screen readers and the mobile picker. The visible label wraps.
 function picker87(id,choices,value){
  const label=choices.find(([k])=>k===value)?.[1]||choices[0][1];
- return `<span class="picker87"><span aria-hidden="true">${esc(label)}</span>${foldIcon87}<select id="${id}">${opt(choices,value)}</select></span>`
+ return `<span class="picker87"><span aria-hidden="true">${esc(label)}</span>${foldIcon87}<select id="${id}"${id==='areaSelect87'?' data-area78="1"':''}>${opt(choices,value)}</select></span>`
 }
 document.addEventListener('change',e=>{
  const target=e.target;if(target.tagName!=='SELECT')return;
@@ -1840,7 +1843,7 @@ function placeList(){
   <details class="filter83" ${S.exp83===S.tab?'open':''}><summary aria-label="${esc(u83('filters')+' · '+filterLabels83(food))}"><span>${u83('filters')}</span><span>${u83('filter')}</span><b>${filterLabels83(food)}</b></summary>
   <div class="chips roll" role="group" aria-label="${say4('sitT')}">${food?chip('data-a="diet"',hasNo(),hasNo()?say4('dietOn',{n:noNames()}):say4('s_diet'),ic('ty3'))+chip('data-cam="0"',false,w80('menu'),ic('cam')):Object.keys(NEEDS).map(k=>chip(`data-need="${k}"`,S.need===k,say4('s_'+k),ic({in:'wxrain',photo:'cam',kid:'kid',easy:'seat'}[k]))).join('')}</div>
   <div class="chips roll">${food?FOODS.map(([k],i)=>chip(`data-fd="${i}"`,(S.fd||0)===i,k==='all'?t('all'):say4('fd'+k))).join(''):[-1,5,4,1,0,2].map(i=>chip(`data-ty2="${i}"`,S.ty===i,t(i<0?'all':'ty'+i),i<0?'':ic('ty'+i))).join('')}</div><button class="txt" type="button" data-a="reset83">${u83('reset')}</button></details>
-  <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span><select data-area78="1">${opt(areas(),area78())}</select></label>${modeSeg()}</div></div>
+  <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span>${picker87('areaSelect87',areas(),area78())}</label>${modeSeg()}</div></div>
   <div id="found">${foundList()}</div>
   ${food?'':`<section class="ev-strip"><h2>${say4('events')}</h2><div>${[['join','beach-volleyball'],['watch','lacrosse-day']].map(([k,img])=>`<button type="button" data-evs="${k}">${art(img)}<b>${say4(k)}</b></button>`).join('')}</div></section>`}</div>`
 }
@@ -2337,7 +2340,7 @@ const nearLodge=()=>{const r=isOut79()?route84(stops()):null,A=places().filter(x
 const stayTab=()=>`<div class="full stays83">${S.lodge?`<section class="sch st-mine"><h2>${say4('stMine')}</h2><div class="st-name"><b>${lodgeName(S.lodge)}</b>${S.lang&&S.lodge.en?`<small lang="ko">${esc(S.lodge.ko)}</small>`:''}</div><p class="sm">${areaName(S.lodge.area)} · ${S.lang?say4('stS'):'일정과 택시 요금을 이 숙소에 맞췄어요'}</p><div class="st-acts"><button type="button" class="btn o" data-sites="${S.lodge.id}">${say4('stPrice')}</button><button type="button" class="btn o" data-lodge="">${say4('stClear')}</button></div><h3>${say4('stNear')}</h3><div class="pv-list">${nearLodge().map(x=>tile(x)).join('')}</div></section>`:`<div class="approx83">${u83('temp')} · ${areaName(S.stay)}</div>`}
  ${entry86('stay')}<div class="filters"><label class="find">${ic('find')}<span class="sr">${ST('search')}</span><input type="search" id="st-find" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="${ST('search')}" value="${esc(S.stq)}"></label>
  <div class="stSort83 kindStay87"><label>${u86('lodging87')}${picker87('stt83',['','rural86',...PJStays.TYPES].map(k=>[k,k==='rural86'?u86('rural'):k==='house'?u86('house87'):k?ST(k):ST('kinds')]),S.stt)}</label><label>${u83('sort')}${picker87('sort83',[['air',u83('byAir')],['area',u83('byArea')],['name',u83('byName')]],S.sort83||'air')}</label></div>
- <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span><select data-area78="1">${opt(areas(),area78())}</select></label>${modeSeg()}</div></div>
+ <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span>${picker87('areaSelect87',areas(),area78())}</label>${modeSeg()}</div></div>
  <div id="st-found">${stayFound()}</div></div>`;
 const modeSeg=()=>`<div class="seg">${[['list','vList'],['map','vMap']].map(([m,k])=>`<button data-mode="${m}" aria-pressed="${S.mode===m}" aria-label="${t(k)}">${ic(m)}<span>${say4('v_'+m)}</span></button>`).join('')}</div>`;
 const nightPick=()=>`<div class="two"><label class="field-line"><span>${say4('stIn')}</span><input type="date" data-st="cin" min="${todayISO()}" value="${S.cin>=todayISO()?S.cin:S.cin=todayISO()}"></label><label class="field-line"><span>${say4('stNights')}</span><select data-st="nights">${opt([1,2,3,4,5,6,7].map(n=>[n,S.lang===1?n+(n>1?' nights':' night'):say4('stN',{n})]),S.nights)}</select></label><label class="field-line"><span>${say4('wN')}</span><select data-st="n">${opt(partySizes83.map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n)}</select></label></div>`;

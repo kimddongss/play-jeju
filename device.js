@@ -17,7 +17,7 @@
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
   // Older cached documents can request this script before gaining data-release.
-  const release = document.documentElement.dataset.release || '87-jeju';
+  const release = document.documentElement.dataset.release || '87-jeju.1';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('device.css?v='+release+'&rev=handset2', base);
@@ -101,15 +101,16 @@
     document.title = doc.title;
     document.documentElement.lang = doc.documentElement.lang;
     // Ways out sit beside the handset, in the language chosen on its screen.
-    const lang = doc.documentElement.lang || 'ko', ko = lang === 'ko';
+    const lang = doc.documentElement.lang || 'ko';
+    const locale = languages.indexOf(lang);
+    const idx = locale < 0 ? 1 : locale;
+    const label = (key, fallback) => window.PJLocal86?.say(idx,key) || fallback;
     scene.querySelectorAll('.pj-out a').forEach((a, i) => {
       a.href = new URL(a.dataset.to, base).href + '?lang=' + lang + '&v=' + release;
-      a.textContent = [ko ? '← 처음으로' : '← Start', ko ? '스토리 보기' : 'Watch the story'][i];
+      a.textContent = i ? label('brandDesk87','Watch the story') : '← ' + label('backDesk87','Start');
     });
     // The same demo has two sides: the traveller's app and the shop's app.
     const shop = /shop\.html$/.test(doc.location.pathname);
-    const locale = languages.indexOf(lang);
-    const idx = locale < 0 ? 1 : locale;
     if (notice.lang !== languages[idx]) {
       notice.lang = languages[idx];
       notice.querySelector('strong span').textContent = PJ80.demoTitle[idx];
@@ -119,7 +120,7 @@
     desk.hidden = false;
     scene.querySelectorAll('.pj-apps a').forEach((a, i) => {
       a.href = new URL(i ? 'shop.html?tab=home' : './?tab=home&explore=1', base).href + '&lang=' + lang + '&v=' + release;
-      a.textContent = [ko ? '여행자용' : 'Traveller app', ko ? '매장용' : 'Shop app'][i];
+      a.textContent = i ? label('shopDesk87','Shop') : label('guestDesk87','Traveller');
       if (shop === !!i) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     mirror();

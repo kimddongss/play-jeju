@@ -193,7 +193,7 @@
 #root#root.web .picker87{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:9px;align-items:center;min-height:46px;width:100%;max-width:100%;padding:10px 12px;background:var(--surface);border-radius:13px;border:1px solid #dbe2eb;color:var(--ink);font-size:14px;font-weight:650;text-align:start;line-height:1.4}
 #root#root.web .picker87>span:first-child{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;color:inherit;font:inherit}
 #root#root.web .picker87:focus-within{outline:2px solid var(--link);outline-offset:2px}
-#root#root.web :is(.region86,.question86,.stSort83) .picker87 select{position:absolute;inset:0;display:block;margin:0;border:0;min-height:0;min-width:0;max-width:100%;width:100%;height:100%;padding:0;font-size:16px;opacity:0;cursor:pointer}
+#root#root.web :is(.region86,.question86,.stSort83,.area-pick) .picker87 select{position:absolute;inset:0;display:block;margin:0;border:0;min-height:0;min-width:0;max-width:100%;width:100%;height:100%;padding:0;font-size:16px;opacity:0;cursor:pointer}
 #root#root.web .attach87{border-radius:14px;background:var(--wash);padding:0 14px}
 #root#root.web .attach87>summary{grid-template-columns:minmax(0,1fr) 14px;padding:10px 0;font-size:15px;font-weight:650;color:var(--ink)}
 #root#root.web .attach87 label{display:grid;gap:8px;font-size:14px;min-width:0;overflow-wrap:anywhere}
@@ -226,3 +226,14 @@ html[data-text=max] #root#root.web .stays83 .stSort83.kindStay87{grid-template-c
 html[data-text=max] #root#root.web .pairSheet86 button.pairLink86{gap:8px;grid-template-columns:46px minmax(0,1fr) 18px}
 html[data-text=max] #root#root.web .pairLink86>:is(img,.pic){width:46px;height:46px}
 html[data-text=max] #root#root.web .pairSheet86 h2{font-size:17px}
+/* Keep the filter summary legible next to long district names in the phone frame. */
+#root#root.web .full.places83 .filters:has(.filter83:not([open])){grid-template-columns:minmax(0,1fr)}
+#root#root.web .full.places83 .filters .filter83:not([open]){overflow:visible}
+#root#root.web .full.places83 .filters .filter83 summary{min-height:44px;height:auto;line-height:1.4;gap:10px}
+#root#root.web .full.places83 .filters .filter83 summary>span:first-child{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#root#root.web .full.places83 .filters .filter83 summary>span:nth-child(2){display:none}
+#root#root.web .full.places83 .filters .filter83 summary b{min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#root#root.web .full .filters .jh-tools{min-width:0;margin-top:0}
+#root#root.web .full .filters .jh-tools label.area-pick{min-width:0;height:auto;padding:0;border:0;background:none}
+#root#root.web .full .filters .jh-tools label.area-pick::after{display:none}
+#root#root.web .voice87 .target87{border-top:1px solid #efdfce;color:#994618;border-radius:0;padding:10px 0}

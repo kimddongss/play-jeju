@@ -1189,6 +1189,50 @@ window.PJLocal86=(()=>{
   "Nơi đi",
   "Procedencia",
   "Provenance"
+ ],
+ "backDesk87": [
+  "처음으로",
+  "Start",
+  "หน้าแรก",
+  "最初に戻る",
+  "返回首页",
+  "回到首頁",
+  "Trang đầu",
+  "Inicio",
+  "Accueil"
+ ],
+ "brandDesk87": [
+  "스토리 보기",
+  "Watch the story",
+  "ดูเรื่องราว",
+  "ストーリーを見る",
+  "观看故事",
+  "觀看故事",
+  "Xem câu chuyện",
+  "Ver historia",
+  "Voir le récit"
+ ],
+ "guestDesk87": [
+  "여행자용",
+  "Traveller",
+  "นักเดินทาง",
+  "旅行者用",
+  "旅行者",
+  "旅客",
+  "Du khách",
+  "Viajeros",
+  "Voyageurs"
+ ],
+ "shopDesk87": [
+  "매장용",
+  "Shop",
+  "ร้านค้า",
+  "店舗用",
+  "商家",
+  "店家",
+  "Cửa hàng",
+  "Negocios",
+  "Commerces"
  ]
 };
  const key='pj-local86',vis='pj-visits86',metrics='pj-area86',country='pj-region86';
