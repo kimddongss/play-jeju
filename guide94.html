@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PLAY JEJU · Wi-Fi</title>
+<link rel="stylesheet" href="./field94.css?v=94-field.1">
+</head><body class="offline94"><main id="root" class="web">
+<header>PLAY JEJU · OFFLINE</header>
+<select aria-label="Language"><option>한국어</option><option>English</option><option>ไทย</option><option>日本語</option><option>简体中文</option><option>繁體中文</option><option>Tiếng Việt</option><option>Español</option><option>Français</option></select>
+<h2></h2><div id="guide94"></div><a href="./?tab=home">↻ PLAY JEJU</a>
+</main>
+<script src="./words92.js?v=94-field.1"></script>
+<script src="./island92.js?v=94-field.1"></script>
+<script src="./field94.js?v=94-field.1"></script>
+<script>
+const codes=['ko','en','th','ja','zh-Hans','zh-Hant','vi','es','fr'];
+let lang=new URLSearchParams(location.search).get('lang');
+try{lang=lang||localStorage.getItem('pj-lang')}catch{}
+if(!codes.includes(lang))lang=/^zh/i.test(navigator.language)?(/tw|hk|hant/i.test(navigator.language)?'zh-Hant':'zh-Hans'):navigator.language.slice(0,2);
+const picker=document.querySelector('select');picker.selectedIndex=codes.includes(lang)?codes.indexOf(lang):1;
+let dispose;
+picker.onchange=()=>{
+ dispose?.();
+ const i=picker.selectedIndex;
+ document.documentElement.lang=codes[i];
+ document.querySelector('h2').textContent=PJWords92.wifi[i];
+ dispose=PJField94.mount(document.getElementById('guide94'),i,false,PJWords92.wifiHint[i]+'<br>© 제주특별자치도 · 2026-12-20<br>Jeju Data Hub · 2026-12-03');
+ document.querySelector('details').open=true
+};
+picker.onchange()
+</script></body></html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="93-journeys.3"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="94-field.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,22 +277,23 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=93-journeys.3">
+<link rel="stylesheet" href="./shape.css?v=94-field.1">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=93-journeys.3">
+<link rel="stylesheet" href="./journey79.css?v=94-field.1">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=93-journeys.3">
-<link rel="stylesheet" href="./ux83.css?v=93-journeys.3">
+<link rel="stylesheet" href="./local86.css?v=94-field.1">
+<link rel="stylesheet" href="./ux83.css?v=94-field.1">
 
-<link rel="stylesheet" href="./arrival89.css?v=93-journeys.3">
-<link rel="stylesheet" href="./village91.css?v=93-journeys.3">
-<link rel="stylesheet" href="./arrival90.css?v=93-journeys.3">
-<link rel="stylesheet" href="./easy92.css?v=93-journeys.3">
-<link rel="stylesheet" href="./opening.css?v=93-journeys.3">
-<link rel="stylesheet" href="./journeys93.css?v=93-journeys.3">
-<script defer src="./pickup.js?v=80-care"></script>
+<link rel="stylesheet" href="./arrival89.css?v=94-field.1">
+<link rel="stylesheet" href="./village91.css?v=94-field.1">
+<link rel="stylesheet" href="./arrival90.css?v=94-field.1">
+<link rel="stylesheet" href="./easy92.css?v=94-field.1">
+<link rel="stylesheet" href="./opening.css?v=94-field.1">
+<link rel="stylesheet" href="./journeys93.css?v=94-field.1">
+<link rel="stylesheet" href="./field94.css?v=94-field.1">
+<script defer src="./pickup.js?v=94-field.1"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
@@ -368,21 +369,23 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=93-journeys.3"></script>
-<script src="./arrival89.js?v=93-journeys.3"></script>
-<script src="./words90.js?v=93-journeys.3"></script>
-<script src="./words92.js?v=93-journeys.3"></script>
-<script src="./island92.js?v=93-journeys.3"></script>
-<script src="./village91.js?v=93-journeys.3"></script>
-<script src="./arrival90.js?v=93-journeys.3"></script>
+<script src="./words79.js?v=94-field.1"></script>
+<script src="./arrival89.js?v=94-field.1"></script>
+<script src="./words90.js?v=94-field.1"></script>
+<script src="./words92.js?v=94-field.1"></script>
+<script src="./island92.js?v=94-field.1"></script>
+<script src="./field94.js?v=94-field.1"></script>
+<script src="./pay94.js?v=94-field.1"></script>
+<script src="./village91.js?v=94-field.1"></script>
+<script src="./arrival90.js?v=94-field.1"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=93-journeys.3"></script>
-<script src="./device.js?v=93-journeys.3"></script>
-<script src="./journeys93.js?v=93-journeys.3"></script>
-<script src="./opening.js?v=93-journeys.3"></script>
+<script src="./local86.js?v=94-field.1"></script>
+<script src="./device.js?v=94-field.1"></script>
+<script src="./journeys93.js?v=94-field.1"></script>
+<script src="./opening.js?v=94-field.1"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -1638,7 +1641,7 @@ const NBP={0:2,3:0},NBS={day:0,pre:0,on:0,gap:2,rain:0,end:0,last:1},QS={day:[],
 const say=i=>`<figure class="say"><blockquote>${p(NB[i][1])}</blockquote><figcaption>${ux78('example')}</figcaption></figure>`;
 const tile=(x,offer=false)=>`<button class="tile" data-pl="${x.i}">${placePhoto(x.i)}<b>${p(x.n)}</b>${sea78(x.i)}${offer?`<span class="phone-only view-place">${p(['보기','View','ดู','見る','查看','查看','Xem','Ver','Voir'])}</span>`:''}<span>${t('min',{n:x.tot})}${offer?`<span class="phone-only price"> · ${won(x)}</span>`:''}</span></button>`;
 const noticeList=()=>{const N=S.plans.map(q=>({q,b:booking(q)})).filter(x=>x.b&&x.b.st!=='wait').sort((a,b)=>(b.b.ans||0)-(a.b.ans||0));
- return (S.nt>=0?`<p>${p(NT[S.nt])}</p>`:'')+(N.length?`<div class="news">${N.map(({q,b})=>`<button type="button" ${b.st==='no'?`data-offer="${b.id}"`:`data-pl="${q.i}"`}>${placePhoto(q.i)}<span><b>${b.st==='no'?offerTitle(q):say4('okT',{n:p(PL[q.i][0])})}</b><small>${hm(q.at)} · ${b.st==='no'?p(WHY[b.why]||PV.bkNo):b.msg&&SHOPMSG[b.msg]?p(SHOPMSG[b.msg]):say4('payThere')}</small></span>${ic('forward')}</button>`).join('')}</div>`:`<p class="sm">${say4('newsNone')}</p>`)};
+ return (S.nt>=0?`<p>${p(NT[S.nt])}</p>`:'')+(N.length?`<div class="news">${N.map(({q,b})=>`<button type="button" ${b.st==='no'?`data-offer="${b.id}"`:`data-pl="${q.i}"`}>${placePhoto(q.i)}<span><b>${b.st==='no'?offerTitle(q):say4('okT',{n:p(PL[q.i][0])})}</b><small>${hm(q.at)} · ${b.st==='no'?p(WHY[b.why]||PV.bkNo):b.msg&&SHOPMSG[b.msg]?p(SHOPMSG[b.msg]):payable94(b)?PJPay94.w(S.lang,'how'):say4('payThere')}</small></span>${ic('forward')}</button>`).join('')}</div>`:`<p class="sm">${say4('newsNone')}</p>`)};
 let wait=0;
 // Weather pictures are optional files. haru-coast-rain.webp (1440x542) and haru-travel-rain.webp (416x520, clear background)
 // replace the usual ones in rain; the same goes for cold, wind, cloud. Until a file exists the usual picture stays.
@@ -1855,7 +1858,7 @@ function wifiNote92(ap=false){
  return `<small class="src92">${w92('wifiHint')}<br>© ${outside89('https://wifi.jeju.go.kr/api',S.lang?'Jeju Province':'제주특별자치도')} · 2026-12-20${ap?' · '+outside89('https://jejudatahub.net/data/view/data/618','Jeju Data Hub')+' · 2026-12-03':''}</small>`
 }
 function airportWifi92(){
- return fold92(w92('wifi')+' · CJU',`<p>${w92('airport')}</p>`+wifiNote92(),'wifi92')
+ return fold92(w92('wifi')+' · CJU',`<p>${w92('airport')}</p>`+PJField94.guide(S.lang)+wifiNote92(),'wifi92')
 }
 async function fillWifi92(el,name,xy){
  if(!el||!PJNearby92.coord(xy))return;
@@ -1863,31 +1866,17 @@ async function fillWifi92(el,name,xy){
  const x=PJNearby92.nearby(d,name,xy,coast91.km);if(!x)return;
  const n=S.lang&&x.en?x.en:x.ko;
  const loc=outside89(directions92(x),esc(n));
- el.innerHTML=fold92(w92(x.same?'wifi':'wifiNear')+(x.same?'':' · '+km91(x.distance)),`<p>${loc}</p>${x.addr?`<p lang="ko">${esc(x.addr)}</p>`:''}${x.same?'':`<small>${w92('distance')} ${km91(x.distance)}</small>`}${wifiNote92(x.ap)}`,'wifi92')
+ el.innerHTML=fold92(w92(x.same?'wifi':'wifiNear')+(x.same?'':' · '+km91(x.distance)),`<p>${loc}</p>${x.addr?`<p lang="ko">${esc(x.addr)}</p>`:''}${x.same?'':`<small>${w92('distance')} ${km91(x.distance)}</small>`}${PJField94.guide(S.lang)}${wifiNote92(x.ap)}`,'wifi92')
 }
-let directory92=null;
-function wifiFind92(term,visible=20){
- const host=$('wifiResults92');if(!host||!directory92)return;
- const list=PJNearby92.search(directory92,term);
- if(!term.trim()){host.innerHTML=`<p>${w92('airport')}</p>`;return}
- host.innerHTML=list.length?`<p>${list.length===1&&S.lang===1?'1 place':say4('count',{n:list.length})}</p>`+list.slice(0,visible).map(([ko,addr,,en,y,x])=>{
-  const link=PJNearby92.coord([y,x])?directions92({ko,xy:[y,x]}):'https://map.kakao.com/link/search/'+encodeURIComponent(addr||ko);
-  const title=ko==='제주국제공항'?w92('airport'):S.lang&&en?en:ko;
-  return `<article>${outside89(link,esc(title))}<p lang="ko">${esc(addr)}</p></article>`
- }).join('')+(list.length>visible?`<button type="button" class="btn o" data-wifi-more92="${visible+20}">${say4('more30',{n:list.length-visible})}</button>`:''):`<p>${say4('findNone')}</p>`
-}
-async function wifiSheet92(){
- over(`<div class="sheet92"><h2>${w92('wifi')}</h2><label class="wifiSearch92">${ic('find')}<input type="search" id="wifiFind92" maxlength="60" autocomplete="off" aria-label="${w92('search')}" placeholder="${w92('search')}"></label>${wifiNote92()}<div id="wifiResults92" aria-live="polite">${ST('loading')}</div></div>`);
- const el=$('wifiResults92'),inp=$('wifiFind92');inp.oninput=()=>wifiFind92(inp.value);
- directory92=await PJNearby92.wifi();if(el!==$('wifiResults92'))return;
- if(directory92)wifiFind92(inp.value);
- else el.innerHTML=`<button type="button" class="btn o" data-wifi92="1">${w92('retry')}</button>`
+function wifiSheet92(){
+ panel93('<h2>'+w92('wifi')+'</h2><div id="wifi94"></div>');
+ PJField94.mount($('wifi94'),S.lang,false,wifiNote92(true))
 }
 function click92(x){
  if(x.choice92){choice92++;draw();const button=document.querySelector('[data-choice92]'),fold=button?.closest('details');if(fold)fold.open=true;button?.focus({preventScroll:true});return true}
  if(x.events92){eventSheet92();return true}
  if(x.event92){review92(x.event92);return true}
- if(x.wifiMore92){wifiFind92($('wifiFind92').value,+x.wifiMore92);return true}
+
  if(x.wifi92){wifiSheet92();return true}
  return false
 }
@@ -2088,7 +2077,8 @@ function switch92(from,to){
 }
 const navItems=()=>[['home','home',homeLabel()],['jeju','find',w92('explore')],['my','cal79',w93('trip')]];
 function browse92(){
- return `<nav class="browse92" aria-label="${w92('explore')}">${[['jeju','ty4',t('jeju')],['food','food',t('food')],['stay','bedline',say4('stayTab')]].map(([k,icon,name])=>`<a href="${tabURL(k)}" data-route="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(icon)}<span>${name}</span></a>`).join('')}</nav>`
+ if(S.tab==='stay')return '<nav class="browse92" aria-label="'+w93('trip')+'"><button type="button" class="stayBack94" data-tab="my">'+ic('back')+w93('trip')+'</button></nav>';
+ return `<nav class="browse92" aria-label="${w92('explore')}">${[['jeju','ty4',t('jeju')],['food','food',t('food')]].map(([k,icon,name])=>`<a href="${tabURL(k)}" data-route="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(icon)}<span>${name}</span></a>`).join('')}</nav>`
 }
 const wordmarkSrc=()=>document.documentElement.dataset.theme==='dark'?'./assets/identity/play-jeju.svg':'./assets/identity/play-jeju-ink.svg';
 function topBar(){
@@ -2987,14 +2977,13 @@ const stEmpty83=()=>`<section class="emptyStay83"><p role="status">${ST('empty')
 <label>${u83('temp')}<select id="temp83">${opt(areas().slice(1),area78()==='all'?S.stay:area78())}</select></label>
 <div class="scope83"><button data-a="temp83">${u83('useArea')}</button><a id="map83" target="_blank" rel="noopener noreferrer" href="${areaURL83(area78()==='all'?S.stay:area78())}">${t('vMap')} ↗</a></div></section>`;
 const areaURL83=k=>`https://map.kakao.com/link/map/${encodeURIComponent(AREA[k][0][0])},${AREA[k][1].join(',')}`;
-const demoPrice83=()=>S.stq?'':`<button type="button" class="st-demo" data-a="compare"><i>${ic('won')}</i><span><b>${u83('compare')}</b><small>${say4('cmS')}</small></span>${ic('forward')}</button>`;
-const stayCard=(h,compact=false)=>{const on=S.lodge?.id===h.id;return `<article class="st-card ${on?'on':''}"><span class="st-where">${stArea(h)} · ${rural86(h)?u86('rural'):stKind(h)}</span><div class="st-name">${stName(h)}</div>${stayStory87(h)}<p lang="ko">${esc(h.address_ko.replace('제주특별자치도 ',''))}</p>${license86(h)}${rural86(h)&&(compact===true||!!story87(h)||S.stt==='rural86')?beside87(h):''}${h.ok?'':`<p class="st-ferry">${ST('ferry')}</p>`}<div class="st-acts">${h.ok?`<button type="button" class="btn ${on?'o':''}" data-lodge="${on?'':h.id}">${say4(on?'stClear':'stHere')}</button>`:''}<button type="button" class="btn o" data-sites="${h.id}">${say4('stPrice')}</button><a class="st-map" href="${esc(h.map_url)}" target="_blank" rel="noopener noreferrer" aria-label="${ST('map')}">${ic('map')}</a></div></article>`};
+const stayCard=(h,compact=false)=>{const on=S.lodge?.id===h.id;return `<article class="st-card ${on?'on':''}"><span class="st-where">${stArea(h)} · ${rural86(h)?u86('rural'):stKind(h)}</span><div class="st-name">${stName(h)}</div>${stayStory87(h)}<p lang="ko">${esc(h.address_ko.replace('제주특별자치도 ',''))}</p>${license86(h)}${rural86(h)&&(compact===true||!!story87(h)||S.stt==='rural86')?beside87(h):''}${h.ok?'':`<p class="st-ferry">${ST('ferry')}</p>`}<div class="st-acts">${h.ok?`<button type="button" class="btn ${on?'o':''}" data-lodge="${on?'':h.id}">${say4(on?'stClear':'stHere')}</button>`:''}<a class="st-map" href="${esc(h.map_url)}" target="_blank" rel="noopener noreferrer" aria-label="${ST('map')}">${ic('map')}</a></div></article>`};
 function stayFound(){
  if(!PJStays.data)return `<p class="my-none" role="status">${ST('loading')}</p>`;
  const H=stayHits(),n=S.stn;if(!H.length)return stEmpty83();
  const head=`<p class="sm real-note"><b>${H.length===1&&S.lang===1?'1 place':say4('count',{n:H.length.toLocaleString('en-US')})}</b>${S.lang?` ${say4('stName')}`:''}</p>`;
  if(S.mode==='map')return head+`<div class="mw"><div class="mapv big" data-stmap></div><div id="st-prev" aria-live="polite"></div></div>`;
- return ((!S.stq?.trim()&&!S.stt)?discover92('stay',H):stayGuide87(H))+head+`<div class="st-list">${H.slice(0,n).map(h=>stayCard(h)).join('')}</div>${H.length>n?`<button type="button" class="btn o find-more" data-a="moreStays">${ST('more')} (${(H.length-n).toLocaleString('en-US')})</button>`:''}${demoPrice83()}`
+ return ((!S.stq?.trim()&&!S.stt)?discover92('stay',H):stayGuide87(H))+head+`<div class="st-list">${H.slice(0,n).map(h=>stayCard(h)).join('')}</div>${H.length>n?`<button type="button" class="btn o find-more" data-a="moreStays">${ST('more')} (${(H.length-n).toLocaleString('en-US')})</button>`:''}`
 }
 function refindStay(){const e=$('st-found');if(!e)return;e.innerHTML=stayFound();if(S.mode==='map')mountStayMap()}
 function needStays(){if(PJStays.data)return;PJStays.load().then(()=>{if(S.tab==='stay'&&$('st-found'))refindStay()}).catch(()=>{const e=$('st-found');if(e)e.innerHTML=`<p class="my-none" role="alert">${ST('error')}</p><button type="button" class="btn o" data-a="stayRetry">${ST('retry')}</button>`})}
@@ -3014,7 +3003,7 @@ function setLodge(id){
  S.first=[];S.went=null;rememberPlan();if($('ov')?.innerHTML)shut();S.tab='stay';showToast(S.lodge?say4('stMine')+': '+plain(lodgeName(S.lodge)):say4('stClear'));$('root').scrollTop=0
 }
 const nearLodge=()=>{const r=isOut79()?route84(stops()):null,A=places().filter(x=>x.why==='fit'&&viable86(x.i,r)&&ride(staySpot().xy,PXY[x.i])<=20).map(x=>({x,d:ride(staySpot().xy,PXY[x.i])-score(x.i)/4})).sort((a,b)=>a.d-b.d).map(q=>q.x);return [...A.filter(x=>PT[x.i]===3).slice(0,2),...A.filter(x=>PT[x.i]!==3).slice(0,2)]};
-const stayTab=()=>`<div class="full stays83">${S.lodge?`<section class="sch st-mine"><h2>${say4('stMine')}</h2><div class="st-name"><b>${lodgeName(S.lodge)}</b>${S.lang&&S.lodge.en?`<small lang="ko">${esc(S.lodge.ko)}</small>`:''}</div><p class="sm">${areaName(S.lodge.area)} · ${S.lang?say4('stS'):'일정과 택시 요금을 이 숙소에 맞췄어요'}</p><div class="st-acts"><button type="button" class="btn o" data-sites="${S.lodge.id}">${say4('stPrice')}</button><button type="button" class="btn o" data-lodge="">${say4('stClear')}</button></div><details class="fold92"><summary>${say4('stNear')}</summary><div class="pv-list">${nearLodge().map(x=>tile(x)).join('')}</div></details></section>`:`<div class="approx83">${u83('temp')} · ${areaName(S.stay)}</div>`}
+const stayTab=()=>`<div class="full stays83">${S.lodge?`<section class="sch st-mine"><h2>${say4('stMine')}</h2><div class="st-name"><b>${lodgeName(S.lodge)}</b>${S.lang&&S.lodge.en?`<small lang="ko">${esc(S.lodge.ko)}</small>`:''}</div><p class="sm">${areaName(S.lodge.area)} · ${S.lang?say4('stS'):'일정과 택시 요금을 이 숙소에 맞췄어요'}</p><div class="st-acts"><button type="button" class="btn o" data-lodge="">${say4('stClear')}</button></div><details class="fold92"><summary>${say4('stNear')}</summary><div class="pv-list">${nearLodge().map(x=>tile(x)).join('')}</div></details></section>`:`<div class="approx83">${u83('temp')} · ${areaName(S.stay)}</div>`}
  <div class="filters"><label class="find">${ic('find')}<span class="sr">${ST('search')}</span><input type="search" id="st-find" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="${ST('search')}" value="${esc(S.stq)}"></label>
  <div class="stSort83 kindStay87"><label>${u86('lodging87')}${picker87('stt83',['','rural86',...PJStays.TYPES].map(k=>[k,k==='rural86'?u86('rural'):k==='house'?u86('house87'):k?ST(k):ST('kinds')]),S.stt)}</label><label>${u83('sort')}${picker87('sort83',[['air',u83('byAir')],['area',u83('byArea')],['name',u83('byName')]],S.sort83||'air')}</label></div>
  <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span>${picker87('areaSelect87',areas(),area78())}</label>${modeSeg()}</div></div>
@@ -3640,7 +3629,7 @@ const pushTop=()=>`<header>${haru()}<span>${say4('offFrom')}</span><button type=
 function pushCard(){
  const q=byBook(S.push),b=q&&booking(q);if(!b)return S.mail?mailCard():'';const id=S.push,a=ALT[id],n=p(PL[q.i][0]);
  if(b.st==='ok'){const k=trip(q.i,q.at),note=b.msg&&SHOPMSG[b.msg];
-  return `<section class="push ok" role="status">${pushTop()}<h2>${say4(b.heard?'okNote':'okT',{n})}</h2><p><b>${hm(q.at)} – ${hm(k.end)}</b> · ${say4('ppl',{n:b.n})} · ${say4('payThere')}</p>
+  return `<section class="push ok" role="status">${pushTop()}<h2>${say4(b.heard?'okNote':'okT',{n})}</h2><p><b>${hm(q.at)} – ${hm(k.end)}</b> · ${say4('ppl',{n:b.n})}${payable94(b)?'':' · '+say4('payThere')}</p>${payButton94(b)}
    ${note?`<p class="shop-said">${p(note)}</p>`:''}<p class="push-go">${ic('way')}<span>${say4('okGo',{t:hm(k.leave),v:k.prev.spot.name})}<small>${say4('car',{n:k.go})}</small></span></p><button type="button" class="btn" data-a="pushPlan">${t('goPlan')}</button></section>`}
  if(b.st!=='no')return'';
  return `<section class="push" role="alert">${pushTop()}
@@ -3788,9 +3777,9 @@ function placeFoot(i){
    ${can.length?`<div class="pick-quick">${can.map(v=>`<button type="button" data-at="${v}" aria-pressed="${v===pickAt}">${hm(v)}</button>`).join('')}</div>`:''}
    <div class="pick-time">${list('pick-h',say4('hour'),Math.floor(nowAt()/60),23,1,h)}<b aria-hidden="true">:</b>${list('pick-m',say4('minute'),0,55,5,m)}</div>
    ${need?`<label class="pick-n"><span>${say4('wN')}</span><select id="pick-n">${opt(partySizes83.map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n)}</select></label>`:''}
-   ${need?request86(i)+dietNote80(i):''}<p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need&&PT[i]!==3&&PL[i][6]!=null?`<p class="pick-cost">${[money(cost([{i}])),say4('payThere')].filter(Boolean).join(' · ')}</p>`:''}
+   ${need?request86(i)+dietNote80(i):''}<p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need&&PT[i]!==3&&PL[i][6]!=null?`<p class="pick-cost">${[money(cost([{i}])),PJPay94.isDemo({i})?PJPay94.w(S.lang,'test'):say4('payThere')].filter(Boolean).join(' · ')}</p>`:''}
    <button class="btn o" data-a="dropTime">${say4('cancel')}</button>${k.over.length?`<button class="btn pv-add" data-a="swapPlan">${say4('swap')}</button>`:`<button class="btn pv-add" data-a="saveTime" ${k.block?'disabled':''}>${say4(need?'bookAt':'useTime')}</button>`}</footer>`}
- if(q){const b=booking(q);return `<footer class="pv-foot"><p class="pv-done ${b?.st||''}" role="status"><span>${b?say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo'):t('added')}</span><button type="button" data-a="pickTime">${span(q)}<u>${say4('change')}</u></button></p>${b?.st==='wait'?`<p class="pick-cost">${say4('badge')}${real(i)?'':' · '+say4('payThere')}</p>`:''}<button class="btn o" data-a="cancelPlace">${b?.st==='no'?say4('out'):outName(q)}</button>${b?.st==='no'?`<button class="btn pv-add" data-offer="${q.b}">${say4('offSee')}</button>`:`<button class="btn pv-add" data-a="goHome">${t('goPlan')}</button>`}</footer>`}
+ if(q){const b=booking(q);return `<footer class="pv-foot"><p class="pv-done ${b?.st||''}" role="status"><span>${b?say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo'):t('added')}</span><button type="button" data-a="pickTime">${span(q)}<u>${say4('change')}</u></button></p>${b?.st==='wait'?`<p class="pick-cost">${say4('badge')}${real(i)||PJPay94.isDemo({i})?'':' · '+say4('payThere')}</p>`:''}<button class="btn o" data-a="cancelPlace">${b?.st==='no'?say4('out'):outName(q)}</button>${b?.st==='no'?`<button class="btn pv-add" data-offer="${q.b}">${say4('offSee')}</button>`:`<button class="btn pv-add" data-a="goHome">${t('goPlan')}</button>`}</footer>`}
  if(need&&rulesNow[i]?.off)return `<footer class="pv-foot">${cab}<button class="btn pv-add" disabled>${say4('offDay')}</button></footer>`;
  return `<footer class="pv-foot">${cab}<button class="btn pv-add" data-a="pickTime">${need?demoPrefix()+say4('book'):t('add')}</button></footer>`
 }
@@ -3841,17 +3830,19 @@ function openTaxi(button){
  const selected=button.dataset.cab;
  const stopOf=i=>{const x=placeOf(i);return{i,name:p(x.n),xy:PXY[i],mv:x.mv}};
  let trip=selected===''?null:stopOf(Number(selected));
- const venue=trip?visit(trip.i).prev.spot:origin79().spot;
- const venues=[staySpot(),{...dueSpot(),name:p(SPOT.air),xy:[33.5070,126.4930],ko:'제주국제공항'}].map(v=>({name:v.name,xy:v.xy,alias:[v.ko,v.ko]}));Object.entries(VXY).forEach(([ko,xy])=>venues.push({name:nm(ko),xy,alias:[ko,TM[ko]?.[1]||ko]}));
+ const planned=trip?visit(trip.i).prev.spot:origin79().spot;
+ const unset=empty93()||!S.lodge&&planned.ko==='숙소';
+ const venue=unset?airSpot79():planned;
+ const venues=[...(S.lodge?[staySpot()]:[]),{...dueSpot(),name:p(SPOT.air),xy:[33.5070,126.4930],ko:'제주국제공항'}].map(v=>({name:v.name,xy:v.xy,alias:[v.ko,v.ko]}));Object.entries(VXY).forEach(([ko,xy])=>venues.push({name:nm(ko),xy,alias:[ko,TM[ko]?.[1]||ko]}));
  places().forEach(x=>venues.push({name:p(x.n),xy:PXY[x.i],alias:[koName(x.i),x.n[1]]}));
- let origin={name:venue.name,xy:venue.xy,original:true};
+ let origin={name:venue.name,xy:venue.xy,original:true,unset};
  const sheet=document.createElement('dialog');
  sheet.className='cab-panel';sheet.setAttribute('aria-labelledby','cab-title');
  sheet.innerHTML=`<div class="pv-bar-title"><h2 id="cab-title"><span></span>${previewCab?'<small>'+say4('cabPreview')+'</small>':''}</h2><button class="ib" type="button" aria-label="${t('close')}" autofocus>${ic('x')}</button></div>
   <div class="cab-main"></div>
-  <p class="cab-fare" hidden></p><p class="cab-note">${say4(previewCab?'cabNote':'warn')}</p>`;
+  <p class="cab-fare" hidden></p><p class="cab-note">${previewCab?say4('cabNote'):PJField94.word(S.lang,'confirm')}</p>`;
  const price=sheet.querySelector('.cab-fare');
- const showFare=()=>{price.hidden=!trip;if(!trip)return;const f=fare(origin.xy,trip.xy,trip.i===undefined?dueNow().t:visit(trip.i).leave);price.innerHTML=`<span>${esc(origin.name)} → ${esc(trip.name)} · ${say4("about",{n:drive83(origin.xy,trip.xy)})}</span><b>${f.text}</b>${f.cars>1?`<span>${say4('fareTwo')}</span>`:''}<span>${say4('farePay')}</span>`};
+ const showFare=()=>{price.hidden=!trip||!!origin.unset;if(price.hidden)return;const f=fare(origin.xy,trip.xy,trip.i===undefined?dueNow().t:visit(trip.i).leave);price.innerHTML=`<span>${esc(origin.name)} → ${esc(trip.name)} · ${say4("about",{n:drive83(origin.xy,trip.xy)})}</span><b>${f.text}</b>${f.cars>1?`<span>${say4('fareTwo')}</span>`:''}<span>${say4('farePay')}</span>`};
  const main=sheet.querySelector('.cab-main'),close=sheet.querySelector('.ib'),title=sheet.querySelector('h2 span');
  let timer,dispose;
  const word=k=>PJPickup.word(S.lang,k);
@@ -3887,7 +3878,7 @@ function openTaxi(button){
    const v=field.value.trim(),seen=new Set(),match=i=>!seen.has(i)&&(!v||placeMatches83(i,v));
    const group=(label,a,limit=40)=>a.filter(match).slice(0,limit).map(i=>{seen.add(i);return row(`data-stop="${i}"`,placePhoto(i),p(PL[i][0]),(label?`<em>${label}</em> `:'')+esc(RM[i]?.addr||areaName(PA[i]))) }).join('');
    const head=group(t('mine'),mine)+group(u83('recent'),recent83())+group(say4('saved'),savedPlaces);
-   const due=!v||[go.name,go.ko,go.addr].some(n=>String(n||'').toLowerCase().includes(v.toLowerCase()))?row('data-venue',`<i class="cab-cup">${ic('home')}</i>`,go.name,`${hm(dueNow().t)} ${say4(dueNow().k)}`):'';
+   const due=!empty93()&&(dueNow().k==='flight'&&!S.trip.guess93||dueNow().k==='bed'&&S.lodge)&&(!v||[go.name,go.ko,go.addr].some(n=>String(n||'').toLowerCase().includes(v.toLowerCase())))?row('data-venue',`<i class="cab-cup">${ic('home')}</i>`,go.name,`${hm(dueNow().t)} ${say4(dueNow().k)}`):'';
    const rest=options.map(x=>x.i).filter(match),shown=head+due+group('',rest);
    box.innerHTML=(shown||`<p class="my-none">${say4('findNone')}</p>`)+(rest.length>40?`<button type="button" data-next83>${say4('more30',{n:rest.length-40})}</button>`:'')+(previewCab?'':row('data-else',`<i class="cab-cup">${ic('pin')}</i>`,say4('else'),say4('elseS')));
    let offset=40;
@@ -3957,7 +3948,7 @@ function placeView(i){
    <div class="pv-photos ${MORE[i]?'':'one'}">${placePhoto(i)}${(MORE[i]||[]).map(photo).join('')}${m_&&!PLACE_PHOTOS[i].startsWith('tile:')?`<span class="photo-tag">${say4('photoNote')}</span>`:''}</div>
    <header class="pv-head">${tyTag(i)}<h2>${p(x.n)}</h2>${sea78(i)}${m_?`<p class="pv-rate">${p(m_.sub)} · ${areaName(PA[i])}</p>`:`<p class="pv-rate">${STAR}<b>${RATE[i]}</b> ${say4('rev')} ${REV[i].length} <span class="pv-tag">${say4('demo')}</span></p>`}
     <div class="pv-acts">${canChat(i)?'':taxiLink(i,'pv-cta','<i>'+ic('taxi')+'</i><span>'+say4('taxi')+'</span>')}<a href="${routeURL(i)}" target="_blank" rel="noopener noreferrer"><i>${ic('way')}</i><span>${say4('dir')}</span></a>${m_?.tel?`<a href="tel:${m_.tel.replace(/[^0-9]/g,'')}"><i>${ic('tel')}</i><span>${say4('ring')}</span></a>`:`<a href="tel:1330"><i>${ic('tel')}</i><span>${say4('help')}</span></a>`}${canChat(i)?act(`data-chat="${i}"`,'chat',say4('chAsk')):''}${act(`data-a="savePlace" aria-pressed="${savedPlaces.includes(i)}"`,'save',say4(savedPlaces.includes(i)?'saved':'save'))}${act('data-a="sharePlace"','share',say4('share'))}</div>
-    <p class="cab-disclaimer">${say4(previewCab?'cabNote':'warn')}</p>
+    <p class="cab-disclaimer">${previewCab?say4('cabNote'):PJField94.word(S.lang,'confirm')}</p>
     ${m_&&whyOf(i)&&!skyBad(i)&&!skipped(i)?`<p class="real-say why-line">${ic('ok')}<span>${whyOf(i)}</span></p>`:''}${m_&&islet(PXY[i])?`<p class="real-say">${ic('jeju')}<span>${say4('ferry')}</span></p>`:''}${m_&&skyBad(i)?`<p class="real-say warn">${ic('wx'+skyNow())}<span>${say4('skyWarn')}</span></p>`:''}${placeFit(i)}
    </header>
    <nav class="pv-tabs" aria-label="${p(x.n)}">${(m_?['info','map','near']:['info','map','rev','near']).map(tab).join('')}</nav>
@@ -4305,7 +4296,13 @@ function start(d){scaleText();try{setText(localStorage.getItem('pj-text'))}catch
   if(e.target.classList?.contains('sheet')||e.target.classList?.contains('pvw'))return shut();
   if(e.target.id==='pv-taxi')return A.taxiX();
   const b=e.target.closest('button');if(!b)return;
-  const x=b.dataset;if((x.set||x.put79||['saveTime','submit80','swapPlan'].includes(x.a))&&Date.now()<lock80)return;
+  const x=b.dataset;
+  if(x.pay94){
+   const ctx=payContext94(),row=ctx.read(x.pay94);
+   if(row)PJPay94.open(row,{...ctx,title:ctx.titleOf(row),unit:Number(String(PL[row.i][6]||0).replace(/,/g,''))});
+   return
+  }
+  if((x.set||x.put79||['saveTime','submit80','swapPlan'].includes(x.a))&&Date.now()<lock80)return;
   if(act93(x,b)||click92(x)||coastClick91(x)||browse87(x,b)||localClick86(x,b)||click79(x))return;
   if(x.themeSet){
    document.documentElement.dataset.theme=x.themeSet;
@@ -4366,7 +4363,7 @@ function start(d){scaleText();try{setText(localStorage.getItem('pj-text'))}catch
  if(e.target.dataset.area78){(S.areas78??={})[S.tab]=v;S.more=30;S.mp=-1;mview={};draw();return}
  if(e.target.dataset.pref78){localStorage.setItem(e.target.dataset.pref78,e.target.checked?'1':'0');return}if(e.target.dataset.flag){S[e.target.dataset.flag]=e.target.checked;if(e.target.dataset.flag==='alg'&&S.alg)S.tell=true;if($('no-more'))$('no-more').innerHTML=noMore();rememberPlan();if(S.ask<0&&$('ov').innerHTML)answeredMe(dietSheet,`[data-flag="${e.target.dataset.flag}"]`);return}if(i==='no-text'){const had=hasNo();saveNoText().then?.(()=>{if($('no-more'))$('no-more').innerHTML=noMore()});if(!!hasNo()!==!!had&&$('no-more'))$('no-more').innerHTML=noMore();return}if(e.target.dataset.st){const k=e.target.dataset.st;S[k]=k==='cin'?v||todayISO():+v;const w=e.target.closest('[data-sheet]')?.dataset.sheet||'';w==='compare'?compareSheet():siteSheet(w.slice(6));$('ov').querySelector(`[data-st="${k}"]`)?.focus({preventScroll:true});return}if(i==='pick-n'){count80(+v);return}if(i==='pick-h'||i==='pick-m'){pickAt=+$('pick-h').value*60+ +$('pick-m').value;refreshPick();return}if(e.target.dataset.me){const k=e.target.dataset.me;if(k==='n'){count80(+v);return}if(k==='who'){count80(v==='s'?1:v==='c'?2:Math.max(3,S.n),v);return}if(k!=='area')mine();else S.first=[];S.stn=15;readMe({...meNow(),[k]:k==='n'?+v:v});mview={};rememberPlan();draw();const y=document.querySelector(`.my-trip [data-me="${k}"]`);if(e.target.closest('#demo')===null)y?.focus({preventScroll:true});return}if(i==='due-t'){S.due={k:'bed',t:+v};rememberPlan();draw();A.due();return}if(i==='tLang'){talkLang=+v;mic?.abort();speakSheet();return}if(i==='lang')S.lang=+v;else if(i==='age')S.age=v;else if(i==='cons')S.consent=e.target.checked;else if(i==='bType'){S.type=v;return}else if(i==='ice'){S.ice=Math.min(500,Math.max(1,+v||40));S.iced=false}else return;draw();if(open){A.set();$(i)?.focus()}});
  addEventListener('keydown',e=>{
-   if(document.querySelector('.cab-panel[open],.pj80-dialog[open]'))return;
+   if(document.querySelector('.cab-panel[open],.pj80-dialog[open],.payDialog94[open],.em93[open]'))return;
    if(e.key==='Escape'){if($('pv-taxi'))A.taxiX();else shut()}
    if(!e.target.dataset?.guide||e.altKey||e.ctrlKey||e.metaKey)return;
    const keys=Object.keys(guideTabs),i=keys.indexOf(e.target.dataset.guide),n=keys.length;
@@ -4476,7 +4473,7 @@ function hot93(){
 function help93(){
  const el=document.createElement('dialog');el.className='em93';el.lang=L[S.lang];
  el.innerHTML='<button class="ib" data-dismiss93 aria-label="'+t('close')+'">×</button><h2>'+w93('sos')+'</h2>'+callGrid(true)+'<p lang="ko">도움이 필요합니다. 신고를 도와주세요.</p>'+emergencyActions(false).replace('class="btn o"','class="near93"');
- document.body.append(el);el.addEventListener('close',()=>el.remove(),{once:true});el.querySelector('[data-dismiss93]').onclick=()=>el.close();el.showModal()
+ document.body.append(el);el.addEventListener('close',()=>el.remove(),{once:true});el.querySelector('[data-dismiss93]').onclick=()=>el.close();el.showModal();PJField94.emergency(el,S.lang)
 }
 function tripButtons93(){
  if(backup83())return '';
@@ -4598,13 +4595,25 @@ function bag93(r){
  '<label>'+w93('deadline')+'<input type="time" aria-label="'+w93('cutoff')+'" data-cutoff93 value="'+(possible?hm(S.trip.pickup93):'')+'"></label>'+
  '<small>'+(possible?hm(S.trip.pickup93)+' · '+(r.room?w93('pickup')+' '+hm(r.until):ux78('short84')):w93('check'))+'</small><button type="button" data-a="services80">'+w80('services')+' '+ic('forward')+'</button></div>'
 }
+function payable94(b){
+ return b&&PJPay94.eligible(b,PJBook.guestId(),RM[b.i]?.cat)&&Number.isInteger(b.i)&&PL[b.i]&&b.d&&b.d>=S.trip.a&&b.d<=S.trip.d&&(!b.trip93||b.trip93===S.trip.id93)
+}
+function payButton94(b){
+ return payable94(b)?'<button type="button" class="pay94" data-pay94="'+esc(b.id)+'">'+ic('won')+PJPay94.w(S.lang,'how')+'</button>':''
+}
+function payContext94(){
+ return {i:S.lang,close:t('close'),retry:w92('retry'),
+  read:id=>{const b=PJBook.get(id);return payable94(b)?b:null},
+  titleOf:b=>p(PL[b.i][0])+' · '+b.d+' '+hm(b.at)+' · '+say4('ppl',{n:b.n}),
+  send:data=>PJPay94.request(HARU_API,HARU_PASS,data)}
+}
 const status93=q=>{
  const b=booking(q);if(!b)return '';
  const addr=RM[q.i]?.addr,ask=reqKeys86(q.i).includes(b.request86)?b.request86:'';
  return '<div class="state93"><b>'+bookTag(q)+' '+hm(q.at)+'</b>'+
  (b.st==='ok'?'<p>'+w93('before')+' '+hm(Math.max(0,q.at-10))+' · '+w86(q.i)+'</p>':'')+
  (addr?'<p lang="ko">'+esc(addr)+'</p>':'')+
- (ask?'<p>'+w93('sent')+'<br>'+u86(ask)+'</p>':'')+'</div>'
+ (ask?'<p>'+w93('sent')+'<br>'+u86(ask)+'</p>':'')+payButton94(b)+'</div>'
 };
 function requests93(){
  const rows=PJBook.all().filter(b=>b.guest===PJBook.guestId()&&b.st!=='cancel'&&b.d>=S.trip.a&&b.d<=S.trip.d&&(!b.trip93||b.trip93===S.trip.id93));
@@ -4617,7 +4626,10 @@ function act93(x,b){
   if(S.ask>=0){const next=({'':'big',big:'max',max:''})[document.documentElement.dataset.text||''];setText(next);try{localStorage.setItem('pj-text',next)}catch{}}
   else panel93('<h2>'+w93('font')+'</h2><div class="opts93">'+['','big','max'].map((k,i)=>'<button type="button" data-text="'+k+'" aria-pressed="'+((document.documentElement.dataset.text||'')===k)+'">'+w93('size'+i)+'</button>').join('')+'</div>')
  }else if(k==='sos')help93();
- else if(k==='bus')panel93('<h2>'+w93('bus')+'</h2><jeju-transit lang="'+L[S.lang]+'"></jeju-transit>');
+ else if(k==='bus'){
+  panel93('<h2>'+w93('bus')+'</h2><div id="stops94"></div><jeju-transit lang="'+L[S.lang]+'"></jeju-transit>');
+  PJField94.mount($('stops94'),S.lang,true)
+ }
  else if(k==='status'){if(pvOpen)closePlace(true);panel93(requests93())}
  else if(k==='archive')history93();
  else if(k==='read')read93(+v);
@@ -4667,6 +4679,11 @@ document.addEventListener('change',e=>{
  }
 });
 
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))navigator.serviceWorker.register('./offline94.js').catch(()=>{});
+if(launch.get('checkout')==='test')window.addEventListener('load',()=>{
+ const url=new URL(location.href);url.searchParams.delete('checkout');history.replaceState(history.state,'',url);
+ PJPay94.resume(payContext94())
+},{once:true});
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
 

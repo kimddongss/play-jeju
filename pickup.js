@@ -61,6 +61,9 @@ const PJPickup = (() => {
   const gps=get('.pick-locate'), hint=get('.pick-hint'), clear=get('.pick-clear');
   function show(next){
    point=next;moved?.(next);
+   cta.hidden=!!next.unset;
+   get('.pick-name').hidden=!!next.unset;
+   if(next.unset){hint.textContent=PJField94.word(lang,'pickup');cta.removeAttribute('href');return}
    get('.pick-name b').textContent=point.name;
    get('.pick-name small').textContent=fmt(point.xy);
    if(launch)cta.href=launch.url(point.xy)
@@ -144,7 +147,8 @@ const PJPickup = (() => {
     if(!valid())return;
     const xy=[pos.coords.latitude,pos.coords.longitude].map(n=>+n.toFixed(6));
     if(!inside(xy))return error('outside');
-    choose({name:w('current'),xy})
+    if(!Number.isFinite(pos.coords.accuracy)||pos.coords.accuracy>150)return error();
+    choose({name:w('current')+' ±'+Math.ceil(pos.coords.accuracy)+' m',xy})
    },()=>error(),{timeout:8500,maximumAge:30000,enableHighAccuracy:true})
   };
   cancelLocation();show(initial);index();
@@ -176,7 +180,7 @@ const PJPickup = (() => {
    watcher.observe(area)
   }else fail();
   cta.onclick=e=>{
-   if(!list.hidden){e.preventDefault();input.focus();return}
+   if(point.unset||!list.hidden){e.preventDefault();input.focus();return}
    if(!launch)accept(point)
   };
   return ()=>{

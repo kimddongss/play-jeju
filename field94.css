@@ -1,0 +1,62 @@
+/* The same controls appear on the phone, in the handset preview and offline. */
+#root#root.web .browse92{grid-template-columns:repeat(2,minmax(0,1fr))}
+#root#root.web .stayBack94{display:flex;align-items:center;gap:8px;grid-column:1/-1;padding:10px;min-height:46px;border:none;background:none;font-size:1rem;color:#135bbd}
+#root#root .pick-info :is(.cab-open,.pick-name)[hidden],#root#root .field94 [hidden]{display:none!important}
+#root#root.web .field94,#root#root.web .guide94,.sos94{display:block;min-width:0;max-width:100%;font-family:inherit;color:#152d49;line-height:1.5;white-space:normal;overflow-wrap:anywhere;text-align:left}
+#root#root.web .guide94{margin:0 0 12px;border-radius:16px;padding:0 15px;background:#eff5fe}
+#root#root.web .guide94[open]{padding-bottom:12px}
+#root#root.web .guide94 summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;line-height:1.4;font-size:1em;font-weight:750;color:#104f9e;padding:8px 0}
+#root#root.web .guide94 summary::-webkit-details-marker{display:none}
+#root#root.web .guide94 summary::after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);flex:none;margin:0 4px 4px}
+#root#root.web .guide94[open] summary::after{transform:rotate(225deg);margin-top:6px}
+#root#root.web .guide94 ol{list-style:decimal;display:block;padding:0 0 0 1.55em;margin:0}
+#root#root.web .guide94 li{display:list-item;line-height:1.5;margin:0 0 12px;padding:0 0 0 .2em;font-size:1em;white-space:normal;height:auto}
+#root#root.web .guide94 li::marker{font-weight:800;color:#195dc4}
+#root#root.web .guide94 strong{display:block;padding:8px 10px;background:white;color:#113a75;border-radius:10px;margin:5px 0;font-weight:800}
+#root#root.web .guide94 a,#root#root.web .field94 .list94 a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:#1255aa;line-height:1.4;white-space:normal;text-align:start;font-weight:700;font-size:.95em}
+#root#root.web .field94 .actions94{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch}
+#root#root.web .field94 button,.sos94 button,#root#root.web button.pay94,.payDialog94 button{display:flex;align-items:center;justify-content:center;gap:7px;background:#eef4ff;color:#1254a8;min-height:48px;height:auto;padding:10px 12px;line-height:1.35;border-radius:14px;white-space:normal;overflow-wrap:anywhere;font:inherit;font-weight:750;cursor:pointer;border:0;min-width:0;flex:auto}
+#root#root.web .field94 button.geo94,.payDialog94 button.do94{background:#145dcc;color:white}
+#root#root.web .field94 .geo94 svg{width:20px;height:20px;flex:none}
+#root#root.web .field94 label{display:block;margin:10px 0}
+#root#root.web .field94 input{width:100%;min-height:50px;border:1px solid #c6d3e4;background:white;border-radius:14px;font-size:max(16px,1em);padding:10px 14px;text-align:start;box-sizing:border-box;color:#152d49}
+#root#root.web .field94 :is(input,button,summary,a):focus-visible,.sos94 button:focus-visible,.payDialog94 button:focus-visible{outline:3px solid #f5922d;outline-offset:2px}
+#root#root.web .field94 :is(.status94,.mapFail94,footer){font-size:.91em;margin:9px 0;line-height:1.5;color:#4f5f76}
+#root#root.web .field94 .status94:empty{display:none}
+#root#root.web .field94 footer{display:block;position:static;background:none;text-align:start;padding:0;height:auto}
+#root#root.web .field94 footer a{color:#1655ae}
+#root#root.web .field94 .map94{height:clamp(195px,30dvh,290px);background:#f1f5f8;border-radius:16px;overflow:hidden;position:relative;isolation:isolate;z-index:0;width:100%;margin:10px 0}
+#root#root.web .field94 .map94 img.leaflet-tile{width:256px;height:256px;max-width:none!important;border-radius:0}
+#root#root.web .field94 :is(.num94,.badge94){width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#006855;color:white;border:2px solid white;box-sizing:border-box;font:700 15px/1 system-ui;flex:none}
+#root#root.web .field94 .num94{box-shadow:0 2px 4px #172f4d55}
+#root#root.web .field94 .list94 section{display:block;text-align:start;width:100%;box-sizing:border-box;padding:10px 4px;background:none;box-shadow:none;border-radius:0;border-bottom:1px solid #dce5f1;margin:0}
+#root#root.web .field94 .list94 .title94 a{font-size:1.04em;color:#112941}
+#root#root.web .field94 .list94 b{font-size:.92em;color:#006655;display:block}
+#root#root.web .field94 .list94 small{display:block;line-height:1.5;margin:3px 0;font-size:.92em;color:#4b607a}
+#root#root.web .field94 .list94 button{margin:10px auto;width:100%}
+#root#root.web .field94+jeju-transit{margin-top:14px;display:block}
+#root#root.web #stops94+jeju-transit .bis-heading>h2{display:none}
+.sos94{margin:10px 0}
+.sos94 button{width:100%}
+.sos94 [role=status]:not(:empty){padding:10px 2px;white-space:pre-line;user-select:text}
+.offline94{background:#f4f6fa;color:#162942;padding:12px;font:16px/1.5 system-ui,sans-serif}
+.offline94 main{max-width:460px;margin:auto;padding:18px;background:white;border-radius:24px}
+.offline94 header{font-weight:850;margin-bottom:12px}
+.offline94 select{min-height:46px;font:inherit;padding:5px;border:1px solid #bacde4;border-radius:12px}
+.offline94 main>a{display:block;text-align:center;margin-top:18px;padding:10px;color:#135bbd}
+
+#root#root.web button.pay94{width:100%;margin:10px 0;color:#1255b3;border:1px solid #b6cdee;font-size:1em}
+#root#root.web button.pay94 svg{width:22px;flex:none}
+.payDialog94{position:fixed;width:min(94vw,460px);max-height:90dvh;max-width:100%;box-sizing:border-box;overflow:auto;border:0;margin:auto;padding:22px;background:white;color:#152842;line-height:1.5;font-family:inherit;border-radius:22px;overflow-wrap:anywhere}
+.payDialog94::backdrop{background:#11233c88}
+.payDialog94 button.exit94{float:right;min-width:44px;min-height:44px;line-height:1;font-size:22px;padding:0;border-radius:50%;color:inherit}
+.payDialog94 h2{font-size:1.28em;margin:0 48px 16px 0}
+.payDialog94 h3{font-size:1.06em;clear:both;margin:12px 0}
+.payDialog94 h4{font-size:1em;margin:18px 0 8px}
+.payDialog94 .amount94:not(:empty){font-weight:800;color:#094db9;padding:12px;background:#edf5ff;border-radius:14px}
+.payDialog94 [role=status]:not(:empty){color:#72521a;margin:12px 0}
+.payDialog94 button.do94{width:100%}
+.payDialog94 button[disabled]{opacity:.6}
+.payDialog94 article{margin:10px 0;background:#f4f6f9;border-radius:14px;padding:14px}
+.payDialog94 small,.payDialog94 p{font-size:.93em;color:#4b5e77;margin:4px 0}
+.payDialog94 strong{display:block;font-size:1.16em;margin:6px 0}

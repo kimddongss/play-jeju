@@ -56,7 +56,7 @@ const PJNearby92=(()=>{
   }
  }
  function wifi(){
-  if(!db)db=Promise.resolve().then(()=>fetch('./data/jeju-wifi-20261220.json',{signal:AbortSignal.timeout(7000)}))
+  if(!db)db=Promise.resolve().then(()=>fetch('./data/jeju-wifi-20261220.json?v=94',{signal:AbortSignal.timeout(7000)}))
    .then(r=>{if(!r.ok)throw Error('directory');return r.json()})
    .then(data=>{if(!Array.isArray(data.venues)||!Array.isArray(data.ap))throw Error('format');return data})
    .catch(()=>{db=null;return null});
@@ -78,14 +78,27 @@ const PJNearby92=(()=>{
   }
   return options.sort((a,b)=>Number(!!b.same)-Number(!!a.same)||Number(b.ap)-Number(a.ap)||a.distance-b.distance)[0]
  }
+ // Keep all source addresses. Only the presentation groups duplicate map coordinates.
+ const aliases={
+  제주국제공항:'제주공항 CJU Jeju Airport 済州空港 済州国際空港 济州机场 濟州機場 济州国际机场 濟州國際機場 สนามบินเชจู Sân bay Jeju Aeropuerto de Jeju Aéroport de Jeju',
+  성산일출봉:'城山日出峰 ソンサンイルチュルボン Seongsan Ilchulbong Sunrise Peak',
+  제주동문시장:'동문재래시장 동문시장 Dongmun Market 東門市場 东门市场 Dongmun Traditional Market',
+  함덕서우봉해변:'함덕해변 함덕해수욕장 Hamdeok Beach 咸德海水浴場 咸德海水浴场',
+  월정리해변:'월정해수욕장 월정리해수욕장 Woljeong Beach 月汀里海水浴場 月汀里海水浴场'
+ };
+ const stops92='버스정류장 bus stop バス停 公交站 公車站 ป้ายรถเมล์ trạm xe buýt parada de autobús arrêt de bus';
  function search(d,term){
   const q=simplify(term);
   if(!d||!q)return [];
-  const seen=new Set();
-  return d.venues.filter(([n,a,c,en])=>{
-   const k=simplify(n)+'|'+simplify(a);if(seen.has(k)||!simplify([n,a,c,en,n==='제주국제공항'?'CJU Jeju Airport':''].join(' ')).includes(q))return false;
+  const seen=new Set(),points=(d.ap||[]).map(([n,en,y,x])=>[n,'','ap',en,y,x]);
+  return [...points,...d.venues].filter(row=>{
+   const [n,a,c,en,y,x,id,next,ja,zh,ko]=row;
+   const k=simplify(n)+'|'+simplify(a)+(c==='ap'?'|'+y+','+x:'');
+   if(seen.has(k))return false;
+   const alias=aliases[simplify(n).replace(/#\d+$/,'')];
+   if(![n,a,c,en,id,next,ja,zh,ko,alias,c==='버스정류소'?stops92:''].some(v=>simplify(v).includes(q)))return false;
    seen.add(k);return true
-  }).sort((a,b)=>Number(simplify(b[0])===q)-Number(simplify(a[0])===q))
+  }).sort((a,b)=>Number(simplify(b[0])===q)-Number(simplify(a[0])===q)||Number(coord(b.slice(4,6)))-Number(coord(a.slice(4,6))))
  }
  return {sample,coord,valid,link,active,shows,windowFor,fit,wifi,nearby,search}
 })();
