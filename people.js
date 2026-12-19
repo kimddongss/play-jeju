@@ -1,8 +1,8 @@
 // Who is travelling: one set of answers fills the whole app. The six visit types are ready-made answers.
 // Order of every list of words: ko en th ja zh-Hans zh-Hant vi es fr.
 WHO.k=['어린아이 동반','With children','มากับเด็ก','小さな子ども連れ','带小孩','帶小孩','Đi cùng trẻ nhỏ','Con niños','Avec des enfants'];
-const NOKEYS=['pork','beef','sea','meat','egg','alc','nut','shrimp','crust','peanut','wheat'],LIKEKEYS=['sea','walk','make','ride','show','cafe','photo'];
-const NOSET={pa:['pork','alc'],veg:['meat'],vegan:['meat','egg']};
+const NOKEYS=['pork','beef','sea','meat','eggs','milk','alc','nut','shrimp','crust','peanut','wheat'],LIKEKEYS=['sea','walk','make','ride','show','cafe','photo'];
+const NOSET={pa:['pork','alc'],veg:['meat'],vegan:['meat','eggs','milk']};
 // first: the course Harubang opens with. Every place is one of the 900 real ones.
 const PEOPLE=[
  {id:'my',trip:{off:0,n:3},clock:690,ko:'말레이시아 가족',en:'Malaysian family',s:'아이 둘, 돼지고기와 술 제외',e:'Two children, no pork or alcohol',lang:'en',who:'k',n:4,age:'40',area:'jungmun',stay:'jungmun',no:['pork','alc'],likes:['show'],sky:'cloud',month:5,temp:20,w:'봄, 흐림',we:'Spring, cloudy',due:{k:'bed',t:1110},first:['제주오성갈치조림','헬로키티아일랜드','제주다원 녹차미로공원']},
@@ -25,6 +25,8 @@ const PEOPLETEXT={
  N_beef:['소고기','Beef','เนื้อวัว','牛肉','牛肉','牛肉','Thịt bò','Ternera','Bœuf'],
  N_sea:['해산물','Seafood','อาหารทะเล','海鮮','海鲜','海鮮','Hải sản','Marisco y pescado','Fruits de mer'],
  N_meat:['고기와 생선','Meat and fish','เนื้อสัตว์และปลา','肉と魚','肉和鱼','肉和魚','Thịt và cá','Carne y pescado','Viande et poisson'],
+ N_eggs:['달걀','Eggs','ไข่','卵','鸡蛋','雞蛋','Trứng','Huevo','Œufs'],
+ N_milk:['우유','Milk','นม','牛乳','牛奶','牛奶','Sữa','Leche','Lait'],
  N_egg:['달걀과 우유','Eggs and milk','ไข่และนม','卵と乳製品','鸡蛋和牛奶','雞蛋和牛奶','Trứng và sữa','Huevo y leche','Œufs et lait'],
  N_alc:['술','Alcohol','แอลกอฮอล์','お酒','酒精','酒精','Rượu bia','Alcohol','Alcool'],
  N_nut:['견과류','Nuts','ถั่ว','ナッツ','坚果','堅果','Các loại hạt','Frutos secos','Fruits à coque'],
@@ -72,14 +74,14 @@ const PEOPLETEXT={
  stS:['숙소를 정하면 일정과 택시 요금이 그 위치에 맞춰져요','Your plan and taxi fares follow your stay','แผนและค่าแท็กซี่จะปรับตามที่พัก','宿を決めると日程とタクシー料金が合わせられます','选好住处后，行程和车费会随之调整','選好住處後，行程和車費會隨之調整','Lịch trình và giá taxi sẽ theo chỗ ở','Tu plan y el taxi se ajustan a tu alojamiento','Le programme et les taxis suivent votre hébergement'],
  stMine:['내 숙소','My stay','ที่พักของฉัน','私の宿','我的住处','我的住處','Chỗ ở của tôi','Mi alojamiento','Mon hébergement'],
  stHere:['여기에 묵어요','I stay here','ฉันพักที่นี่','ここに泊まります','我住这里','我住這裡','Tôi ở đây','Me alojo aquí','Je loge ici'],
- stPrice:['예약 사이트 보기','See prices','ดูราคา','料金を見る','查看价格','查看價格','Xem giá','Ver precios','Voir les prix'],
+ stPrice:['예약 사이트에서 찾기','Find on booking sites','ค้นหาในเว็บจอง','予約サイトで探す','在预订网站查找','在訂房網站尋找','Tìm trên trang đặt phòng','Buscar en webs de reserva','Chercher sur les sites de réservation'],
  stClear:['숙소 빼기','Remove','นำออก','外す','取消','取消','Bỏ chọn','Quitar','Retirer'],
  stNear:['숙소 근처','Near your stay','ใกล้ที่พัก','宿の近く','住处附近','住處附近','Gần chỗ ở','Cerca de tu alojamiento','Près de votre hébergement'],
  stIn:['체크인','Check-in','เช็กอิน','チェックイン','入住','入住','Nhận phòng','Entrada','Arrivée'],
  stNights:['묵는 날','Nights','จำนวนคืน','泊数','晚数','晚數','Số đêm','Noches','Nuits'],
  stN:['{n}박','{n} night(s)','{n} คืน','{n}泊','{n}晚','{n}晚','{n} đêm','{n} noche(s)','{n} nuit(s)'],
  stName:['영어 이름은 Claude가 옮긴 것이 많아 공식 이름과 다를 수 있어요. 한글 이름을 함께 보세요.','Many English names were written by Claude and may differ from the official ones. Use the Korean name to be sure.','ชื่ออังกฤษหลายชื่อแปลโดย Claude อาจต่างจากชื่อทางการ โปรดดูชื่อเกาหลีด้วย','英語名の多くは Claude が付けたもので、公式名と異なる場合があります。韓国語名もご確認ください。','许多英文名由 Claude 翻译，可能与官方名称不同，请同时参考韩文名。','許多英文名由 Claude 翻譯，可能與官方名稱不同，請同時參考韓文名。','Nhiều tên tiếng Anh do Claude dịch, có thể khác tên chính thức. Hãy xem cả tên tiếng Hàn.','Muchos nombres en inglés los escribió Claude y pueden no ser oficiales. Fíjate también en el coreano.','Beaucoup de noms anglais ont été écrits par Claude et peuvent différer du nom officiel. Vérifiez le nom coréen.'],
- siT:['예약 사이트에서 가격 보기','See prices on booking sites','ดูราคาบนเว็บจอง','予約サイトで料金を見る','在预订网站查看价格','在訂房網站查看價格','Xem giá trên trang đặt phòng','Ver precios en webs de reserva','Voir les prix sur les sites'],
+ siT:['예약 사이트에서 찾기','Find on booking sites','ค้นหาในเว็บจอง','予約サイトで探す','在预订网站查找','在訂房網站尋找','Tìm trên trang đặt phòng','Buscar en webs de reserva','Chercher sur les sites de réservation'],
  siName:['이 숙소 이름으로 검색돼요','Opens a search for this stay','เปิดผลค้นหาชื่อที่พักนี้','この宿名で検索します','将搜索此住宿名称','將搜尋此住宿名稱','Mở kết quả tìm tên này','Abre la búsqueda de este alojamiento','Ouvre la recherche de cet hébergement'],
  siCity:['날짜와 인원을 넣은 채로 열려요','Opens the Jeju list with your dates','เปิดรายการเชจูตามวันที่ของคุณ','日付入りの済州の一覧を開きます','打开已填日期的济州列表','開啟已填日期的濟州列表','Mở danh sách Jeju theo ngày của bạn','Abre la lista de Jeju con tus fechas','Ouvre la liste de Jeju à vos dates'],
  siHome:['제주 공식 여행 플랫폼이에요','Jeju’s official travel platform','แพลตฟอร์มท่องเที่ยวทางการของเชจู','済州公式の旅行サイトです','济州官方旅游平台','濟州官方旅遊平台','Nền tảng du lịch chính thức của Jeju','Plataforma oficial de viajes de Jeju','Plateforme officielle de Jeju'],

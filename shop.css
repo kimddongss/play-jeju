@@ -96,3 +96,14 @@ textarea,input,select{width:100%;border:1px solid var(--line);background:var(--s
 #sheet form .acts{margin-bottom:14px}#cf~.sub,#sheet .sub{position:static}
 /* 짧은 낱말이 마지막 줄에 혼자 남지 않게 */
 .sub,.back,.it b,.bubble p,.foot,.sm,.talk-state,#reply .chips button{text-wrap:pretty}
+
+.today83{margin:14px 0;padding:16px 18px;border-radius:22px;background:var(--surface)}
+.today83 h2{font-size:1rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.today83 h2 small{color:var(--soft);font-weight:550}
+.today83>div{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:8px 0;font-size:.94rem}
+.today83>div strong{margin-left:auto;font-variant-numeric:tabular-nums}
+.today83 b{font-size:.84rem;border-radius:7px;padding:3px 7px;background:var(--blue-bg);color:var(--blue)}
+.today83 .wait{background:var(--warn-bg);color:var(--warn)}
+#root nav .pending83{left:50%;top:-9px;transform:translateX(-50%);width:max-content;line-height:19px;font-size:.71rem;padding:0 7px;white-space:nowrap}
+#reply [hidden]{display:none!important}.action83{color:var(--blue)!important}.hours select{min-width:0;width:100%}
+#restImpact{margin-top:12px;font-size:.9rem}#restImpact p{margin-top:6px}

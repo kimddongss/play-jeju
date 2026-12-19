@@ -68,8 +68,7 @@ window.PJStays=(()=>{
   const nol={id:'nol',n:['야놀자 NOL','Yanolja NOL'],how:'siName',url:`https://nol.yanolja.com/results?keyword=${name}`};
   const yeogi={id:'yeogi',n:['여기어때','Yeogi Eottae'],how:'siName',url:`https://www.yeogi.com/domestic-accommodations?keyword=${name}&checkIn=${from}&checkOut=${to}&personal=${n}`};
   const tamnao={id:'tamnao',n:['탐나오','Tamnao'],how:'siHome',url:'https://www.tamnao.com/'};
-  // Visitors see the sites that speak their language first.
-  return lang?[agoda,trip,nol,yeogi,tamnao]:[yeogi,nol,agoda,trip,tamnao]
+  return [yeogi,nol,agoda,trip,tamnao]
  }
  return{load,search,sites,day,TYPES,get data(){return data}}
 })();

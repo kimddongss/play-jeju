@@ -1,0 +1,96 @@
+/* The phone header, course and morning itinerary */
+#root#root.web .pj-head .tools{gap:0}
+#root#root.web .pj-head .tools :is(.help83,.lang-code){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding-inline:5px}
+#root#root.web .pj-head .tools .help83{background:none;color:var(--link);font-weight:800;font-size:19px;width:44px;padding:0;border:none}
+#root#root.web .pj-head .tools .help83::before{content:"";position:absolute;width:23px;height:23px;border:1.5px solid currentColor;border-radius:50%}
+@media(max-width:395px){
+ #root#root.web .pj-head .pj-mark{width:clamp(82px,calc(100vw - 230px),132px)}
+ #root#root.web .pj-head .tools .lang-code svg{display:none!important}
+}
+#root#root.web .ai-hero .ai-ctl button{height:44px;min-width:44px}
+#root#root.web .ai-hero .ai-slide .course78 li.check83{align-items:center;min-height:34px;color:var(--link);font-weight:700}
+#root#root.web .ai-hero .ai-slide .course78 .check83 time{color:inherit}
+#root#root.web .ai-hero .ai-slide .course78 .check83 time::after{background:currentColor}
+#root#root.web .ai-hero .course78 .check83 span{display:flex;align-items:center;gap:10px;font-size:.91em}
+#root#root.web .ai-hero .course78 .check83 span:after{content:"";flex:1;border-top:1px dashed var(--edge,#c7d3e4)}
+#root#root.web .inc83{font-size:.84em;font-weight:500;color:var(--soft);white-space:nowrap;display:inline-block}
+#root#root .bag79 .store83{color:var(--link);font-size:13px;line-height:1.45;min-height:44px}
+#root#root .try83,#root#root .assist83 button,#root#root .scope83 :is(button,a){min-height:44px;line-height:1.4}
+#root#root .try83{display:block;padding:10px 12px;margin-top:10px;text-align:start;color:var(--link);background:var(--surface);border-radius:14px;font-weight:650}
+#root#root .assist83{display:grid;gap:10px;margin-top:16px}
+#root#root .assist83 :is(.btn,.pj80-tools){margin:0}
+#root#root .pj80-sheet .bad83{background:#fff0ed;box-shadow:inset 3px 0 #b94933;color:#902714;border-radius:10px;padding-inline:8px}
+#root#root #clash83:not(:empty){color:#9a3121;padding-block:10px;font-size:14px}
+#root#root #clash83 button{display:block;text-align:start;min-height:44px}
+#root#root .pj80-sheet .btn:disabled{opacity:.5}
+#root#root .line79 .prep83 .line-box{display:flex;align-items:center;justify-content:space-between;min-height:40px;font-size:14px;color:var(--soft);padding:8px 12px}
+#root#root .line79 li.am83 button{padding:12px 14px;line-height:1.45}
+#root#root .line79 li.am83 small{white-space:normal;line-height:1.45}
+#root#root .morning83{margin-block:12px 6px;padding:12px 14px;border-radius:16px;background:var(--weak,#f3f6fa)}
+#root#root .morning83 .fill79{margin:0}
+#root#root .morning83 p{font-size:14px;line-height:1.6;margin:6px 0}
+#root#root .morning83 a{display:inline-flex;min-height:44px;align-items:center;color:var(--link);font-size:14px;font-weight:650}
+#root#root .morning83 .btn{margin-top:4px;min-height:46px}
+/* Listings and filter controls */
+#root#root.web .feature.empty83{display:none!important}
+#root#root.web .feature:not(.day-hero):not(.compact):has([data-pl]){min-height:104px;grid-template:auto/minmax(0,1fr);border-radius:18px;position:relative;isolation:isolate}
+#root#root.web .feature:not(.day-hero):not(.compact):has([data-pl])::after{background:linear-gradient(95deg,#0a191fce,#0a191f42 70%,#0a191f28)}
+#root#root.web .feature:not(.day-hero):not(.compact):has([data-pl])>.feature-copy{align-self:center;align-content:center;padding:12px 16px 10px;position:static;min-height:100px;gap:2px}
+#root#root.web .feature:not(.day-hero):not(.compact):has(.reel-controls)>.feature-copy{padding-inline-end:108px}
+#root#root.web .feature:not(.day-hero):not(.compact):has([data-pl]) :is(h1,.kicker){line-height:1.3;margin:0;text-shadow:0 1px 3px #0004}
+#root#root.web .feature:not(.day-hero):not(.compact):has([data-pl]) h1{font-size:18px;text-wrap:balance}
+#root#root.web .feature:not(.day-hero):not(.compact):has([data-pl]) .kicker{font-size:12px}
+#root#root.web .feature:not(.day-hero):not(.compact):has([data-pl]) .feature-copy>p{display:none}
+#root#root.web .feature:not(.day-hero):not(.compact) .feature-copy>.btn[data-pl]{display:flex;width:fit-content;padding:0;font-size:13px;font-weight:650;min-height:28px;margin:0;color:#fff;background:transparent;box-shadow:none;gap:4px}
+#root#root.web .feature:not(.day-hero):not(.compact) .feature-copy>.btn[data-pl]::after{position:absolute;content:"";inset:0;z-index:2}
+#root#root.web .feature:not(.day-hero):not(.compact):has([data-pl])>.reel-controls{width:auto;justify-self:end;align-self:center;margin:0 8px 0 0;display:flex;gap:4px;z-index:4}
+#root#root.web .feature:not(.day-hero):not(.compact):has([data-pl]) .reel-bars{display:none}
+#root#root.web .feature:not(.day-hero):not(.compact):has([data-pl]) .reel-controls button{width:44px;height:44px;color:white;background:#0814288c}
+#root#root.web:has(#found) .jh{margin-block:0 10px}
+#root#root.web .filter83,#root#root.web .past83{min-width:0;width:100%;border-bottom:1px solid var(--line)}
+#root#root.web :is(.filter83,.past83)>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:46px;gap:8px;font-size:14px;font-weight:700;padding:6px 2px}
+#root#root.web :is(.filter83,.past83)>summary::-webkit-details-marker{display:none}
+#root#root.web :is(.filter83,.past83)>summary::after{content:"";width:8px;height:8px;flex-shrink:0;transform:rotate(45deg);border-bottom:2px solid;border-right:2px solid;color:var(--soft);margin:-3px 6px 0 auto}
+#root#root.web :is(.filter83,.past83)[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+#root#root.web .filter83>summary b{font-size:13px;color:var(--link);font-weight:650;max-width:60%;overflow-wrap:anywhere}
+#root#root.web .filter83 .chips.roll{display:flex;gap:6px;flex-wrap:wrap;overflow:visible;margin:0 0 8px;padding:0}
+#root#root.web .filter83 .chips.roll button{width:auto;max-width:100%;white-space:normal;min-height:44px;line-height:1.35;padding:6px 11px;overflow-wrap:anywhere}
+#root#root.web .filter83>.txt{min-height:44px}
+#root#root.web .scope83{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:14px}
+#root#root.web .scope83 :is(button,a){display:inline-flex;align-items:center;color:var(--link);background:var(--weak,#f2f6fc);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:650}
+#root#root.web .scope83 button:disabled{color:var(--soft);background:none}
+#root#root.web .real-note{line-height:1.45;font-size:13px;margin-block:12px}
+#root#root.web .during83{font-size:19px}
+#root#root.web .past83{padding-block:6px}
+#root#root.web :is(#ev-join,#ev-watch){scroll-margin-top:calc(var(--head) + 8px)}
+#root#root.web .approx83{margin-bottom:10px;color:var(--soft);font-size:14px}
+#root#root.web .stSort83{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:8px;align-items:end}
+#root#root.web :is(.stSort83,.emptyStay83) label{min-width:0;display:grid;gap:4px;font-size:13px;color:var(--soft);font-weight:600}
+#root#root.web :is(.stSort83,.emptyStay83) select{min-width:0;min-height:44px;width:100%;font-size:14px;color:var(--ink);padding-left:10px}
+#root#root.web .sites h3{margin:12px 0 2px;font-size:15px}
+#root#root.web .emptyStay83{border-radius:18px;background:var(--surface);padding:16px;margin-top:12px}
+#root#root.web .emptyStay83 p{font-size:15px}
+/* Time inputs, exact pickup and route */
+#root#root.web .my-trip>div:has(.tripTime83){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px}
+#root#root.web .tripTime83{display:grid;align-content:end;gap:6px;min-width:0}
+#root#root.web .my-trip .tripTime83 label{font-weight:650;font-size:14px;color:var(--soft)}
+#root#root.web .tripTime83>div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border:1px solid var(--line);border-radius:14px}
+#root#root.web .tripTime83 button{min-height:46px;font-size:14px;font-weight:700;color:var(--link);padding:0}
+#root#root.web :is(.tripTime83,.exact83,.field-line) input[type=time]{appearance:none;min-width:0;max-width:100%;width:100%;height:48px;font:inherit;font-variant-numeric:tabular-nums;background:var(--surface);padding:0 4px;color:var(--ink);border:1px solid var(--line);border-radius:12px;text-align:center}
+#root#root.web .tripTime83>div input[type=time]{border:none;padding:0 2px;min-height:44px;height:46px}
+#root#root.web #place83 button{display:grid;gap:4px;text-align:start;width:100%;font-size:15px;padding:10px 12px;border-bottom:1px solid var(--line);min-height:44px}
+#root#root.web #place83 small{color:var(--soft)}
+#root#root.web .pv-route b:not(:first-child){margin-top:10px}
+#root#root.web .cabfind83{display:flex;align-items:center;gap:8px;padding:0 12px;position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line)}
+#root#root.web .cabfind83 input{width:100%;height:48px;padding:0;background:transparent;font-size:16px;min-width:0;border:none}
+#root#root.web .cab-panel:not(.picking) .cab-main:has(.cabfind83){display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+#root#root.web .cab-panel .cab-options{overflow-y:auto;min-height:0}
+@media(max-width:520px){
+ #root#root.web .my-trip>div:has(.tripTime83){grid-template-columns:minmax(0,1fr)}
+ #root#root.web .tripTime83{grid-template-columns:minmax(0,1fr) minmax(205px,68%);align-items:center}
+ #root#root.web .exact83{grid-template-columns:minmax(0,1fr) minmax(115px,1.4fr) minmax(0,1fr)}
+}
+@media(max-width:355px){
+ #root#root.web .stSort83,#root#root.web .tripTime83{grid-template-columns:minmax(0,1fr)}
+}
+html[data-text=max] #root#root.web :is(.stSort83,.tripTime83){grid-template-columns:minmax(0,1fr)}

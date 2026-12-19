@@ -49,11 +49,13 @@ window.PJBook=(()=>{
   rules:()=>demoData(R,v=>!v.rest||Array.isArray(v.rest)&&v.rest.every(clock)),setRule(i,v){if(!shopKey(i))return false;const a=obj(R);a[i]={...a[i],...v};return keep(R,a)},
   // Messages between one guest and a shop. They are dropped after seven days.
   chats(i){const a=read(C).filter(m=>Date.now()-m.ts<WEEK);return i===undefined?a:a.filter(m=>m.i===i)},
-  tell(m){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);write(C,[...this.chats(),{guest:guestId(),...m,id,ts:Date.now()}]);return id},
+  tell(m){if(this.shut(m.i,m.guest||guestId()))return null;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);write(C,[...this.chats(),{guest:guestId(),...m,id,ts:Date.now()}]);return id},
   setMsg(id,v){write(C,this.chats().map(m=>m.id===id?{...m,...v}:m))},
   seen(i,from,guest){const a=this.chats().filter(m=>!guest||thread(m)===guest);if(a.some(m=>m.i===i&&m.from===from&&!m.read))write(C,this.chats().map(m=>m.i===i&&m.from===from&&(!guest||thread(m)===guest)?{...m,read:1}:m))},
   dropChat(i,guest=guestId()){write(C,this.chats().filter(m=>m.i!==i||thread(m)!==guest))},
-  shut:i=>shopKey(i)&&!!obj(X)[i],setShut(i,on){if(!shopKey(i))return false;const a=obj(X);if(on)a[i]=1;else delete a[i];keep(X,a)},
+  // Only block this conversation. Legacy store-wide flags cannot identify an individual.
+  shut(i,guest=guestId()){return !!guest&&!!obj(X)[i+':'+guest]},
+  setShut(i,on,guest){if(!okPlace({i})||!guest)return false;const a=obj(X),key=i+':'+guest;delete a[i];if(on)a[key]=1;else delete a[key];return keep(X,a)},
   clear(){try{localStorage.removeItem(K);localStorage.removeItem(Q);localStorage.removeItem(C)}catch{}},
   watch(f){addEventListener('storage',e=>{if(e.key===null||e.key===K||e.key===Q||[I,C,R,X].includes(e.key))f()})}
  }

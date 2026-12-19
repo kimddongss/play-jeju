@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="82-notice"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="83-ux"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -284,6 +284,7 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" href="./journey79.css?v=80-care">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
+<link rel="stylesheet" href="./ux83.css?v=83-ux">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -358,15 +359,15 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./opening.js?v=80-care"></script>
 <script src="./places.js?v=80-care"></script>
 <script src="./real.js?v=80-care"></script>
-<script src="./diet78.js?v=80-care&amp;rev=2"></script>
-<script src="./care80.js?v=82-notice"></script>
+<script src="./diet78.js?v=83-ux&amp;rev=2"></script>
+<script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
 <script src="./words79.js?v=80-care"></script>
-<script src="./people.js?v=82-notice"></script>
-<script src="./book.js?v=80-care"></script>
-<script src="./stays.js?v=80-care"></script>
+<script src="./people.js?v=83-ux"></script>
+<script src="./book.js?v=83-ux"></script>
+<script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./device.js?v=82-notice"></script>
+<script src="./device.js?v=83-ux"></script>
 <script>if(!window.pjDevice){
 const inHandset=window!==window.top&&new URLSearchParams(location.search).has("pjScreen");
 if(inHandset)document.documentElement.setAttribute("data-handset","");
@@ -416,7 +417,7 @@ ask:["혼저 옵서예! 뭘 해 보고 싶으세요? 일정에 맞는 곳을 추
 ad:['광고','Ad','โฆษณา','広告'],note:['대회 안내','Notice','ประกาศ','お知らせ'],cur:['제주 이야기','About Jeju','เรื่องเล่าเชจู','済州のはなし'],skip:['건너뛰기','Skip','ข้าม','スキップ'],cp:['쿠폰 받기','Get coupon','รับคูปอง','クーポンを受け取る'],
 police:['경찰','Police','ตำรวจ','警察'],fire:['구급·화재','Ambulance, fire','รถพยาบาล','救急・火災'],tour:['관광 통역','Travel helpline','สายด่วนท่องเที่ยว','観光通訳'],
 live:['LIVE 중계 보기','Watch LIVE','ดูถ่ายทอดสด','LIVE中継を見る'],go:['{p}에서 보기','Watch on {p}','ดูที่ {p}','{p}で見る'],open:['설치된 앱 열기','Open installed app','เปิดแอปที่ติดตั้งแล้ว','インストール済みアプリを開く'],dl:['{p}에서 앱 받기','Get the app on {p}','ดาวน์โหลดแอปที่ {p}','{p}でアプリを入手'],wsite:['중계 사이트로 이동','Go to the broadcast site','ไปที่เว็บถ่ายทอดสด','中継サイトへ'],
-set:['내 설정','My settings','ตั้งค่า','設定'],close:['닫기','Close','ปิด','閉じる'],lg:['언어','Language','ภาษา','言語'],who:['이용자','I am','ฉันคือ','利用者'],agel:['나이대','Age group','ช่วงอายุ','年齢層'],a20:['20·30대','20s and 30s','20-39 ปี','20・30代'],a40:['40대 이상','40 and over','40 ปีขึ้นไป','40代以上'],am:['미성년자','Under 19','ผู้เยาว์','未成年'],cons:['(선택) 나이·성별을 맞춤 광고에 쓰는 데 동의','Use my age and gender for ads (optional)','ยินยอมให้ใช้อายุและเพศเพื่อโฆษณา (ไม่บังคับ)','年齢・性別を広告に使うことに同意（任意）'],
+set:['내 설정','My settings','ตั้งค่า','設定'],close:['닫기','Close','ปิด','閉じる'],lg:['언어','Language','ภาษา','言語'],who:['이용자','I am','ฉันคือ','利用者'],agel:['나이대','Age group','ช่วงอายุ','年齢層'],a20:['20·30대','20s and 30s','20-39 ปี','20・30代'],a40:['40~59세','40–59','40–59 ปี','40〜59歳','40–59岁','40–59歲','40–59 tuổi','40–59 años','40–59 ans'],am:['미성년자','Under 19','ผู้เยาว์','未成年'],cons:['(선택) 나이·성별을 맞춤 광고에 쓰는 데 동의','Use my age and gender for ads (optional)','ยินยอมให้ใช้อายุและเพศเพื่อโฆษณา (ไม่บังคับ)','年齢・性別を広告に使うことに同意（任意）'],
 pl0:['출발','Leave','ออกเดินทาง','出発'],pl1:['도착','Arrive','ถึง','到着'],pl2:['체험 시작','Start','เริ่ม','開始'],pl3:['나서기','Head back','เดินทางกลับ','帰路へ'],pl4:['복귀','Back with time to spare','กลับถึง','戻り'],add:['내 일정에 넣기','Add to my plan','เพิ่มในแผนของฉัน','予定に追加'],added:['내 일정에 추가됨 ✓','Added to plan ✓','เพิ่มในแผนแล้ว ✓','予定に追加済み ✓','已加入行程 ✓','已加入行程 ✓','Đã thêm vào kế hoạch ✓','Añadido a tu plan ✓','Ajouté à votre plan ✓'],my:['마이','Me','ของฉัน','マイ','我的','我的','Của tôi','Yo','Moi'],goPlan:['내 일정 보기','View my plan','ดูแผนของฉัน','予定を見る','查看行程','查看行程','Xem kế hoạch','Ver mi plan','Voir mon plan'],mine:['내 일정','My plan','แผนของฉัน','自分の予定'],rm:['빼기','Remove','ลบ','削除'],won:['원','won','วอน','ウォン'],zero:['무료','Free','ฟรี','無料'],
 tns:["제주에서 열리는 대회", "Events in Jeju", "การแข่งขันในเชจู", "済州で開かれる大会", "在济州举办的赛事", "在濟州舉辦的賽事", "Giải đấu tại Jeju", "Torneos en Jeju", "Tournois à Jeju"],
 tnsS:["대회를 누르면 날짜별 경기를 볼 수 있어요", "Choose an event to see its games by date", "แตะการแข่งขันเพื่อดูนัดตามวันที่", "大会を選ぶと日付別の試合が見られます", "点击赛事查看每日比赛", "點選賽事查看每日比賽", "Chọn giải đấu để xem trận theo ngày", "Elige un torneo para ver los partidos por fecha", "Choisissez un tournoi pour voir les matchs par date"],
@@ -486,6 +487,57 @@ gTrip:['교통·여행', 'Getting around', 'การเดินทาง', '�
 ty4:['액티비티','Activities','กิจกรรม','体験','户外活动','戶外活動','Hoạt động','Actividades','Activités'],
 quote:['요금 문의','Enquire for rates','สอบถามราคา','料金は要問合せ','咨询价格','查詢價格','Hỏi giá','Consultar tarifa','Tarif sur demande'],
 day:['{n}일차', 'Day {n}', 'วันที่ {n}', '{n}日目', '第{n}天', '第{n}天', 'Ngày {n}', 'Día {n}', 'Jour {n}'],sun:['맑음', 'Sunny', 'แดดออก', '晴れ', '晴', '晴', 'Nắng', 'Soleado', 'Ensoleillé'],wet:['비', 'Rain', 'ฝนตก', '雨', '雨', '雨', 'Mưa', 'Lluvia', 'Pluie'],today:['오늘의 일정', 'Your day', 'วันนี้ของคุณ', '今日の予定', '今日行程', '今日行程', 'Lịch hôm nay', 'Tu día', 'Votre journée'],done:['종료', 'Ended', 'จบแล้ว', '終了', '已结束', '已結束', 'Đã kết thúc', 'Terminado', 'Terminé'],onair:['진행 중', 'Live now', 'กำลังแข่ง', '試合中', '进行中', '進行中', 'Đang diễn ra', 'En juego', 'En cours'],delay:['지연', 'Delayed', 'ล่าช้า', '遅延', '延迟', '延遲', 'Bị hoãn', 'Retrasado', 'Retardé'],soon:['예정', 'Upcoming', 'กำลังจะมา', '予定', '即将开始', '即將開始', 'Sắp tới', 'Próximo', 'À venir'],back:['숙소로 돌아갈 시간', 'Time to head back', 'เวลากลับที่พัก', '宿に戻る時間', '返回住处的时间', '返回住處的時間', 'Giờ về chỗ nghỉ', 'Hora de volver', 'Heure du retour'],gap:['비는 시간 {n}분', '{n} min free', 'เวลาว่าง {n} นาที', '空き時間 {n}分', '空闲{n}分钟', '空閒{n}分鐘', 'Rảnh {n} phút', '{n} min libres', '{n} min libres'],gapS:['시간 안에 다녀올 수 있는 곳이에요', 'You can be back in time from these', 'ไปแล้วกลับมาทันเวลา', '時間内に戻れる場所です', '这些地方来得及往返', '這些地方來得及往返', 'Những nơi đi về kịp giờ', 'Lugares de los que vuelves a tiempo', 'Des lieux d’où vous revenez à temps'],use:['시간 안에 갈 수 있는 곳 보기', 'See places that fit', 'ดูที่ที่ไปทันเวลา', '時間内に行ける場所を見る', '查看时间内能去的地方', '查看時間內能去的地方', 'Xem nơi kịp đi', 'Ver lugares a tiempo', 'Voir les lieux à temps'],more:['더 보기', 'See more', 'ดูเพิ่ม', 'もっと見る', '查看更多', '查看更多', 'Xem thêm', 'Ver más', 'Voir plus'],way:['경기장 길찾기', 'Get to the stadium', 'ไปสนาม', '競技場への行き方', '前往赛场', '前往賽場', 'Đường đến sân', 'Cómo llegar', 'Aller au stade'],shut:['셔틀버스 출발', 'Shuttle leaves', 'รถรับส่งออก', 'シャトル出発', '班车出发', '接駁車出發', 'Xe đưa đón khởi hành', 'Sale el autobús', 'Départ de la navette'],shutA:['경기장 도착', 'Arrive at the stadium', 'ถึงสนาม', '競技場に到着', '到达赛场', '抵達賽場', 'Đến sân', 'Llegada al estadio', 'Arrivée au stade'],dine:['저녁 식당 보기', 'See dinner spot', 'ดูร้านมื้อเย็น', '夕食の店を見る', '查看晚餐餐厅', '查看晚餐餐廳', 'Xem quán ăn tối', 'Ver dónde cenar', 'Voir où dîner'],okb:['확인했어요', 'Got it', 'รับทราบ', '確認しました', '我知道了', '我知道了', 'Đã hiểu', 'Entendido', 'C’est noté'],okd:['고마워요. 이웃에게도 좋은 밤이 될 거예요.', 'Thank you. Your neighbors will sleep well too.', 'ขอบคุณ เพื่อนบ้านก็จะหลับสบายเช่นกัน', 'ありがとう。ご近所もよい夜になります。', '谢谢。邻居们也会有个安静的夜晚。', '謝謝。鄰居們也會有個安靜的夜晚。', 'Cảm ơn bạn. Hàng xóm cũng sẽ ngủ ngon.', 'Gracias. Tus vecinos también descansarán.', 'Merci. Vos voisins dormiront bien aussi.'],qm:['메뉴 번역', 'Menu', 'แปลเมนู', 'メニュー翻訳', '菜单翻译', '菜單翻譯', 'Dịch menu', 'Menú', 'Menu'],qw:['길찾기', 'Route', 'เส้นทาง', '行き方', '路线', '路線', 'Đường đi', 'Ruta', 'Trajet'],qe:['긴급 전화', 'Emergency', 'ฉุกเฉิน', '緊急電話', '紧急电话', '緊急電話', 'Khẩn cấp', 'Urgencias', 'Urgences'],map:['경기장에서 가는 시간', 'Travel time from the stadium', 'เวลาเดินทางจากสนาม', '競技場からの移動時間', '从赛场出发的时间', '從賽場出發的時間', 'Thời gian đi từ sân', 'Tiempo desde el estadio', 'Temps depuis le stade'],min:['{n}분', '{n} min', '{n} นาที', '{n}分', '{n}分钟', '{n}分鐘', '{n} phút', '{n} min', '{n} min'],ven:['경기장', 'Stadium', 'สนาม', '競技場', '赛场', '賽場', 'Sân đấu', 'Estadio', 'Stade'],ask2:['하루방에게 물어봐','Ask Harubang','ถามฮารูบัง','ハルバンに聞く','问石头爷爷','問石頭爺爺','Hỏi Harubang','Pregunta a Harubang','Demande à Harubang'],ip:["통역 담당자와 안내 데스크에 전달했어요. 곧 연락드릴게요.", "We told an interpreter and the help desk. They will contact you soon.", "แจ้งล่ามและจุดบริการแล้ว จะติดต่อกลับเร็วๆ นี้", "通訳担当と案内デスクに伝えました。まもなく連絡します。", "已转告翻译人员和服务台，很快会联系您。", "已轉告翻譯人員和服務台，很快會聯絡您。", "Đã báo cho phiên dịch và quầy hỗ trợ. Họ sẽ sớm liên hệ bạn.", "Avisamos a un intérprete y al mostrador. Te contactarán pronto.", "Un interprète et l’accueil sont prévenus. Ils vous contacteront bientôt."],itp:['통역 연결', 'Reach an interpreter', 'ติดต่อล่าม', '通訳につなぐ', '联系翻译', '聯絡翻譯', 'Gặp phiên dịch', 'Hablar con un intérprete', 'Joindre un interprète'],itpS:['AI로 해결되지 않을 때 사람에게 전달해요', 'When AI is not enough, we pass it to a person', 'เมื่อ AI ช่วยไม่ได้ เราจะส่งต่อให้เจ้าหน้าที่', 'AIで解決しないときは人につなぎます', 'AI无法解决时转给工作人员', 'AI無法解決時轉給工作人員', 'Khi AI chưa đủ, chúng tôi chuyển cho người thật', 'Si la IA no basta, te atiende una persona', 'Si l’IA ne suffit pas, une personne prend le relais'],lost:['분실물 신고', 'Report a lost item', 'แจ้งของหาย', '忘れ物の届け出', '登记失物', '登記失物', 'Báo mất đồ', 'Avisar de un objeto perdido', 'Signaler un objet perdu'],lostS:['안내 데스크에 바로 전달해요', 'Sent straight to the help desk', 'ส่งถึงจุดบริการทันที', '案内デスクにすぐ伝えます', '直接转给服务台', '直接轉給服務台', 'Gửi thẳng đến quầy hỗ trợ', 'Llega directo al mostrador', 'Transmis directement à l’accueil'],handH:['내용을 간단히 적어 주세요 (예: 물건/위치 또는 필요한 도움)', 'Briefly describe what you need (item/place or help)', 'ระบุรายละเอียดสั้นๆ', '内容を簡単に入力してください','请简单填写（物品、地点或需要的帮助）','請簡單填寫（物品、地點或需要的協助）','Ghi ngắn gọn (đồ vật, địa điểm hoặc việc cần giúp)','Descríbelo brevemente (objeto, lugar o ayuda)','Décrivez brièvement (objet, lieu ou aide)'],rule:['제주에서 지켜주세요', 'Good to know in Jeju', 'ข้อควรรู้ในเชจู', '済州でのお願い', '在济州请遵守', '在濟州請遵守', 'Cần biết ở Jeju', 'Conviene saber en Jeju', 'Bon à savoir à Jeju'],night:['밤에는 조용히', 'Quiet at night', 'กลางคืนโปรดเงียบ', '夜は静かに', '夜间请安静', '夜間請安靜', 'Giữ yên lặng ban đêm', 'Silencio por la noche', 'Calme la nuit'],drink:['술과 나이', 'Alcohol and age', 'แอลกอฮอล์และอายุ', 'お酒と年齢', '饮酒与年龄', '飲酒與年齡', 'Rượu và độ tuổi', 'Alcohol y edad', 'Alcool et âge'],trash:['쓰레기 버리기', 'Throwing away trash', 'การทิ้งขยะ', 'ゴミの捨て方', '垃圾投放', '垃圾投放', 'Vứt rác', 'Dónde tirar la basura', 'Jeter ses déchets'],news:['알림','Notifications','การแจ้งเตือน','お知らせ','通知','通知','Thông báo','Avisos','Notifications'],away:['제주에서 열리는 경기를 어디서든 보세요', 'Watch Jeju’s games from anywhere', 'ดูการแข่งขันที่เชจูได้จากทุกที่', '済州の試合をどこからでも', '随时随地观看济州的比赛', '隨時隨地觀看濟州的比賽', 'Xem các trận đấu ở Jeju từ mọi nơi', 'Mira los partidos de Jeju desde cualquier lugar', 'Suivez les matchs de Jeju où que vous soyez'],awayJ:['이 경기가 열리는 제주', 'Jeju, where it is played', 'เชจู สถานที่จัดการแข่งขัน', 'この試合が開かれる済州', '比赛举办地济州', '比賽舉辦地濟州', 'Jeju, nơi diễn ra trận đấu', 'Jeju, donde se juega', 'Jeju, où se joue le match'],preH:["곧 경기가 시작돼요", "The next game starts soon", "การแข่งขันใกล้เริ่มแล้ว", "まもなく試合開始です", "比赛即将开始", "比賽即將開始", "Trận đấu sắp bắt đầu", "El próximo partido empieza pronto", "Le prochain match commence bientôt"],onH:['지금 경기 중이에요', 'The game is on', 'กำลังแข่งขัน', '試合中です', '比赛进行中', '比賽進行中', 'Trận đấu đang diễn ra', 'El partido está en juego', 'Le match est en cours'],tools:['현장 도움 도구', 'Field tools', 'เครื่องมือช่วยเหลือ', '現場サポートツール','现场帮助工具','現場協助工具','Công cụ hỗ trợ','Herramientas de ayuda','Outils d’aide']};
+const labels83={
+ "review": "일정 검토하기|Review itinerary|ตรวจสอบแผน|日程を確認|查看行程|查看行程|Xem lịch trình|Revisar itinerario|Vérifier le programme",
+ "includes": "이동 시간 포함|Includes travel|รวมเวลาเดินทาง|移動時間込み|含交通时间|含交通時間|Gồm thời gian đi lại|Incluye trayectos|Trajets inclus",
+ "next": "다음 가능 시각|Next available|เวลาถัดไป|次の空き時間|下一可用时间|下個可用時間|Giờ tiếp theo|Siguiente hora libre|Prochain créneau",
+ "store": "시내 짐 보관소 확인 · 공항 보관은 미확인|City baggage storage · airport unverified|ดูที่ฝากในเมือง · สนามบินยังไม่ยืนยัน|市内の荷物預かり · 空港は未確認|查看市区寄存处 · 机场未核实|查看市區寄存處 · 機場未核實|Gửi đồ ở phố · sân bay chưa xác nhận|Consigna en la ciudad · aeropuerto sin verificar|Consigne en ville · aéroport non vérifié",
+ "reviewN": "곳 예약 요청| booking requests| คำขอจอง|件の予約を依頼|处申请预订|處申請預訂| yêu cầu đặt| solicitudes de reserva| demandes de réservation",
+ "planN": "곳 일정 추가| added to plan| แห่งในแผน|件を追加|处加入行程|處加入行程| điểm thêm vào lịch| al plan| au programme",
+ "filters": "필터 전체 보기|All filters|ตัวกรองทั้งหมด|すべての絞り込み|全部筛选|全部篩選|Tất cả bộ lọc|Todos los filtros|Tous les filtres",
+ "clear": "검색어 지우기|Clear search|ล้างคำค้น|検索語を消す|清空搜索|清空搜尋|Xóa tìm kiếm|Borrar búsqueda|Effacer la recherche",
+ "reset": "필터 초기화|Reset filters|ล้างตัวกรอง|絞り込み解除|重置筛选|重設篩選|Đặt lại bộ lọc|Quitar filtros|Effacer les filtres",
+ "scope": "현재 조건|Current filters|ตัวกรองปัจจุบัน|現在の条件|当前条件|目前條件|Bộ lọc hiện tại|Filtros actuales|Filtres actuels",
+ "stay": "예상 체류|Visit|ใช้เวลาประมาณ|滞在目安|预计停留|預計停留|Dự kiến ở lại|Visita estimada|Durée estimée",
+ "arr": "일정상 도착|Planned arrival|เวลาถึงตามแผน|到着予定|预计到达|預計抵達|Dự kiến đến|Llegada prevista|Arrivée prévue",
+ "hours": "영업시간은 방문 전 확인해 주세요.|Check hours before visiting.|ตรวจสอบเวลาเปิดก่อนเดินทาง|営業時間は事前にご確認ください。|出发前请确认营业时间。|出發前請確認營業時間。|Hãy kiểm tra giờ mở cửa.|Confirma el horario antes de ir.|Vérifiez les horaires avant de partir.",
+ "during": "여행 기간 중 행사|Events during your trip|กิจกรรมระหว่างทริป|旅行期間中のイベント|旅途中的活动|旅途中的活動|Sự kiện trong chuyến đi|Eventos durante el viaje|Événements pendant le séjour",
+ "recent": "최근 목적지|Recent destinations|จุดหมายล่าสุด|最近の目的地|最近目的地|最近目的地|Điểm đến gần đây|Destinos recientes|Destinations récentes",
+ "address": "장소명 또는 주소|Place or address|สถานที่หรือที่อยู่|施設名・住所|地点或地址|地點或地址|Tên hoặc địa chỉ|Lugar o dirección|Lieu ou adresse",
+ "byAir": "제주공항에서 가까운 순|Nearest to Jeju airport|ใกล้สนามบินเชจู|済州空港に近い順|距济州机场由近到远|距濟州機場由近到遠|Gần sân bay Jeju|Cerca del aeropuerto|Proximité de l’aéroport",
+ "byName": "숙소 이름순|Property name|ชื่อที่พัก|宿泊施設名順|按名称|依名稱|Tên chỗ ở|Por nombre|Nom de l’hébergement",
+ "byArea": "지역순|By area|ตามพื้นที่|地域順|按地区|按地區|Theo khu vực|Por zona|Par quartier",
+ "temp": "임시 위치|Approximate location|ตำแหน่งชั่วคราว|仮の位置|临时位置|暫定位置|Vị trí tạm|Ubicación provisional|Lieu provisoire",
+ "useArea": "동네만 지정|Use area only|เลือกเฉพาะย่าน|地域のみ設定|只设置区域|只設定區域|Chỉ chọn khu vực|Usar solo la zona|Utiliser le quartier",
+ "site": "숙소 이름으로 찾기|Search by property name|ค้นหาด้วยชื่อที่พัก|施設名で検索|按酒店名称查找|按飯店名稱查找|Tìm theo tên|Buscar por nombre|Rechercher par nom",
+ "allJeju": "제주 전체 및 예약 사이트 홈|Jeju and booking homepages|เชจูและหน้าแรกเว็บจอง|済州全域と予約サイト|济州全岛与预订首页|濟州全島與預訂首頁|Jeju và trang chủ đặt phòng|Jeju y portales de reserva|Jeju et portails de réservation",
+ "compare": "가상 요금으로 비교해 보기|Try comparing sample prices|ลองเทียบราคาตัวอย่าง|架空料金で比較を体験|体验示例比价|體驗範例比價|So sánh giá minh họa|Comparar precios de ejemplo|Comparer des tarifs fictifs",
+ "sort": "정렬|Sort|เรียงลำดับ|並べ替え|排序|排序|Sắp xếp|Ordenar|Trier",
+ "demo": "방문 유형 고르기|Choose a visitor|เลือกผู้เดินทาง|旅行者を選択|选择旅客类型|選擇旅客類型|Chọn du khách|Elegir visitante|Choisir un voyageur",
+ "free": "자유롭게 체험하기|Explore freely|ลองใช้แบบอิสระ|自由に体験|自由体验|自由體驗|Tự khám phá|Explorar libremente|Explorer librement",
+ "restore": "내 일정으로 돌아가기|Return to my plan|กลับสู่แผนของฉัน|自分の日程に戻る|返回我的行程|返回我的行程|Về lịch của tôi|Volver a mi plan|Revenir à mon programme",
+ "keep": "현재 일정과 여행 조건은 이 기기에 보관해요. 체험 중에는 선택한 여행자의 일정과 언어로 바뀌어요.|Your plan and preferences stay on this device. The demo switches to the selected visitor’s plan and language.|เก็บแผนและข้อมูลทริปไว้ในเครื่องนี้ ระหว่างทดลองจะใช้แผนและภาษาของผู้เดินทางที่เลือก|日程と設定は端末に保存し、体験中は選んだ旅行者の日程と言語になります。|行程和设置保存在此设备上。体验期间切换为所选旅客的行程和语言。|行程與設定保留在裝置上。體驗時切換為所選旅客的行程與語言。|Lịch và tùy chọn được lưu trên máy. Bản thử dùng lịch và ngôn ngữ của khách đã chọn.|Tu plan y tus preferencias se guardan en este dispositivo. La demo usa el plan y el idioma del visitante elegido.|Votre programme et vos préférences restent sur cet appareil. La démo utilise le programme et la langue du voyageur choisi.",
+ "resetInfo": "새 일정과 여행 조건으로 처음부터 시작해요. 이전 일정은 이 기기에서 복원할 수 있고, 예약과 매장 대화는 유지돼요.|Start with a fresh plan and preferences. You can restore the previous plan on this device. Bookings and shop chats stay saved.|เริ่มแผนและการตั้งค่าใหม่ กู้แผนเดิมในอุปกรณ์นี้ได้ การจองและแชทยังอยู่|日程と設定を新しくします。前の日程はこの端末で復元でき、予約とチャットは残ります。|重新设置行程和偏好。可在本机恢复原行程，预订和商家聊天保留。|重新設定行程與偏好。可在本機恢復原行程，保留預訂及商家聊天。|Bắt đầu lịch và tùy chọn mới. Có thể khôi phục lịch cũ tại đây. Giữ đơn và trò chuyện.|Empieza con un plan y preferencias nuevos. Puedes recuperar el plan anterior aquí. Las reservas y chats se conservan.|Repartez avec un nouveau programme. Vous pouvez restaurer l’ancien ici. Les réservations et discussions sont conservées.",
+ "my83": "말레이시아 가족 · 아이 둘, 돼지고기·술 제외|Malaysian family · Two children, no pork or alcohol|ครอบครัวมาเลเซีย · ลูกสองคน ไม่กินหมูและไม่ดื่มแอลกอฮอล์|マレーシアの家族 · 子ども2人、豚肉・お酒なし|马来西亚家庭 · 两个孩子，忌猪肉和酒|馬來西亞家庭 · 兩個孩子，忌豬肉和酒|Gia đình Malaysia · Hai trẻ, không thịt heo và rượu|Familia malasia · Dos niños, sin cerdo ni alcohol|Famille malaisienne · Deux enfants, sans porc ni alcool",
+ "tw83": "대만 커플 · 사진과 카페|Taiwanese couple · Photos and cafés|คู่รักไต้หวัน · ถ่ายรูปและคาเฟ่|台湾のカップル · 写真とカフェ|台湾情侣 · 摄影与咖啡馆|台灣情侶 · 攝影與咖啡館|Cặp đôi Đài Loan · Ảnh và cà phê|Pareja taiwanesa · Fotos y cafés|Couple taïwanais · Photos et cafés",
+ "jp83": "일본 60대 부부 · 많이 걷지 않기|Japanese couple in their 60s · Short walks|คู่สามีภรรยาญี่ปุ่นวัย 60 · เดินน้อย|日本の60代夫婦 · 歩行少なめ|日本六十多岁夫妇 · 少走路|日本六十多歲夫婦 · 少走路|Vợ chồng Nhật ngoài 60 · Đi bộ ít|Pareja japonesa de sesenta años · Paseos cortos|Couple japonais sexagénaire · Peu de marche",
+ "us83": "미국인 혼자 · 서핑 여행|Solo American · Surf trip|ชาวอเมริกันคนเดียว · เล่นเซิร์ฟ|アメリカの一人旅 · サーフィン|美国独行客 · 冲浪|美國獨行客 · 衝浪|Khách Mỹ đi một mình · Lướt sóng|Viajero estadounidense · Surf|Voyageur américain solo · Surf",
+ "fr83": "프랑스 친구 2명 · 채식과 산책|Two French friends · Vegetarian, enjoy walking|เพื่อนฝรั่งเศสสองคน · มังสวิรัติ ชอบเดิน|フランスの友人2人 · 菜食と散歩|法国朋友两人 · 素食和散步|法國朋友兩人 · 素食和散步|Hai bạn Pháp · Ăn chay, đi bộ|Dos amigos franceses · Vegetarianos, paseos|Deux amis français · Végétariens, marche",
+ "kr83": "한국 대학생 4명 · 흑돼지와 실내 놀이|Four Korean students · Black pork and indoor fun|นักศึกษาเกาหลีสี่คน · หมูดำและกิจกรรมในร่ม|韓国の大学生4人 · 黒豚と室内遊び|韩国大学生四人 · 黑猪肉与室内活动|韓國大學生四人 · 黑豬肉與室內活動|Bốn sinh viên Hàn · Heo đen và trò trong nhà|Cuatro estudiantes coreanos · Cerdo negro y ocio interior|Quatre étudiants coréens · Porc noir et loisirs en salle",
+ "end": "종료 시각|End time|เวลาสิ้นสุด|終了時刻|结束时间|結束時間|Giờ kết thúc|Hora de fin|Heure de fin",
+ "memo": "주소 메모|Address note|บันทึกที่อยู่|住所メモ|地址备注|地址備註|Ghi chú địa chỉ|Nota de dirección|Note d’adresse",
+ "geo": "목록에서 장소를 고르면 해당 위치로 계산해요. 주소 메모만 쓰면 선택한 동네를 기준으로 해요.|Pick a result for routing. A note alone uses the selected area.|เลือกสถานที่เพื่อคำนวณเส้นทาง หากระบุแค่ที่อยู่จะใช้ย่านที่เลือก|候補を選ぶとその場所で計算します。メモのみの場合は選択した地域が基準です。|选择地点计算路线。只填写备注时按所选区域估算。|選擇地點計算路線。只填備註時以所選區域估算。|Chọn địa điểm để tính đường. Nếu chỉ ghi chú sẽ dùng khu vực đã chọn.|Elige un resultado para la ruta. Con solo una nota se usa la zona elegida.|Choisissez un lieu pour le trajet. Avec une simple note, le quartier sélectionné sert de référence.",
+ "len": "종료는 당일 시작 후 1분~10시간 이내로 입력해 주세요.|End on the same day, 1 min to 10 h after the start.|สิ้นสุดภายในวันเดียวกัน หลังเริ่ม 1 นาทีถึง 10 ชม.|同日内で開始の1分後から10時間後までを指定してください。|请在当天开始后1分钟到10小时内结束。|請在當天開始後1分鐘至10小時內結束。|Kết thúc trong ngày, sau 1 phút đến 10 giờ.|Finaliza el mismo día, de 1 min a 10 h después.|Terminez le jour même, entre 1 min et 10 h après le début.",
+ "am": "숙소 근처 아침 식사 찾기|Find breakfast near your stay|หาร้านอาหารเช้าใกล้ที่พัก|宿泊先の近くで朝食を探す|查找住宿附近的早餐|尋找住宿附近的早餐|Tìm bữa sáng gần chỗ ở|Buscar desayuno cerca|Petit-déjeuner à proximité",
+ "prep": "체크아웃 준비|Get ready for checkout|เตรียมเช็กเอาต์|チェックアウトの準備|准备退房|準備退房|Chuẩn bị trả phòng|Preparar la salida|Préparer le départ",
+ "pad": "체크아웃 30분 전까지 숙소로 돌아와요|Back at least 30 min before checkout|กลับก่อนเช็กเอาต์อย่างน้อย 30 นาที|チェックアウトの30分前までに戻ります|退房前至少30分钟返回|退房前至少30分鐘返回|Về trước khi trả phòng ít nhất 30 phút|Vuelve al menos 30 min antes de la salida|Retour au moins 30 min avant le départ",
+ "back": "숙소 복귀 예상|Estimated return|คาดว่าจะกลับ|帰着予定|预计返回|預計返回|Dự kiến về|Regreso previsto|Retour estimé",
+ "out": "숙소 출발|Leave your stay|ออกจากที่พัก|宿を出発|从住处出发|從住處出發|Rời chỗ ở|Salir del alojamiento|Départ du logement",
+ "morningNone": "근처에 시간이 맞는 식당이 없어요. 숙소에서 여유롭게 준비하세요.|No nearby breakfast fits. Take your time getting ready.|ไม่มีร้านใกล้ ๆ ที่ทันเวลา เตรียมตัวที่ที่พักได้เลย|時間の合う店がありません。宿でゆっくりご準備ください。|附近没有时间合适的餐厅。请在住处从容准备。|附近沒有時間合適的餐廳。請在住處從容準備。|Không có quán gần phù hợp. Hãy thong thả chuẩn bị.|No hay tiempo para desayunar cerca. Prepárate con calma.|Aucun restaurant proche ne convient. Préparez-vous tranquillement.",
+ "amInfo": "운영시간 확인|Check opening hours|ดูเวลาเปิด|営業時間を確認|查看营业时间|查看營業時間|Xem giờ mở cửa|Consultar horario|Vérifier les horaires",
+ "round": "왕복|Round trip|ไปกลับ|往復|往返|往返|Khứ hồi|Ida y vuelta|Aller-retour"
+};
+const u83=k=>labels83[k].split('|')[S.lang];
 const p=a=>a[S.lang]??X[a[1]]?.[S.lang-4]??a[1],t=(k,v={})=>p(T[k]).replace(/\{(\w)\}/g,(_,a)=>v[a]);
 const SC={day:{n:['여행 중','On your trip'],now:750,meet:1260,head:['오늘은 뭐 하고 놀까요?','What shall we do today?','วันนี้ทำอะไรดี?','今日は何をしましょう？','今天玩什么？','今天玩什麼？','Hôm nay chơi gì?','¿Qué hacemos hoy?','On fait quoi aujourd’hui ?']},
 pre:{n:['경기 전','Before the game'],now:720,meet:1290,head:T.preH},on:{n:['경기 중','During the game'],now:800,meet:1290,head:T.onH},
@@ -498,6 +550,39 @@ const areaName=k=>p(AREA[k][0]);
 const FITS={s:['혼자 가기 좋아요','Good on your own','เหมาะกับไปคนเดียว','ひとりでも楽しめます','适合一个人','適合一個人','Hợp đi một mình','Ideal para ir solo','Idéal en solo'],f:['가족과 하기 좋아요','Good for families','เหมาะกับครอบครัว','家族で楽しめます','适合全家','適合全家','Hợp cho gia đình','Ideal en familia','Idéal en famille'],c:['둘이 하기 좋아요','Good for two','เหมาะกับคู่รัก','二人で楽しめます','适合两个人','適合兩個人','Hợp cho hai người','Ideal para dos','Idéal à deux'],m:['친구와 하기 좋아요','Good with friends','เหมาะกับเพื่อน','友だちと楽しめます','适合和朋友一起','適合和朋友一起','Hợp đi cùng bạn bè','Ideal con amigos','Idéal entre amis']};
 const PL=PLACES.map(a=>[a[0],0,a[1],a[2],a[4],a[5],a[6]]),PT=PLACES.map(a=>a[7]),PXY=PLACES.map(a=>a[9]),OPEN=PLACES.map(a=>a[3]),PA=PLACES.map(a=>a[8]);
 // Prices and hours come from the shop app. They are laid over the list whenever a shop saves them.
+// Published morning hours checked 2026-12-19. Prefer the later opening where sources disagree.
+// Values describe the earliest breakfast slot, not live availability. Weekdays use Sunday = 0.
+const mornings83=new Map();
+for(const [name,hour,closed,source] of [
+ ['고불락',480,[],'CNTS_000000000020346'],['애월 우니담',540,[],'CNTS_200000000012758'],
+ ['탑동산호전복',420,[],'CONT_000000000501394'],['삼무국수',480,[],'CONT_000000000501271'],
+ ['국수바다 본점',480,[],'CNTS_000000000020207'],['더해장',420,[2],'CNTS_300000000014041'],
+ ['제주뚝배기',510,[],'CONT_000000000501355'],['동복뚝배기',540,[3],'CNTS_300000000015802'],
+ ['명진전복',570,[2],'CNTS_000000000020047'],['손맛촌',540,[3],'CNTS_000000000022055'],
+ ['채훈이네해장국',360,[2],'CNTS_200000000013121'],['해녀잠수촌',480,[]],['한라전복',510,[4]],
+ ['소섬전복',540,[]],['제주오성갈치조림',480,[]],['담백',540,[]]
+]){
+ const i=PLACES.findIndex((x,i)=>i>=REAL_FROM&&x[0][0]===name&&RM[i]?.cat==='음식점');
+ if(i>=0)mornings83.set(i,{hour,closed,url:source?'https://www.visitjeju.net/kr/detail/view?contentsid='+source:RM[i].url})
+}
+const ready83=30,nearby83=15;
+const checkout83=L=>isOut79()?L.find(s=>s.k79==='checkout'):null;
+function breakfastOpen83(i){
+ const data=mornings83.get(i);
+ return !data||data.closed.includes(new Date(tripDate()+'T00:00:00Z').getUTCDay())?Infinity:data.hour
+}
+function opening83(i,L){
+ const c=checkout83(L);
+ if(!c||!mornings83.has(i)||rulesNow[i]?.off)return OPEN[i];
+ return Math.min(OPEN[i],breakfastOpen83(i))
+}
+function fitsMorning83(i,v,c){
+ return v.at>=breakfastOpen83(i)&&v.at<660&&v.next===c&&v.prev.spot.xy.join()===c.spot.xy.join()&&v.go<=nearby83&&v.on<=nearby83&&v.home+ready83<=c.t&&canEat(i)
+}
+function available83(i,at,L){
+ const c=checkout83(L),v=trip(i,at,L);
+ return !v.why&&(!c||at>=c.e||fitsMorning83(i,v,c))
+}
 const LISTED=PLACES.map(a=>[a[6],a[3],a[4]]);
 // How each shop takes bookings, and who has booked what, read once per change.
 let rulesNow={},busyNow={};
@@ -541,6 +626,8 @@ const MEAT={pork:/삼겹|항정살|등심까스|돈마호크|흑돈|포크커틀
 const W_FISH=/해산물|회|생선|갈치|전복|고등어|초밥|새우|쉬림프|문어|해물|성게|우니|오징어|장어|보말|옥돔|스시|해녀|각재기|우럭|텐동|떡볶이|분식|피자|태국|베트남/;
 const BAN={pork:MEAT.pork,sea:MEAT.sea,beef:/소고기|쇠고기|불고기|한우|비프|버거|스테이크|차돌|갈비|해장국|육개장|소목뼈|쌀국수|탄탄|짬뽕|만두|정식|한상|타코|모닥치기|밀면/,
  meat:{test:w=>MEAT.pork.test(w)||MEAT.more.test(w)||W_FISH.test(w)},
+ eggs:/계란|달걀|에그|오므|마요네즈|카스텔라|케이크|마카롱|와플|브런치|텐동|돈가스|돈까스|돈카츠|까스|버거|샌드위치|파스타|김밥|라면|떡볶이|함박|초밥|덮밥|정식|한상|만두|간식|분식|모닥치기/,
+ milk:/우유|유제품|밀크|라테|라떼|아이스크림|버터|요거트|요구르트|케이크|카스텔라|마카롱|와플|브런치|버거|샌드위치|파스타|크림|치즈|피자|빵|간식/,
  egg:/우유|밀크|카페라테|라떼|아이스크림|버터|요거트|요구르트|케이크|카스텔라|에그|마카롱|와플|브런치|텐동|돈가스|돈까스|돈카츠|까스|버거|샌드위치|파스타|크림|치즈|오므|피자|김밥|계란|달걀|라면|떡볶이|함박|초밥|덮밥|정식|한상|만두|간식|분식|모닥치기/,
  shrimp:/새우|쉬림프|감바스|딱새우|새우젓|해물/,crust:/새우|꽃게|게장|대게|붉은게|게살|랍스터|해물|가재|감바스/,peanut:/땅콩|탄탄|피넛/,wheat:/밀가루|밀면|국수|우동|라면|면류|만두|빵|파스타|튀김|케이크|수제비|돈까스|돈가스|피자|칼국수|전병|과자|토스트/,alc:/주류|소주|술집|전통주|양조장|맥주|와인|주점|포차|이자카야|펍|호프|막걸리/,nut:/캐슈|피스타치오|호두|잣|헤이즐넛|마카다미아|땅콩|견과|탄탄|호두|아몬드|태국|베트남/};
 const wordsOf=i=>RM[i].sub[0]+' '+RM[i].menu+' '+PL[i][0][0];
@@ -735,11 +822,15 @@ function closedBy(i,at,end){
 function trip(i,at,L=stops()){
  const all=L.filter(s=>s.q?.i!==i),end=at+dur(i),was=all.filter(s=>!s.due&&s.t<=at).pop()||origin79(),prev={...was,e:Math.max(was.e,nowAt())},next=all.find(s=>s.t>at||s.due);
  const go=ride(prev.spot.xy,PXY[i]),on=ride(PXY[i],next.spot.xy),leave=at-go,home=end+on,over=all.filter(s=>!s.due&&s.t<end&&s.e>at);
- const why=diveBlocked80(i,at)?'flight':over.length?'over':leave<prev.e?'soon':at<OPEN[i]?'open':end>PL[i][4]?'shut':home>next.t-next.pad?'late':closedBy(i,at,end)||(carry79(i,at)?'bag':'');
+ const why=diveBlocked80(i,at)?'flight':over.length?'over':leave<prev.e?'soon':at<(next.k79==='checkout'?opening83(i,L):OPEN[i])?'open':end>PL[i][4]?'shut':home>next.t-next.pad?'late':next.k79==='checkout'&&home+ready83>next.t?'prep83':closedBy(i,at,end)||(carry79(i,at)?'bag':'');
  return{i,at,end,prev,next,go,on,leave,home,over,why}
 }
-const starts=(i,L=stops(),from=0)=>{const out=[];for(let at=up10(Math.max(planFrom79(),OPEN[i],from)),end=dueNow().t;at+dur(i)<=PL[i][4]&&at<end;at+=10)if(!trip(i,at,L).why)out.push(at);return out};
-const firstAt=(i,L=stops(),from=0)=>{for(let at=up10(Math.max(planFrom79(),OPEN[i],from)),end=dueNow().t;at+dur(i)<=PL[i][4]&&at<end;at+=10)if(!trip(i,at,L).why)return at};
+function initial83(i,L,from){
+ const c=checkout83(L),min=opening83(i,L);
+ return up10(Math.max(planFrom79(),min,from,c&&(!mornings83.has(i)||min+dur(i)+ready83>c.t)?c.e:0))
+}
+const starts=(i,L=stops(),from=0)=>{const out=[];for(let at=initial83(i,L,from),end=dueNow().t;at+dur(i)<=PL[i][4]&&at<end;at+=10)if(available83(i,at,L))out.push(at);return out};
+const firstAt=(i,L=stops(),from=0)=>{for(let at=initial83(i,L,from),end=dueNow().t;at+dur(i)<=PL[i][4]&&at<end;at+=10)if(available83(i,at,L))return at};
 // Up to four starts at least an hour apart, offered as buttons.
 const someStarts=i=>starts(i).reduce((a,v)=>a.length<4&&(!a.length||v>=a.at(-1)+60)?[...a,v]:a,[]);
 function placeOf(i,L=stops()){
@@ -762,6 +853,7 @@ function chain(ids,from=0){
 // What stops a chosen start, or is worth knowing about it.
 function checkTime(i,at){
  const k=trip(i,at),over=k.over.filter(s=>s.q).map(s=>s.q);
+ if(k.why==='prep83')return{block:1,over:[],text:u83('pad')};
  if(k.why==='flight')return{block:1,over:[],text:w80('flight')};
  if(k.why==='off')return{block:1,over:[],text:say4('offDay')};
  if(k.why==='rest')return{block:1,over:[],text:say4('offRest',{a:hm(rulesNow[i].rest[0]),b:hm(rulesNow[i].rest[1])})};
@@ -778,9 +870,10 @@ function checkTime(i,at){
 // Harubang's day plans: a meal, something to do and one light stop close by.
 const byName=n=>PLACES.findIndex((x,i)=>real(i)&&x[0][0]===n);
 function aiPlans(){
+ const after=checkout83(stops())?.e||0;
  const out=[],kinds=new Set(),fed=new Set(),ids=S.plans.length?[]:S.first.map(byName).filter(i=>i>0);
  // A visit type opens with its own course, as long as the weather and the hours still allow it.
- if(ids.length&&!ids.some(i=>skyBad(i)||blocked78(i)||!canEat(i))){const set=chain(ids);if(set.length===ids.length){const a=ids.find(i=>PT[i]!==3)??ids[0];out.push({a,set});kinds.add(PT[a]);ids.forEach(i=>fed.add(i))}}
+ if(ids.length&&!ids.some(i=>skyBad(i)||blocked78(i)||!canEat(i))){const set=chain(ids,after);if(set.length===ids.length){const a=ids.find(i=>PT[i]!==3)??ids[0];out.push({a,set});kinds.add(PT[a]);ids.forEach(i=>fed.add(i))}}
  const L=places().filter(x=>x.why==='fit'&&!planOf(x.i)&&!fed.has(x.i)&&!blocked78(x.i)&&!RM[x.i]?.plain&&!skyBad(x.i)&&!skipped(x.i)&&(S.area==='all'||PA[x.i]===S.area||PT[x.i]===3)&&!(S.area!=='udo'&&islet(PXY[x.i]))).slice(0,260);
  const far=(a,b)=>ride(PXY[a],PXY[b]);
  for(const x of L){
@@ -788,7 +881,7 @@ function aiPlans(){
   const near=f=>L.map(y=>y.i).filter(i=>i!==a&&f(i)).sort((m,n)=>far(m,a)+(fed.has(m)?25:0)-score(m)-(far(n,a)+(fed.has(n)?25:0)-score(n)));
   const food=S.plans.some(q=>PT[q.i]===3&&!isCafe(q.i))?undefined:near(i=>PT[i]===3&&!isCafe(i)&&RM[i]?.cat!=='전통시장'&&OPEN[i]<=720)[0];
   const light=near(i=>i!==food&&(PT[i]!==3||isCafe(i)||RM[i]?.cat==='전통시장')&&far(i,a)<40&&PLACES[i][11]<1&&dur(i)<=70&&OPEN[i]<1000)[0];
-  const set=chain(OPEN[a]>=1000?[food,light,a]:[food,a,light]);
+  const set=chain(OPEN[a]>=1000?[food,light,a]:[food,a,light],after);
   if(!set.some(q=>q.i===a))continue;
   kinds.add(PT[a]);set.forEach(q=>fed.add(q.i));out.push({a,set});if(out.length===3)break
  }
@@ -799,7 +892,7 @@ function aiPlans(){
 const pricing=i=>!RM[i]||RM[i].ask||PL[i][6]!=null||/문화관광|스포츠시설|카페/.test(RM[i].cat);
 const cost=all=>{const set=all.filter(q=>PT[q.i]!==3&&pricing(q.i));if(!set.length)return;const ok=set.filter(q=>PL[q.i][6]!=null),sum=ok.reduce((a,q)=>a+(+PL[q.i][6].replace(/,/g,'')),0)*S.n;return ok.length===set.length?sum:ok.length&&sum?{part:sum}:null};
 const money=w=>w===undefined?'':w===null?say4('payLink'):w.part?say4('payPart',{n:S.n,w:w.part.toLocaleString('en-US')}):w?say4('total',{n:S.n,w:w.toLocaleString('en-US')}):t('zero');
-const setBtn=(set,cls='btn')=>set.some(q=>blocked78(q.i,q.at))?(set.some(q=>diveBlocked80(q.i,q.at))?w80('flight'):stop78(set.find(q=>blocked78(q.i,q.at)).i)):`<button type="button" class="${cls}" data-set="${set.map(q=>q.i+'-'+q.at).join(',')}">${say4(set.length<2?(bookable(set[0].i)?'book':'joinAdd'):set.some(q=>bookable(q.i))?'allBook':'all')}</button>`;
+const setBtn=(set,cls='btn')=>set.some(q=>blocked78(q.i,q.at))?(set.some(q=>diveBlocked80(q.i,q.at))?w80('flight'):stop78(set.find(q=>blocked78(q.i,q.at)).i)):`<button type="button" class="${cls}" data-set="${set.map(q=>q.i+'-'+q.at).join(',')}">${u83('review')}</button>`;
 const setRows=set=>`<ol class="set">${set.map(q=>`<li><time>${hm(q.at)}</time><button type="button" data-pl="${q.i}">${p(PL[q.i][0])}</button><small>${areaName(PA[q.i])}</small></li>`).join('')}</ol>`;
 // Course photos are illustrative. Render each stop once, with its own image.
 function coursePhoto78(i){
@@ -813,7 +906,9 @@ function coursePhoto78(i){
  return photoURL(src)
 }
 function courseRows78(set){
- return `<ol class="course78">${set.map(({i,at})=>`<li><time>${hm(at)}</time><button type="button" data-pl="${i}"><span><b>${p(PL[i][0])}</b><small>${areaName(PA[i])}${needsBroth(i)?' · '+ux78('verify'):''}</small></span><img width="42" height="42" src="${coursePhoto78(i)}" alt="" decoding="async"></button></li>`).join('')}</ol>`
+ const check=fixed79().find(s=>s.k79==='checkin'&&s.e>nowAt()),split=check?set.findIndex(item=>item.at>=check.t):-1;
+ const boundary=check?`<li class="check83"><time>${hm(check.t)}</time><span>${ux78('checkin')}</span></li>`:'';
+ return `<ol class="course78">${set.map(({i,at},index)=>`${index===split?boundary:""}<li><time>${hm(at)}</time><button type="button" data-pl="${i}"><span><b>${p(PL[i][0])}</b><small>${areaName(PA[i])}${needsBroth(i)?' · '+ux78('verify'):''}</small></span><img width="42" height="42" src="${coursePhoto78(i)}" alt="" decoding="async"></button></li>`).join('')}${split<0?boundary:''}</ol>`
 }
 const courseWarning81=set=>set.some(q=>atSea(q.i))?`<small class="waves78">${ux78('waves')}</small>`:'';
 function aiSlide(q,k,n,copy){
@@ -917,12 +1012,24 @@ const tour=i=>i?{n:p(TN[i].n),sp:TN[i].sp,type:TN[i].type,g:parse(TN[i].raw).map
 const gst=(m,i)=>i?'soon':stat(m);
 const evRow=(m,i)=>{const s=gst(m,i);return`<button class="ev ${s}" data-gm="${i}:${m.i}"><b>${esc(m.h)}</b><div><span>${vs(m)}</span><small>${esc(nm(m.v))}${['soon','delay'].includes(s)?'':', '+sc(m)}</small></div><em>${s==='onair'?'LIVE':t(s)}</em></button>`};
 const tyTag=i=>`<span class="tyt k${PT[i]}">${ic('ty'+PT[i])}${t('ty'+PT[i])}</span>`,won=x=>x.i!==undefined&&real(x.i)?p(RM[x.i].sub)+(PL[x.i][6]==null?'':' · '+(PL[x.i][6]==='0'?t('zero'):PL[x.i][6]+(S.lang?' ':'')+t('won'))):x.pr==null?t('quote'):x.pr==='0'?t('zero'):x.pr+(S.lang?' ':'')+t('won');
-const placeFacts=x=>`<div>${tyTag(x.i)}<b>${p(x.n)}</b>${sea78(x.i)}<span class="tot"><strong>${t('min',{n:x.tot})}</strong> · ${won(x)}</span><span class="back">${areaName(PA[x.i])} · ${x.why==='fit'?ux78('planned',hm(x.at)):say4(rulesNow[x.i]?.off?'offDay':'noFit')}</span>${!skyBad(x.i)&&!skipped(x.i)&&whyOf(x.i)?`<span class="why">${whyOf(x.i)}</span>`:''}</div>`;
+const placeFacts=x=>`<div>${tyTag(x.i)}<b>${p(x.n)}</b>${sea78(x.i)}<span class="tot"><strong>${u83('stay')} ${t('min',{n:x.tot})}</strong> · ${won(x)}</span><span class="back">${areaName(PA[x.i])} · ${x.why==='fit'?u83('arr')+' '+hm(x.at):say4(rulesNow[x.i]?.off?'offDay':'noFit')}</span>${!skyBad(x.i)&&!skipped(x.i)&&whyOf(x.i)?`<span class="why">${whyOf(x.i)}</span>`:''}</div>`;
 const inTab=i=>S.tab==='food'?PT[i]===3:PT[i]!==3;
 // Words typed in the search box must all be found in the name, kind, menu or address.
 const FOODS=[['all',()=>true],['rest',i=>RM[i].cat==='음식점'],['cafe',isCafe],['mkt',i=>RM[i].cat==='전통시장']];
-const shown=()=>{const w=(S.find||'').trim().normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean),f=FOODS[S.fd||0][1],more=w.map(k=>HINT.filter(h=>h[0].test(k)).map(h=>h[1]));
- return places().filter(({i})=>canEat(i)&&(w.length?w.every((k,n)=>pjMatch80(i,k)||more[n].some(h=>RM[i].hay.includes(h))):inTab(i)&&(S.tab==='food'?f(i):S.ty<0||PT[i]===S.ty)&&(area78()==='all'||PA[i]===area78())&&(S.tab==='food'||!S.need||NEEDS[S.need](i))))};
+function matches83(){
+ const w=(S.find||'').trim().normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean),more=w.map(k=>HINT.filter(h=>h[0].test(k)).map(h=>h[1]));
+ return places().filter(({i})=>canEat(i)&&w.every((k,n)=>pjMatch80(i,k)||more[n].some(h=>RM[i].hay.includes(h))))
+}
+function shown(base=matches83()){
+ const f=FOODS[S.fd||0][1],hits=base.filter(({i})=>inTab(i)&&(S.tab==='food'?f(i):S.ty<0||PT[i]===S.ty)&&(area78()==='all'||PA[i]===area78())&&(S.tab==='food'||!S.need||NEEDS[S.need](i)));
+ if(S.tab!=='food'||S.find||hits.length<2)return hits;
+ const seen=new Set(),head=[],tail=[];
+ for(const x of hits){
+  const menu=RM[x.i]?.sub?.[0]||'';
+  if(head.length<4&&x.why==='fit'&&!seen.has(menu)){head.push(x);seen.add(menu)}else tail.push(x)
+ }
+ return head.concat(tail)
+}
 const prev=()=>{const x=shown().find(x=>x.i===S.mp)||shown()[0];return!x?'':`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${placeFacts(x)}</button>`};
 const crumb=a=>`<nav class="crumb" aria-label="${t('game')}">${a.map(([n,k],i)=>k===undefined?`<b aria-current="page">${n}</b>`:`<button data-gb="${k}">${i?'':ic('back')}${n}</button>`).join('<i>/</i>')}</nav>`;
 const src=a=>`<p class="sm src">${t('src')}: ${a.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join(', ')}</p>`;
@@ -967,8 +1074,8 @@ function dietNote80(i,share=S.tell){
  return '<p class="pj80-note">'+w80('share')+' · '+(share?esc(dietText80()):w80('none'))+'</p>'
 }
 const noBody=()=>`<p class="lab2">${w80('allergy')}</p><div class="opts small">${NOKEYS.map(k=>pickBtn(`data-allergy="${k}"`,S.allergies.includes(k),say4('N_'+k))).join('')}</div>
- <p class="lab2">${w80('avoid')}</p><div class="opts">${pickBtn('data-noset=""',!hasNo(),say4('P_none'))}${Object.entries(NOSET).map(([k,a])=>pickBtn(`data-noset="${k}"`,sameSet(a),say4('P_'+k))).join('')}</div>
- <p class="lab2">${say4('q_many')}</p><div class="opts small">${NOKEYS.map(k=>pickBtn(`data-no="${k}"`,avoid80().includes(k),say4('N_'+k))).join('')}</div>
+ <p class="lab2">${w80('avoid')}</p><div class="opts">${pickBtn('data-noset=""',!avoid80().length&&!S.noText,say4('P_none'))}${Object.entries(NOSET).map(([k,a])=>pickBtn(`data-noset="${k}"`,sameSet(a),say4('P_'+k))).join('')}</div>
+ <p class="lab2">${say4('q_many')}</p><div class="opts small">${NOKEYS.map(k=>pickBtn(`data-no="${k}" ${S.allergies.includes(k)?'disabled':''}`,avoid80().includes(k),say4('N_'+k)+(S.allergies.includes(k)?' · '+w80('allergy'):''))).join('')}</div>
  <label class="field-line"><span>${say4('noText')}</span><input id="no-text" maxlength="40" autocomplete="off" value="${esc(S.noText)}"></label>
  <div id="no-more">${noMore()}</div>`;
 const noMore=()=>hasNo()?`<label class="tick"><input type="checkbox" data-flag="tell" ${S.tell?'checked':''}><span>${say4('tellOn')}<small>${S.alg&&!S.tell?ux78('private'):say4('tellS')}</small></span></label>`:'';
@@ -1003,7 +1110,7 @@ const span60=n=>{if(n<60)return t('min',{n});const h=Math.floor(n/60),m=n%60,u=[
 const quick=()=>`<div class="quick">${[['data-a="speak"','chat',say4('tr1')],['data-tab="game"','live',say4('ev1')],['data-a="call"','tel',t('qe')]].map(([a,i,n])=>`<button ${a}>${ic(i)}<span>${n}</span></button>`).join('')}${taxiLink(null,'quick-cab',ic('taxi')+'<span>'+say4('taxi')+'</span>')}</div>`;
 const haru=(pose='face')=>`<img class="haru" src="./assets/identity/haru-${pose}.webp?v=${appRelease}" width="${pose==='face'?160:pose==='wave'?272:416}" height="${pose==='face'?160:pose==='wave'?272:520}" alt="" draggable="false">`;
 const answer=l=>l.notice80?notice80(l):l.a==='ai'?(l.wait?`<span class="haru-wait" role="status">${d('갈 만한 곳을 찾고 있어요','Thinking')}<i></i><i></i><i></i></span>`:esc(l.r).replace(/\n/g,'<br>')):l.a==='live'?p(R[rk()]):l.a>=0?p(QA[l.a][1]):t(l.a);
-const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><div class="haru-top">${haru('wave')}<h2>${t('ask2')} <em class="ai-tag">AI</em></h2></div><div class="chat" id="chat" aria-live="polite"><div class="ai">${t('ask')}</div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${l.a==='ai'&&!l.wait&&l.diet?.found.some(k=>!S.no.includes(k))&&l===S.log.at(-1)?`<button type="button" class="btn o" data-a="saveChatFood">${ux78('saveDiet')}</button>`:''}${l.a==='er'||l.a===2?emergencyActions():''}${l.again&&l===S.log.at(-1)?`<button type="button" class="btn" data-a="haruAgain">${say4('haruAgain')}</button>`:''}</div>${l.wait||l!==S.log.at(-1)?'':chatCards(l)}`).join('')}</div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form>${HARU_API?`<p class="haru-note"><button type="button" class="txt" data-a="aiPrivacy80">${w80('prefs')} ⓘ</button> <span>${'<span>'+ux78('foodWarn78')+'</span> <span>'+ux78('privateWarn78')+'</span>'}</span></p>`:''}</div></div>`;
+const chatBox=()=>`<div class="sheet chats"><div role="dialog" aria-modal="true" aria-label="${t('ask2')}"><button class="ib" data-a="x" aria-label="${t('close')}">${ic('x')}</button><div class="haru-top">${haru('wave')}<h2>${t('ask2')} <em class="ai-tag">AI</em></h2></div><div class="chat" id="chat" aria-live="polite"><div class="ai">${prompt83()[0]}<button type="button" class="try83" data-a="try83">${esc(prompt83()[1])}</button></div>${S.log.map(l=>`<div class="me">${esc(l.q>=0?p(QA[l.q][0]):l.k?`[${t(l.k)}] ${l.x||''}`:l.x)}</div><div class="ai ${l.a==='er'||l.a===2?'warn':''}">${answer(l)}${l.a==='ai'&&!l.wait&&l.diet?.found.some(k=>!S.no.includes(k))&&l===S.log.at(-1)?`<button type="button" class="btn o" data-a="saveChatFood">${ux78('saveDiet')}</button>`:''}${l.a==='er'||l.a===2?emergencyActions():''}${l.again&&l===S.log.at(-1)?`<button type="button" class="btn" data-a="haruAgain">${say4('haruAgain')}</button>`:''}</div>${l.wait||l!==S.log.at(-1)?'':chatCards(l)}`).join('')}</div><form class="send" id="sf"><input type="text" id="draft" maxlength="200" autocomplete="off" aria-label="${t('inp')}" placeholder="${t('inp')}" value="${esc(S.draft)}"><button class="btn">${t('snd')}</button></form>${HARU_API?`<p class="haru-note"><button type="button" class="txt" data-a="aiPrivacy80">${w80('prefs')} ⓘ</button> <span>${'<span>'+ux78('foodWarn78')+'</span> <span>'+ux78('privateWarn78')+'</span>'}</span></p>`:''}</div></div>`;
 const currentGuide=()=>isGuide(S.guide)?S.guide:'contacts';
 const currentPage=()=>S.tab==='help'?currentGuide():S.tab;
 const pageTitle=()=>S.tab==='my'?ux78(S.mv==='info'?'tripInfo':'mySched'):S.tab==='help'?t(guideTabs[currentGuide()]):S.tab==='home'?homeLabel():S.tab==='stay'?say4('stayTab'):t(S.tab);
@@ -1025,7 +1132,7 @@ const callGrid=(guide=false)=>`<div class="call">${[[112,'police'],[119,'fire'],
 
 // Choices are kept in this browser; there is no account in the demo.
 const textSizes=[['',d0=>d('보통','Normal')],['big',d0=>d('크게','Large')],['max',d0=>d('아주 크게','Largest')]];
-const myInfo79=()=>`<section class="sch my-trip"><h2>${ux78('me79')}</h2><div>${meFields().map(([k,name,list,now])=>`<label><span>${name}</span><select data-me="${k}">${opt(list,now)}</select></label>`).join('')}</div><div class="me-rows">${[['data-a="diet"',say4('noList'),hasNo()?noNames()+(S.alg?` · ${say4('algOn')}`:''):say4('P_none')],['data-a="likes"',say4('likeList'),S.likes.length?listOf(S.likes.map(k=>'L_'+k)):'–'],['data-tab="stay"',say4('stMine'),S.lodge?lodgeName(S.lodge):areaName(S.stay)]].map(([a,n,v])=>`<button type="button" ${a}><span>${n}</span><b>${v}</b>${ic('forward')}</button>`).join('')}</div><button type="button" class="txt" data-a="askStart">${say4('q_again')}</button><button type="button" class="txt" data-a="erase78">${ux78('erase')}</button></section>`;
+const myInfo79=()=>`<section class="sch my-trip"><h2>${ux78('me79')}</h2><div>${meFields().map(([k,name,list,now])=>`<label><span>${name}</span><select data-me="${k}">${opt(list,now)}</select></label>`).join('')}</div><div class="me-rows">${[['data-a="diet"',say4('noList'),hasNo()?noNames()+(S.alg?` · ${say4('algOn')}`:''):say4('P_none')],['data-a="likes"',say4('likeList'),S.likes.length?listOf(S.likes.map(k=>'L_'+k)):'–'],['data-tab="stay"',say4('stMine'),S.lodge?lodgeName(S.lodge):areaName(S.stay)+' · '+u83('temp')]].map(([a,n,v])=>`<button type="button" ${a}><span>${n}</span><b>${v}</b>${ic('forward')}</button>`).join('')}</div><button type="button" class="txt" data-a="askStart">${say4('q_again')}</button><button type="button" class="txt" data-a="erase78">${ux78('erase')}</button></section>`;
 const V={
   my(){
    if(S.mv==='info')return `<div class="full my-page">${termBox79()}${myInfo79()}</div>`;
@@ -1034,7 +1141,7 @@ const V={
     ${other.length?`<section class="sch day"><h2>${d('다른 날 일정','Other days')}</h2>${other.map(m=>gameRow(m,true)).join('')}</section>`:''}
     <section class="sch"><h2>${d('저장한 곳','Saved places')}</h2>${saved.length?`<div class="my-saved">${saved.map(i=>{const x=placeOf(i);return`<button type="button" data-pl="${i}">${placePhoto(i)}<span><b>${p(x.n)}</b>${sea78(i)}<small>${areaName(PA[i])} · ${won(x)}</small></span>${ic('forward')}</button>`}).join('')}</div>`:`<p class="my-none">${d('장소에서 ‘저장’을 누르면 여기에 모여요.','Tap Save on a place to keep it here.')}</p>`}</section></div>`},
   home(){const msg=S.nt<0?0:NT[S.nt];
-    return`<div class="main">${stageCard79()}${services80()}${quick()}${sits()}${line()}</div><div class="side">${msg?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>${adCard()}</div>`},
+    return`<div class="main">${services80()}${quick()}${stageCard79()}${sits()}${line()}</div><div class="side">${msg?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}<section class="c"><b>${t('nbT')}</b>${say(NBS[S.sc])}</section>${adCard()}</div>`},
   game(){const T0=S.gt<0?0:tour(S.gt),m=T0&&T0.g.find(m=>m.i===S.gm);
     if(!T0)return eventsPage();
     if(!m){const D=[...new Set(T0.g.map(m=>m.d))];return`<div class="main">${crumb([[t('game'),-1],[T0.n]])}${D.map((d,k)=>`<section class="sch day"><h2>${t('day',{n:k+1})} <small>${esc(d)}</small></h2>${T0.g.filter(m=>m.d===d).sort((a,b)=>a.t-b.t).map(m=>evRow(m,S.gt)).join('')}</section>`).join('')}</div><div class="side"><section class="c"><b>${t('iB')}</b>${p(R[rk(T0.type)])}</section>${S.gt?'':`<section class="c"><b>${t('news')}</b>${noticeList()}</section>`}<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${[...new Set(T0.g.map(m=>m.v))].map(esc).join('|')}"></div><p class="sm">${t('demo')}</p></section></div>`}
@@ -1075,7 +1182,7 @@ const code=()=>['KO','EN','TH','JA','简','繁','VI','ES','FR'][S.lang];
 const images=['lacrosse-day','beach-volleyball','strike'];
 const art=(name,cls='')=>`<img class="${cls}" src="./brand/media/${name}.webp" alt="" decoding="async">`;
 const arrow=()=>ic('forward');
-const demoName=()=>dd('방문 유형 고르기','Choose a visitor');
+const demoName=()=>u83('demo');
 // The desktop shell gives the booking notice once, outside the handset.
 const demoPrefix=()=>inHandset?'':w80('sim')+' · ';
 // Five places, same order on every screen size.
@@ -1090,6 +1197,7 @@ function topBar(){
     <div class="pj-dock">${items}</div>
    </nav>
    <div class="tools">
+    <button type="button" class="help83" data-a="help83" aria-label="${t('help')}" title="${t('help')}">?</button>
     <button class="lang-code" data-a="lang" aria-label="${t('lg')}, ${LN[S.lang]}">${ic('globe')}<span class="wide-label">${LN[S.lang]}</span><span class="phone-only">${code()}</span></button>
     ${bellBtn()}
    </div>
@@ -1130,7 +1238,7 @@ function feature(){
   const days=[...new Set(x.g.map(m=>m.d))];
   copy=[days.length>1?`${days[0]} – ${days.at(-1)}`:days[0],[...new Set(x.g.map(m=>esc(nm(m.v))))].join(', '),t('gn',{n:x.g.length})].filter(Boolean).join('  ·  ');
  }else{
-  const choices=eligible80(tab);if(!choices.length)return '';if(!choices[featured[tab]])featured[tab]=0;
+  const choices=eligible80(tab);if(!choices.length||S.find?.trim())return '<div class="feature empty83" hidden></div>';if(!choices[featured[tab]])featured[tab]=0;
   const {id:i,k:slot}=choices[featured[tab]],x=placeOf(i);
   image={0:'ridge',1:'paddle-water',2:'saddle',3:'orchard-view'}[slot];if(tab==='food')image=['noodles','market','orchard'][slot];
   title=p(x.n);kicker=`${t('ty'+PT[i])} · ${areaName(PA[i])}`;
@@ -1146,10 +1254,11 @@ function feature(){
 }
 // What matches, thirty at a time.
 function foundList(){
- const all=shown(),n=S.more||30;
- if(!all.length)return `<p class="my-none">${say4('findNone')}${area78()!=='all'?`<button class="btn o" data-a="freeArea">${ux78('freeArea')}</button>`:''}</p>`;
- const note=`<p class="sm real-note"><b>${all.length===1&&S.lang===1?'1 place':say4('count',{n:all.length})}</b> ${say4('realNote')}${S.tab==='food'&&hasNo()?` ${say4('mustAsk')}`:S.tab==='jeju'&&/kid|easy|photo/.test(S.need)?` ${say4('sitNote')}`:''}</p>`;
- return note+(S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div>${all.length>12?`<p class="sm">${say4('mapTop')}</p>`:''}`
+ const base=matches83(),all=shown(base),n=S.more||30,typed=!!S.find?.trim(),other=typed?base.filter(({i})=>!inTab(i)).length:0,more=base.length-other-all.length;
+ const switcher=`<div class="scope83">${typed?`<b>${u83('scope')} · ${all.length}</b><button data-a="other83" ${other?'':'disabled'}>${t(S.tab==='food'?'jeju':'food')} · ${other} ${other?'→':''}</button><button data-a="clear83">${u83('clear')}</button>`:''}${(more>0||!all.length)?`<button data-a="reset83">${u83('reset')}${typed&&more>0?' (+'+more+')':''}</button>`:''}</div>`;
+ if(!all.length)return switcher+`<p class="my-none">${say4('findNone')}</p>`;
+ const note=`<p class="sm real-note"><b>${all.length===1&&S.lang===1?'1 place':say4('count',{n:all.length})}</b> ${say4('realNote')} ${u83('hours')}${S.tab==='food'&&hasNo()?` ${say4('mustAsk')}`:S.tab==='jeju'&&/kid|easy|photo/.test(S.need)?` ${say4('sitNote')}`:''}</p>`;
+ return (typed?switcher:'')+note+(S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div>${all.length>12?`<p class="sm">${say4('mapTop')}</p>`:''}`
   :`<div class="pl">${all.slice(0,n).map((x,k)=>`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${planOf(x.i)?`<i class="best">${t('mine')}</i>`:!k&&x.why==='fit'&&!S.find?`<i class="best">${t('best')}</i>`:''}${placeFacts(x)}</button>`).join('')}</div>${all.length>n?`<button type="button" class="btn o find-more" data-a="findMore">${say4('more30',{n:all.length-n})}</button>`:''}`)
 }
 function refind(){const e=$('found');if(!e)return;e.innerHTML=foundList();if(S.mode==='map')mountMaps()}
@@ -1159,8 +1268,9 @@ function placeList(){
  const chip=(attr,on,txt,icon='')=>`<button type="button" ${attr} aria-pressed="${on}">${icon}${txt}</button>`;
  return `<div class="full"><div class="jh"><div><h2>${say4(food?'food':'acts')}</h2><p class="sm">${due} <button type="button" class="txt" data-a="due">${say4('change2')}</button></p></div></div>
   <div class="filters"><label class="find">${ic('find')}<span class="sr">${say4('find')}</span><input type="search" id="find" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="${say4('find')}" value="${esc(S.find||'')}"></label>
+  <details class="filter83" ${S.exp83===S.tab?'open':''}><summary>${u83('filters')} <b>${filterLabels83(food)}</b></summary>
   <div class="chips roll" role="group" aria-label="${say4('sitT')}">${food?chip('data-a="diet"',hasNo(),hasNo()?say4('dietOn',{n:noNames()}):say4('s_diet'),ic('ty3'))+chip('data-cam="0"',false,w80('menu'),ic('cam')):Object.keys(NEEDS).map(k=>chip(`data-need="${k}"`,S.need===k,say4('s_'+k),ic({in:'wxrain',photo:'cam',kid:'kid',easy:'seat'}[k]))).join('')}</div>
-  <div class="chips roll">${food?FOODS.map(([k],i)=>chip(`data-fd="${i}"`,(S.fd||0)===i,k==='all'?t('all'):say4('fd'+k))).join(''):[-1,5,4,1,0,2].map(i=>chip(`data-ty2="${i}"`,S.ty===i,t(i<0?'all':'ty'+i),i<0?'':ic('ty'+i))).join('')}</div>
+  <div class="chips roll">${food?FOODS.map(([k],i)=>chip(`data-fd="${i}"`,(S.fd||0)===i,k==='all'?t('all'):say4('fd'+k))).join(''):[-1,5,4,1,0,2].map(i=>chip(`data-ty2="${i}"`,S.ty===i,t(i<0?'all':'ty'+i),i<0?'':ic('ty'+i))).join('')}</div><button class="txt" type="button" data-a="reset83">${u83('reset')}</button></details>
   <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span><select data-area78="1">${opt(areas(),area78())}</select></label>${modeSeg()}</div></div>
   <div id="found">${foundList()}</div>
   ${food?`<section class="nbs"><h2>${t('nbT')}</h2><div class="pl">${NB.map((_,i)=>`<div class="c">${say(i)}</div>`).join('')}</div></section>`:`<section class="ev-strip"><h2>${say4('events')}</h2><div>${[['join','beach-volleyball'],['watch','lacrosse-day']].map(([k,img])=>`<button type="button" data-evs="${k}">${art(img)}<b>${say4(k)}</b></button>`).join('')}</div></section>`}</div>`
@@ -1176,20 +1286,27 @@ function eventsPage(){
  const watch=TN.map((_,i)=>{
   const x=tour(i),days=[...new Set(x.g.map(m=>m.d))],venues=[...new Set(x.g.map(m=>esc(nm(m.v))))];
   return `<button class="event-card" data-gt="${i}"><span class="poster">${art(images[i])}</span><span class="sport">${t(x.sp)} · ${t('gn',{n:x.g.length})}</span><b>${x.n}${arrow()}</b><span class="info">${days[0]||''}${days.length>1?' – '+days.at(-1):''} · ${venues.join(', ')}</span></button>`});
- return `<section class="full"><div class="catalog-heading" id="ev-join"><h2>${JOIN.some(j=>event80(j))?say4('join'):w80('past')}</h2></div><div class="joins">${join.join('')}</div><div class="catalog-heading" id="ev-watch"><h2>${TN.some((_,i)=>tour(i).g.some(m=>event80(m)))?say4('watch'):w80('past')}</h2></div><div class="tn">${watch.join('')}</div></section>`
+ const groups=[['join','joins',join,JOIN.map(x=>event80(x))],['watch','tn',watch,TN.map((_,i)=>tour(i).g.some(m=>event80(m)))]];
+ const total=groups.reduce((n,g)=>n+g[3].filter(Boolean).length,0);
+ return `<section class="full"><h2 class="during83">${u83('during')} · ${total}</h2><p class="sm">${S.trip.a} – ${S.trip.d}</p>${groups.map(([k,c,html,ok])=>{
+  const active=html.filter((_,i)=>ok[i]),old=html.filter((_,i)=>!ok[i]);
+  return `<section id="ev-${k}">${active.length?`<div class="catalog-heading"><h2>${say4(k)} · ${active.length}</h2></div><div class="${c}">${active.join('')}</div>`:''}${old.length?`<details class="past83"><summary>${say4(k)} · ${w80('past')} (${old.length})</summary><div class="${c}">${old.join('')}</div></details>`:''}</section>`
+ }).join('')}</section>`
 }
 const areas=()=>[['all',say4('wAll')],...Object.keys(AREA).map(k=>[k,areaName(k)])];
 // One list of questions about the trip; the demo panel and My page both use it.
-const meFields=()=>[['who',say4('wWho'),[...(S.who?[]:[['','–']]),...Object.entries(WHO).map(([k,n])=>[k,p(n)])],S.who],['n',say4('wN'),[1,2,3,4,5,6,8,10].map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n],
+const partySizes83=Array.from({length:10},(_,k)=>k+1);
+const meFields=()=>[['who',say4('wWho'),[...(S.who?[]:[['','–']]),...Object.entries(WHO).map(([k,n])=>[k,p(n)])],S.who],['n',say4('wN'),partySizes83.map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n],
  ['age',t('agel'),[['unknown',ux78('unknown')],['m',t('am')],['20',t('a20')],['40',t('a40')],['60',t('a60')]],S.age],['area',say4('wArea'),areas(),S.area]];
 const only=(a,ok)=>Array.isArray(a)?[...new Set(a)].filter(k=>ok.includes(k)):[];
+const splitFood83=a=>Array.isArray(a)?a.flatMap(k=>k==='egg'?['eggs','milk']:[k]):[];
 function readMe(v){
  const was=S.who;if(['','sun','cloud','rain','wind'].includes(v.sky))S.sky=v.sky;
  if(v.who===''||WHO[v.who])S.who=v.who;if(Number.isInteger(v.n)&&v.n>=1&&v.n<=10)S.n=v.n;
  if(v.area==='all'||AREA[v.area])S.area=v.area;if(AREA[v.stay])S.stay=v.stay;if(['unknown','m','20','40','60'].includes(v.age))S.age=v.age;
  if(v.due&&v.due.k in PAD&&v.due.t>750&&v.due.t<=1410)S.due={k:v.due.k,t:v.due.t};
  if('trip' in v)S.trip=readTrip79(v.trip);if(Number.isInteger(v.clock)&&v.clock>=0&&v.clock<1440)S.clock=v.clock;
- if(v.no){S.no=only(v.no,NOKEYS);S.allergies=Array.isArray(v.allergies)?only(v.allergies,S.no):v.alg?[...S.no]:[];S.alg=!!S.allergies.length}if(v.likes)S.likes=only(v.likes,LIKEKEYS).slice(0,3);
+ if(v.no){S.no=only(splitFood83(v.no),NOKEYS);S.allergies=Array.isArray(v.allergies)?only(splitFood83(v.allergies),NOKEYS):v.alg?[...S.no]:[];S.no=[...new Set([...S.no,...S.allergies])];S.alg=!!S.allergies.length}if(v.likes)S.likes=only(v.likes,LIKEKEYS).slice(0,3);
  for(const k of ['noText','noKo','person'])if(typeof v[k]==='string')S[k]=v[k].slice(0,60);
  for(const k of ['tell'])if(k in v)S[k]=!!v[k];
  if(Number.isInteger(v.month)&&v.month>=0&&v.month<13)S.month=v.month;if('temp' in v)S.temp=Number.isFinite(v.temp)&&v.temp!==null?v.temp:null;
@@ -1202,18 +1319,16 @@ const ME=['trip','clock','who','n','area','stay','age','due','sky','month','temp
 const meNow=()=>Object.fromEntries(ME.map(k=>[k,S[k]]));
 
 /* ---- visit types: one tap fills everything about the traveller ---- */
-// The panel belongs to whoever runs the demo, so it keeps that person's language when the app changes.
-const deskKo=/^ko/i.test(navigator.language||'')||L[DEFAULT_LANG]==='ko',dd=(a,b)=>deskKo?a:b;
 const typeOf=id=>PEOPLE.find(x=>x.id===id);
-const skyWord=x=>x.w?dd(x.w,x.we):`${dd(x.month+'월',new Intl.DateTimeFormat('en',{month:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2026,x.month-1,15))))}, ${PV['sky_'+x.sky][deskKo?0:1]}`;
-const typeName=x=>dd(x.ko,x.en||x.ko),typeSay=x=>dd(x.s,x.e||x.s);
+const skyWord=x=>say4('sky_'+x.sky);
+const typeName=x=>u83(x.id+'83').split(' · ')[0], typeSay=x=>u83(x.id+'83').split(' · ')[1];
 function deskPanel(){
- return `<div class="types">${PEOPLE.map(x=>`<button type="button" class="type" data-type="${x.id}" aria-pressed="${S.person===x.id}"><img class="flag79" src="./assets/flags/${x.id}.svg?v=80-care" width="36" height="24" alt=""><b>${esc(typeName(x))}</b><small>${esc(typeSay(x))}</small><em>${skyWord(x)} · ${AREA[x.area]?.[0][deskKo?0:1]||dd('제주 전체','All of Jeju')}</em></button>`).join('')}</div>
-  <button type="button" class="btn o free79" data-a="free79" aria-pressed="${!S.person}">${dd('자유롭게 체험하기','Explore freely')}</button>${inHandset?'':`<span>${w80('demoTitle')} · ${w80('demo')}</span>`}`
+ return `${backup83()?`<button class="btn free79" type="button" data-a="restore83">${u83('restore')}</button>`:''}<div class="types">${PEOPLE.map(x=>`<button type="button" class="type" data-type="${x.id}" aria-pressed="${S.person===x.id}"><img class="flag79" src="./assets/flags/${x.id}.svg?v=80-care" width="36" height="24" alt=""><b>${esc(typeName(x))}</b><small>${esc(typeSay(x))}</small><em>${skyWord(x)} · ${areaName(x.area)}</em></button>`).join('')}</div>
+  <button type="button" class="btn o free79" data-a="free79" aria-pressed="${!S.person}">${u83('free')}</button>${inHandset?'':`<span>${w80('demoTitle')} · ${w80('demo')}</span>`}`
 }
 // Bookings already made stay with the shops: the next type is simply another guest.
 function wear(x){
- Object.assign(S,{lodge:null,noText:'',noKo:'',alg:false,tell:!!x.no?.length,lang:L.indexOf(x.lang),mail:null,push:null,queue:[],unread:false,need:'',find:'',fd:0,ty:-1,stq:'',ask:-1,who:x.who});
+ Object.assign(S,{areas78:{},lodge:null,noText:'',noKo:'',alg:false,tell:!!x.no?.length,lang:L.indexOf(x.lang),mail:null,push:null,queue:[],unread:false,need:'',find:'',fd:0,ty:-1,stq:'',ask:-1,who:x.who});
  clear79();readMe({...x,trip:trip79(x.trip),clock:x.clock||CLOCK79,person:x.id,first:x.first||[],noText:'',noKo:''});S.n=x.n;restoreDay78(firstDay79());nextIfLate79();S.tab='home';S.gt=S.gm=-1;aiAt=0;wait=0;mview={};
  try{localStorage.setItem('pj-lang',x.lang);localStorage.setItem('pj-asked','1')}catch{}
  $('demo-panel').open&&$('demo-panel').close();shut();linkShops();rememberPlan();draw(1)
@@ -1269,8 +1384,8 @@ const planFrom79=()=>Math.max(tripDate()>today78()?540:0,origin79().e);
 const heavy79=i=>PT[i]===5||PLACES[i][11]>=1||/오름|한라산|올레|둘레길|숲길|산책로|트레킹/.test((RM[i]?.sub[0]||'')+PL[i][0][0]);
 const carry79=(i,at)=>!oneDay79()&&(isIn79()&&S.trip.bag==='carry'&&at<S.trip.inT||isOut79()&&S.trip.bag2==='carry'&&at+dur(i)>S.trip.outT)&&heavy79(i);
 const ownOk79=o=>o&&typeof o.id==='string'&&/^o[a-z0-9]+$/.test(o.id)&&typeof o.n==='string'&&Number.isInteger(o.at)&&o.at>=0&&o.at<1440&&Number.isInteger(o.len)&&o.len>0&&o.len<=600;
-const ownSpot79=w=>w==='stay'?staySpot():w==='air'?airSpot79():AREA[w]?{name:areaName(w),ko:AREA[w][0][0],xy:AREA[w][1],addr:cityOf(w)}:null;
-const ownStops79=()=>(S.own||[]).map(o=>({t:o.at,e:o.at+o.len,pad:0,spot:ownSpot79(o.w),name:esc(o.n),o}));
+const ownSpot79=(w,i)=>Number.isInteger(i)&&PL[i]?placeSpot(i):w==='stay'?staySpot():w==='air'?airSpot79():AREA[w]?{name:areaName(w),ko:AREA[w][0][0],xy:AREA[w][1],addr:cityOf(w)}:null;
+const ownStops79=()=>(S.own||[]).map(o=>({t:o.at,e:o.at+o.len,pad:0,spot:ownSpot79(o.w,o.place),name:esc(o.n),o}));
 
 /* ---- stage of the trip, on the home card ---- */
 function stage79(){
@@ -1286,7 +1401,7 @@ function stageHead79(k){
  if(k===0&&today78()<T.a)return ux78('dday',between79(today78(),T.a));
  if(k===1&&isIn79()){
   const left=span60(Math.max(0,T.inT-clock79()));
-  return ux78('untilIn',hm(T.inT),`<strong>${left}</strong>`)
+  return ux78('untilIn',hm(T.inT),`<strong>${left}</strong> <small class="inc83">${u83('includes')}</small>`)
  }
  if(k===2&&isIn79())return ux78('canIn');
  if(k===4&&isOut79())return ux78('goAir',hm(T.dt),hm(leaveAir79()));
@@ -1294,10 +1409,10 @@ function stageHead79(k){
 }
 function stageCard79(){
  const k=stage79(),T=S.trip;
- if(k===0&&today78()<T.a)return `<section class="sch bag79"><h2>${ux78('ready')}</h2>${[['data-a="tripInfo"','rTerm',`${md79(T.a)}–${md79(T.d)}`],['data-tab="stay"','rStay',S.lodge?lodgeName(S.lodge):areaName(S.stay)],['data-tab="my"','rDay',`${md79(T.a)} ${week79(T.a)}`]].map(([a,n,v])=>`<button type="button" ${a}><span><b>${ux78(n)}</b><small>${v}</small></span>${ic('forward')}</button>`).join('')}</section>`;
+ if(k===0&&today78()<T.a)return `<section class="sch bag79"><h2>${ux78('ready')}</h2>${[['data-a="tripInfo"','rTerm',`${md79(T.a)}–${md79(T.d)}`],['data-tab="stay"','rStay',S.lodge?lodgeName(S.lodge):areaName(S.stay)+' · '+u83('temp')],['data-tab="my"','rDay',`${md79(T.a)} ${week79(T.a)}`]].map(([a,n,v])=>`<button type="button" ${a}><span><b>${ux78(n)}</b><small>${v}</small></span>${ic('forward')}</button>`).join('')}</section>`;
  if(k!==1&&k!==4)return'';
  const now=k===1?T.bag:T.bag2;
- return `<section class="sch bag79"><h2>${ux78(k===1?'bagQ':'bagOutQ')}</h2>${[['stay',k===1?'bagStay':'bagStay2','bagStayS'],['air','bagAir','bagAirS'],['carry','bagCarry','bagCarryS']].map(([v,n,s])=>`<button type="button" data-bag79="${v}" aria-pressed="${now===v}"><span><b>${ux78(n)}</b><small>${ux78(s)}</small></span><em>${ux78(now===v?'picked':'pick79')}</em></button>`).join('')}</section>`
+ return `<section class="sch bag79"><h2>${ux78(k===1?'bagQ':'bagOutQ')}</h2>${[['stay',k===1?'bagStay':'bagStay2','bagStayS'],['air','bagAir','bagAirS'],['carry','bagCarry','bagCarryS']].map(([v,n,s])=>`<button type="button" data-bag79="${v}" aria-pressed="${now===v}"><span><b>${ux78(n)}</b><small>${ux78(s)}</small></span><em>${ux78(now===v?'picked':'pick79')}</em></button>`).join('')}<button type="button" class="store83" data-a="services80"><span>${u83('store')}</span>${ic('forward')}</button></section>`
 }
 
 /* ---- my plan: days, then one clock for the chosen day ---- */
@@ -1305,15 +1420,21 @@ const dayChips79=()=>`<div class="days79" role="group" aria-label="${ux78('planD
 const dayLabel79=()=>`${ux78('dayN',dayNo79(tripDate()))} <small>${md79(tripDate())} ${week79(tripDate())}</small>`;
 const timeBtn79=k=>`<button type="button" class="line-out" data-ed79="${k}">${ux78('reschedule')}</button>`;
 function dayLine79(){
- const L=stops(),now=nowAt(),day0=planFrom79();let at=isIn79()?0:day0,spot=isIn79()?airSpot79():staySpot(),h='';
+ const L=stops(),checkout=checkout83(L),now=nowAt(),day0=planFrom79();let at=isIn79()?0:day0,spot=isIn79()?airSpot79():staySpot(),h='';
  if(!isIn79()&&tripDate()===today78())h+=`<li class="now"><time>${hm(now)}</time><span>${ux78('now79')}</span></li>`;
  for(const s of L){
-  const from=Math.max(at,day0),go=ride(spot.xy,s.spot.xy),same=String(spot.xy)===String(s.spot.xy),leave=s.t-s.pad-(same?0:go),n=Math.floor((leave-up10(from))/10)*10;
-  if(n>=40&&(at||!isIn79()))h+=`<li class="gap79"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${s.t}"><b>+ ${ux78('fill',span60(n))}</b><small>${ux78('fillS')}</small></button></div></li>`;
+  const from=Math.max(at,day0),go=ride(spot.xy,s.spot.xy),same=String(spot.xy)===String(s.spot.xy),leave=s.k79==='checkout'&&!same?Math.max(at,now):s.t-s.pad-(same?0:go),n=Math.floor((leave-up10(from))/10)*10;
+  if(checkout&&s.t<=checkout.t){
+   if(s===checkout&&same&&up10(from)<s.t){
+    const choices=breakfast83(from,s.t,L);
+    h+=choices.length?`<li class="gap79 am83"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${s.t}"><b>${u83('am')}</b><small>${u83('pad')}</small></button></div></li>`:`<li class="prep83"><time>${hm(up10(from))}</time><div class="line-box">${u83('prep')}</div></li>`
+   }
+  }else if(n>=40&&(at||!isIn79()))h+=`<li class="gap79"><time>${hm(up10(from))}</time><div><button type="button" data-gap79="${from}|${s.t}"><b>+ ${ux78('fill',span60(n))}</b><small>${ux78('fillS')}</small></button></div></li>`;
   if(!same&&(at||!isIn79()))h+=`<li class="free ride"><span>${say4('outAt',{t:hm(Math.max(0,leave))})} · ${say4('car',{n:go})}</span></li>`;
+  if(s===checkout&&!same&&leave+go<s.t)h+=`<li class="prep83"><time>${hm(leave+go)}</time><div class="line-box">${u83('prep')}</div></li>`;
   const past=s.e<=now&&!s.due?' past79':'',tag=`<i class="tag79">${ux78('fixed')}</i>`;
   h+=s.q?`<li class="visit${past}"><time>${hm(s.t)}</time><div><button type="button" data-pl="${s.q.i}"><em>${t('ty'+PT[s.q.i])}</em>${bookTag(s.q)}<img class="dayPhoto78" src="${coursePhoto78(s.q.i)}" alt="${say4('photoNote')}"><b>${s.name}</b>${sea78(s.q.i)}<small>${hm(s.t)}–${hm(s.e)} · ${areaName(PA[s.q.i])}</small></button>${warn78(s.q)}<div class="acts79">${blocked78(s.q.i)?'':timeBtn79('q'+s.q.i)}<button type="button" class="line-out" data-rm="${s.q.i}">${outName(s.q)}</button></div></div></li>`
-   :s.o?`<li class="visit own79${past}"><time>${hm(s.t)}</time><div><button type="button" data-ed79="${s.o.id}"><em>${ux78('selfTag')}</em><b>${s.name}</b><small>${hm(s.t)}–${hm(s.e)}${ownSpot79(s.o.w)?' · '+s.spot.name:''}</small></button>${clash79(s)}<div class="acts79">${timeBtn79(s.o.id)}<button type="button" class="line-out" data-rmown79="${s.o.id}">${say4('out')}</button></div></div></li>`
+   :s.o?`<li class="visit own79${past}"><time>${hm(s.t)}</time><div><button type="button" data-ed79="${s.o.id}"><em>${ux78('selfTag')}</em><b>${s.name}</b><small>${hm(s.t)}–${hm(s.e)}${ownSpot79(s.o.w,s.o.place)?' · '+s.spot.name:''}</small>${typeof s.o.addr==='string'&&s.o.addr?`<small>${esc(s.o.addr.slice(0,120))}</small>`:''}</button>${clash79(s)}<div class="acts79">${timeBtn79(s.o.id)}<button type="button" class="line-out" data-rmown79="${s.o.id}">${say4('out')}</button></div></div></li>`
    :s.m?`<li class="match${past}"><time>${hm(s.t)}</time><div>${s.m.join?`<div class="line-box"><em>${say4('join')}</em><b>${s.name}</b><small>${s.m.where}</small></div>`:`<button type="button" data-gm="${s.m.k}"><em>${say4('watch')}</em><b>${s.name}</b><small>${s.m.where}</small></button>`}<div class="acts79"><button type="button" class="line-out" data-ungame="${s.m.k}">${say4('out')}</button></div></div></li>`
    :s.due?(dueNow().k==='flight'?`<li class="fix79"><time>${hm(s.t)}</time><div><button type="button" data-a="tripInfo"><b>${ux78('fly')}</b>${tag}</button></div></li>`:`<li class="end"><time>${hm(s.t)}</time><div><button type="button" data-a="due"><b>${cap(s.name)}</b><small>${say4('change2')}</small></button></div></li>`)
    :s.fix?`<li class="fix79${past}"><time>${hm(s.t)}</time><div><button type="button" data-a="tripInfo"><b>${s.name}</b>${tag}</button></div></li>`
@@ -1325,8 +1446,32 @@ function dayLine79(){
 const clash79=s=>{const over=stops().filter(x=>!x.due&&x.o?.id!==s.o.id&&x.t<s.e&&x.e>s.t);return over.length?`<div class="warn78">${say4('meets',{n:over.map(x=>x.name+' '+hm(x.t)).join(', ')})}</div>`:''};
 
 /* ---- fill a gap: three places that fit, one tap each ---- */
+function breakfast83(from,to,L=stops()){
+ const c=checkout83(L);if(!c||to!==c.t||from+ready83>=to||L.some(s=>s.q&&PT[s.q.i]===3&&s.t<c.t))return [];
+ const hits=[];
+ for(const [i,data] of mornings83){
+  if(planOf(i)||!canEat(i)||blocked78(i)||skipped(i)||skyBad(i)||ride(c.spot.xy,PXY[i])>nearby83)continue;
+  const at=up10(Math.max(from+ride(c.spot.xy,PXY[i]),planFrom79(),breakfastOpen83(i)));
+  if(at+dur(i)+ready83>to)continue;
+  const v=trip(i,at,L);
+  if(!v.why&&v.leave>=from&&fitsMorning83(i,v,c))hits.push({i,at,go:v.go,on:v.on,leave:v.leave,back:v.home,url:data.url})
+ }
+ return hits.sort((a,b)=>a.go-b.go||a.back-b.back).slice(0,3)
+}
+function breakfastSheet83(P){
+ const origin=S.lodge?lodgeName(S.lodge):areaName(S.stay)+' · '+u83('temp');
+ over(`<h2>${u83('am')}</h2><p class="sm">${origin} · ${P.length?u83('pad'):u83('morningNone')}</p>
+ ${P.map(x=>`<article class="morning83">
+   <div class="fill79"><article><button type="button" class="open79" data-pl="${x.i}">${placePhoto(x.i)}<span><b>${p(PL[x.i][0])}</b><small>${p(RM[x.i].sub)} · ${u83('round')} ${say4('car',{n:x.go+x.on})}</small>${sea78(x.i)}</span></button></article></div>
+   <p>${hm(x.leave)} ${u83('out')} · ${u83('stay')} ${t('min',{n:dur(x.i)})}<br><strong>${hm(x.back)} ${u83('back')}</strong></p>
+   <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${u83('amInfo')} ↗</a>
+   <button type="button" class="btn" data-put79="${x.i}|${x.at}">${ux78(bookable(x.i)?'askAt':'putAt',hm(x.at))}</button></article>`).join('')}
+   ${P.length?`<p class="sm">${u83('hours')} ${hasNo()?say4('mustAsk'):''}</p>`:''}<button type="button" class="btn o" data-a="x">${t('close')}</button>`)
+}
 function gapPicks79(from,to){
- const L=stops(),meal=w=>w.at>=640&&w.at<=810||w.at>=1020&&w.at<=1170,fed=S.plans.filter(q=>PT[q.i]===3&&!isCafe(q.i));
+ const L=stops(),c=checkout83(L);
+ if(c&&to<=c.t)return breakfast83(from,to,L);
+ const meal=w=>w.at>=640&&w.at<=810||w.at>=1020&&w.at<=1170,fed=S.plans.filter(q=>PT[q.i]===3&&!isCafe(q.i));
  const all=places().filter(x=>!planOf(x.i)&&!blocked78(x.i)&&!RM[x.i].plain&&!skyBad(x.i)&&!skipped(x.i)).slice(0,400).map(x=>{const at=firstAt(x.i,L,from);return at===undefined||at+dur(x.i)>to?null:{i:x.i,at,go:trip(x.i,at,L).go}}).filter(Boolean)
   .map(x=>({...x,s:score(x.i)-x.go/4-(x.at-from)/15})).sort((a,b)=>b.s-a.s);
  const kind=x=>isCafe(x.i)?'cafe':PT[x.i]===3?'meal':'act'+PT[x.i],out=[];
@@ -1341,6 +1486,7 @@ let gap79=null;
 const hush79=()=>{S.toast='';S.undo=null;document.querySelector('.toast')?.remove()};
 function gapSheet79(from,to){
  hush79();gap79=[from,to];const P=gapPicks79(from,to);
+ if(to<=checkout83(stops())?.t)return breakfastSheet83(P);
  over(`<h2>${ux78('fillT',hm(up10(from)),hm(to))}</h2><p class="sm">${ux78(P.length?'fillD':'fillNone')}</p><div class="fill79">${P.map(x=>`<article><button type="button" class="open79" data-pl="${x.i}">${placePhoto(x.i)}<span><b>${p(PL[x.i][0])}</b><small>${areaName(PA[x.i])} · ${say4('car',{n:x.go})}</small>${sea78(x.i)}</span></button><button type="button" class="put79" data-put79="${x.i}|${x.at}">${ux78(bookable(x.i)?'askAt':'putAt',hm(x.at))}</button></article>`).join('')}</div><button type="button" class="btn o" data-a="ownHere">${ux78('self')}: ${ux78('selfS')}</button>`)
 }
 
@@ -1349,9 +1495,9 @@ let ed79=null;
 const edPlan79=()=>ed79?.k[0]==='q'?planOf(+ed79.k.slice(1)):null;
 function check79(at){
  const q=edPlan79();if(q)return checkTime(q.i,at);
- const end=at+ed79.len,L=stops().filter(s=>!s.due&&s.o?.id!==ed79.k),over=L.filter(s=>s.t<end&&s.e>at),due=dueNow();
+ const end=at+ed79.len;if(!Number.isInteger(end)||end>=1440||ed79.len<1||ed79.len>600)return {block:1,text:u83('len')};const L=stops().filter(s=>!s.due&&s.o?.id!==ed79.k),over=L.filter(s=>s.t<end&&s.e>at),due=dueNow();
  if(over.length)return{block:1,text:say4('meets',{n:over.map(s=>`${s.name} ${hm(s.t)}`).join(', ')})};
- const prev=L.filter(s=>s.t<=at).pop()||origin79(),next=L.find(s=>s.t>=end),here=ownSpot79(ed79.w)||prev.spot,e=Math.max(prev.e,nowAt());
+ const prev=L.filter(s=>s.t<=at).pop()||origin79(),next=L.find(s=>s.t>=end),here=ownSpot79(ed79.w,ed79.place)||prev.spot,e=Math.max(prev.e,nowAt());
  if(at<e)return{block:1,text:say4('past',{t:hm(up10(e))})};
  if(at<e+ride(prev.spot.xy,here.xy)&&String(prev.spot.xy)!==String(here.xy))return{warn:1,text:say4('past',{t:hm(up10(e+ride(prev.spot.xy,here.xy)))})};
  const to=next||{t:due.t-PAD[due.k],spot:dueSpot()};
@@ -1360,18 +1506,20 @@ function check79(at){
 }
 function nearest79(at){for(let n=10;n<1440;n+=10)for(const x of[at+n,at-n])if(x>=0&&x<1430){const k=check79(x);if(!k.block&&!k.warn)return x}}
 function edSheet79(focus){
- const e=ed79,q=edPlan79(),k=check79(e.at),near=k.block?nearest79(e.at):undefined,T=[];for(let m=0;m<1440;m+=10)T.push(m);if(!T.includes(e.at)){T.push(e.at);T.sort((a,b)=>a-b)}
+ const e=ed79,q=edPlan79(),k=check79(e.at),near=k.block?nearest79(e.at):undefined;
  const was=$('own-n');if(was)e.n=was.value;hush79();
  over(`<h2>${q?p(PL[q.i][0]):ux78(e.old?'reschedule':'self')}</h2>${q?'':`<label class="field-line"><span>${ux78('ownName')}</span><input id="own-n" maxlength="40" autocomplete="off" placeholder="${ux78('ownPh')}" value="${esc(e.n)}"></label>`}
-  <div class="time79"><button type="button" class="btn o" data-shift79="-30" ${e.at<30?'disabled':''}>${ux78('early')}</button><label><span>${ux78('ownAt')}</span><select id="ed-t">${opt(T.map(m=>[m,hm(m)]),e.at)}</select></label><button type="button" class="btn o" data-shift79="30" ${e.at>1400?'disabled':''}>${ux78('later79')}</button></div>
-  ${q?'':`<div class="two"><label class="field-line"><span>${ux78('ownLen')}</span><select id="ed-l">${opt([30,60,90,120,180,240].map(m=>[m,span60(m)]),e.len)}</select></label><label class="field-line"><span>${ux78('ownWhere')}</span><select id="ed-w">${opt([['',ux78('ownNo')],['stay',p(SPOT.stay)],['air',p(SPOT.air)],...Object.keys(AREA).map(a=>[a,areaName(a)])],e.w)}</select></label></div>`}
+  <div class="time79 exact83"><button type="button" class="btn o" data-shift79="-10" ${e.at<10?'disabled':''}>−${t('min',{n:10})}</button><label><span>${ux78('ownAt')}</span><input type="time" id="ed-t" step="60" required value="${hm(e.at)}"></label><button type="button" class="btn o" data-shift79="10" ${e.at>1429?'disabled':''}>+${t('min',{n:10})}</button></div>
+  ${q?'':`<div class="two"><label class="field-line"><span>${u83('end')}</span><input type="time" step="60" id="ed-l" required value="${e.len>0&&e.at+e.len<1440?hm(e.at+e.len):''}"></label><label class="field-line"><span>${ux78('ownWhere')}</span><select id="ed-w">${opt([['',ux78('ownNo')],['stay',p(SPOT.stay)],['air',p(SPOT.air)],...Object.keys(AREA).map(a=>[a,areaName(a)])],e.w)}</select></label></div>
+  <label class="field-line"><span>${u83('address')}</span><input type="search" id="own-place" autocomplete="off" maxlength="70" value="${Number.isInteger(e.place)&&PL[e.place]?esc(p(PL[e.place][0])):''}"></label>
+  <div id="place83" aria-live="polite"></div><label class="field-line"><span>${u83('memo')}</span><input id="own-addr" maxlength="120" value="${esc(e.addr||'')}"></label><p class="sm">${u83('geo')}</p>`}
   <p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" id="ed-note" role="status">${k.text}</p>${near===undefined?k.block?`<p class="sm">${ux78('noNear')}</p>`:'':`<button type="button" class="btn o" data-edat79="${near}">${ux78('near79',hm(near))}</button>`}
   ${q&&bookable(q.i)&&q.at!==e.at?`<p class="sm">${ux78('reask')}</p>`:''}<button type="button" class="btn" data-a="saveEd" ${k.block||q&&q.at===e.at?'disabled':''}>${ux78(q?'set79':'save79')}</button>`);
  if(focus)$('ov').querySelector(focus)?.focus({preventScroll:true})
 }
 function openEd79(k){
  const o=(S.own||[]).find(x=>x.id===k),q=k[0]==='q'&&planOf(+k.slice(1));if(!o&&!q)return;
- ed79=q?{k,at:q.at,old:1}:{k,at:o.at,n:o.n,len:o.len,w:o.w||'',old:1};edSheet79()
+ ed79=q?{k,at:q.at,old:1}:{k,at:o.at,n:o.n,len:o.len,w:o.w||'',addr:typeof o.addr==='string'?o.addr:'',place:o.place,old:1};edSheet79()
 }
 function newEd79(from,to){
  ed79={k:'o'+Date.now().toString(36),at:up10(from??planFrom79()),n:'',len:to&&to-from<60?30:60,w:''};
@@ -1381,13 +1529,13 @@ function newEd79(from,to){
 
 /* ---- dates, flight and hours ---- */
 function termBox79(){
- const T=S.trip,time=(k,name)=>{const A=[];for(let m=k==='dt'?360:0;m<1440;m+=10)A.push([m,hm(m)]);if(T[k]%10)A.push([T[k],hm(T[k])]);return `<label><span>${ux78(name)}</span><select data-trip79="${k}">${opt(A,T[k])}</select></label>`},day=(k,name,min,max)=>`<label><span>${ux78(name)}</span><input type="date" data-trip79="${k}" min="${min}" max="${max}" value="${T[k]}"></label>`;
+ const T=S.trip,time=(k,name)=>`<div class="tripTime83"><label for="trip83-${k}">${ux78(name)}</label><div><button type="button" data-step83="${k}" data-min="-10" aria-label="${ux78(name)} −${t('min',{n:10})}">−10</button><input type="time" required step="60" id="trip83-${k}" data-trip79="${k}" value="${hm(T[k])}" min="${k==='dt'?'06:00':'00:00'}"><button type="button" data-step83="${k}" data-min="10" aria-label="${ux78(name)} +${t('min',{n:10})}">+10</button></div></div>`,day=(k,name,min,max)=>`<label><span>${ux78(name)}</span><input type="date" data-trip79="${k}" min="${min}" max="${max}" value="${T[k]}"></label>`;
  return `<section class="sch my-trip"><h2>${ux78('rTerm')}</h2>${stageBar79()}<div>${day('a','arrD',T.a<today78()?T.a:today78(),addDay79(today78(),365))}${time('at','arrT')}${day('d','depD',T.a>today78()?T.a:today78(),addDay79(T.a,13))}${time('dt','depT')}${time('inT','inT79')}${time('outT','outT79')}</div></section>`
 }
 function setTrip79(k,v){
  const T={...S.trip,auto:''};
  if(k==='a'||k==='d'){if(!isDay79(v))return;const n=between79(T.a,T.d);T[k]=v;if(k==='a')T.d=addDay79(v,n);if(T.d<T.a||T.d<today78()||between79(T.a,T.d)>13)return}
- else T[k]=+v;
+ else {const m=typeof v==='string'&&v.includes(':')?time80(v):+v;if(!Number.isInteger(m)||m<(k==='dt'?360:0)||m>=1440||v==='')return;T[k]=m}
  changeTrip80(T)
 }
 function changeTrip80(T=S.trip,n=S.n,who=S.who) {
@@ -1489,11 +1637,12 @@ const ACTS79={
   const e=ed79,q=edPlan79();if(!e||check79(e.at).block)return;
   if(q){if(!enter(q.i,e.at))return}
   else{const n=$('own-n').value.trim();if(!n){$('ed-note').textContent=ux78('ownNeed');$('ed-note').className='pick-note is-no';$('own-n').focus();return}
-   S.own=[...S.own.filter(o=>o.id!==e.k),{id:e.k,n:n.slice(0,40),at:e.at,len:e.len,w:e.w}].sort((a,b)=>a.at-b.at)}
+   S.own=[...S.own.filter(o=>o.id!==e.k),{id:e.k,n:n.slice(0,40),at:e.at,len:e.len,w:e.w,addr:($('own-addr')?.value||'').trim().slice(0,120),place:e.place}].sort((a,b)=>a.at-b.at)}
   ed79=null;shut();rememberPlan();showToast(e.old?ux78('moved79',hm(e.at)):ux78('added79'))
  },
  // A fresh start: first question, no type, nothing left from before.
- free79(){
+ free79(){preview83(null)},
+ fresh83(){
   shutPanel();clear79();A.reset(1);S.trip=trip79();S.clock=CLOCK79;restoreDay78(firstDay79());
   try{localStorage.removeItem('pj-asked');localStorage.removeItem('pj-me')}catch{}
   S.ask=0;draw(1)
@@ -1501,33 +1650,50 @@ const ACTS79={
 };
 // Every click and change that belongs to this file. True means it was handled.
 function click79(x){
+ if(x.step83){const k=x.step83;setTrip79(k,Math.max(k==='dt'?360:0,Math.min(1439,S.trip[k]+Number(x.min))));if(!document.querySelector('.pj80-dialog[open]')){draw();document.querySelector(`[data-step83="${k}"][data-min="${x.min}"]`)?.focus({preventScroll:true})}return true}
+ if(x.own83){const i=Number(x.own83);if(!ed79||!PL[i])return true;ed79.place=i;ed79.w=PA[i];ed79.addr=RM[i]?.addr||'';if(!$('own-n').value.trim())$('own-n').value=p(PL[i][0]);edSheet79('#own-addr');return true}
  if(x.day79){selectDay78(x.day79);S.late79='';draw();document.querySelector(`[data-day79="${x.day79}"]`)?.focus({preventScroll:true});return true}
  if(x.bag79){const k=stage79()===1?'bag':'bag2';S.trip={...S.trip,[k]:S.trip[k]===x.bag79?'':x.bag79};rememberPlan();draw();document.querySelector(`[data-bag79="${x.bag79}"]`)?.focus({preventScroll:true});return true}
  if(x.gap79){gapSheet79(...x.gap79.split('|').map(Number));return true}
   if(x.put79){const [i,at]=x.put79.split('|').map(Number);if(!planOf(i)&&!trip(i,at).why)addSet([[i,at]]);return true}
  if(x.ed79){openEd79(x.ed79);return true}
  if(x.rmown79){const was=keep(),o=S.own.find(y=>y.id===x.rmown79);S.own=S.own.filter(y=>y!==o);rememberPlan();showToast(plain(say4('gone',{n:esc(o?.n||'')})),was);return true}
- if(x.shift79){ed79.at=Math.max(0,Math.min(1430,ed79.at+ +x.shift79));edSheet79(`[data-shift79="${x.shift79}"]`);return true}
+ if(x.shift79){ed79.at=Math.max(0,Math.min(1439,ed79.at+ +x.shift79));edSheet79(`[data-shift79="${x.shift79}"]`);return true}
  if(x.edat79){ed79.at=+x.edat79;edSheet79('[data-a=saveEd]');return true}
 }
 function change79(e){
  const v=e.target.value,id=e.target.id,k=e.target.dataset.trip79;
  if(k){setTrip79(k,v);if(document.querySelector('.pj80-dialog[open]'))return true;draw();document.querySelector(`[data-trip79="${k}"]`)?.focus({preventScroll:true});return true}
- if(id==='ed-t'||id==='ed-l'||id==='ed-w'){ed79[{'ed-t':'at','ed-l':'len','ed-w':'w'}[id]]=id==='ed-w'?v:+v;edSheet79('#'+id);return true}
+ if(id==='ed-t'||id==='ed-l'||id==='ed-w'){
+  if(id==='ed-w'){ed79.w=v;delete ed79.place}
+  else if(id==='ed-l')ed79.len=time80(v)-ed79.at;
+  else if(Number.isInteger(time80(v)))ed79.at=time80(v);
+  edSheet79('#'+id);return true
+ }
 }
 
 /* ---- stays ---- */
 const ST=k=>p(STAYTEXT[k]),stKind=h=>ST(h.type),stArea=h=>h.area==='chuja'?ST('chuja'):AREA[h.area]?areaName(h.area):'';
 const todayISO=today78;
 const stName=h=>`<b>${esc(S.lang&&h.name_en?h.name_en:h.name_ko)}</b>${S.lang&&h.name_en?`<small lang="ko">${esc(h.name_ko)}</small>`:''}`;
-const stayHits=()=>PJStays.search({words:S.stq,area:area78(),type:S.stt,near:null});
+function stayHits(){
+ const rows=PJStays.search({words:S.stq,area:area78(),type:S.stt,near:null}),origin=airSpot79().xy;
+ const dist=h=>Math.hypot((h.xy[0]-origin[0])*111,(h.xy[1]-origin[1])*93);
+ const coll=new Intl.Collator(L[S.lang],{numeric:true}),name=h=>S.lang&&h.name_en?h.name_en:h.name_ko,byName=(a,b)=>coll.compare(name(a),name(b));
+ return rows.sort(S.sort83==='name'?byName:S.sort83==='area'?(a,b)=>coll.compare(stArea(a),stArea(b))||byName(a,b):(a,b)=>dist(a)-dist(b)||byName(a,b))
+}
+const stEmpty83=()=>`<section class="emptyStay83"><p role="status">${ST('empty')}</p><div class="scope83">${S.stq?`<button data-a="clearStay83">${u83('clear')}</button>`:''}<button data-a="resetStay83">${u83('reset')}</button></div>
+<label>${u83('temp')}<select id="temp83">${opt(areas().slice(1),area78()==='all'?S.stay:area78())}</select></label>
+<div class="scope83"><button data-a="temp83">${u83('useArea')}</button><a id="map83" target="_blank" rel="noopener noreferrer" href="${areaURL83(area78()==='all'?S.stay:area78())}">${t('vMap')} ↗</a></div></section>`;
+const areaURL83=k=>`https://map.kakao.com/link/map/${encodeURIComponent(AREA[k][0][0])},${AREA[k][1].join(',')}`;
+const demoPrice83=()=>S.stq?'':`<button type="button" class="st-demo" data-a="compare"><i>${ic('won')}</i><span><b>${u83('compare')}</b><small>${say4('cmS')}</small></span>${ic('forward')}</button>`;
 const stayCard=h=>{const on=S.lodge?.id===h.id;return `<article class="st-card ${on?'on':''}"><span class="st-where">${stArea(h)} · ${stKind(h)}</span><div class="st-name">${stName(h)}</div><p lang="ko">${esc(h.address_ko.replace('제주특별자치도 ',''))}</p>${h.ok?'':`<p class="st-ferry">${ST('ferry')}</p>`}<div class="st-acts">${h.ok?`<button type="button" class="btn ${on?'o':''}" data-lodge="${on?'':h.id}">${say4(on?'stClear':'stHere')}</button>`:''}<button type="button" class="btn o" data-sites="${h.id}">${say4('stPrice')}</button><a class="st-map" href="${esc(h.map_url)}" target="_blank" rel="noopener noreferrer" aria-label="${ST('map')}">${ic('map')}</a></div></article>`};
 function stayFound(){
  if(!PJStays.data)return `<p class="my-none" role="status">${ST('loading')}</p>`;
- const H=stayHits(),n=S.stn;if(!H.length)return `<p class="my-none">${ST('empty')}</p>`;
+ const H=stayHits(),n=S.stn;if(!H.length)return stEmpty83();
  const head=`<p class="sm real-note"><b>${H.length===1&&S.lang===1?'1 place':say4('count',{n:H.length.toLocaleString('en-US')})}</b>${S.lang?` ${say4('stName')}`:''}</p>`;
  if(S.mode==='map')return head+`<div class="mw"><div class="mapv big" data-stmap></div><div id="st-prev" aria-live="polite"></div></div>`;
- return head+`<div class="st-list">${H.slice(0,n).map(stayCard).join('')}</div>${H.length>n?`<button type="button" class="btn o find-more" data-a="moreStays">${ST('more')} (${(H.length-n).toLocaleString('en-US')})</button>`:''}`
+ return head+`<div class="st-list">${H.slice(0,n).map(stayCard).join('')}</div>${H.length>n?`<button type="button" class="btn o find-more" data-a="moreStays">${ST('more')} (${(H.length-n).toLocaleString('en-US')})</button>`:''}${demoPrice83()}`
 }
 function refindStay(){const e=$('st-found');if(!e)return;e.innerHTML=stayFound();if(S.mode==='map')mountStayMap()}
 function needStays(){if(PJStays.data)return;PJStays.load().then(()=>{if(S.tab==='stay'&&$('st-found'))refindStay()}).catch(()=>{const e=$('st-found');if(e)e.innerHTML=`<p class="my-none" role="alert">${ST('error')}</p><button type="button" class="btn o" data-a="stayRetry">${ST('retry')}</button>`})}
@@ -1547,17 +1713,16 @@ function setLodge(id){
  S.first=[];S.went=null;rememberPlan();if($('ov')?.innerHTML)shut();S.tab='stay';showToast(S.lodge?say4('stMine')+': '+plain(lodgeName(S.lodge)):say4('stClear'));$('root').scrollTop=0
 }
 const nearLodge=()=>{const A=places().filter(x=>!skyBad(x.i)&&!skipped(x.i)&&!RM[x.i].plain).map(x=>({x,d:ride(staySpot().xy,PXY[x.i])-score(x.i)/4})).sort((a,b)=>a.d-b.d).map(q=>q.x);return [...A.filter(x=>PT[x.i]===3).slice(0,2),...A.filter(x=>PT[x.i]!==3).slice(0,2)]};
-const stayTab=()=>`<div class="full">${S.lodge?`<section class="sch st-mine"><h2>${say4('stMine')}</h2><div class="st-name"><b>${lodgeName(S.lodge)}</b>${S.lang&&S.lodge.en?`<small lang="ko">${esc(S.lodge.ko)}</small>`:''}</div><p class="sm">${areaName(S.lodge.area)} · ${S.lang?say4('stS'):'일정과 택시 요금을 이 숙소에 맞췄어요'}</p><div class="st-acts"><button type="button" class="btn o" data-sites="${S.lodge.id}">${say4('stPrice')}</button><button type="button" class="btn o" data-lodge="">${say4('stClear')}</button></div><h3>${say4('stNear')}</h3><div class="pv-list">${nearLodge().map(x=>tile(x)).join('')}</div></section>`:''}
+const stayTab=()=>`<div class="full">${S.lodge?`<section class="sch st-mine"><h2>${say4('stMine')}</h2><div class="st-name"><b>${lodgeName(S.lodge)}</b>${S.lang&&S.lodge.en?`<small lang="ko">${esc(S.lodge.ko)}</small>`:''}</div><p class="sm">${areaName(S.lodge.area)} · ${S.lang?say4('stS'):'일정과 택시 요금을 이 숙소에 맞췄어요'}</p><div class="st-acts"><button type="button" class="btn o" data-sites="${S.lodge.id}">${say4('stPrice')}</button><button type="button" class="btn o" data-lodge="">${say4('stClear')}</button></div><h3>${say4('stNear')}</h3><div class="pv-list">${nearLodge().map(x=>tile(x)).join('')}</div></section>`:`<div class="approx83">${u83('temp')} · ${areaName(S.stay)}</div>`}
  <div class="filters"><label class="find">${ic('find')}<span class="sr">${ST('search')}</span><input type="search" id="st-find" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="${ST('search')}" value="${esc(S.stq)}"></label>
- <div class="chips roll" role="group" aria-label="${ST('kinds')}">${['',...PJStays.TYPES].map(k=>`<button type="button" data-stt="${k}" aria-pressed="${S.stt===k}">${k?ST(k):t('all')}</button>`).join('')}</div>
+ <div class="stSort83"><label>${ST('kinds')}<select id="stt83">${opt(['',...PJStays.TYPES].map(k=>[k,k?ST(k):t('all')]),S.stt)}</select></label><label>${u83('sort')}<select id="sort83">${opt([['air',u83('byAir')],['area',u83('byArea')],['name',u83('byName')]],S.sort83||'air')}</select></label></div>
  <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span><select data-area78="1">${opt(areas(),area78())}</select></label>${modeSeg()}</div></div>
- <button type="button" class="st-demo" data-a="compare"><i>${ic('won')}</i><span><b>${say4('cmT')}</b><small>${say4('cmS')}</small></span>${ic('forward')}</button>
  <div id="st-found">${stayFound()}</div></div>`;
 const modeSeg=()=>`<div class="seg">${[['list','vList'],['map','vMap']].map(([m,k])=>`<button data-mode="${m}" aria-pressed="${S.mode===m}" aria-label="${t(k)}">${ic(m)}<span>${say4('v_'+m)}</span></button>`).join('')}</div>`;
-const nightPick=()=>`<div class="two"><label class="field-line"><span>${say4('stIn')}</span><input type="date" data-st="cin" min="${todayISO()}" value="${S.cin>=todayISO()?S.cin:S.cin=todayISO()}"></label><label class="field-line"><span>${say4('stNights')}</span><select data-st="nights">${opt([1,2,3,4,5,6,7].map(n=>[n,S.lang===1?n+(n>1?' nights':' night'):say4('stN',{n})]),S.nights)}</select></label><label class="field-line"><span>${say4('wN')}</span><select data-st="n">${opt([1,2,3,4,5,6,8,10].map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n)}</select></label></div>`;
+const nightPick=()=>`<div class="two"><label class="field-line"><span>${say4('stIn')}</span><input type="date" data-st="cin" min="${todayISO()}" value="${S.cin>=todayISO()?S.cin:S.cin=todayISO()}"></label><label class="field-line"><span>${say4('stNights')}</span><select data-st="nights">${opt([1,2,3,4,5,6,7].map(n=>[n,S.lang===1?n+(n>1?' nights':' night'):say4('stN',{n})]),S.nights)}</select></label><label class="field-line"><span>${say4('wN')}</span><select data-st="n">${opt(partySizes83.map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n)}</select></label></div>`;
 function siteSheet(id){
  const h=PJStays.data?.byId.get(id);if(!h){PJStays.load().then(()=>siteSheet(id)).catch(()=>{});return}
- over(`<h2>${say4('siT')}</h2><div class="st-name">${stName(h)}</div>${nightPick()}<div class="sites">${PJStays.sites(h,{from:S.cin,nights:S.nights,n:S.n,lang:S.lang}).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" data-went="${h.id}"><span><b>${x.n[S.lang?1:0]}</b><small>${say4(x.how)}</small></span><em>${say4('cmAsk')}</em>${ic('forward')}</a>`).join('')}</div>
+ over(`<h2>${say4('siT')}</h2><div class="st-name">${stName(h)}</div>${nightPick()}<div class="sites">${PJStays.sites(h,{from:S.cin,nights:S.nights,n:S.n,lang:S.lang}).map((x,i,a)=>`${!i||x.how!=='siName'&&a[i-1].how==='siName'?`<h3>${u83(x.how==='siName'?'site':'allJeju')}</h3>`:''}<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" data-went="${h.id}"><span><b>${x.n[S.lang?1:0]}</b><small>${say4(x.how)}</small></span><em>${say4('cmAsk')}</em>${ic('forward')}</a>`).join('')}</div>
   <button type="button" class="btn o" data-copy="${esc(h.name_ko)}">${say4('siCopy')}</button><p class="sm">${say4('siNote')}</p>`);$('ov').querySelector('.sheet>div').dataset.sheet='sites:'+id
 }
 // Back from a booking site: one question, then the plan follows the answer.
@@ -1589,6 +1754,7 @@ function shopChat(i){
 }
 const reChat=()=>{if(S.talkTo===null||!$('ch-log'))return;const v=$('ch-in')?.value,f=document.activeElement?.id==='ch-in';shopChat(S.talkTo);if($('ch-in')){$('ch-in').value=v||'';if(f)$('ch-in').focus({preventScroll:true})}};
 async function sendShop(i,text,ready){
+ if(PJBook.shut(i)){reChat();return}
  const from=L[S.lang],id=PJBook.tell({i,from:'guest',text,lang:from,...(ready||!S.lang?{out:ready||text}:{wait:1})});reChat();
  if(ready||!S.lang)return;await turnMsg(id,text,from,'ko')
 }
@@ -1648,7 +1814,7 @@ function key(e){if(!e||e===document.body)return;if(e.id)return'#'+e.id;for(const
 const DT={"Thinking":"กำลังคิด|考えています|正在思考|正在思考|Đang nghĩ|Pensando|Je réfléchis","Matches, food, getting around":"การแข่งขัน อาหาร การเดินทาง|試合、グルメ、行き方|比赛、美食、交通|比賽、美食、交通|Trận đấu, món ngon, đường đi|Partidos, comida y transporte|Matchs, repas, trajets","AI can make mistakes. Please do not share personal details.":"AI อาจตอบผิดได้ กรุณาอย่าใส่ข้อมูลส่วนตัว|AIの回答は間違うことがあります。個人情報は入力しないでください。|AI回答可能有误，请勿输入个人信息。|AI回答可能有誤，請勿輸入個人資料。|AI có thể trả lời sai. Đừng nhập thông tin cá nhân.|La IA puede equivocarse. No escribas datos personales.|L’IA peut se tromper. N’indiquez pas de données personnelles.","Stay for {n}":"อยู่ที่นั่น {n}|到着後 {n} 過ごす|抵达后停留{n}|抵達後停留{n}|Đến nơi, ở lại {n}|Llegada y {n} allí|Sur place pendant {n}","AI picks for you":"แผนแนะนำจาก AI|AIおすすめプラン|AI推荐行程|AI推薦行程|Lịch trình AI gợi ý|Planes sugeridos por IA|Idées de l’IA","Back {n} before the match":"กลับถึงก่อนแข่ง {n}|試合の{n}前に戻れます|比赛前{n}返回|比賽前{n}返回|Về trước trận đấu {n}|Vuelves {n} antes del partido|De retour {n} avant le match","See this plan":"ดูแผนนี้|このプランを見る|查看此行程|查看此行程|Xem lịch trình này|Ver este plan|Voir ce programme","Leave {v}":"ออกจาก{v}|{v}を出発|从{v}出发|從{v}出發|Rời {v}|Salida de {v}|Départ de {v}","Play":"เล่นต่อ|再生|继续播放|繼續播放|Tiếp tục|Reanudar|Reprendre","Pause":"หยุด|一時停止|暂停|暫停|Tạm dừng|Pausar|Pause","Matches":"ดูการแข่ง|試合を見る|看比赛|看比賽|Xem trận|Partidos|Les matchs","How to watch":"วิธีรับชม|視聴方法を見る|查看观看方式|查看觀看方式|Cách xem|Cómo verlo|Comment regarder","Choose a match":"เลือกนัดแข่ง|試合を選ぶ|选择比赛|選擇比賽|Chọn trận đấu|Elegir partido|Choisir un match","My day":"วันนี้ของฉัน|今日の自分の予定|今天的我的行程|今天的我的行程|Lịch hôm nay của tôi|Mi día|Ma journée","Nothing here yet. Add a match to watch or a place to visit.":"ยังไม่มีแผน เพิ่มนัดที่อยากดูหรือที่ที่อยากไปได้เลย|予定はまだありません。見たい試合や行きたい場所を追加しましょう。|还没有行程。添加想看的比赛或想去的地方吧。|還沒有行程。加入想看的比賽或想去的地方吧。|Chưa có kế hoạch. Thêm trận muốn xem hoặc nơi muốn đến.|Aún no hay nada. Añade un partido o un lugar.|Rien pour l’instant. Ajoutez un match ou un lieu.","{n} free":"ว่าง {n}|空き時間 {n}|空闲 {n}|空閒 {n}|Trống {n}|{n} libres|{n} de libre","Now":"ตอนนี้|現在|现在|現在|Bây giờ|Ahora|Maintenant","Other days":"วันอื่น|ほかの日|其他日期|其他日期|Ngày khác|Otros días|Autres jours","Settings":"ตั้งค่า|設定|设置|設定|Cài đặt|Ajustes|Réglages","Match":"แข่งขัน|試合|比赛|比賽|Trận đấu|Partido|Match","Visit":"เที่ยว|体験|体验|體驗|Tham quan|Visita|Visite","Demo":"ตัวอย่าง|デモ|演示|示範|Bản thử|Demo|Démo","Sample itinerary":"แผนตัวอย่าง|サンプル日程|示例行程|行程範例|Lịch mẫu|Itinerario de ejemplo|Programme d’exemple","Jeju Province, news report":"ข่าวประกาศของจังหวัดเชจู|済州特別自治道の発表記事|济州特别自治道发布报道|濟州特別自治道發布報導|Tin công bố của tỉnh Jeju|Noticia de la provincia de Jeju|Article, province de Jeju","Jeju Police notice, news report":"ข่าวประกาศของตำรวจเชจู|済州警察庁の案内記事|济州警察厅公告报道|濟州警察廳公告報導|Tin thông báo của Cảnh sát Jeju|Noticia de la Policía de Jeju|Article, police de Jeju","Demo settings":"ตั้งค่าตัวอย่าง|デモ設定|演示设置|示範設定|Cài đặt bản thử|Ajustes de la demo|Réglages de la démo","Demo only, not an official service":"ตัวอย่างเท่านั้น ไม่ใช่บริการทางการ|デモ版です。公式サービスではありません|仅供演示，非官方服务|僅供示範，非官方服務|Chỉ là bản thử, không phải dịch vụ chính thức|Solo es una demo, no un servicio oficial|Démo uniquement, service non officiel","Main navigation":"เมนูหลัก|メインメニュー|主菜单|主選單|Menu chính|Menú principal|Menu principal","Previous feature":"รายการก่อนหน้า|前のおすすめ|上一个推荐|上一個推薦|Gợi ý trước|Recomendación anterior|Suggestion précédente","Next feature":"รายการถัดไป|次のおすすめ|下一个推荐|下一個推薦|Gợi ý tiếp|Recomendación siguiente|Suggestion suivante","Ride through open pastures with Hallasan on the horizon.":"ขี่ม้าชมทุ่งหญ้ากว้างที่มองเห็นฮัลลาซาน|漢拏山を望む草原を、馬でゆっくり巡ります。|骑马漫步草原，远望汉拿山。|騎馬漫步草原，遠望漢拏山。|Cưỡi ngựa qua đồng cỏ nhìn ra núi Hallasan.|Cabalga por praderas con el Hallasan al fondo.|À cheval dans les prairies, face au Hallasan.","Dive beneath the waves and see Jeju’s coral up close.":"ดำน้ำชมปะการังเชจูอย่างใกล้ชิด|海に潜って、済州のサンゴを間近で。|潜入海中，近看济州珊瑚。|潛入海中，近看濟州珊瑚。|Lặn xuống biển ngắm san hô Jeju.|Bucea y mira de cerca el coral de Jeju.|Plongez au plus près des coraux de Jeju.","Paddle along the coast as the sun sinks into the sea.":"พายเรือเลียบชายฝั่งชมพระอาทิตย์ตก|海に沈む夕日を見ながら、海岸沿いを漕ぎます。|沿着海岸划行，欣赏海上日落。|沿著海岸划行，欣賞海上日落。|Chèo dọc bờ biển khi mặt trời lặn.|Rema por la costa mientras se pone el sol.|Pagayez le long de la côte au coucher du soleil.","Follow a silver grass trail up a volcanic hill.":"เดินผ่านทุ่งหญ้าสีเงินขึ้นเนินภูเขาไฟ|ススキの道を歩いてオルムへ登ります。|穿过芒草小径，登上火山丘。|穿過芒草小徑，登上火山丘。|Theo lối cỏ lau lên đồi núi lửa.|Sube a un cono volcánico entre hierba plateada.|Un sentier d’herbes argentées jusqu’au volcan.","View experience":"ดูกิจกรรม|体験を見る|查看体验|查看體驗|Xem trải nghiệm|Ver la experiencia|Voir l’activité","Traveller app":"แอปนักเดินทาง|旅行者アプリ|旅客应用|旅客應用程式|Ứng dụng du khách|App del viajero|App voyageur","Organizer":"ผู้จัดงาน|主催者|主办方|主辦方|Ban tổ chức|Organización|Organisateur","Situation":"สถานการณ์|状況|场景|情境|Tình huống|Situación|Situation","Location":"ตำแหน่ง|接続場所|所在地|所在地|Vị trí|Ubicación|Lieu","In Korea":"ในเกาหลี|韓国から|在韩国|在韓國|Ở Hàn Quốc|En Corea|En Corée","Outside Korea":"นอกเกาหลี|韓国の外から|在韩国境外|在韓國境外|Ngoài Hàn Quốc|Fuera de Corea|Hors de Corée","Opening ad":"โฆษณาเปิดแอป|起動時の広告|开屏广告|開場廣告|Quảng cáo mở đầu|Anuncio inicial|Publicité d’ouverture","Appearance":"ความสว่าง|画面の明るさ|外观|外觀|Giao diện|Apariencia|Apparence","Light":"สว่าง|ライト|浅色|淺色|Sáng|Claro|Clair","Dark":"มืด|ダーク|深色|深色|Tối|Oscuro|Sombre","Text size":"ขนาดตัวอักษร|文字の大きさ|字体大小|文字大小|Cỡ chữ|Tamaño del texto|Taille du texte","Normal":"ปกติ|標準|标准|標準|Thường|Normal|Normal","Large":"ใหญ่|大きく|大|大|Lớn|Grande|Grand","Largest":"ใหญ่มาก|特大|特大|特大|Rất lớn|Máximo|Très grand","My page":"หน้าของฉัน|マイページ|我的页面|我的頁面|Trang của tôi|Mi página|Ma page","Me":"ของฉัน|マイ|我的|我的|Của tôi|Yo|Moi","Saved places":"สถานที่ที่บันทึก|保存した場所|收藏的地点|收藏的地點|Địa điểm đã lưu|Lugares guardados|Lieux enregistrés","No plans yet. Pick a place that fits before your next match.":"ยังไม่มีแผน ลองเลือกที่ที่ไปทันก่อนนัดถัดไป|予定はまだありません。次の試合までに行ける場所を選んでみましょう。|还没有行程。选一个比赛前来得及去的地方吧。|還沒有行程。選一個比賽前來得及去的地方吧。|Chưa có kế hoạch. Hãy chọn nơi kịp đi trước trận tới.|Aún no hay planes. Elige un sitio para antes del partido.|Aucun plan. Choisissez un lieu avant le prochain match.","Tap Save on a place to keep it here.":"กด “บันทึก” ที่หน้าสถานที่เพื่อเก็บไว้ที่นี่|場所の「保存」を押すと、ここに表示されます。|在地点页面点“收藏”，就会显示在这里。|在地點頁面點「收藏」，就會顯示在這裡。|Chạm “Lưu” ở một địa điểm để giữ tại đây.|Pulsa «Guardar» en un lugar para verlo aquí.|Touchez « Garder » sur un lieu pour le retrouver ici.","Find places to go":"ดูที่ที่ไปได้|行ける場所を見る|查看可以去的地方|查看可以去的地方|Tìm nơi để đi|Ver lugares|Voir les lieux"};
 // Korean and English are written where they are used; the other seven languages are looked up here.
 const d=(a,b)=>S.lang===0?a:S.lang===1?b:DT[b]?.split('|')[[0,0,0,1,2,3,4,5,6][S.lang]]??b;
-const meta=()=>[t('day',{n:dayI()+1}),skyNow()?say4('sky_'+skyNow()):'',hm(nowAt())].filter(Boolean).join(' · ');
+const meta=()=>[t('day',{n:dayNo79(tripDate())}),tripDate()===today78()&&skyNow()?say4('sky_'+skyNow()):'',tripDate()===today78()?hm(nowAt()):md79(tripDate())].filter(Boolean).join(' · ');
 const fab=()=>`<button class="fab" data-a="chat" aria-label="AI ${t('ask2')}">${haru()}<em class="ai-tag" aria-hidden="true">AI</em></button>`;
 const bellBtn=()=>`<button class="ib" data-a="notice" aria-label="${t('news')}">${ic('bell')}${S.unread||S.nt>=0&&S.seen!==S.nt?'<i class="dot"></i>':''}</button>`;
 const toastBar=()=>S.toast?`<div class="toast" role="status"><span>${esc(S.toast)}</span>${S.undo?`<button data-a="undo">${say4('undo')}</button>`:S.tab==='my'?'':`<button data-a="goHome">${t('goPlan')}</button>`}</div>`:'';
@@ -1791,7 +1957,7 @@ const A={
    const L=[];for(let m=960;m<=1410;m+=30)L.push([m,hm(m)]);
    over(`<h2>${ux78('backQ')}</h2><label class="my-row"><span>${cap(say4('bed'))}</span><select id="due-t">${opt(L,S.due.t)}</select></label><button type="button" class="btn" data-a="x">${t('close')}</button>`)},
   undo(){const u=S.undo;if(!u)return;S.plans=u.plans;S.games=u.games;S.own=u.own;u.books.forEach(b=>PJBook.set(b.id,{st:b.st}));S.undo=null;S.toast='';rememberPlan();draw()},
-  reset(quiet){S.plans.forEach(q=>q.b&&PJBook.set(q.b,{st:'cancel'}));S.plans=[];S.games=[];S.log=[];S.tip=true;S.sky=S.need=S.find=S.stq=S.stt='';Object.assign(S,{month:0,temp:null,who:'',n:2,age:'unknown',area:'all',stay:'aewol',lodge:null,no:[],allergies:[],noText:'',noKo:'',alg:false,tell:false,likes:[],person:'',first:[],mail:null});PJBook.clear();linkShops();S.due={k:'bed',t:1260};shut();S.tab='home';S.gt=S.gm=-1;if(quiet!==1){rememberPlan();draw(1)}},
+  reset(quiet){S.plans.forEach(q=>q.b&&PJBook.set(q.b,{st:'cancel'}));S.plans=[];S.games=[];S.log=[];S.tip=true;S.sky=S.need=S.find=S.stq=S.stt='';Object.assign(S,{month:0,temp:null,who:'',n:2,age:'unknown',area:'all',stay:'aewol',lodge:null,no:[],allergies:[],noText:'',noKo:'',alg:false,tell:false,likes:[],person:'',first:[],mail:null});if(quiet!==1)PJBook.clear();linkShops();S.due={k:'bed',t:1260};shut();S.tab='home';S.gt=S.gm=-1;if(quiet!==1){rememberPlan();draw(1)}},
   cancelPlace(){const i=dt;drop(i);},
   speak(){speakSheet()},
   goHome(){
@@ -2257,10 +2423,10 @@ function addSet(set){
  };
  over(`<div class="pj80-sheet"><h2>${ux78('checkSet')}</h2>
  <label>${w80('date')}<select id="pjd80">${opt(openDays79().map(d=>[d,d]),tripDate())}</select></label>
- ${requests.length?`<label>${say4('wN')}<select id="pjn80">${opt(Array.from({length:10},(_,k)=>[k+1,say4('ppl',{n:k+1})]),S.n)}</select></label>`:''}
+ ${requests.length?`<label>${say4('wN')}<select id="pjn80">${opt(partySizes83.map(n=>[n,say4('ppl',{n})]),S.n)}</select></label>`:''}
  ${section(true)}${section(false)}
  ${food&&hasNo()?`<label><span>${w80('share')} · ${esc(dietText80())}</span><input type="checkbox" id="pjs80" ${S.tell?'checked':''}></label>`:''}
- <button class="btn" type="button" data-a="submit80">${requests.length?demoPrefix()+say4('book'):say4('joinAdd')}</button></div>`)
+ <div id="clash83" role="status" aria-live="polite"></div><button class="btn" type="button" data-a="submit80">${batchLabel83(requests.length,items.length-requests.length)}</button></div>`);checkBatch83()
 }
 A.submit80=()=>{
  if(!batch80||Date.now()<lock80||!$('pjd80'))return;
@@ -2306,7 +2472,7 @@ function placeFoot(i){
   return `<footer class="pv-foot pv-pick" role="group" aria-labelledby="pv-pick">${dayControl78()}<p id="pv-pick">${say4('when')}</p>
    ${can.length?`<div class="pick-quick">${can.map(v=>`<button type="button" data-at="${v}" aria-pressed="${v===pickAt}">${hm(v)}</button>`).join('')}</div>`:''}
    <div class="pick-time">${list('pick-h',say4('hour'),Math.floor(nowAt()/60),23,1,h)}<b aria-hidden="true">:</b>${list('pick-m',say4('minute'),0,55,5,m)}</div>
-   ${need?`<label class="pick-n"><span>${say4('wN')}</span><select id="pick-n">${opt([1,2,3,4,5,6,8,10].map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n)}</select></label>`:''}
+   ${need?`<label class="pick-n"><span>${say4('wN')}</span><select id="pick-n">${opt(partySizes83.map(n=>[n,n===1&&S.lang===1?'1 person':say4('ppl',{n})]),S.n)}</select></label>`:''}
    ${need?dietNote80(i):''}<p class="pick-note ${k.block?'is-no':k.warn?'is-late':''}" role="status">${k.text}</p>${need&&PT[i]!==3&&PL[i][6]!=null?`<p class="pick-cost">${[money(cost([{i}])),say4('payThere')].filter(Boolean).join(' · ')}</p>`:''}
    <button class="btn o" data-a="dropTime">${say4('cancel')}</button>${k.over.length?`<button class="btn pv-add" data-a="swapPlan">${say4('swap')}</button>`:`<button class="btn pv-add" data-a="saveTime" ${k.block?'disabled':''}>${say4(need?'bookAt':'useTime')}</button>`}</footer>`}
  if(q){const b=booking(q);return `<footer class="pv-foot"><p class="pv-done ${b?.st||''}" role="status"><span>${b?say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo'):t('added')}</span><button type="button" data-a="pickTime">${span(q)}<u>${say4('change')}</u></button></p>${b?.st==='wait'?`<p class="pick-cost">${say4('badge')}${real(i)?'':' · '+say4('payThere')}</p>`:''}<button class="btn o" data-a="cancelPlace">${b?.st==='no'?say4('out'):outName(q)}</button>${b?.st==='no'?`<button class="btn pv-add" data-offer="${q.b}">${say4('offSee')}</button>`:`<button class="btn pv-add" data-a="goHome">${t('goPlan')}</button>`}</footer>`}
@@ -2350,12 +2516,17 @@ function cabPhones(){
  return `<div class="cab-phones" role="group" aria-label="${say4('call')}">${areas.map(([area,num])=>`<a href="tel:+82${num.slice(1).replaceAll('-','')}"><span>${ic('tel')}${area}</span><bdi>${num}</bdi></a>`).join('')}</div>`
 }
 // Pick a location before either the simulated ride or the explicit phone handoff.
+const drive83=(a,b)=>ride(a,b);
+function recent83(){
+ try{const a=JSON.parse(localStorage.getItem('pj-cab83'));if(Array.isArray(a))return a.filter(i=>Number.isInteger(i)&&PL[i]).slice(0,5)}catch{}return []
+}
+function placeMatches83(i,v){return v.normalize('NFKC').toLowerCase().trim().split(/\s+/).every(k=>pjMatch80(i,k)||String(ADDR[i]||'').toLowerCase().includes(k))}
 function openTaxi(button){
- const options=places().slice(0,40);
+ const options=places();
  const selected=button.dataset.cab;
  const stopOf=i=>{const x=placeOf(i);return{i,name:p(x.n),xy:PXY[i],mv:x.mv}};
  let trip=selected===''?null:stopOf(Number(selected));
- const venue=trip?visit(trip.i).prev.spot:staySpot();
+ const venue=trip?visit(trip.i).prev.spot:origin79().spot;
  const venues=[staySpot(),{...dueSpot(),name:p(SPOT.air),xy:[33.5070,126.4930],ko:'제주국제공항'}].map(v=>({name:v.name,xy:v.xy,alias:[v.ko,v.ko]}));Object.entries(VXY).forEach(([ko,xy])=>venues.push({name:nm(ko),xy,alias:[ko,TM[ko]?.[1]||ko]}));
  places().forEach(x=>venues.push({name:p(x.n),xy:PXY[x.i],alias:[koName(x.i),x.n[1]]}));
  let origin={name:venue.name,xy:venue.xy,original:true};
@@ -2365,12 +2536,12 @@ function openTaxi(button){
   <div class="cab-main"></div>
   <p class="cab-fare" hidden></p><p class="cab-note">${say4(previewCab?'cabNote':'warn')}</p>`;
  const price=sheet.querySelector('.cab-fare');
- const showFare=()=>{price.hidden=!trip;if(!trip)return;const f=fare(origin.xy,trip.xy,trip.i===undefined?dueNow().t:visit(trip.i).leave);price.innerHTML=`<b>${f.text}</b>${f.cars>1?`<span>${say4('fareTwo')}</span>`:''}<span>${say4('farePay')}</span>`};
+ const showFare=()=>{price.hidden=!trip;if(!trip)return;const f=fare(origin.xy,trip.xy,trip.i===undefined?dueNow().t:visit(trip.i).leave);price.innerHTML=`<span>${esc(origin.name)} → ${esc(trip.name)} · ${say4("about",{n:drive83(origin.xy,trip.xy)})}</span><b>${f.text}</b>${f.cars>1?`<span>${say4('fareTwo')}</span>`:''}<span>${say4('farePay')}</span>`};
  const main=sheet.querySelector('.cab-main'),close=sheet.querySelector('.ib'),title=sheet.querySelector('h2 span');
  let timer,dispose;
  const word=k=>PJPickup.word(S.lang,k);
  const stop=()=>`<div><span>${say4('from')}</span><b>${esc(origin.name)}${origin.original?'':'<small dir="ltr">'+origin.xy.map(n=>n.toFixed(6)).join(', ')+'</small>'}</b></div>`;
- const travelTime=x=>origin.original&&x.mv?`<small>${say4('about',{n:x.mv})}</small>`:'';
+ const travelTime=x=>`<small>${say4('about',{n:drive83(origin.xy,x.xy)})}</small>`;
  function ride(x){
   main.innerHTML=`<div class="cab-status" role="status" aria-live="polite">${say4('cabSearch')}</div>
    <div class="cab-trip">${stop()}<div><span>${say4('to')}</span><b>${x.name}</b></div>${travelTime(x)}</div>
@@ -2393,15 +2564,26 @@ function openTaxi(button){
  // Ask where first. Planned places lead, then the next match, then everywhere else.
  function choose(){
   dispose?.();dispose=null;sheet.classList.remove('picking');title.textContent=say4('cabChoose');price.hidden=true;
-  const go=dueSpot(),mine=S.plans.map(q=>q.i),rest=options.filter(x=>!mine.includes(x.i));
+  const go=dueSpot(),mine=S.plans.map(q=>q.i);
   const row=(attr,pic,name,note)=>`<button type="button" ${attr}>${pic}<span><b>${name}</b><small>${note}</small></span>${ic('forward')}</button>`;
-  main.innerHTML=`<div class="cab-options">${S.plans.map(q=>row(`data-stop="${q.i}"`,placePhoto(q.i),p(PL[q.i][0]),`<em>${t('mine')}</em> ${hm(q.at)}`)).join('')}
-   ${row('data-venue',`<i class="cab-cup">${ic('home')}</i>`,go.name,`${hm(dueNow().t)} ${say4(dueNow().k)}`)}
-   ${rest.map(x=>row(`data-stop="${x.i}"`,placePhoto(x.i),p(x.n),say4('about',{n:x.mv}))).join('')}
-   ${previewCab?'':row('data-else',`<i class="cab-cup">${ic('pin')}</i>`,say4('else'),say4('elseS'))}</div>`;
+  main.innerHTML=`<label class="cabfind83">${ic('find')}<input type="search" maxlength="80" autocomplete="off" aria-label="${u83('address')}" placeholder="${u83('address')}"></label><div class="cab-options"></div>`;
+  const field=main.querySelector('input'),box=main.querySelector('.cab-options');
+  function refresh(){
+   const v=field.value.trim(),seen=new Set(),match=i=>!seen.has(i)&&(!v||placeMatches83(i,v));
+   const group=(label,a,limit=40)=>a.filter(match).slice(0,limit).map(i=>{seen.add(i);return row(`data-stop="${i}"`,placePhoto(i),p(PL[i][0]),(label?`<em>${label}</em> `:'')+esc(RM[i]?.addr||areaName(PA[i]))) }).join('');
+   const head=group(t('mine'),mine)+group(u83('recent'),recent83())+group(say4('saved'),savedPlaces);
+   const due=!v||[go.name,go.ko,go.addr].some(n=>String(n||'').toLowerCase().includes(v.toLowerCase()))?row('data-venue',`<i class="cab-cup">${ic('home')}</i>`,go.name,`${hm(dueNow().t)} ${say4(dueNow().k)}`):'';
+   const rest=options.map(x=>x.i).filter(match),shown=head+due+group('',rest);
+   box.innerHTML=(shown||`<p class="my-none">${say4('findNone')}</p>`)+(rest.length>40?`<button type="button" data-next83>${say4('more30',{n:rest.length-40})}</button>`:'')+(previewCab?'':row('data-else',`<i class="cab-cup">${ic('pin')}</i>`,say4('else'),say4('elseS')));
+   let offset=40;
+   const next=box.querySelector('[data-next83]');
+   if(next)next.onclick=event=>{event.stopPropagation();next.insertAdjacentHTML('beforebegin',group('',rest.slice(offset),30));offset+=30;if(offset>=rest.length)next.remove();else next.textContent=say4('more30',{n:rest.length-offset})}
+  }
+  field.oninput=refresh;refresh();
   main.querySelector('.cab-options').onclick=e=>{
    const b=e.target.closest('button');if(!b)return;
    trip=b.dataset.stop?stopOf(Number(b.dataset.stop)):b.hasAttribute('data-venue')?{name:go.name,xy:go.xy}:null;
+   if(Number.isInteger(trip?.i))try{localStorage.setItem('pj-cab83',JSON.stringify([trip.i,...recent83().filter(i=>i!==trip.i)].slice(0,5)))}catch{}
    pick(true)
   };
   close.focus({preventScroll:true})
@@ -2472,7 +2654,7 @@ function placeView(i){
    ${placeFoot(i)}
   </div>
   <section class="pv-map" id="pv-map"><h3>${say4('map')}</h3><div class="pv-canvas" id="pv-canvas"></div>
-   <div class="pv-route"><div><b>${from} → ${p(x.n)} → ${to}</b><span>${say4('about',{n:x.mv})} · ${fare(v.prev.spot.xy,PXY[i],v.leave).text}</span></div><div class="pv-go">${taxiLink(i,'btn pv-add',ic('taxi')+cabAction())}<button class="btn o" data-a="taxiShow">${say4('show')}</button>${cabPhones()}</div></div></section>
+   <div class="pv-route"><div><b>${from} → ${p(x.n)}</b><span>${say4('about',{n:v.go})} · ${fare(v.prev.spot.xy,PXY[i],v.leave).text}</span><b>${p(x.n)} → ${to}</b><span>${say4('about',{n:v.on})} · ${fare(PXY[i],v.next.spot.xy,v.end).text}</span></div><div class="pv-go">${taxiLink(i,'btn pv-add',ic('taxi')+cabAction())}<button class="btn o" data-a="taxiShow">${say4('show')}</button>${cabPhones()}</div></div></section>
  </div></div>`
 }
 let driverOrigin;
@@ -2558,7 +2740,7 @@ function haruPlaces(ask='',L=stops(),diet=PJFood.collect(ask,S.log,S)){
  const hits=all.filter(x=>canEat(x.i)&&!(withKids()&&skipped(x.i))).map(x=>({x,n:words.filter(w=>pjMatch80(x.i,w)).length})).filter(h=>h.n).sort((a,b)=>b.n-a.n||b.x.rank-a.x.rank).slice(0,34).map(h=>h.x),pick=new Set();
  if(diet.meal){
   const local=area78()==='all'?S.stay:area78();
-  const food=all.filter(x=>RM[x.i].cat==='음식점'&&!PJBook.shut(x.i)&&!isCafe(x.i));
+  const food=all.filter(x=>RM[x.i].cat==='음식점'&&!isCafe(x.i));
   const fits=new Set(food.filter(x=>diet.from?firstAt(x.i,L,diet.from)!==undefined:x.why==='fit').map(x=>x.i));
    const by=(x,y)=>Number(fits.has(y.i))-Number(fits.has(x.i))||Number(PA[y.i]===local)-Number(PA[x.i]===local)||Number(y.why==='fit')-Number(x.why==='fit')||ride(staySpot().xy,PXY[x.i])-ride(staySpot().xy,PXY[y.i]);
   // Keep explicit positive queries (e.g. pork), then fill from the nearest restaurants.
@@ -2588,7 +2770,7 @@ function haruFacts(ask='',diet=PJFood.collect(ask,ask?S.log:[],S)){
 // The model only names places. The times on the cards are worked out here, from the traveller's own plan.
 function takePicks(l,out){
  const diet=l.diet||PJFood.collect(l.x||'',S.log,S);
- const allowed=i=>Number.isInteger(i)&&!!RM[i]&&!blocked78(i)&&!dive78(i)&&!skyBad(i)&&!skipped(i)&&!PJBook.shut(i)&&l.sent?.has(i)&&canEat(i,[...new Set([...diet.no,...S.no])]);
+ const allowed=i=>Number.isInteger(i)&&!!RM[i]&&!blocked78(i)&&!dive78(i)&&!skyBad(i)&&!skipped(i)&&l.sent?.has(i)&&canEat(i,[...new Set([...diet.no,...S.no])]);
  const ids=[...new Set(Array.isArray(out.picks)?out.picks:[])].filter(allowed).slice(0,4);
 
  if(!ids.length)return;
@@ -2667,7 +2849,7 @@ async function askHaru(text,q){
  if(diving||flight&&S.log.at(-1)?.diving){
   const list=PL.map((_,i)=>i).filter(i=>real(i)&&dive78(i));
   if(flight||previous||flyGap80()<1440||list.length&&list.every(i=>blocked78(i)))return push({notice80:'flight',diving:true});
-  const candidates=list.filter(i=>!blocked78(i)&&!skyBad(i)&&!PJBook.shut(i)&&!skipped(i));
+  const candidates=list.filter(i=>!blocked78(i)&&!skyBad(i)&&!skipped(i));
   const set=candidates.map(i=>({i,at:firstAt(i)})).filter(x=>x.at!==undefined&&!blocked78(x.i,x.at)).slice(0,3);
   if(!set.length)return push({notice80:'noDive',diving:true});
   return push({a:'ai',r:w80('dive'),diving:true,set,sent:new Set(candidates)})
@@ -2696,7 +2878,7 @@ async function askHaru(text,q){
   // When a model response is malformed, only recover explicit, local category matches.
   if(!l.set?.length){
    const hints=HINT.filter(([re])=>re.test(text)).map(h=>h[1]);
-   const picks=[...l.sent].filter(i=>!skyBad(i)&&!skipped(i)&&!PJBook.shut(i)&&
+   const picks=[...l.sent].filter(i=>!skyBad(i)&&!skipped(i)&&
     (pjMatch80(i,text.trim())||hints.length===1&&(hints[0]==='카페'?isCafe(i):pjMatch80(i,hints[0]))));
    if(picks.length)takePicks(l,{picks:picks.slice(0,4)})
   }
@@ -2796,10 +2978,10 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
    setText(x.text);try{localStorage.setItem('pj-text',x.text)}catch{}
    b.parentNode.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));return
   }
-  if(x.type){const y=typeOf(x.type);if(y)wear(y);return}
-  if('noset' in x){mine();if(!x.noset){S.allergies=[];S.no=[];S.noText=S.noKo='';S.alg=S.tell=false;if($('no-text'))$('no-text').value=''}else S.no=[...new Set([...S.allergies,...NOSET[x.noset]])];answeredMe(dietSheet,`[data-noset="${x.noset}"]`);return}
+  if(x.type){const y=typeOf(x.type);if(y)preview83(y);return}
+  if('noset' in x){mine();if(!x.noset){S.no=[...S.allergies];S.noText=S.noKo='';S.alg=!!S.allergies.length;if(!S.alg)S.tell=false;if($('no-text'))$('no-text').value=''}else S.no=[...new Set([...S.allergies,...NOSET[x.noset]])];answeredMe(dietSheet,`[data-noset="${x.noset}"]`);return}
   if(x.no||x.allergy){
-   const k=x.no||x.allergy;if(!NOKEYS.includes(k))return;
+   const k=x.no||x.allergy;if(!NOKEYS.includes(k)||x.no&&S.allergies.includes(k))return;
    mine();saveNoText();
    const enabled=x.allergy?S.allergies.includes(k):avoid80().includes(k);
    S.allergies=S.allergies.filter(v=>v!==k);S.no=S.no.filter(v=>v!==k);
@@ -2824,7 +3006,7 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
   if(x.drv){setDriver(x.drv,x.addr);$('pv-taxi').querySelectorAll('[data-drv]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));return}
   if(x.orig){const [i,k]=x.orig.split(':').map(Number),r=REV[i][k],on=b.getAttribute('aria-expanded')!=='true',q=b.previousElementSibling;
    q.textContent=on?r[2]:revText(i,k);q.lang=on?L[r[0]]:L[S.lang];b.setAttribute('aria-expanded',String(on));b.textContent=say4(on?'trans':'orig');return}
-  if(x.evs){S.tab='game';S.gt=S.gm=-1;draw(1);if(x.evs==='watch')$('ev-watch').scrollIntoView({block:'start'});return}
+  if(x.evs){S.tab='game';S.gt=S.gm=-1;draw(1);const group=$('ev-'+x.evs);if(group&&!group.querySelector('.catalog-heading')){const d=group.querySelector('details');if(d)d.open=true}group?.scrollIntoView({block:'start'});return}
   if(x.slide){
    const k=S.tab,n=eligible80(k).length;if(n<2)return;
    featured[k]=(featured[k]+Number(x.slide)+n)%n;
@@ -2853,5 +3035,87 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
    if(to!==undefined){e.preventDefault();selectGuide(keys[to],true)}
  })
 }
+function prompt83(){
+ const [s,sample]=t('ask').split(/\n“|Try: |เช่น |例：|例如：|Ví dụ: |Por ejemplo: |Exemple : /);
+ return [s,(sample||p(QA[0][0])).replace(/”$/,'')];
+}
+A.try83=()=>{const el=$('draft');if(!el)return;el.value=S.draft=prompt83()[1];el.focus()};
+A.help83=()=>over(`<h2>${t('help')}</h2><div class="assist83"><button class="btn o" data-a="call">${ic('tel')} ${t('qe')}</button><button class="btn o" data-a="speak">${ic('chat')} ${say4('tr1')}</button>${services80()}</div>`);
+function batchLabel83(b,n){return [b?b+(b===1&&S.lang===1?' booking request':u83('reviewN')):'',n?n+u83('planN'):''].filter(Boolean).join(' · ')}
+function checkBatch83(){
+ const note=$('clash83'),date=$('pjd80'),submit=$('ov').querySelector('[data-a="submit80"]');
+ if(!note||!batch80||!submit||!date)return;
+ const rows=batch80.map(([i],k)=>({i,k,at:time80($('pjt'+k).value)})),bad=new Set(),tips=[];
+ atDay80(date.value,dayBox80(),()=>{
+  for(const r of rows){
+   const {i,k,at}=r;
+   if(!Number.isFinite(at)||planOf(i)||!canEat(i)){bad.add(k);continue}
+   const v=trip(i,at);
+   if(v.why||blocked78(i,at)){
+    bad.add(k);
+    for(const s of [...v.over,...(v.why==='soon'?[v.prev]:v.why==='late'?[v.next]:[])]){
+     const j=rows.find(m=>m.i===s?.q?.i);if(j)bad.add(j.k)
+    }
+    const possible=firstAt(i,stops(),at+1);
+    if(possible!==undefined&&!blocked78(i,possible))tips.push(`<button type="button" class="txt" data-fix83="${k}" data-at="${hm(possible)}">${esc(p(PL[i][0]))} · ${u83('next')} ${hm(possible)}</button>`)
+   }
+   S.plans=[...S.plans,{i,at}].sort((a,b)=>a.at-b.at)
+  }
+ });
+ for(const {k} of rows){const e=$('pjt'+k);e.setAttribute('aria-invalid',String(bad.has(k)));e.closest('label')?.classList.toggle('bad83',bad.has(k))}
+ note.innerHTML=bad.size?`<p>${w80('conflict')}</p>${tips.join('')}`:'';
+ submit.disabled=!!bad.size
+}
+for(const ev of ['input','change'])document.addEventListener(ev,e=>{if(/^(pjt\d+|pjd80)$/.test(e.target.id))checkBatch83()});
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-fix83]');if(!b)return;const el=$('pjt'+b.dataset.fix83);el.value=b.dataset.at;checkBatch83();el.focus()})
+function filterLabels83(food){
+ const a=[area78()!=='all'&&areaName(area78()),food?(S.fd>0&&say4('fd'+FOODS[S.fd][0])):(S.ty>=0&&t('ty'+S.ty)),food?(hasNo()&&say4('s_diet')):(S.need&&say4('s_'+S.need))].filter(Boolean);
+ return a.length?a.length+' · '+a.join(' · '):t('all')
+}
+document.addEventListener('toggle',e=>{if(e.target.matches?.('.filter83')&&e.target.isConnected)S.exp83=e.target.open?S.tab:''},true);
+A.clear83=()=>{clearTimeout(refind.t);S.find='';S.more=30;S.mp=-1;draw();$('find')?.focus()};
+A.reset83=()=>{clearTimeout(refind.t);S.ty=-1;S.fd=0;S.need='';S.exp83='';(S.areas78??={})[S.tab]='all';S.more=30;S.mp=-1;mview={};draw()};
+A.other83=()=>{S.tab=S.tab==='food'?'jeju':'food';S.gt=S.gm=-1;A.reset83()}
+A.clearStay83=()=>{S.stq='';S.stn=15;draw();$('st-find')?.focus()};
+A.resetStay83=()=>{S.stt='';(S.areas78??={}).stay='all';S.stn=15;draw()};
+A.temp83=()=>{const k=$('temp83')?.value;if(!AREA[k])return;const old={stay:S.stay,lodge:S.lodge,first:S.first};S.lodge=null;S.stay=k;S.first=[];if(!rememberPlan()){Object.assign(S,old);return fail80()}S.stq='';S.stt='';(S.areas78??={}).stay=k;S.tab='my';S.mv='info';draw(1);showToast(u83('temp')+' · '+areaName(k))};
+document.addEventListener('change',e=>{const {id,value}=e.target;
+ if(id==='temp83')$('map83').href=areaURL83(value);
+ if(id==='sort83'||id==='stt83'){S[id==='sort83'?'sort83':'stt']=value;S.stn=15;refindStay()}
+});
+const backupKey83='pj-return83';
+function backup83(){try{const snap=JSON.parse(localStorage.getItem(backupKey83));return snap?.me?.trip&&snap.days&&L.includes(snap.lang)?snap:null}catch{return null}}
+let demoPick83;
+function preview83(x){
+ shutPanel();demoPick83=x;
+ const label=x?esc(typeName(x)):u83('free');
+ over(`<h2>${label}</h2><p class="sm">${u83(x?'keep':'resetInfo')}</p><button type="button" class="btn" data-a="go83">${label}</button><button type="button" class="btn o" data-a="x">${t('close')}</button>`)
+}
+A.go83=()=>{
+ if(demoPick83===undefined)return;
+ const snap={me:meNow(),lang:L[S.lang],day:tripDate(),days:dayBox80()};
+ const active=backup83();
+ if(!active&&!PJBook.commit({[backupKey83]:snap}))return fail80();
+ const x=demoPick83;demoPick83=undefined;
+ shut();if(x)wear(x);else A.fresh83()
+};
+A.restore83=()=>{
+ const snap=backup83();if(!snap)return;
+ shutPanel();
+ if(!persist80(snap.day,snap.days,undefined,snap.me))return fail80();
+ shut();Object.assign(S,{lang:L.indexOf(snap.lang),areas78:{},find:'',need:'',fd:0,ty:-1,ask:-1,log:[],mv:'',tab:'my',gt:-1,gm:-1,queue:[],push:null,mail:null});
+ readMe(snap.me);S.n=snap.me.n;
+ try{localStorage.setItem('pj-lang',snap.lang);localStorage.setItem('pj-asked','1');localStorage.removeItem(backupKey83)}catch{}
+ restoreDay78(openDays79().includes(snap.day)?snap.day:firstDay79());linkShops();draw(1)
+}
+document.addEventListener('input',e=>{
+ if(!ed79)return;
+ const id=e.target.id,v=e.target.value;
+ if(id==='own-addr')ed79.addr=v;
+ if(id!=='own-place')return;
+ delete ed79.place;
+ const hits=v.trim()?places().filter(x=>placeMatches83(x.i,v)).slice(0,6):[];
+ $('place83').innerHTML=hits.map(x=>`<button type="button" data-own83="${x.i}">${esc(p(x.n))}<small>${esc(RM[x.i]?.addr||areaName(PA[x.i]))}</small></button>`).join('')||(v.trim()?`<p class="sm">${say4('findNone')}</p>`:'')
+});
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>

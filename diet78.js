@@ -8,7 +8,8 @@ const PJFood=(()=>{
  pork:/흑?돼지(?:고기)?|돈육|돈[까가]스|삼겹살|베이컨|pork|bacon|\bham\b|หมู|สุกร|豚(?:肉)?|ブタ|ポーク|猪肉?|豬肉?|thịt (?:heo|lợn)|\bheo\b|cerdo|puerco|porc\b/giu,
  beef:/소고기|쇠고기|한우|beef|เนื้อวัว|牛肉|ビーフ|thịt bò|ternera|carne de res|b[oœ]e?uf/giu,
  sea:/해산물|해물|생선|새우|갑각류|조개|오징어|어패류|게살|sea\s?food|shellfish|shrimp|prawn|gambas?|camar[oó]n(?:es)?|fish\b|crab\b|อาหารทะเล|กุ้ง|ปลา|魚介類?|海産物|海鲜|海鮮|海產|エビ|えび|海老|蝦|虾|魚|鱼|hải sản|tôm|mariscos?|pescado|crevettes?|poisson|fruits de mer/giu,
- egg:/달걀|계란|우유|유제품|치즈|\beggs?\b|milk|dairy|ไข่|นม|卵|玉子|乳製品|牛乳|鸡蛋|雞蛋|牛奶|奶制品|奶製品|trứng|sữa|huevos?|leche|lácteos|[oœ]e?ufs?|lait/giu,
+ eggs:/달걀|계란|\beggs?\b|ไข่|卵|玉子|鸡蛋|雞蛋|trứng|huevos?|[oœ]e?ufs?/giu,
+ milk:/우유|유제품|치즈|milk|dairy|นม|乳製品|牛乳|牛奶|奶制品|奶製品|sữa|leche|lácteos|lait/giu,
  nut:/땅콩|견과류?|호두|아몬드|잣|캐슈|피스타치오|(?:tree[ -]?|pea)?nuts?\b|almonds?|walnuts?|cashews?|ถั่ว|ナッツ|落花生|ピーナッツ|坚果|堅果|花生|hạt|đậu phộng|đậu lạc|cacahu[eè]tes?|frutos secos|nueces|maní|noix|fruits à coque|arachides?/giu,
  alc:/알코올|알콜|주류|(?<!미|예|기|수|마|학|무)술|맥주|소주|와인|alcohol|beer|wine|แอลกอฮอล์|เหล้า|เบียร์|酒(?!店)精?|ビール|rượu|\bbia\b|alcool|cerveza|bière/giu,
  meat:/고기(?!국수)|육류|\bmeat\b|เนื้อสัตว์|お肉|(?<!豚|牛|猪|豬)肉|thịt|\bcarne\b|viande/giu};
@@ -20,7 +21,7 @@ const PJFood=(()=>{
  function read(s){
   const no=new Set(),add=(...keys)=>keys.forEach(k=>no.add(k));
   if(halal.test(s))add('pork','alc');
-  if(vegan.test(s))add('meat','egg');else if(veg.test(s))add('meat');
+  if(vegan.test(s))add('meat','eggs','milk');else if(veg.test(s))add('meat');
   for(const phrase of s.split(/[.?!。！？;\n]|(?:하지만|대신|그런데|but |mais |pero )/iu)){
    if(!negative.test(phrase)&&!allergy.test(phrase))continue;
    let line=phrase;
