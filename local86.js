@@ -782,6 +782,413 @@ window.PJLocal86=(()=>{
   "Xuất xứ ghi trên thực đơn",
   "Origen según la carta",
   "Origine sur le menu"
+ ],
+ "direct87": [
+  "직접 둘러보기",
+  "Explore on your own",
+  "ลองใช้ด้วยตัวเอง",
+  "自由に見る",
+  "自由探索",
+  "自由探索",
+  "Tự khám phá",
+  "Explorar por mi cuenta",
+  "Explorer librement"
+ ],
+ "mode87": [
+  "체험 방법",
+  "Explore the app",
+  "เลือกวิธีทดลอง",
+  "体験方法",
+  "体验方式",
+  "體驗方式",
+  "Cách trải nghiệm",
+  "Probar la app",
+  "Découvrir l’appli"
+ ],
+ "sample87": [
+  "예시 여행자로 체험하기",
+  "Try a sample trip",
+  "ลองทริปตัวอย่าง",
+  "旅行者の例で試す",
+  "体验示例行程",
+  "體驗範例行程",
+  "Thử hành trình mẫu",
+  "Probar un viaje de ejemplo",
+  "Essayer un séjour type"
+ ],
+ "custom87": [
+  "여행 조건 바꾸기",
+  "Edit trip details",
+  "ปรับข้อมูลทริป",
+  "旅行条件を変更",
+  "调整旅行条件",
+  "調整旅行條件",
+  "Chỉnh chuyến đi",
+  "Ajustar el viaje",
+  "Modifier mon séjour"
+ ],
+ "voice87": [
+  "이웃의 한마디",
+  "A local tip",
+  "เสียงจากคนในพื้นที่",
+  "地元のひとこと",
+  "邻里小贴士",
+  "在地人小提醒",
+  "Lời nhắn từ người địa phương",
+  "Un consejo local",
+  "Le mot du quartier"
+ ],
+ "voices87": [
+  "동네 이야기 더 보기",
+  "More local stories",
+  "ดูเรื่องราวในย่านนี้",
+  "地元の話をもっと見る",
+  "更多街坊故事",
+  "更多街坊故事",
+  "Thêm chuyện địa phương",
+  "Más historias del barrio",
+  "Autres récits du quartier"
+ ],
+ "from87": [
+  "이 가게의 추천",
+  "Their local pick",
+  "ร้านนี้แนะนำ",
+  "お店のおすすめ",
+  "店家推荐",
+  "店家推薦",
+  "Quán gợi ý",
+  "Su recomendación",
+  "Son adresse préférée"
+ ],
+ "more87": [
+  "소개와 일정 보기",
+  "See details and times",
+  "ดูรายละเอียดและเวลา",
+  "詳細と時間を見る",
+  "查看介绍与时间",
+  "查看介紹與時間",
+  "Xem chi tiết và giờ",
+  "Ver detalles y horarios",
+  "Détails et horaires"
+ ],
+ "local87": [
+  "제주 문화 체험",
+  "Jeju culture",
+  "สัมผัสวัฒนธรรมเชจู",
+  "済州の文化体験",
+  "济州文化体验",
+  "濟州文化體驗",
+  "Văn hóa Jeju",
+  "Cultura de Jeju",
+  "Culture de Jeju"
+ ],
+ "taste87": [
+  "제주의 식탁",
+  "Taste Jeju",
+  "รสชาติของเชจู",
+  "済州の食卓",
+  "济州风味",
+  "濟州風味",
+  "Hương vị Jeju",
+  "Sabores de Jeju",
+  "Saveurs de Jeju"
+ ],
+ "life87": [
+  "마을과 해녀 문화",
+  "Villages & haenyeo",
+  "หมู่บ้านและแฮนยอ",
+  "村と海女文化",
+  "村落与海女文化",
+  "聚落與海女文化",
+  "Làng và văn hóa haenyeo",
+  "Pueblos y haenyeo",
+  "Villages et haenyeo"
+ ],
+ "craft87": [
+  "동네 공방",
+  "Local crafts",
+  "งานฝีมือท้องถิ่น",
+  "地元の工房",
+  "本地工坊",
+  "在地工坊",
+  "Xưởng thủ công",
+  "Talleres locales",
+  "Ateliers locaux"
+ ],
+ "farm87": [
+  "농장과 감귤밭",
+  "Farms & orchards",
+  "ฟาร์มและสวนส้ม",
+  "農園・みかん畑",
+  "农场与橘园",
+  "農場與橘園",
+  "Trang trại và vườn quýt",
+  "Granjas y huertos",
+  "Fermes et vergers"
+ ],
+ "market87": [
+  "전통시장",
+  "Traditional markets",
+  "ตลาดพื้นเมือง",
+  "伝統市場",
+  "传统市场",
+  "傳統市場",
+  "Chợ truyền thống",
+  "Mercados tradicionales",
+  "Marchés traditionnels"
+ ],
+ "table87": [
+  "향토 음식",
+  "Local dishes",
+  "อาหารท้องถิ่น",
+  "郷土料理",
+  "本地菜",
+  "在地料理",
+  "Món địa phương",
+  "Cocina local",
+  "Plats du terroir"
+ ],
+ "tea87": [
+  "차와 감귤 디저트",
+  "Tea & citrus treats",
+  "ชาและขนมส้ม",
+  "お茶とみかんのお菓子",
+  "茶与柑橘甜点",
+  "茶與柑橘甜點",
+  "Trà và bánh quýt",
+  "Té y dulces cítricos",
+  "Thés et douceurs aux agrumes"
+ ],
+ "lodging87": [
+  "숙소 유형",
+  "Stay type",
+  "ประเภทที่พัก",
+  "宿の種類",
+  "住宿类型",
+  "住宿類型",
+  "Loại chỗ ở",
+  "Tipo de alojamiento",
+  "Type de séjour"
+ ],
+ "house87": [
+  "기타 펜션·민박",
+  "Other guest cottages",
+  "บ้านพักอื่น ๆ",
+  "その他の民宿・ペンション",
+  "其他民宿",
+  "其他民宿",
+  "Nhà nghỉ khác",
+  "Otras casas rurales",
+  "Autres gîtes"
+ ],
+ "village87": [
+  "제주를 담은 민박",
+  "Stays with a Jeju story",
+  "บ้านพักสไตล์เชจู",
+  "済州らしさに出会う民宿",
+  "有济州特色的民宿",
+  "有濟州特色的民宿",
+  "Nhà nghỉ đậm chất Jeju",
+  "Casas con sabor a Jeju",
+  "Gîtes au cœur de Jeju"
+ ],
+ "heritage87": [
+  "돌집과 곶자왈 풍경",
+  "Stone homes & forest views",
+  "บ้านหินและวิวป่า",
+  "石造りの家と森の眺め",
+  "石屋与林景",
+  "石屋與林景",
+  "Nhà đá và cảnh rừng",
+  "Casas de piedra y bosque",
+  "Maisons de pierre et forêt"
+ ],
+ "allRural87": [
+  "농어촌민박 모아보기",
+  "Browse rural homestays",
+  "ดูโฮมสเตย์ชนบท",
+  "農漁村民宿を探す",
+  "查看乡村民宿",
+  "查看農漁村民宿",
+  "Xem nhà nghỉ nông thôn",
+  "Ver casas rurales",
+  "Voir les gîtes ruraux"
+ ],
+ "ruralWhy87": [
+  "등록 업종이 농어촌민박인 숙소예요.",
+  "These stays are registered as rural homestays.",
+  "ที่พักเหล่านี้จดทะเบียนเป็นโฮมสเตย์ชนบท",
+  "農漁村民宿として登録された宿です。",
+  "这些住宿登记为乡村民宿。",
+  "這些住宿登記為農漁村民宿。",
+  "Các cơ sở này đăng ký là nhà nghỉ nông thôn.",
+  "Alojamientos registrados como casas rurales.",
+  "Ces hébergements sont enregistrés comme gîtes ruraux."
+ ],
+ "stone87": [
+  "조천 바닷가의 돌집 두 채가 낮은 천장과 현무암 벽을 간직하고 있어요.",
+  "Two stone homes by the sea in Jocheon retain their low ceilings and basalt walls.",
+  "บ้านหินสองหลังริมทะเลโชชอนยังคงเพดานเตี้ยและผนังหินบะซอลต์ไว้",
+  "朝天の海辺にある二棟の石造りの家には、低い天井と玄武岩の壁が残っています。",
+  "朝天海边的两栋石屋保留着低矮的天花板和玄武岩墙。",
+  "朝天海邊的兩棟石屋保留著低矮的天花板與玄武岩牆。",
+  "Hai ngôi nhà đá ven biển Jocheon vẫn giữ trần thấp và tường đá bazan.",
+  "Dos casas junto al mar en Jocheon conservan los techos bajos y los muros de basalto.",
+  "À Jocheon, ces deux maisons en bord de mer ont gardé leurs plafonds bas et leurs murs de basalte."
+ ],
+ "garden87": [
+  "고산리 마당을 사이에 두고 옛 돌집과 유리 온실이 마주해요.",
+  "An old stone house and a greenhouse share a courtyard in Gosan.",
+  "บ้านหินเก่าและเรือนกระจกใช้ลานร่วมกันในหมู่บ้านโคซาน",
+  "高山里の中庭を囲む古い石の家と温室が見どころです。",
+  "在高山里，老石屋和玻璃温室共用一座庭院。",
+  "在高山里，老石屋與玻璃溫室共用一座庭院。",
+  "Ngôi nhà đá cũ và nhà kính chung một khoảng sân ở Gosan.",
+  "Una antigua casa de piedra y un invernadero comparten patio en Gosan.",
+  "À Gosan, une maison de pierre ancienne et une serre partagent une cour."
+ ],
+ "forest87": [
+  "청수리에서 제주의 숲인 곶자왈을 내려다볼 수 있어요.",
+  "Look out over Gotjawal forest from Cheongsu village.",
+  "ชมวิวป่ากตจาวัลจากหมู่บ้านชองซู",
+  "清水里から済州の森、コッチャワルを見渡せます。",
+  "从清水里可以眺望济州的 Gotjawal 森林。",
+  "從清水里可以眺望濟州的 Gotjawal 森林。",
+  "Từ làng Cheongsu, bạn có thể ngắm rừng Gotjawal.",
+  "Contempla el bosque de Gotjawal desde el pueblo de Cheongsu.",
+  "Admirez la forêt de Gotjawal depuis le village de Cheongsu."
+ ],
+ "storySrc87": [
+  "숙소 이야기",
+  "Stay story",
+  "เรื่องราวที่พัก",
+  "宿の紹介",
+  "民宿介绍",
+  "民宿介紹",
+  "Câu chuyện chỗ ở",
+  "Ver la historia",
+  "Histoire du gîte"
+ ],
+ "nearCulture87": [
+  "근처 문화 체험",
+  "Culture nearby",
+  "วัฒนธรรมใกล้ที่พัก",
+  "近くの文化体験",
+  "附近文化体验",
+  "附近文化體驗",
+  "Văn hóa gần đây",
+  "Cultura cercana",
+  "Culture à proximité"
+ ],
+ "guest87": [
+  "마을에서 지켜요",
+  "A note for your stay",
+  "มารยาทในหมู่บ้าน",
+  "村でのお願い",
+  "入住小贴士",
+  "入住提醒",
+  "Lưu ý khi lưu trú",
+  "Al visitar el pueblo",
+  "Au village"
+ ],
+ "quiet87": [
+  "돌담 안쪽은 이웃의 집이에요. 골목에서는 조용히 걸어 주세요.",
+  "Homes lie behind the stone walls. Keep your voice down in the lanes.",
+  "หลังกำแพงหินเป็นบ้านของคนในชุมชน กรุณาใช้เสียงเบาในตรอก",
+  "石垣の内側は住民の家です。路地では静かに歩きましょう。",
+  "石墙内是居民的家。请在巷子里轻声慢行。",
+  "石牆內是居民的家。請在巷弄裡輕聲慢行。",
+  "Sau bờ tường đá là nhà dân. Hãy đi nhẹ nói khẽ trong ngõ.",
+  "Tras los muros de piedra hay viviendas. Habla bajo en las calles estrechas.",
+  "Des habitants vivent derrière les murets de pierre. Parlez doucement dans les ruelles."
+ ],
+ "clip87": [
+  "내 영상 후기 연결하기",
+  "Add my video link",
+  "แนบลิงก์วิดีโอของฉัน",
+  "自分の動画を添付",
+  "添加我的视频链接",
+  "加入我的影片連結",
+  "Thêm liên kết video của tôi",
+  "Añadir mi vídeo",
+  "Ajouter ma vidéo"
+ ],
+ "clipNote87": [
+  "내가 공개한 Instagram 릴스나 TikTok 영상의 원본 링크를 붙여 넣으세요. 계정 이름이 보일 수 있어요.",
+  "Paste a public Instagram Reel or TikTok video link you own. Your account name may be visible.",
+  "ใส่ลิงก์ Instagram Reel หรือ TikTok สาธารณะของคุณ ชื่อบัญชีอาจปรากฏ",
+  "自分で公開した Instagram リールか TikTok 動画のリンクを貼り付けてください。アカウント名が表示されることがあります。",
+  "请粘贴自己公开发布的 Instagram Reels 或 TikTok 视频链接。账号名可能会显示。",
+  "請貼上自己公開發佈的 Instagram Reels 或 TikTok 影片連結。帳號名稱可能會顯示。",
+  "Dán liên kết Instagram Reel hoặc TikTok công khai của bạn. Tên tài khoản có thể hiển thị.",
+  "Pega un enlace público a tu Reel de Instagram o vídeo de TikTok. Tu nombre de usuario podría verse.",
+  "Collez le lien public de votre Reel Instagram ou vidéo TikTok. Votre nom de compte peut apparaître."
+ ],
+ "clipAsk87": [
+  "영상 링크를 매장에 보여줄게요",
+  "Share this link with the business",
+  "ยินยอมให้ร้านเห็นลิงก์",
+  "リンクをお店に共有する",
+  "同意与商家分享此链接",
+  "同意與店家分享此連結",
+  "Chia sẻ liên kết với cửa hàng",
+  "Compartir enlace con el negocio",
+  "Partager le lien avec le commerce"
+ ],
+ "clipBad87": [
+  "영상 원본 주소와 공유 동의를 확인해 주세요. 단축 링크는 지원하지 않아요.",
+  "Check the full video URL and sharing permission. Short links are not supported.",
+  "ตรวจลิงก์วิดีโอแบบเต็มและการยินยอม ไม่รองรับลิงก์สั้น",
+  "動画のURLと共有の同意を確認してください。短縮URLは使えません。",
+  "请检查完整视频链接并同意分享。不支持短链接。",
+  "請檢查完整影片網址並同意分享。不支援短網址。",
+  "Kiểm tra liên kết đầy đủ và quyền chia sẻ. Không hỗ trợ liên kết rút gọn.",
+  "Comprueba el enlace completo y el permiso. No se admiten enlaces cortos.",
+  "Vérifiez le lien complet et votre accord. Les liens courts ne sont pas acceptés."
+ ],
+ "watch87": [
+  "영상 후기 보기",
+  "Watch video",
+  "ชมวิดีโอ",
+  "動画を見る",
+  "观看视频",
+  "觀看影片",
+  "Xem video",
+  "Ver vídeo",
+  "Voir la vidéo"
+ ],
+ "unlink87": [
+  "링크 삭제",
+  "Remove link",
+  "ลบลิงก์",
+  "リンクを削除",
+  "移除链接",
+  "移除連結",
+  "Xóa liên kết",
+  "Quitar enlace",
+  "Retirer le lien"
+ ],
+ "choice87": [
+  "질문 선택",
+  "Choose a question",
+  "เลือกคำถาม",
+  "質問を選ぶ",
+  "选择问题",
+  "選擇問題",
+  "Chọn câu hỏi",
+  "Elegir pregunta",
+  "Choisir une question"
+ ],
+ "regionName87": [
+  "출발 국가·지역",
+  "Origin",
+  "ประเทศหรือภูมิภาค",
+  "出発地",
+  "出发地",
+  "出發地",
+  "Nơi đi",
+  "Procedencia",
+  "Provenance"
  ]
 };
  const key='pj-local86',vis='pj-visits86',metrics='pj-area86',country='pj-region86';
@@ -869,7 +1276,19 @@ window.PJLocal86=(()=>{
  const capacity=(i,d,books,ignore)=>{const s=host(i)?.slot;if(!s||s.day!==d)return null;
   return {...s,left:Math.max(0,s.cap-books.filter(b=>b.i===i&&b.at===s.at&&b.d===d&&b.id!==ignore&&['wait','ok'].includes(b.st)).reduce((n,b)=>n+b.n,0))}
  };
- function visits(){return Object.values(obj(vis)).filter(v=>valid(v?.i)&&day(v.day)&&v.key===v.day+'_'+v.i&&v.guest===PJBook.guestId()).map(v=>({...v,review:text(v.review),reply:text(v.reply),ko:text(v.ko,420),out:text(v.out,420),lang:langs.includes(v.lang)?v.lang:'ko'})).sort((a,b)=>b.day.localeCompare(a.day))}
+ // Only canonical, public post paths. Never fetch the video, follow a redirect or store share tracking parameters.
+ function videoLink(input){
+  if(typeof input!=='string'||input.length>1024)return '';
+  try{
+   const a=new URL(input.trim());
+   if(a.protocol!=='https:'||a.username||a.password||a.port)return '';
+   const path=a.pathname;
+   if(['instagram.com','www.instagram.com'].includes(a.hostname)&&/^\/reel\/[A-Za-z0-9_-]{5,64}\/?$/.test(path))return 'https://www.instagram.com'+path.replace(/\/?$/,'/');
+   if(['tiktok.com','www.tiktok.com'].includes(a.hostname)&&/^\/@[a-zA-Z0-9._]{1,32}\/video\/[0-9]{8,24}\/?$/.test(path))return 'https://www.tiktok.com'+path.replace(/\/$/,'');
+  }catch{}
+  return ''
+ }
+ function visits(){return Object.values(obj(vis)).filter(v=>valid(v?.i)&&day(v.day)&&v.key===v.day+'_'+v.i&&v.guest===PJBook.guestId()).map(v=>({...v,clip:videoLink(v.clip),review:text(v.review),reply:text(v.reply),ko:text(v.ko,420),out:text(v.out,420),lang:langs.includes(v.lang)?v.lang:'ko'})).sort((a,b)=>b.day.localeCompare(a.day))}
  function setVisit(i,d,patch={}){
   if(!valid(i)||!day(d)||d>new Date(Date.now()+32400000).toISOString().slice(0,10))return false;
   const key=d+'_'+i,data=obj(vis);
@@ -891,5 +1310,6 @@ window.PJLocal86=(()=>{
   const a=obj(metrics)[i]||{},books=PJBook.all().filter(b=>b.i===i&&b.st!=='cancel'),inLanguage=langs.map((lang,n)=>[lang,+a.views?.[n]||0,books.filter(b=>b.lang===lang).length]).filter(x=>x[1]||x[2]);
   return {views:inLanguage.reduce((n,x)=>n+x[1],0),via:+a.via||0,inLanguage,books,visits:visits().filter(v=>v.i===i),nations:regions.map(c=>[c,+a.nations?.[c]||0,books.filter(b=>b.region86===c).length]).filter(x=>x[1]||x[2])}
  }
- return {key,vis,metrics,country,langs,regions,region,regionLabel,languageLabel,preset,editable,normalize,save,refresh,hosts,host,joint,capacity,close,visits,setVisit,track,report,say}
+ return {key,vis,metrics,country,langs,regions,region,regionLabel,languageLabel,preset,editable,normalize,save,refresh,hosts,host,joint,capacity,close,visits,setVisit,videoLink,track,report,say}
 })();
+

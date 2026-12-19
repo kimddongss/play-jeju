@@ -69,7 +69,7 @@ function owner86(i){
   ${Object.keys(city86.hosts()).map(Number).filter(j=>city86.host(j).to===i&&city86.host(j).joint&&(!city86.joint(i)||p.to!==j)).map(j=>`<p class="pair86">${esc(name(j))}에서 공동 코스를 제안했어요. 같은 가게를 고르시면 서로 연결돼요.</p>`).join('')}
   <button class="btn main" data-hostedit="1">${p?'소개와 동네 추천 수정':'소개와 동네 추천 등록'}</button>
   <button class="btn quiet" data-seat86="1">${slot?`${s.day.slice(5)} · ${hm(s.at)} 잔여 ${slot.left}명 · 변경`:'날짜별 잔여 인원 등록'}</button>
-  ${p?`<a class="hostPreview86" href="./?tab=${PLACES[i][7]===3?'food':'jeju'}&place=${i}&lang=ko&v=86-local.1" target="_blank" rel="noopener">여행자 화면 보기 ↗</a>`:''}</section>`}
+  ${p?`<a class="hostPreview86" href="./?tab=${PLACES[i][7]===3?'food':'jeju'}&place=${i}&lang=ko&v=87-jeju" target="_blank" rel="noopener">여행자 화면 보기 ↗</a>`:''}</section>`}
   <section class="card owner86"><h2>동네에서 이어진 방문</h2><p class="sub">이 기기의 시연 기록 · 예시 예약 제외</p>
    <div class="numbers86">${[['상세 조회',seen],['추천 유입',r.via],['예약 요청',events.length],['방문 표시',r.visits.length]].map(([a,n])=>`<span>${a}<b>${n}</b></span>`).join('')}</div>
    <p class="sub">조회 대비 요청 ${seen?Math.round(events.length*100/seen)+'%':'집계 전'} · 수락 ${events.filter(b=>b.st==='ok').length}건</p>
@@ -147,6 +147,7 @@ function feedback86(i){
  const visits=city86.visits().filter(v=>v.i===i&&v.review);
  return visits.length?`<section class="group"><h2>방문자가 남긴 후기</h2>
  ${visits.map(v=>`<article class="card owner86"><small>${v.day} · ${langName(v.lang)} · 이 기기</small><p>${esc(v.ko||v.review)}</p>
+ ${v.clip?`<a class="hostPreview86" href="${esc(v.clip)}" target="_blank" rel="noopener noreferrer">${v.clip.startsWith('https://www.instagram.')?'Instagram':'TikTok'} · 영상 후기 보기 ↗</a>`:''}
  ${v.lang!=='ko'?(v.ko?`<details><summary>AI 번역 · 원문 보기</summary><p>${esc(v.review)}</p></details>`:`<button class="link" data-translate86="${v.key}">한국어로 번역</button>`):''}
  ${v.reply?`<p class="pair86">${esc(v.reply)}</p>`:''}
  <button class="btn quiet" data-review86="${v.key}">${v.reply?'답글 수정':'답글 쓰기'}</button></article>`).join('')}</section>`:''
@@ -463,3 +464,4 @@ document.addEventListener('submit',async e=>{e.preventDefault();
 PJBook.watch(()=>{link();const b=toast?.undo&&PJBook.get(toast.id);if(b&&(b.st!==toast.st||b.took!==undefined||b.moved))toast=null;if($('chat-log'))again();else draw()});
 draw()
 })();
+

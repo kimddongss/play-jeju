@@ -17,7 +17,7 @@
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
   // Older cached documents can request this script before gaining data-release.
-  const release = document.documentElement.dataset.release || '86-local.1';
+  const release = document.documentElement.dataset.release || '87-jeju';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('device.css?v='+release+'&rev=handset2', base);
@@ -118,7 +118,7 @@
     notice.querySelector('.pj-partner').hidden = !shop;
     desk.hidden = false;
     scene.querySelectorAll('.pj-apps a').forEach((a, i) => {
-      a.href = new URL(i ? 'shop.html?tab=home' : './?tab=home', base).href + '&lang=' + lang + '&v=' + release;
+      a.href = new URL(i ? 'shop.html?tab=home' : './?tab=home&explore=1', base).href + '&lang=' + lang + '&v=' + release;
       a.textContent = [ko ? '여행자용' : 'Traveller app', ko ? '매장용' : 'Shop app'][i];
       if (shop === !!i) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -164,7 +164,7 @@
     url.searchParams.set('pjScreen', String(Date.parse(document.lastModified) || Date.now()));
     // 앱 첫 실행 장면만 배경화면에서 시작한다. 장소 링크와 매장용 앱은 바로 연다.
     const home = scene.querySelector('.pj-home'), icon = home.querySelector('button');
-    const plain = room.matches && !/shop\.html$/.test(url.pathname) && url.searchParams.get('tab') === 'home' && !url.searchParams.has('place');
+    const plain = room.matches && !/shop\.html$/.test(url.pathname) && url.searchParams.get('tab') === 'home' && url.searchParams.get('explore') !== '1' && !url.searchParams.has('place');
     // The handset shows the same standing clock as the app inside it.
     const phoneClock = () => { let n = 690; try { const c = JSON.parse(localStorage.getItem('pj-me'))?.clock; if (Number.isInteger(c)) n = c; } catch {} return String(n / 60 | 0).padStart(2, 0) + ':' + String(n % 60).padStart(2, 0); };
     const open = () => { icon.disabled = true; home.classList.add('go'); try { sessionStorage.removeItem('pj-opened'); } catch {} frame.src = url.href; };
@@ -252,3 +252,4 @@ function mountScubaMascot() {
 if (!window.pjDevice && typeof RM !== 'undefined') {
   document.addEventListener('DOMContentLoaded', mountScubaMascot, {once:true});
 }
+

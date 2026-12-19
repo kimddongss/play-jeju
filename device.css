@@ -141,3 +141,11 @@ html:has(#pj-device),body:has(#pj-device){
  #pj-device .pj-desk{left:18px;top:18px;max-width:calc(50vw - 25.735dvh - 36px);max-height:calc(100dvh - 36px)}
  #pj-device .pj-notice{margin-top:0}
 }
+
+
+#pj-device .pj-demo .caption87{padding:6px 2px 0;color:#525e71;font-size:13px;font-weight:650;line-height:1.4}
+#pj-device .pj-demo .btn.direct87,#pj-device .pj-demo .btn.settings87{width:100%;min-height:44px;line-height:1.38;white-space:normal;overflow-wrap:anywhere;padding:9px 12px}
+#pj-device .pj-demo .btn.direct87{background:#155ad4;color:white;font-size:16px}
+#pj-device .pj-demo .btn.direct87[aria-pressed=true]{box-shadow:none;color:white;background:#155ad4}
+#pj-device .pj-demo .btn.direct87:hover{background:#1047aa}
+#pj-device .pj-demo .type :is(b,small,em){min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}

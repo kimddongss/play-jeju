@@ -132,3 +132,97 @@
 #root#root.web #rural86 .st-card{width:100%;min-width:0;margin:0;padding:12px;background:var(--wash86);border-radius:16px}
 #root#root.web #rural86 .st-acts{display:flex;gap:4px;flex-wrap:wrap}
 #root#root.web #rural86 .st-acts .btn{flex:1 1 90px;width:auto;padding:8px;font-size:14px}
+
+
+/* Neighbor recommendations, editorial notes, place filters. Let translated text set row height. */
+#root#root.web :is(.discover87,.fold87,.voice87,.quote87,.picker87,.personRow87,.attach87,.story87,.clip87,.target87,.hint87,.kindStay87){
+ min-width:0;max-width:100%;word-break:normal;overflow-wrap:anywhere;white-space:normal;line-height:1.48
+}
+#root#root.web:lang(ko) :is(.fold87,.voice87,.quote87,.picker87,.target87,.story87,.hint87){word-break:keep-all}
+#root#root.web .discover87{margin:6px 0 12px}
+#root#root.web .fold87{background:var(--surface);border-radius:18px;border:1px solid #dce5ef;overflow:visible}
+#root#root.web .fold87>summary,#root#root.web .attach87>summary{
+ min-height:54px;display:grid;align-items:center;grid-template-columns:38px minmax(0,1fr) 14px;list-style:none;gap:11px;padding:13px 16px 13px 13px;cursor:pointer;
+}
+#root#root.web :is(.fold87,.attach87)>summary::-webkit-details-marker{display:none}
+#root#root.web .fold87>summary>i{display:grid;place-items:center;border-radius:13px;width:38px;height:38px;background:#eaf2ff;color:#155cc8}
+#root#root.web .village87 .fold87>summary>i{background:#e6f5ed;color:#16734b}
+#root#root.web .food .fold87>summary>i{background:#fff1e6;color:#ac4c0a}
+#root#root.web .fold87>summary>i .i{width:22px;height:22px}
+#root#root.web .fold87>summary b{display:block;font-size:16px;line-height:1.38;font-weight:760}
+#root#root.web .fold87>summary small{display:block;margin-top:3px;color:var(--soft);font-weight:500;font-size:13px}
+#root#root.web .arrow87{display:block;width:8px;height:8px;justify-self:center;flex:none;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);color:#536477}
+#root#root.web details[open]>summary>.arrow87{transform:translateY(2px) rotate(225deg)}
+#root#root.web .inside87{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 13px 13px;border-top:1px solid var(--line,#e5e9ef)}
+#root#root.web .picks87{display:grid;grid-template-columns:minmax(0,1fr)}
+#root#root.web .picks87>button,#root#root.web :is(.target87,.by87,.voices87,.explore87){
+ background:none;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;width:100%;min-height:44px;height:auto;
+ margin:0;padding:10px 3px;text-align:left;white-space:normal;word-break:normal;overflow-wrap:anywhere;border:0;border-radius:0;font-size:14px;line-height:1.4;font-weight:680
+}
+#root#root.web :is(.target87,.by87,.voices87,.explore87,.picks87 button)>.i{width:18px;height:18px;flex:none}
+#root#root.web .picks87>button+button{border-top:1px solid var(--line,#e5e9ef)}
+#root#root.web button.explore87{justify-content:flex-start;padding:11px 12px;border-radius:13px;background:#edf4ff;color:#1655af}
+#root#root.web button.explore87>.i:last-child{margin-inline-start:auto}
+#root#root.web .voice87{grid-column:1/-1;background:#fff8ef;padding:15px 17px 6px;border:1px solid #f4e7d6;border-radius:18px;margin:4px 0;box-shadow:none;align-self:stretch}
+#root#root.web .voice87 .vhead87{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:#994618;font-size:14px}
+#root#root.web .vhead87 .i{width:19px;height:19px;flex:none}
+#root#root.web .voice87 p,#root#root.web .quote87 p{margin:7px 0 0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.55}
+#root#root.web .voice87 .by87{color:#685440;font-weight:520;font-size:13px}
+#root#root.web .voice87 .voices87{border-top:1px solid #efdfce;color:#95450e;font-size:14px;font-weight:700}
+#root#root.web .personRow87{gap:10px;padding-top:16px}
+#root#root.web .personRow87 .quote87{padding:12px 14px;background:#f5f7fa;border-radius:15px}
+#root#root.web .personRow87 .target87{border-top:1px solid #dfe6ee;border-radius:0;margin-top:10px;padding:9px 0 0;color:#1459bb}
+#root#root.web .target87 small{display:block;margin:0 0 2px;color:var(--soft);font-size:13px;line-height:1.4;font-weight:550}
+#root#root.web .target87 b{font-size:15px;line-height:1.42;font-weight:700}
+#root#root.web .st-card .target87{background:#ebf6ef;color:#136641;border-radius:13px;padding:10px 12px}
+#root#root.web .story87 p,#root#root.web .hint87{color:#475568;font-size:14px;line-height:1.55}
+#root#root.web .story87 p{color:var(--ink);font-size:15px}
+#root#root.web .hint87{margin-block:9px}
+#root#root.web .story87 a,#root#root.web .clip87 a{display:inline-flex;align-items:center;min-height:40px;color:var(--link);font-weight:640;font-size:14px;text-decoration:none}
+#root#root.web .inside87>.st-card{background:#f7f9fb;margin:0;width:100%;padding:14px;border-radius:16px;min-width:0}
+#root#root.web .inside87>.st-card:first-child{margin-top:10px}
+#root#root.web .st-card :is(.st-name,.st-name b,.st-name small,.st-where,p),#root#root.web :is(.person86 div,.person86 b,.numbers86 span,.quote87,.voice87,.travel86 p,.kind86 button,.visited86,.pending86 span){
+ height:auto;max-height:none;min-width:0;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset
+}
+#root#root.web .st-card .st-acts{display:flex;flex-wrap:wrap;align-items:stretch;gap:7px}
+#root#root.web .st-card .st-acts>.btn{height:auto;min-width:0;flex:1 1 92px;line-height:1.4;padding:10px 8px;white-space:normal;overflow-wrap:anywhere}
+#root#root.web .st-acts .st-map{flex:0 0 44px;min-height:44px;align-self:center}
+#root#root.web .st-card .license86{padding-block:4px;min-height:36px;display:flex;align-items:center}
+#root#root.web .stays83 .stSort83.kindStay87{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:stretch}
+#root#root.web .stays83 .stSort83.kindStay87 label{display:grid;grid-template-rows:auto 1fr;scroll-margin-top:95px}
+#root#root.web .picker87{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:9px;align-items:center;min-height:46px;width:100%;max-width:100%;padding:10px 12px;background:var(--surface);border-radius:13px;border:1px solid #dbe2eb;color:var(--ink);font-size:14px;font-weight:650;text-align:start;line-height:1.4}
+#root#root.web .picker87>span:first-child{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;color:inherit;font:inherit}
+#root#root.web .picker87:focus-within{outline:2px solid var(--link);outline-offset:2px}
+#root#root.web :is(.region86,.question86,.stSort83) .picker87 select{position:absolute;inset:0;display:block;margin:0;border:0;min-height:0;min-width:0;max-width:100%;width:100%;height:100%;padding:0;font-size:16px;opacity:0;cursor:pointer}
+#root#root.web .attach87{border-radius:14px;background:var(--wash);padding:0 14px}
+#root#root.web .attach87>summary{grid-template-columns:minmax(0,1fr) 14px;padding:10px 0;font-size:15px;font-weight:650;color:var(--ink)}
+#root#root.web .attach87 label{display:grid;gap:8px;font-size:14px;min-width:0;overflow-wrap:anywhere}
+#root#root.web #clip87{width:100%;box-sizing:border-box;min-width:0;min-height:46px;background:white;color:#23292e;border:1px solid #d5dde8;border-radius:12px;padding:8px;font-size:16px}
+#root#root.web .attach87 .check87{grid-template-columns:22px minmax(0,1fr);align-items:center;padding:12px 0}
+#root#root.web #allowClip87{width:20px;height:20px;min-height:0;padding:0;margin:0}
+#root#root.web .err87{font-size:14px;color:#a33410}
+#root#root.web .err87:empty{display:none}
+#root#root.web .clip87{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#root#root.web .clip87 button{color:#a33410;min-height:42px;padding:6px 4px;background:none;font-size:14px}
+#root#root.web .translate86 summary{display:block;color:var(--link);font-size:13px;min-height:38px;line-height:1.45;padding-block:9px;cursor:pointer}
+#root#root.web .translate86 p[lang=ko]{word-break:keep-all;overflow-wrap:anywhere}
+#root#root.web .pairSheet86 :is(.kind86,.switch86) button,#root#root.web .info86 .kind86 button{max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere}
+#root#root.web .travel86 .numbers86 span{align-content:center}
+#root#root.web .person86:has(img){display:grid;grid-template-columns:56px minmax(0,1fr)}
+#root#root.web .person86 img{width:56px;height:56px;min-width:0;object-fit:cover;border-radius:15px}
+#root#root.web :is(.info86,.pairSheet86,.voice87,.travel86) :is(p,span,small,b,button,h2,h3){overflow-wrap:anywhere}
+#root#root.web .pairSheet86 button.pairLink86>span:not(.pic){align-self:center}
+#root#root.web .pairSheet86 button.pairLink86>span:not(.pic) :is(b,small){white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#root#root.web .numbers86 b,.owner86 .numbers86 b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#demo .caption87{color:#556275;font-size:14px;font-weight:650;margin-block:10px 6px}
+#demo :is(.direct87,.settings87){height:auto;white-space:normal;line-height:1.45;min-height:46px}
+#demo .settings87{color:var(--link);background:var(--wash);margin-top:6px}
+@media(max-width:350px){
+ #root#root.web .stays83 .stSort83.kindStay87{grid-template-columns:minmax(0,1fr)}
+ #root#root.web .inside87>.st-card{padding:11px}
+ #root#root.web .inside87 .st-acts .btn{flex-basis:78px}
+}
+html[data-text=max] #root#root.web .stays83 .stSort83.kindStay87{grid-template-columns:minmax(0,1fr)}
+html[data-text=max] #root#root.web .pairSheet86 button.pairLink86{gap:8px;grid-template-columns:46px minmax(0,1fr) 18px}
+html[data-text=max] #root#root.web .pairLink86>:is(img,.pic){width:46px;height:46px}
+html[data-text=max] #root#root.web .pairSheet86 h2{font-size:17px}
