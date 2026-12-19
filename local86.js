@@ -398,6 +398,7 @@ window.PJLocal86=(()=>{
   "Preguntar al reservar",
   "Question à la réservation"
  ],
+ "seat": ["의자에 앉아서 참여할 수 있나요?", "Can I participate seated?", "นั่งเก้าอี้ทำกิจกรรมได้ไหม", "椅子に座って参加できますか？", "可以坐在椅子上参加吗？", "可以坐著參加嗎？", "Tôi có thể ngồi ghế không?", "¿Puedo participar sentado?", "Puis-je participer assis ?"],
  "rookie": [
   "처음인데 참여할 수 있나요?",
   "Can beginners join?",

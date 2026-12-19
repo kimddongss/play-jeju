@@ -1,7 +1,7 @@
 // One first-screen placement. The app has already started and never waits for this poster.
 const PJOpening=(()=>{
- const duration=1500;
- const posters=['football','dive','trail'];
+ const duration=3000;
+ const posters=['football','dive','trail','market','craft','morning'];
  const slot='pj-open-last';
  let creative,shown=false;
 
@@ -16,19 +16,20 @@ const PJOpening=(()=>{
   image.fetchPriority='high';
   image.onerror=()=>image.remove();
   logo.onerror=()=>logo.remove();
-  image.src='./assets/identity/splash-'+id+'.webp?v=80-care';
+  const local={market:'evening-market',craft:'tangerine-postcard',morning:'tangerine-orchard'}[id];
+  image.src=(local?'./assets/jeju/'+local:'./assets/identity/splash-'+id)+'.webp?v=80-care';
   logo.src='./assets/identity/play-jeju.svg?v=80-care';
   creative={id,image,logo}
  }
 
- function show(lang){
+ function show(lang,emergency){
   if(shown||!creative)return;
   shown=true;
   const {id,image,logo}=creative;
   const card=document.createElement('div'),copy=document.createElement('div');
   card.id='opening';card.className=id;
-  card.setAttribute('role','img');
-  const lines=[1,2,3].map(n=>get78(lang,id+n));
+  card.setAttribute('role','dialog');
+  const lines=posters.indexOf(id)>2?['PLAY JEJU',PJTrips93.word(id,lang),'']:[1,2,3].map(n=>get78(lang,id+n));
   const label=PJ80.ad[lang];
   card.setAttribute('aria-label',[label,...lines].join('. '));
   image.className='splash-photo';logo.className='splash-logo';
@@ -49,6 +50,9 @@ const PJOpening=(()=>{
   };
   const timer=setTimeout(end,duration);
   addEventListener('pagehide',end,{once:true});
+  const sos=document.createElement('button');sos.className='launchSOS';sos.type='button';
+  sos.textContent='✚ '+PJTrips93.word('sos',lang);
+  sos.onclick=()=>{end();emergency()};card.append(sos);
   document.body.append(card);
   root.inert=true;
   try{localStorage.setItem(slot,id)}catch{}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="92-easy.4"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="93-journeys.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,20 +277,21 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=92-easy.4">
+<link rel="stylesheet" href="./shape.css?v=93-journeys.1">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=92-easy.4">
+<link rel="stylesheet" href="./journey79.css?v=93-journeys.1">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=92-easy.4">
-<link rel="stylesheet" href="./ux83.css?v=92-easy.4">
+<link rel="stylesheet" href="./local86.css?v=93-journeys.1">
+<link rel="stylesheet" href="./ux83.css?v=93-journeys.1">
 
-<link rel="stylesheet" href="./arrival89.css?v=92-easy.4">
-<link rel="stylesheet" href="./village91.css?v=92-easy.4">
-<link rel="stylesheet" href="./arrival90.css?v=92-easy.4">
-<link rel="stylesheet" href="./easy92.css?v=92-easy.4">
-<link rel="stylesheet" href="./opening.css?v=92-easy.4">
+<link rel="stylesheet" href="./arrival89.css?v=93-journeys.1">
+<link rel="stylesheet" href="./village91.css?v=93-journeys.1">
+<link rel="stylesheet" href="./arrival90.css?v=93-journeys.1">
+<link rel="stylesheet" href="./easy92.css?v=93-journeys.1">
+<link rel="stylesheet" href="./opening.css?v=93-journeys.1">
+<link rel="stylesheet" href="./journeys93.css?v=93-journeys.1">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -367,20 +368,21 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=92-easy.4"></script>
-<script src="./arrival89.js?v=92-easy.4"></script>
-<script src="./words90.js?v=92-easy.4"></script>
-<script src="./words92.js?v=92-easy.4"></script>
-<script src="./island92.js?v=92-easy.4"></script>
-<script src="./village91.js?v=92-easy.4"></script>
-<script src="./arrival90.js?v=92-easy.4"></script>
+<script src="./words79.js?v=93-journeys.1"></script>
+<script src="./arrival89.js?v=93-journeys.1"></script>
+<script src="./words90.js?v=93-journeys.1"></script>
+<script src="./words92.js?v=93-journeys.1"></script>
+<script src="./island92.js?v=93-journeys.1"></script>
+<script src="./village91.js?v=93-journeys.1"></script>
+<script src="./arrival90.js?v=93-journeys.1"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=92-easy.4"></script>
-<script src="./device.js?v=92-easy.4"></script>
-<script src="./opening.js?v=92-easy.4"></script>
+<script src="./local86.js?v=93-journeys.1"></script>
+<script src="./device.js?v=93-journeys.1"></script>
+<script src="./journeys93.js?v=93-journeys.1"></script>
+<script src="./opening.js?v=93-journeys.1"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -456,7 +458,7 @@ function pairSheet86(i,at,where,kind=''){
  ${show.map(x=>`<article class="pairItem86">
  <button type="button" class="pairLink86" data-ref86="${x.i}">${placePhoto(x.i)}<span><small>${hm(x.at)}–${hm(x.at+dur(x.i))} · ${say4('car',{n:x.min})}</small><b>${w86(x.i)} ${demo86(x.i)}</b><small>${areaName(PA[x.i])} · ${u86(x.type)}</small>${sea78(x.i)}</span>${ic('forward')}</button>
  ${h?.to===x.i?`<small>${u86(city86.joint(i)?'joint':'by')} · ${hostLabel86(i,h.name)} ${h.ad?u86('ad'):''} ${demo86(i)}</small>`:''}
- ${setBtn(x.set,'btn o')}</article>`).join('')}</div>`);
+ <div class="pair93">${esc(RM[x.i]?.addr||'')} ${outside89(directions92(placeSpot(x.i)),say4('dir'))}</div>${setBtn(x.set,'btn o')}</article>`).join('')}</div>`);
 }
 function localList86(context){
  const r=isOut79()?route84(stops()):null,stay=context==='stay',food=context==='food',chosen=area78();
@@ -477,7 +479,7 @@ function localList86(context){
 }
 function localSheet86(context){
  const show=localList86(context);
- over(`<div class="pairSheet86"><h2>${u86(context==='stay'?'stay':context==='food'?'near':'area')}</h2>${context==='stay'?`<p class="sm">${S.lodge?lodgeName(S.lodge):u83('temp')+' · '+areaName(S.stay)}</p>`:''}${show||`<p class="sm">${u86('empty')}</p><button data-tab="my" data-gomy86="1" class="btn o">${ux78('mySched')}</button>`}</div>`)
+ over(`<div class="pairSheet86"><h2>${u86(context==='stay'?'stay':context==='food'?'near':'area')}</h2>${context==='stay'?`<p class="sm">${S.lodge?lodgeName(S.lodge):u83('temp')+' · '+areaName(S.stay)}</p>`:''}${show||`<p class="sm">${u86('empty')}</p><button data-tab="my" data-gomy86="1" class="btn o">${w93('trip')}</button>`}</div>`)
 }
 function sampleHosts86(context){
  const food=context==='food',r=isOut79()?route84(stops()):null;
@@ -642,7 +644,7 @@ function slot86(i){
  const v=city86.capacity(i,tripDate(),busyNow[i]||[],planOf(i)?.b);if(!v||v.at<nowAt())return '';
  return `<small class="seat86">${hm(v.at)} · ${u86('slots')} ${v.left}</small>`
 }
-const reqKeys86=i=>PT[i]===3?['local','lang']:['rookie','gear','lang'];
+const reqKeys86=i=>PT[i]===3?['local','lang']:['rookie','gear','seat','lang'];
 // A native selector handles keyboard, screen readers and the mobile picker. The visible label wraps.
 function picker87(id,choices,value){
  const label=choices.find(([k])=>k===value)?.[1]||choices[0][1];
@@ -656,7 +658,7 @@ document.addEventListener('change',e=>{
 function request86(i){
  if(!canChat(i))return '';
  const current=planOf(i)?.b&&booking(planOf(i))?.request86;
- return `<label class="question86"><span>${u86('req')}</span>${picker87('request86-'+i,[['',u86('choice87')],...reqKeys86(i).map(k=>[k,u86(k)])],current||'')}</label>`
+ return `<label class="question86"><span>${u86('req')}</span>${picker87('request86-'+i,[['',u86('choice87')],...reqKeys86(i).map(k=>[k,u86(k)])],current||'')}<small class="reqko93" lang="ko">${S.lang&&current?city86.say(0,current):''}</small></label>`
 }
 const requestOf86=i=>{const k=$('request86-'+i)?.value;return reqKeys86(i).includes(k)?k:''};
 const rendered86=new Map();
@@ -736,7 +738,7 @@ function pending86(){
  }
  return out
 }
-const recorded86=()=>city86.visits().filter(v=>v.day>=S.trip.a&&v.day<=S.trip.d);
+const recorded86=()=>city86.visits().filter(v=>(!v.trip93||v.trip93===S.trip.id93)&&v.day>=S.trip.a&&v.day<=S.trip.d);
 function stats86(records){
  const ids=[...new Set(records.map(v=>v.i))];
  return [['hood',new Set(ids.map(i=>PA[i])).size],['play',ids.filter(i=>PT[i]!==3).length],['spots',ids.length],['culture',ids.filter(i=>real(i)?['life87','farm87','craft87','market87'].includes(cultureKey87(i)):[0,1,2].includes(i)).length]]
@@ -823,7 +825,7 @@ function localClick86(x,b){
  else if(x.unvisit86){const v=recorded86().find(v=>v.key===x.unvisit86);if(v)visitSheet86(v.day,v.i,true)}
  else if(x.confirm86){
   const [d,i,k]=x.confirm86.split('|');
-  if(!city86.setVisit(+i,d,k==='1'?null:{}))return fail80(),true;
+  if(!city86.setVisit(+i,d,k==='1'?null:{trip93:S.trip.id93}))return fail80(),true;
   shut();S.tab='my';S.mv='';draw();document.querySelector('.travel86')?.scrollIntoView?.({block:'nearest'})
  }
  else if(x.write86)writeSheet86(x.write86);
@@ -916,7 +918,7 @@ const splashAtLaunch=launch.get('tab')==='home'&&!launch.has('place');
 if(splashAtLaunch&&typeof PJOpening!=='undefined')try{PJOpening.prepare()}catch{console.warn('PLAY JEJU splash image unavailable')}
 function launchPoster(){
  if(!splashAtLaunch||S.ask>=0||S.tab!=='home'||S.view!=='web'||typeof PJOpening==='undefined')return;
- try{PJOpening.show(S.lang)}catch{console.warn('PLAY JEJU splash unavailable')}
+ try{PJOpening.show(S.lang,help93)}catch{console.warn('PLAY JEJU splash unavailable')}
 }
 const direct87=launch.get('explore')==='1'&&launch.get('tab')==='home'&&!launch.has('place');
 const guideTabs={contacts:'gPhones',language:'gLang',support:'gContact',travel:'gTrip'};
@@ -1359,7 +1361,7 @@ function whyOf(i){
  if(like)return say4('R_like',{n:say4('L_'+like)});
  const far=ride(staySpot().xy,PXY[i]);return far<=15&&(S.lodge||S.person)?say4('R_near',{n:far}):''
 }
-const score=i=>(S.area!=='all'&&PA[i]===S.area?6:0)+NEED.who(i)+NEED.effort(i)-PL[i][1]/12+(RM[i]?.fame||0)-(skyBad(i)?14:0)-(skipped(i)?60:0)+seasonScore(i)+(skyNow()==='rain'&&inside(i)&&PT[i]!==3?5:0);
+const score=i=>(S.trip?.less93&&RM[i]?(NEEDS.easy(i)?8:PT[i]===0?-8:0):0)+(S.area!=='all'&&PA[i]===S.area?6:0)+NEED.who(i)+NEED.effort(i)-PL[i][1]/12+(RM[i]?.fame||0)-(skyBad(i)?14:0)-(skipped(i)?60:0)+seasonScore(i)+(skyNow()==='rain'&&inside(i)&&PT[i]!==3?5:0);
 // Sports events on the island: ones to join and ones to watch.
 const VXY={'제1경기장':[33.2461,126.5094],'제2경기장':[33.2535,126.5098],'해변코트':[33.4975,126.4530],'축구장':[33.2420,126.4250]};
 const TN=[null,{n:['제주 비치발리볼 챌린지','Jeju Beach Volleyball Challenge','เชจู บีชวอลเลย์บอล ชาลเลนจ์','済州ビーチバレーチャレンジ','济州沙滩排球挑战赛','濟州沙灘排球挑戰賽','Thử thách Bóng chuyền Bãi biển Jeju','Desafío de Vóley Playa de Jeju','Challenge de beach-volley de Jeju'],sp:'vol',type:'free',raw:'09/05 10:00 일본 호주 해변코트\n09/05 14:00 한국 미국 해변코트\n09/06 11:00 태국 캐나다 해변코트'},{n:['제주 유스 축구 페스티벌','Jeju Youth Football Festival','เทศกาลฟุตบอลเยาวชนเชจู','済州ユースサッカーフェスティバル','济州青少年足球节','濟州青少年足球節','Lễ hội Bóng đá Trẻ Jeju','Festival de Fútbol Juvenil de Jeju','Festival de football jeunesse de Jeju'],sp:'soc',type:'none',raw:'10/10 10:00 한국 일본 축구장\n10/10 13:00 태국 호주 축구장\n10/11 10:00 미국 캐나다 축구장'}];
@@ -1695,7 +1697,7 @@ function focus92(m){
  const status=safety?(safety==='flight'?w80('flight'):safety==='halla'?stop78(i):w92('bad')):ferry?ux78('checkFerry89'):late?w92('late'):active?w92('now'):!drive?label:mins<=0?w92('go'):mins<=60&&tripDate()===today78()?w92('leave',mins):w92('depart',hm(leave));
  const note=active?hm(s.t)+' – '+hm(s.e):[drive&&!ferry&&!active&&!safety&&leave>=0&&mins>=0&&mins<=60?w92('depart',hm(leave)):'',drive&&!ferry?ux78('estCar89',drive):'',flight?ux78('target84',hm(s.t-s.pad)):''].filter(Boolean).join(' · ');
  const mapkey=stay&&S.lodge?'stay':Number.isInteger(i)&&real(i)?String(i):'';
- const primary=safety||ferry?mainBtn92('data-tab="my"',w92('check')):approx?mainBtn92('data-tab="stay"',ux78('rStay')):exact&&!active?outside89(directions92(s.spot),say4('dir'),'btn prime92'):mainBtn92(tag,(s.o||Number.isInteger(i))?w92('check'):ux78('mySched'));
+ const primary=safety||ferry?mainBtn92('data-tab="my"',w92('check')):approx?mainBtn92('data-tab="stay"',ux78('rStay')):exact&&!active?outside89(directions92(s.spot),say4('dir'),'btn prime92'):mainBtn92(tag,(s.o||Number.isInteger(i))?w92('check'):w93('trip'));
  return `<section class="next92">
   <div class="badge92 ${safety||late||ferry?'warn92':''}">${status||label}</div>
   <h1><button ${tag}>${time89(s.t)} <span>${name}</span></button></h1>
@@ -1709,7 +1711,7 @@ function course92(land,m){
  const plans=aiPlans();choice92%=plans.length||1;
  const set=plans[choice92]?.set||[],route=land?journey89(set):null;
  const first=route?strip89(route,set):'',map=mapBtn90(geoList90(route,set));
- if(!set.length)return first?first+map:`<div class="empty92"><p>${m.r?ux78('noCourse84'):empty78()}</p>${mainBtn92('data-tab="my"',ux78('mySched'))}</div>`;
+ if(!set.length)return first?first+map:`<div class="empty92"><p>${m.r?ux78('noCourse84'):empty78()}</p>${mainBtn92('data-tab="my"',w93('trip'))}</div>`;
  const total=cost(set),price=total==null?'':money(total);
  const actions=`<div class="go92">${setBtn(set)}${map}</div>`;
  // On arrival pair actions with the airport leg, ahead of the longer timeline.
@@ -1725,10 +1727,10 @@ function homeFocus92(){
  if(held90())return head89()+mainBtn92('data-tab="my"',w92('check'));
  const m=moment92(),{s,r,c,now,urgent,fixed,land,stay,safety,flight,L}=m;
  let top=land?head89():day92()+(isIn79()&&beforeHotel89()?`<div class="edit92">${time89(S.trip.at)} ${landTitle90()} ${edit89()}</div>`:'');
- if(!s||now>=s.t&&s.due)return top+`<p>${w92('done')}</p>`+mainBtn92('data-tab="my"',ux78('mySched'));
+ if(!s||now>=s.t&&s.due)return top+`<p>${w92('done')}</p>`+mainBtn92('data-tab="my"',w93('trip'));
  if(land){
   if(safety)return top+focus92(m);
-  if(fixed)return top+strip89(journey89())+mainBtn92('data-tab="my"',ux78('mySched'));
+  if(fixed)return top+strip89(journey89())+mainBtn92('data-tab="my"',w93('trip'));
   if(journey89().legs.some(g=>g.clash&&(g.s.q||g.s.o||g.s.m)))return top+strip89(journey89())+mainBtn92('data-tab="my"',w92('check'));
   const bags=stage79()===1&&checkAt89()-Math.max(now,readyAt89())>60?fold92(ux78('bagQ'),stageCard79()):'';
   return top+course92(true,m)+bags
@@ -1738,7 +1740,7 @@ function homeFocus92(){
  if(c&&now<c.t){
   const from=Math.max(planFrom79(),m.prev.e),can=s===c&&String(c.spot.xy)===String(m.prev.spot.xy)&&breakfast83(from,c.t,L).length;
   return top+`<div class="next92"><div class="badge92">${stayLabel89()}</div><h1>${time89(c.t)} ${c.name}</h1>
-   ${can?`<p>${u83('pad')}</p>`+mainBtn92(`data-gap79="${from}|${c.t}"`,u83('am')):mainBtn92('data-tab="my"',ux78('mySched'))}</div>`+fold92(ux78('bagPlan84')+(r.key?' · '+ux78(r.key+'84'):''),bagPicker84(L,true)+(r.key&&r.room&&!conflict84(L,r)?course92(false,m):''))
+   ${can?`<p>${u83('pad')}</p>`+mainBtn92(`data-gap79="${from}|${c.t}"`,u83('am')):mainBtn92('data-tab="my"',w93('trip'))}</div>`+fold92(ux78('bagPlan84')+(r.key?' · '+ux78(r.key+'84'):''),bagPicker84(L,true)+(r.key&&r.room&&!conflict84(L,r)?course92(false,m):''))
  }
  if(r){
   top+=`<p class="limit92">${ux78('target84',hm(r.deadline))} · ${hm(S.trip.dt)} ${ux78('fly')}</p>`;
@@ -1892,7 +1894,7 @@ function click92(x){
 function nowCard(){
  const coast=skyArt('haru-coast'),pose=skyArt('haru-travel'),out=isOut79()?stops():null;
  const visual=`<div class="match-visual ${coast==='haru-coast'?'sky-'+skyNow():''}" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="./assets/identity/${coast}.webp?v=${appRelease}">${art('coast-view','cover')}</picture><span class="haru-field">${haru(pose.slice(5))}</span></div>`;
- return `<section class="feature day-hero ai-hero">${visual}${skyNow()?`<button type="button" class="haru-tip" data-a="sky" aria-label="${say4('skyT')}: ${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}"><b>${ic('wx'+skyNow())}${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}${S.month?`<i>${S.lang&&[1,7,8].includes(S.lang)?cap(monthName()):S.lang===2?'เดือน '+S.month:S.lang===6?'Tháng '+S.month:S.month+(S.lang?'月':'월')}</i>`:''}</b><span>${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span></button>`:skyState==='loading'?`<span class="haru-tip"><b>${ux78('pendingSky')}</b></span>`:''}<div class="feature-copy">${homeFocus92()}</div></section>`
+ return `<section class="feature day-hero ai-hero">${visual}${skyNow()?`<button type="button" class="haru-tip" data-a="sky" aria-label="${say4('skyT')}: ${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}"><b>${ic('wx'+skyNow())}${say4('sky_'+skyNow())}${tempNow()===null?'':` ${tempNow()}°`}${S.month?`<i>${S.lang&&[1,7,8].includes(S.lang)?cap(monthName()):S.lang===2?'เดือน '+S.month:S.lang===6?'Tháng '+S.month:S.month+(S.lang?'月':'월')}</i>`:''}</b><span>${say4(coldNow()&&skyNow()!=='rain'?'say_cold':'say_'+skyNow())}</span></button>`:skyState==='loading'?`<span class="haru-tip"><b>${ux78('pendingSky')}</b></span>`:''}<div class="feature-copy">${home93()}</div></section>`
 }
 const tour=i=>i?{n:p(TN[i].n),sp:TN[i].sp,type:TN[i].type,g:parse(TN[i].raw).map((m,k)=>({...m,i:k,t:mi(m.h)}))}:{n:esc(nm(S.ev.name)),sp:'lax',type:S.type,g:good().map((m,k)=>({...m,i:k,t:mi(m.h)}))};
 const gst=(m,i)=>i?'soon':stat(m);
@@ -1925,7 +1927,7 @@ const KR=[['안녕하세요','annyeonghaseyo'],['감사합니다','gamsahamnida'
 const pastName=n=>p(['끝난 경기','Finished matches','นัดที่จบแล้ว','終了した試合','已结束的比赛','已結束的比賽','Trận đã kết thúc','Partidos terminados','Matchs terminés'])+' '+n;
 // The shop's answer lives in the shared ledger; places without a booking have none.
 const booking=q=>q.b?PJBook.get(q.b):null;
-const bookTag=q=>{const b=booking(q);return b?`<i class="bk ${b.st}">${say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo')} · ${say4('ppl',{n:b.n})}</i>${b.st==='ok'&&b.msg&&SHOPMSG[b.msg]?`<q class="shop-msg">${p(SHOPMSG[b.msg])}</q>`:''}`:''};
+const bookTag=q=>{const b=booking(q);if(b?.st==='cancel')return '<i class="bk">'+w93('cancel')+'</i>';return b?`<i class="bk ${b.st}">${say4({wait:'bkWait',ok:'bkOk'}[b.st]||'bkNo')} · ${say4('ppl',{n:b.n})}</i>${b.st==='ok'&&b.msg&&SHOPMSG[b.msg]?`<q class="shop-msg">${p(SHOPMSG[b.msg])}</q>`:''}`:''};
 const outName=q=>say4(booking(q)?'bkCancel':'out');
 const legText=q=>{const k=trip(q.i,q.at);return `${say4('outAt',{t:hm(k.leave)})} · ${say4('car',{n:k.go})}`};
 const planRow=q=>`<div class="ev mine"><b>${hm(q.at)}</b><div><button type="button" class="plan-name" data-pl="${q.i}"><img class="dayPhoto78" src="${coursePhoto78(q.i)}" alt="${say4('photoNote')}">${p(PL[q.i][0])}</button>${sea78(q.i)}${bookTag(q)}${warn78(q)}<small>${legText(q)}</small>${taxiLink(q.i,'plan-cab',ic('taxi')+cabAction())}${canChat(q.i)?`<button type="button" class="plan-cab plan-chat" data-chat="${q.i}">${ic('talkline')}${say4('chAsk')}</button>`:''}</div><button class="btn o" data-rm="${q.i}" aria-label="${outName(q)}: ${p(PL[q.i][0])}">${say4('cancel')}</button></div>`;
@@ -1977,7 +1979,7 @@ function askPage(){
  const body=[()=>`<div class="opts">${[0,1,4,5,3,2,6,7,8].map(i=>pickBtn(`data-asklang="${i}" lang="${L[i]}"`,S.lang===i,LN[i])).join('')}</div>`,whoBody,noBody,likeBody][k]();
  const at=$('ov').querySelector('.ask')?.dataset.k===String(k)?$('ov').querySelector('.ask-in').scrollTop:0;
  $('ov').innerHTML=`<div class="ask" data-k="${k}" role="dialog" aria-modal="true" aria-label="${say4(['q_lang','q_who','q_no','q_like'][k])}"><header>${k?`<button type="button" class="ib" data-step="${k-1}" aria-label="${d('뒤로','Back')}">${ic('back')}</button>`:'<span></span>'}<div class="ask-bar" aria-hidden="true">${[0,1,2,3].map(n=>`<i class="${n<=k?'lit':''}"></i>`).join('')}</div><button type="button" class="txt" data-a="askEnd">${say4('q_skip')}</button></header>
-  <div class="ask-in"><div class="ask-top">${haru('wave')}<h1>${say4(['q_lang','q_who','q_no','q_like'][k])}</h1></div>${body}</div>
+  <div class="ask-in">${k===0?'<div class="lang93">'+info93()+alert93()+'</div>':''}<div class="ask-top">${haru('wave')}<h1>${say4(['q_lang','q_who','q_no','q_like'][k])}</h1></div>${body}</div>
   <footer><button type="button" class="btn" ${last?'data-a="askEnd"':`data-step="${k+1}"`}>${say4(last?'q_done':'q_next')}</button></footer></div>`;
  $('ov').querySelector('.ask-in').scrollTop=at
 }
@@ -1989,7 +1991,7 @@ function skySheet(){
 }
 function line(){
  const L=stops().filter(s=>s.q||s.m||s.o);
- return `<section class="sch day"><h2 tabindex="-1">${ux78('mySched')} <small>${dayLabel79()}</small></h2>${refusedList()}${L.length?L.map(s=>s.q?planRow(s.q):s.m?gameRow(s.m):`<div class="ev mine"><b>${hm(s.t)}</b><div><b class="plan-name">${s.name}</b><small>${ux78('selfTag')}</small></div><button class="btn o" data-rmown79="${s.o.id}" aria-label="${say4('out')}: ${s.name}">${say4('cancel')}</button></div>`).join(''):noPlans(true)}</section>`
+ return `<section class="sch day"><h2 tabindex="-1">${w93('trip')} <small>${dayLabel79()}</small></h2>${refusedList()}${L.length?L.map(s=>s.q?planRow(s.q):s.m?gameRow(s.m):`<div class="ev mine"><b>${hm(s.t)}</b><div><b class="plan-name">${s.name}</b><small>${ux78('selfTag')}</small></div><button class="btn o" data-rmown79="${s.o.id}" aria-label="${say4('out')}: ${s.name}">${say4('cancel')}</button></div>`).join(''):noPlans(true)}</section>`
 }
 const span60=n=>{if(n<60)return t('min',{n});const h=Math.floor(n/60),m=n%60,u=[['시간 ','분'],['h ','m'],[' ชม. ',' นาที'],['時間','分'],['小时','分钟'],['小時','分鐘'],[' giờ ',' phút'],[' h ',' min'],[' h ',' min']][S.lang];return (h+u[0]+(m?m+u[1]:'')).trim()};
 /* Shortcuts stay in one row. A taxi does not require a trip in the plan. */
@@ -2017,13 +2019,13 @@ function selectGuide(key,keyboard=false){
 const callGrid=(guide=false)=>`<div class="call">${[[112,'police'],[119,'fire'],[1330,'tour']].map(([n,k])=>`<div><a href="tel:${n}"><b>${n}</b>${t(k)}${guide?ic('tel'):''}</a></div>`).join('')}</div>`;
 
 // Choices are kept in this browser; there is no account in the demo.
-const textSizes=[['',d0=>d('보통','Normal')],['big',d0=>d('크게','Large')],['max',d0=>d('아주 크게','Largest')]];
+const textSizes=['','big','max'].map((k,i)=>[k,()=>w93('size'+i)]);
 const myInfo79=()=>`<section class="sch my-trip"><h2>${ux78('me79')}</h2><div>${meFields().map(([k,name,list,now])=>`<label><span>${name}</span><select data-me="${k}">${opt(list,now)}</select></label>`).join('')}</div><div class="me-rows">${[['data-a="diet"',say4('noList'),hasNo()?noNames()+(S.alg?` · ${say4('algOn')}`:''):say4('P_none')],['data-a="likes"',say4('likeList'),S.likes.length?listOf(S.likes.map(k=>'L_'+k)):'–'],['data-tab="stay"',say4('stMine'),S.lodge?lodgeName(S.lodge):areaName(S.stay)+' · '+u83('temp')]].map(([a,n,v])=>`<button type="button" ${a}><span>${n}</span><b>${v}</b>${ic('forward')}</button>`).join('')}</div>${region86()}<button type="button" class="txt" data-a="askStart">${say4('q_again')}</button><button type="button" class="txt" data-a="erase78">${ux78('erase')}</button></section>`;
 const V={
   my(){
-   if(S.mv==='info')return `<div class="full my-page">${termBox79()}${myInfo79()}</div>`;
+   if(S.mv==='info')return `<div class="full my-page">${tripButtons93()}${termBox79()}${myInfo79()}</div>`;
    const saved=savedPlaces.filter(i=>PL[i]),other=myGames().filter(m=>!isToday(m));
-   return `<div class="full my-page">${dayChips79()}<section class="sch day"><h2 class="sr" tabindex="-1">${dayLabel79()}</h2>${refusedList()}${dayLine79()}</section>${trail92()}
+   return `<div class="full my-page">${dayChips79()}${tripButtons93()}${edit93('status',w93('mark')+ic('forward'),'link93')}<section class="sch day"><h2 class="sr" tabindex="-1">${dayLabel79()}</h2>${refusedList()}${dayLine79()}</section>${trail92()}
     ${other.length?`<section class="sch day"><h2>${d('다른 날 일정','Other days')}</h2>${other.map(m=>gameRow(m,true)).join('')}</section>`:''}
     <details class="sch fold92"><summary>${w92('saved')}${saved.length?' · '+saved.length:''}</summary>${saved.length?`<div class="my-saved">${saved.map(i=>{const x=placeOf(i);return`<button type="button" data-pl="${i}">${placePhoto(i)}<span><b>${p(x.n)}</b>${sea78(i)}<small>${areaName(PA[i])} · ${won(x)}</small></span>${ic('forward')}</button>`}).join('')}</div>`:`<p class="my-none">${d('장소에서 ‘저장’을 누르면 여기에 모여요.','Tap Save on a place to keep it here.')}</p>`}</details></div>`},
   home(){return `<div class="main after92">${context92()}</div>`},
@@ -2081,7 +2083,7 @@ function switch92(from,to){
   S.find=prior.find||'';S.mode=prior.mode||'list';S.mp=prior.mp??-1;S.more=prior.more||30
  }
 }
-const navItems=()=>[['home','home',homeLabel()],['jeju','find',w92('explore')],['my','cal79',ux78('mySched')]];
+const navItems=()=>[['home','home',homeLabel()],['jeju','find',w92('explore')],['my','cal79',w93('trip')]];
 function browse92(){
  return `<nav class="browse92" aria-label="${w92('explore')}">${[['jeju','ty4',t('jeju')],['food','food',t('food')],['stay','bedline',say4('stayTab')]].map(([k,icon,name])=>`<a href="${tabURL(k)}" data-route="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(icon)}<span>${name}</span></a>`).join('')}</nav>`
 }
@@ -2095,7 +2097,7 @@ function topBar(){
     <div class="pj-dock">${items}</div>
    </nav>
    <div class="tools">
-    <button type="button" class="help83" data-a="help83" aria-label="${t('help')} · ${t('qe')}" title="${t('help')} · ${t('qe')}">?</button>
+    ${info93()}<button type="button" class="help83" data-a="help83" aria-label="${t('help')} · ${t('qe')}" title="${t('help')} · ${t('qe')}">?</button>
     <button class="lang-code" data-a="lang" aria-label="${t('lg')}, ${LN[S.lang]}">${ic('globe')}<span class="wide-label">${LN[S.lang]}</span><span class="phone-only">${code()}</span></button>
     ${bellBtn()}
    </div>
@@ -2125,7 +2127,7 @@ function feature(){
  if(tab==='help')return guideHead();
  if(['jeju','food','stay'].includes(tab))return browse92();
  if(tab==='my'&&S.mv==='info')return `<section class="guide-head my-head"><button type="button" class="ib my-gear" data-a="tripBack" aria-label="${d('뒤로','Back')}">${ic('back')}</button><h1>${ux78('tripInfo')}</h1><button type="button" class="ib my-gear" data-a="set" aria-label="${d('설정','Settings')}" title="${d('설정','Settings')}">${ic('set')}</button></section>`;
- if(tab==='my')return `<section class="guide-head my-head"><h1>${ux78('mySched')}</h1><button type="button" class="ib my-gear info79" data-a="tripInfo">${ic('my')}<span>${ux78('tripInfo')}</span></button></section>`;
+ if(tab==='my')return `<section class="guide-head my-head"><h1>${w93('trip')}</h1><button type="button" class="ib my-gear info79" data-a="tripInfo">${ic('my')}<span>${ux78('tripInfo')}</span></button></section>`;
  const game=tab==='game',detail=game&&S.gt>=0;
  let image,title,copy,kicker,action='',controls='';
  if(game&&!detail)return `<section class="guide-head ev-head"><h1>${say4('events')}</h1><p>${say4('eventsS')}</p></section>`;
@@ -2213,7 +2215,7 @@ function readMe(v){
  if(Array.isArray(v.first))S.first=v.first.filter(n=>typeof n==='string'&&byName(n)>0);
  if(v.lodge&&/^ps_/.test(v.lodge.id)&&Array.isArray(v.lodge.xy)&&AREA[v.lodge.area])S.lodge=v.lodge;else if('lodge' in v)S.lodge=null;
  // Someone alone is one person; a pair is two.
- if(S.who&&S.who!==was)S.n=S.who==='s'?1:S.who==='c'?2:Math.max(v.n===was.n?0:3,S.n);else if(S.who==='s'&&S.n>1)S.who='m'
+ if(!S.trip?.id93&&S.who&&S.who!==was)S.n=S.who==='s'?1:S.who==='c'?2:Math.max(v.n===was.n?0:3,S.n);else if(S.who==='s'&&S.n>1)S.who='m'
 }
 const ME=['trip','clock','who','n','area','stay','age','due','sky','month','temp','no','allergies','noText','noKo','alg','tell','likes','person','first','lodge'];
 const meNow=()=>Object.fromEntries(ME.map(k=>[k,S[k]]));
@@ -2250,6 +2252,10 @@ function readTrip79(v){
  const ok=v&&isDay79(v.a)&&isDay79(v.d)&&v.d>=v.a&&between79(v.a,v.d)<=13&&['at','dt','inT','outT'].every(k=>Number.isInteger(v[k])&&v[k]>=0&&v[k]<1440);
  if(!ok)return trip79();
  const T={a:v.a,d:v.d,at:v.at,dt:v.dt,inT:v.inT,outT:v.outT,exitM:flight89.buffer(v),bag:['stay','air','carry'].includes(v.bag)?v.bag:'',bag2:['stay','air','carry'].includes(v.bag2)?v.bag2:'',auto:isDay79(v.auto)?v.auto:''};
+ if(typeof v.id93==='string'&&/^[\w-]{1,80}$/.test(v.id93))T.id93=v.id93;
+ T.less93=!!v.less93;T.kids93=Number.isInteger(v.kids93)?v.kids93:0;T.guess93=!!v.guess93;
+ T.guessA93=!!v.guessA93;T.guessD93=!!v.guessD93;
+ if(Number.isInteger(v.pickup93)&&v.pickup93>=0&&v.pickup93<1440)T.pickup93=v.pickup93;
  if(T.auto&&T.auto!==today78()){const n=between79(T.auto,today78());T.a=addDay79(T.a,n);T.d=addDay79(T.d,n);T.auto=today78()}
  const f=PJFlight90.restore(v);if(f&&f.date===T.a){T.flight90=f;T.auto=''}
  return T.d<today78()?trip79():T
@@ -2269,7 +2275,7 @@ function bagRoute84(stay,air,go){
  const T=S.trip,key=T.bag2,handle=15,deadline=T.dt-PAD.flight,checkout=Math.max(0,Math.min(T.outT,deadline-go-20));
  const carry=key==='carry',airport=key==='air',anchor=airport?air:stay;
  const drop=checkout+15+(airport?go:0),start=drop+(carry?0:handle);
- const until=deadline-(carry?0:handle+(airport?0:go)),room=!!key&&until-start-(carry?go:0)>=40;
+ const until=Math.min(deadline-(carry?0:handle+(airport?0:go)),!carry&&Number.isInteger(T.pickup93)?Math.max(start,T.pickup93-handle):1440),room=!!key&&until-start-(carry?go:0)>=40;
  return {key,carry,airport,stay,air,anchor,go,handle,deadline,checkout,drop,start,until,room}
 }
 const route84=L=>checkout83(L)?.route84;
@@ -2314,7 +2320,7 @@ const ownStops79=()=>(S.own||[]).map(o=>({t:o.at,e:o.at+o.len,pad:0,spot:venue92
 const live90=PJFlight90;
 const query90=data=>live90.request(HARU_API,HARU_PASS,data);
 const held90=()=>isIn79()&&live90.hold(S.trip.flight90);
-const hasClock90=()=>S.trip?.flight90?.checked&&today78()===S.trip.a;
+const hasClock90=()=>!!(S.trip?.id93&&today78()===tripDate()||S.trip?.flight90?.checked&&today78()===S.trip.a);
 const landTitle90=()=>ux78(S.trip.flight90?.status==='landed'?'landed90':'landETA89');
 const checkTime90=f=>ux78('checked90',new Date(f.checked+32400000).toISOString().slice(11,16));
 const label90=f=>f.status==='tight'?ux78('conflict89'):live90.hold(f)?ux78(f.status+'90'):f.status==='pending'?ux78('manual90'):f.at>f.scheduled?ux78('delay90',f.at-f.scheduled):f.status==='landed'?ux78('landed90'):ux78('landETA89');
@@ -2376,6 +2382,7 @@ async function findFlight90(){
  updateInput90(statusLine90(f),live90.hold(f))
 }
 function installFlight90(T){
+ if(T.flight90?.checked&&T.flight90.at!=null){T.guessA93=false;T.guess93=!!T.guessD93}
  // Write only the profile. Never move, cancel, or re-send a saved booking in the background.
  if(!PJBook.commit({'pj-me':{...meNow(),trip:T}})){fail80();return false}
  S.trip=T;choice92=0;placeMemo.key='';mview={};S.late79='';tryAfter90=0;miss90='';
@@ -2559,7 +2566,7 @@ function waySheet89(sequence){
   <details class="terminal89"><summary>${ux78('board89')} ${ic('chevron')}</summary><p>${ux78('airportSteps89')}</p>${outside89(flight89.links.flights,ux78('board89')+' · CJU')}</details>
   ${next?`<h3>${ux78('later89')}</h3><ol>${next}</ol>`:''}
   <p>${ux78('road89')}</p>
-  ${set.length?setBtn(set):`<button type="button" class="btn" data-tab="my">${ux78('mySched')}</button>`}
+  ${set.length?setBtn(set):`<button type="button" class="btn" data-tab="my">${w93('trip')}</button>`}
  </div>`)
 }
 
@@ -2588,7 +2595,7 @@ function readAir89(){
  const T=S.trip,a=$('airDate89')?.value,at=time80($('airAt89')?.value),exitM=Number($('airBuffer89')?.value);
  if(!isDay79(a)||a<today78()&&a!==T.a||a>addDay79(today78(),365)||!Number.isInteger(at)||!flight89.allowances.includes(exitM))return;
  const d=addDay79(a,between79(T.a,T.d));
- const next={...T,a,d,at,exitM,auto:''};delete next.flight90;
+ const next={...T,a,d,at,exitM,auto:'',guessA93:false,guess93:!!T.guessD93};delete next.flight90;
  if(draft90&&draft90.date===a&&draft90.no===live90.clean($('number90')?.value)&&(draft90.status==='pending'||draft90.at===at||live90.hold(draft90)))next.flight90=draft90;
  return next
 }
@@ -2673,7 +2680,7 @@ function bagPicker84(L,home=false){
  return `<div class="luggage84" role="group" aria-label="${ux78('bagOutQ')}">
   <strong>${ux78(home?'bagPlan84':'bagOutQ')}</strong>
   <div class="choices84">${['stay','air','carry'].map(v=>`<button type="button" data-bag79="${v}" aria-pressed="${v===key}">${ux78(v+'84')}</button>`).join('')}</div>
-  <small role="status">${hint}</small></div>`
+  <small role="status">${hint}</small>${bag93(r)}</div>`
 }
 function gap84(L,from,to){
  const r=route84(L);
@@ -2814,6 +2821,7 @@ function setTrip79(k,v){
  const T={...S.trip,auto:''};
  if(k==='a'||k==='d'){if(!isDay79(v))return;const n=between79(T.a,T.d);T[k]=v;if(k==='a')T.d=addDay79(v,n);if(T.d<T.a||T.d<today78()||between79(T.a,T.d)>13)return}
  else {const m=typeof v==='string'&&v.includes(':')?time80(v):+v;if(!Number.isInteger(m)||m<(k==='dt'?360:0)||m>=1440||v==='')return;T[k]=m}
+ if(k==='at')T.guessA93=false;if(k==='dt')T.guessD93=false;T.guess93=!!(T.guessA93||T.guessD93);
  if(k==='exitM'&&!flight89.allowances.includes(T.exitM))return;
  if(T.flight90?.status==='tight'&&(T.d!==T.a||flight89.ready(T)<=T.dt-PAD.flight))T.flight90={...T.flight90,status:T.at>T.flight90.scheduled?'delayed':'eta'};
  if(['at','a'].includes(k)&&T[k]!==S.trip[k]){delete T.flight90;tryAfter90=0;miss90=''}
@@ -2938,7 +2946,7 @@ function click79(x){
  if(x.bag79){
   if(!['stay','air','carry'].includes(x.bag79))return true;
   const k=isOut79()?'bag2':'bag',prev=S.trip;
-  S.trip={...prev,[k]:prev[k]===x.bag79?'':x.bag79};
+  S.trip={...prev,[k]:prev[k]===x.bag79?'':x.bag79};if(k==='bag2')delete S.trip.pickup93;
   if(!rememberPlan()){S.trip=prev;fail80();return true}
   choice92=0;mview={};S.late79='';placeMemo.key='';draw();
   document.querySelector(`[data-bag79="${x.bag79}"]`)?.focus({preventScroll:true});return true
@@ -3077,7 +3085,7 @@ function restoreRoute(){
  const q=new URLSearchParams(location.search);
  const locale=L.indexOf(q.get('lang'));
  S.lang=locale<0?browserLang():locale;
- Object.assign(S,parsePage(q));
+ switch92(S.tab,parsePage(q).tab);Object.assign(S,parsePage(q));
  S.gt=S.gm=-1;S.toast='';S.chat=false;
  if($('demo-panel').open)$('demo-panel').close();
  draw(1)
@@ -3265,7 +3273,7 @@ const A={
    const pick=(name,rows)=>`<div class="my-row"><span>${name}</span><div class="theme-pick" role="group" aria-label="${name}" style="grid-template-columns:repeat(${rows.length},minmax(0,1fr))">${rows.join('')}</div></div>`;
    const size=document.documentElement.dataset.text||'',theme=document.documentElement.dataset.theme;
    over(`<h2>${d('설정','Settings')}</h2><div class="my-set">
-     ${pick(d('글자 크기','Text size'),textSizes.map(([k,n],i)=>`<button type="button" class="btn o size${i}" data-text="${k}" aria-pressed="${size===k}">${n()}</button>`))}
+     ${pick(w93('font'),textSizes.map(([k,n],i)=>`<button type="button" class="btn o size${i}" data-text="${k}" aria-pressed="${size===k}">${n()}</button>`))}
      <div class="my-row my-line"><span>${t('lg')}</span><button type="button" class="btn o" data-a="lang">${ic('globe')}${LN[S.lang]}</button></div>
      ${pick(d('화면 밝기','Appearance'),[['light',d('밝게','Light')],['dark',d('어둡게','Dark')]].map(([k,n])=>`<button type="button" class="btn o" data-theme-set="${k}" aria-pressed="${theme===k}">${n}</button>`))}
      </div>`)},
@@ -3646,7 +3654,7 @@ function fail80(k='fail'){
  if(!panel){showToast(w80(k));return false}
  let e=panel.querySelector('.pj80-error');
  if(!e){e=document.createElement('p');e.className='pj80-error';e.setAttribute('role','alert');panel.append(e)}
- e.textContent=w80(k);e.scrollIntoView({block:'nearest'});return false
+ e.textContent=w80(k);if(batch80)e.insertAdjacentHTML('beforeend',edit93('status',w93('mark'),'link93'));e.scrollIntoView({block:'nearest'});return false
 }
 function dayBox80(){
  const saved=stored78(),days=(saved.days&&typeof saved.days==='object'&&!Array.isArray(saved.days))?saved.days:{};
@@ -3670,6 +3678,7 @@ let lock80=0;
 function reserve80(items,day,n,share,remove=[],strict=true){
  if(!items.length||n<1||n>10||!Number.isInteger(n)||!openDays79().includes(day))return fail80('conflict');
  const days=dayBox80(),books=PJBook.all();
+ if(items.some(([i])=>books.some(b=>b.i===i&&b.d===day&&b.guest===PJBook.guestId()&&['wait','ok'].includes(b.st)&&!remove.some(q=>q.b===b.id))))return fail80('conflict');
  const ok=atDay80(day,days,()=>{
   S.n=n;
   for(const q of remove){
@@ -3685,7 +3694,7 @@ function reserve80(items,day,n,share,remove=[],strict=true){
    const q={i,at};
    if(bookable(i)){
     q.b=crypto.randomUUID();
-    const b={id:q.b,guest:PJBook.guestId(),i,at,n,lang:L[S.lang],who:S.who,d:day,st:'wait',ts:Date.now()};
+    const b={id:q.b,trip93:S.trip.id93,guest:PJBook.guestId(),i,at,n,lang:L[S.lang],who:S.who,d:day,st:'wait',ts:Date.now()};
     if(requestOf86(i))b.request86=requestOf86(i);if(city86.region())b.region86=city86.region();
     if(share&&PT[i]===3&&hasNo())Object.assign(b,{no:S.no,noText:S.noKo||S.noText,allergies:S.allergies,alg:S.alg});
     if(!PJBook.valid(b))return false;
@@ -4010,7 +4019,7 @@ const pvScroll=()=>[$('pv-side').scrollTop,document.querySelector('.pv').scrollT
 function detail(i,at,via=false){
  const again=pvOpen&&dt===i,keep=at||(again?pvScroll():[0,0]);
  if(!pvOpen)back=key(document.activeElement);
- dt=i;S.chat=false;$('ov').innerHTML=placeView(i);
+ dt=i;S.chat=false;$('ov').innerHTML=placeView(i);if(planOf(i)?.b)$('ov').querySelector('.pv-head')?.insertAdjacentHTML('afterend',status93(planOf(i)));
  if(!pvOpen){pvOpen=true;history.pushState(null,'',location.href)}
  const box=document.querySelector('.pv'),side=$('pv-side');side.scrollTop=keep[0];box.scrollTop=keep[1];
  if(!again)city86.track(i,S.lang,via);translateHost86(i);
@@ -4067,7 +4076,7 @@ function haruFacts(ask='',diet=PJFood.collect(ask,ask?S.log:[],S)){
  const who={s:'alone',f:'family',c:'couple',m:'friends',k:'family with young children'},en=k=>AREA[k][0][1],L=stops(),r=route84(L);
  return JSON.stringify({now:hm(nowAt()),date:tripDate(),weather:`${skyNow()==='cloud'?'cloudy':skyNow()==='wind'?'strong wind, no sea or boat activities':skyNow()==='rain'?'rain, prefer indoor places':skyNow()==='sun'?'sunny':'unknown'}${tempNow()===null?'':`, ${tempNow()}C`}`,season:S.month?'month '+S.month:'now',allergies:S.allergies.map(k=>PEOPLETEXT["N_"+k][1]),cannotEat:diet.no.length||S.noText?[...diet.no.map(k=>PEOPLETEXT['N_'+k][1]),S.noText].filter(Boolean).join(', '):'nothing to avoid',enjoys:S.likes.map(k=>PEOPLETEXT['L_'+k][1]).join(', ')||'not told',
   note:'places is only a part of 900, chosen for this question. If the dish, kind or area asked for is not in its column, say that plainly first, never invent another place. Never call a noodle or other shop a grilled pork shop. There is no halal or allergy certification: tell them to ask the staff.',
-  traveller:{with:who[S.who]||'not told',people:S.n,age:{m:'under 19',20:'20s-30s',40:'40s-50s',60:'60 or over'}[S.age]||'unknown',wantsArea:area78()==='all'?'anywhere':en(area78()),staysIn:S.lodge?`${S.lodge.en||S.lodge.ko}, ${en(S.stay)}`:en(S.stay)},
+  traveller:{...(profile80==='yes'?{interests:S.likes,shortWalks:!!S.trip.less93}:{}),with:who[S.who]||'not told',people:S.n,age:{m:'under 19',20:'20s-30s',40:'40s-50s',60:'60 or over'}[S.age]||'unknown',wantsArea:area78()==='all'?'anywhere':en(area78()),staysIn:S.lodge?`${S.lodge.en||S.lodge.ko}, ${en(S.stay)}`:en(S.stay)},
   mustBe:`${PV[dueNow().k][1]} at ${hm(dueNow().t)}`,tripStage:`day ${dayNo79(tripDate())} of ${tripDays79().length}${isIn79()?', lands '+hm(S.trip.at)+', check-in '+hm(S.trip.inT):''}${isOut79()?', check-out '+hm(r.checkout)+', flight '+hm(S.trip.dt)+', airport target '+hm(r.deadline):''}${r?.room&&!r.carry?', unconfirmed luggage storage at '+(r.airport?'airport':'accommodation')+', return by '+hm(r.until):''}${isIn79()&&S.trip.bag==='carry'||isOut79()&&S.trip.bag2==='carry'?', carrying luggage: no hills, long walks or sea':''}`,
   myPlan:L.filter(s=>!s.due).map(s=>`${hm(s.t)}-${hm(s.e)} ${s.q?PL[s.q.i][0][1]:plain(s.name)}`),
   placeColumns:'id|name|kind|what|area|minutes there|first free start|effort 0-2|won per person',prices:'a question mark means the shop has not linked its price yet; say so',hours:'not known unless stated, tell them to check before going',
@@ -4231,10 +4240,10 @@ function scaleText(){
  }};
  for(const sheet of document.styleSheets)try{if(!sheet.href||new URL(sheet.href).origin===location.origin)walk(sheet.cssRules)}catch{}
 }
-function start(d){scaleText();try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(me)}catch{}try{
+function start(d){scaleText();try{setText(localStorage.getItem('pj-text'))}catch{}if(d&&d.ev)S={...S,...d};try{const me=JSON.parse(localStorage.getItem('pj-me'));if(me)readMe(old93(me))}catch{}try{
  const legacy=sessionStorage.getItem('pj-plan');if(legacy&&!localStorage.getItem('pj-plan'))localStorage.setItem('pj-plan',legacy);sessionStorage.removeItem('pj-plan')
  }catch{}
- S.trip??=trip79();const date=stored78().day;restoreDay78(openDays79().includes(date)?date:firstDay79());Object.assign(A,ACTS79);
+ S.trip??=trip79();if(S.trip.id93){S.cin=S.trip.a;S.nights=Math.max(1,Math.min(7,between79(S.trip.a,S.trip.d)))}const date=stored78().day;restoreDay78(openDays79().includes(date)?date:firstDay79());Object.assign(A,ACTS79);
  linkShops();nextIfLate79();PJBook.watch(answered);readSky();
  addEventListener('storage',e=>{if(e.key==='pj-plan'&&!pvOpen&&!$('ov')?.innerHTML){restoreDay78(tripDate());linkShops();draw()}});
  setInterval(()=>{if(!document.hidden&&entered78&&!S.chat&&!document.querySelector('.pj80-dialog[open]')&&!$('ov')?.innerHTML&&['home','my'].includes(S.tab)&&document.activeElement?.tagName!=='INPUT'){if(tripDate()<today78())selectDay78(firstDay79());draw()}},60000);
@@ -4286,7 +4295,7 @@ function start(d){scaleText();try{setText(localStorage.getItem('pj-text'))}catch
   if(e.target.id==='pv-taxi')return A.taxiX();
   const b=e.target.closest('button');if(!b)return;
   const x=b.dataset;if((x.set||x.put79||['saveTime','submit80','swapPlan'].includes(x.a))&&Date.now()<lock80)return;
-  if(click92(x)||coastClick91(x)||browse87(x,b)||localClick86(x,b)||click79(x))return;
+  if(act93(x,b)||click92(x)||coastClick91(x)||browse87(x,b)||localClick86(x,b)||click79(x))return;
   if(x.themeSet){
    document.documentElement.dataset.theme=x.themeSet;
    document.querySelectorAll('.pj-mark img,.org-logo').forEach(img=>img.src=wordmarkSrc());
@@ -4443,6 +4452,201 @@ document.addEventListener('input',e=>{
  const hits=v.trim()?places().filter(x=>placeMatches83(x.i,v)).slice(0,6):[];
  $('place83').innerHTML=hits.map(x=>`<button type="button" data-own83="${x.i}">${esc(p(x.n))}<small>${esc(RM[x.i]?.addr||areaName(PA[x.i]))}</small></button>`).join('')||(v.trim()?`<p class="sm">${say4('findNone')}</p>`:'')
 });
+// Per-trip controls. Only activate a new trip after the full snapshot is durable.
+const w93=k=>PJTrips93.word(k,S.lang);
+let form93,archive93=[];
+const edit93=(key,label,cls='',val='',attrs='')=>'<button type="button" class="'+cls+'" data-p93="'+key+'" data-val="'+esc(String(val))+'" '+attrs+'>'+label+'</button>';
+const info93=(label='')=>edit93('size','<span aria-hidden="true">Aa</span>'+label,'font93','','aria-label="'+w93('font')+'"');
+const alert93=()=>edit93('sos','<b aria-hidden="true">✚</b> '+w93('sos'),'sos93');
+function hot93(){
+ return '<div class="hot93">'+taxiLink(null,'cab93',ic('taxi')+say4('taxi'))+edit93('bus',ic('way')+w93('bus'),'bus93')+
+ '<button data-wifi92="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8Q12 -1 22 8M5 12Q12 5 19 12M8 16Q12 12 16 16M11 20H13"/></svg>'+w92('wifi')+'</button>'+alert93()+'</div>'
+}
+function help93(){
+ const el=document.createElement('dialog');el.className='em93';el.lang=L[S.lang];
+ el.innerHTML='<button class="ib" data-dismiss93 aria-label="'+t('close')+'">×</button><h2>'+w93('sos')+'</h2>'+callGrid(true)+'<p lang="ko">도움이 필요합니다. 신고를 도와주세요.</p>'+emergencyActions(false);
+ document.body.append(el);el.addEventListener('close',()=>el.remove(),{once:true});el.querySelector('[data-dismiss93]').onclick=()=>el.close();el.showModal()
+}
+function tripButtons93(){
+ if(backup83())return '';
+ return '<section class="tripbar93">'+edit93('new','＋ '+w93('newTrip'))+edit93('archive',ic('cal79')+w93('past'))+'</section>'
+}
+function home93(){
+ if(backup83())return hot93()+homeFocus92();
+ if(!S.trip.id93&&S.trip.auto&&!S.likes.length&&!S.lodge&&!S.plans.length&&!S.own.length&&!S.games.length&&!S.person&&!S.trip.flight90&&!direct87){
+  return '<div class="intro93"><h1>'+w93('when')+'</h1><p>'+w93('keep')+'</p>'+edit93('new',w93('newTrip'),'btn')+'<div>'+edit93('archive',w93('past'))+'<button data-tab="jeju">'+w92('explore')+'</button></div></div>'+hot93()
+ }
+ return hot93()+(S.trip.guess93?'<button type="button" class="hint93" data-a="tripInfo">'+w93('later')+' '+ic('forward')+'</button>':'')+homeFocus92()
+}
+function start93(prefs=[]){
+ form93={month:today78().slice(0,7),a:'',d:'',adults:1,kids:0,who:'',prefs:PJTrips93.clean(prefs),at:'',dt:''};dates93()
+}
+function panel93(html){
+ const old=$('ov')?.querySelector('.flow93')?.parentElement;
+ const scroll=old?.scrollTop||0;
+ over('<div class="flow93">'+html+'</div>');
+ const host=$('ov').querySelector('.flow93').parentElement;
+ if(old&&['.cal93','.opts93'].some(k=>host.querySelector(k)&&old.querySelector(k)))host.scrollTop=scroll
+}
+function dates93(){
+ const f=form93,ok=f.a&&f.d;
+ const count=k=>'<div class="step93"><span>'+w93(k)+'</span>'+[-1,0,1].map(v=>v?edit93(k,v===1?'+':'−','',v,'aria-label="'+w93(k)+(v===1?' +':' −')+'" '+(v<0?f[k]<=(k==='adults'?1:0)?'disabled':'':f.kids+f.adults>=10?'disabled':'')):'<b>'+f[k]+'</b>').join('')+'</div>';
+ panel93('<h2>'+w93('people')+'</h2><div class="period93">'+['a','d'].map(k=>edit93('restart',ux78(k==='a'?'arrD':'depD')+'<strong>'+(f[k]?md79(f[k])+' '+week79(f[k]):'—')+'</strong>','',k,'aria-pressed="'+(k===(f.a&&!f.d?'d':'a'))+'"')).join('')+'</div>'+
+ PJTrips93.calendar(f,S.lang,today78(),addDay79,between79,L[S.lang])+count('adults')+count('kids')+
+ '<div class="period93">'+[['at','arrT'],['dt','depT']].map(([k,name])=>'<label>'+ux78(name)+'<input type="time" data-clock93="'+k+'" value="'+f[k]+'"></label>').join('')+'</div>'+
+ '<small>'+w93('later')+'</small><p class="err93" role="alert"></p>'+edit93('style',say4('q_next'),'btn','',ok?'':'disabled'))
+}
+function choose93(){
+ const f=form93;
+ const pick=(k,s,selected,action)=>edit93(action,s,'',k,'aria-pressed="'+selected+'"');
+ panel93('<h2>'+w93('style')+'</h2><p>'+f.a+' – '+f.d+' · '+say4('ppl',{n:f.adults+f.kids})+'</p>'+
+ (f.adults>1&&!f.kids?'<div class="opts93">'+['m','c','f'].filter(k=>k!=='c'||f.adults===2).map(k=>pick(k,p(WHO[k]),k===f.who,'companion')).join('')+'</div>':'<b>'+p(WHO[f.kids?'k':'s'])+'</b>')+
+ '<h3>'+say4('q_like3')+'</h3><div class="opts93">'+['less',...LIKEKEYS].map(k=>pick(k,k==='less'?w93('less'):say4('L_'+k),f.prefs.includes(k),'pref')).join('')+'</div>'+
+ '<small>'+w93('keep')+'</small><p class="err93" role="alert"></p>'+edit93('finish',f.prefs.length?w93('apply'):w93('confirm'),'btn')+edit93('dates',w93('people'),'link93'))
+}
+function snapshot93(me=meNow(),days=dayBox80(),day=tripDate()){
+ const {trip,n,who,likes,lodge,stay,area,clock}=me;
+ if(!trip||!isDay79(trip.a)||!isDay79(trip.d))return null;
+ const plans=Object.values(days).some(v=>v?.plans?.length||v?.own?.length||v?.games?.length);
+ if(!trip.id93&&trip.auto&&!plans&&!lodge&&!likes?.length&&!trip.flight90&&!city86.visits().some(v=>v.day>=trip.a&&v.day<=trip.d))return null;
+ return {day,days,me:{trip:{...trip,id93:trip.id93||'legacy-'+trip.a,auto:''},n,who,likes,stay,area,clock,lodge}}
+}
+function all93(snap=snapshot93()){
+ const a=PJTrips93.list();
+ return snap?[snap,...a.filter(v=>v.me.trip.id93!==snap.me.trip.id93)]:a
+}
+function old93(me){
+ if(me?.trip?.d<today78()&&!me.trip.auto&&!backup83()){
+  const v=stored78(),snap=snapshot93(me,v.days||{[v.day||me.trip.a]:v},v.day);
+  if(snap&&PJBook.commit({'pj-trips93':all93(snap),'pj-plan':{days:{}},'pj-me':{...me,trip:trip79(),lodge:null,likes:[],who:'',n:1}}))return {...me,trip:trip79(),lodge:null,likes:[],who:'',n:1}
+ }
+ return me
+}
+function activate93(snap){
+ if(backup83()||!snap)return;
+ const {me,days}=snap,T=readTrip79(me.trip);if(T.id93!==me.trip.id93)return fail80('fail');
+ const date=snap.day>=today78()&&snap.day>=T.a&&snap.day<=T.d?snap.day:[today78(),T.a].sort().at(-1);
+ const list=all93().filter(v=>v.me.trip.id93!==T.id93);
+ const next={...meNow(),trip:T,n:me.n,who:WHO[me.who]?me.who:'',likes:PJTrips93.clean(me.likes).filter(k=>LIKEKEYS.includes(k)).slice(0,3),stay:AREA[me.stay]?me.stay:'aewol',lodge:me.lodge&&Array.isArray(me.lodge.xy)&&AREA[me.lodge.area]?me.lodge:null,area:AREA[me.area]?me.area:'all',clock:T.at,person:'',first:[],due:{k:'bed',t:1260}};
+ if(!PJBook.commit({'pj-trips93':list,'pj-plan':{day:date,days},'pj-me':next}))return fail80();
+ ++serial90;draft90=null;tryAfter90=0;miss90='';shut();
+ Object.assign(S,next,{tab:'home',cin:T.a,nights:Math.max(1,Math.min(7,between79(T.a,T.d))),ask:-1,mv:'',areas78:{},find:'',mode:'list',log:[],queue:[],push:null,unread:false,late79:'',mail:null,need:'',fd:0,ty:-1,mp:-1});
+ for(const k in sections92)delete sections92[k];choice92=0;mview={};form93=null;batch80=null;
+ restoreDay78(date);linkShops();draw(1);answered()
+}
+function create93(){
+ const f=form93;if(!f?.a||!f.d||between79(f.a,f.d)>13)return;
+ const n=f.adults+f.kids,who=f.kids?'k':n===1?'s':f.who;
+ const trip={...trip79(),id93:crypto.randomUUID(),kids93:f.kids,a:f.a,d:f.d,auto:'',less93:f.prefs.includes('less'),guess93:!f.at||!f.dt,guessA93:!f.at,guessD93:!f.dt};
+ if(f.at)trip.at=time80(f.at);if(f.dt)trip.dt=time80(f.dt);
+ activate93({me:{trip,n,who,likes:f.prefs.filter(k=>k!=='less'),lodge:null,stay:'aewol',area:'all',clock:trip.at},day:f.a,days:{}})
+}
+function history93(){
+ archive93=all93();
+ panel93('<h2>'+w93('device')+'</h2><small>'+w93('keep')+'</small>'+archive93.map(({me},i)=>edit93('read',(me.trip.id93===S.trip.id93?w93('saved')+' · ':'')+me.trip.a+' – '+me.trip.d+'<small>'+say4('ppl',{n:me.n})+'</small>','row93',i)).join('')+
+  (!archive93.length?'<p>'+w93('empty')+'</p>':'')+edit93('new',w93('newTrip'),'btn'))
+}
+function read93(i){
+ const snap=archive93[i],T=snap.me.trip;
+ const visits=city86.visits().filter(v=>v.day>=T.a&&v.day<=T.d&&PL[v.i]&&(v.trip93?v.trip93===T.id93:!!snap.days[v.day]?.plans?.some(q=>q.i===v.i)||T.id93.startsWith('legacy-')));
+ const dates=Object.entries(snap.days).sort(([a],[b])=>a.localeCompare(b)).filter(([day])=>day>=T.a&&day<=T.d);
+ const rows=a=>Array.isArray(a)?a:[];
+ const route=dates.map(([day,items])=>{
+  const stops=[
+   ...rows(items?.plans).filter(q=>Number.isInteger(q?.i)&&PL[q.i]&&Number.isInteger(q.at)).map(q=>[q.at,w86(q.i)+' '+bookTag(q)]),
+   ...rows(items?.own).filter(ownOk79).map(o=>[o.at,esc(o.n)]),
+   ...rows(items?.games).filter(k=>typeof k==='string'&&/^(?:j|\d+):\d+$/.test(k)).map(gameOf).filter(Boolean).map(m=>[m.t,m.title])
+  ];
+  return stops.sort((a,b)=>a[0]-b[0]).map(([at,n])=>'<p>'+md79(day)+' · '+hm(at)+'　'+n+'</p>').join('')
+ }).join('');
+ const tips=new Set();
+ for(const v of visits.filter(v=>v.review)){
+  if(/짧게|걷기 힘|too far|less walking|短く|少走|歩き疲|caminar menos|marcher moins/i.test(v.review))tips.add('less');
+  if(/만들|공방|craft|workshop|手作|手工|atelier|taller|thủ công|งานฝีมือ/i.test(v.review))tips.add('make')
+ }
+ for(const v of visits.filter(v=>v.review&&RM[v.i]))for(const k of LIKEKEYS)if(LIKE[k](v.i))tips.add(k);
+ if(T.less93)tips.add('less');for(const k of PJTrips93.clean(snap.me.likes))tips.add(k);
+ snap.tips=[...tips];
+ panel93('<h2>'+T.a+' – '+T.d+'</h2>'+route+
+ visits.map(v=>'<article><b>'+w86(v.i)+'</b><p>'+esc(v.review||u86('visited'))+'</p></article>').join('')+
+ (snap.tips.length?'<p>'+w93('question')+'</p><div class="opts93">'+snap.tips.map(k=>edit93('select',k==='less'?w93('less'):say4('L_'+k),'',k,'aria-pressed="false"')).join('')+'</div>':'')+
+ edit93('reuse',snap.tips.length?w93('use'):w93('newTrip'),'btn',i)+(T.d>=today78()?edit93('reactivate',w93('reopen'),'link93',i):'')+edit93('archive',w93('past'),'link93'))
+}
+function bag93(r){
+ if(!r||!r.key||r.carry)return '';
+ const possible=Number.isInteger(S.trip.pickup93),spot=r.airport?airSpot79():S.lodge?staySpot():null;
+ return '<div class="cut93"><b>'+w93('pickup')+' · '+(r.room?hm(Math.max(0,r.until)):w93('conflict'))+'</b>'+
+ (spot?'<p>'+esc(spot.ko)+' · '+outside89(directions92(spot),say4('dir'))+'</p>':'')+
+ '<label>'+w93('deadline')+'<input type="time" aria-label="'+w93('cutoff')+'" data-cutoff93 value="'+(possible?hm(S.trip.pickup93):'')+'"></label>'+
+ '<small>'+(possible?hm(S.trip.pickup93)+' · '+(r.room?w93('pickup')+' '+hm(r.until):ux78('short84')):w93('check'))+'</small><button type="button" data-a="services80">'+w80('services')+' '+ic('forward')+'</button></div>'
+}
+const status93=q=>{
+ const b=booking(q);if(!b)return '';
+ const addr=RM[q.i]?.addr,ask=reqKeys86(q.i).includes(b.request86)?b.request86:'';
+ return '<div class="state93"><b>'+bookTag(q)+' '+hm(q.at)+'</b>'+
+ (b.st==='ok'?'<p>'+w93('before')+' '+hm(Math.max(0,q.at-10))+' · '+w86(q.i)+'</p>':'')+
+ (addr?'<p lang="ko">'+esc(addr)+'</p>':'')+
+ (ask?'<p>'+w93('sent')+'<br>'+u86(ask)+'</p>':'')+'</div>'
+};
+function requests93(){
+ const rows=PJBook.all().filter(b=>b.guest===PJBook.guestId()&&b.st!=='cancel'&&b.d>=S.trip.a&&b.d<=S.trip.d&&(!b.trip93||b.trip93===S.trip.id93));
+ return '<h2>'+w93('mark')+'</h2>'+(rows.length?rows.map(b=>'<article>'+b.d+' · '+w86(b.i)+status93({i:b.i,b:b.id,at:b.at})+'</article>').join(''):'<p>'+w93('demo')+'</p>')
+}
+function act93(x,b){
+ if(!x.p93)return false;
+ const f=form93,k=x.p93,v=x.val;
+ if(k==='size'){
+  if(S.ask>=0){const next=({'':'big',big:'max',max:''})[document.documentElement.dataset.text||''];setText(next);try{localStorage.setItem('pj-text',next)}catch{}}
+  else panel93('<h2>'+w93('font')+'</h2><div class="opts93">'+['','big','max'].map((k,i)=>'<button type="button" data-text="'+k+'" aria-pressed="'+((document.documentElement.dataset.text||'')===k)+'">'+w93('size'+i)+'</button>').join('')+'</div>')
+ }else if(k==='sos')help93();
+ else if(k==='bus')panel93('<h2>'+w93('bus')+'</h2><jeju-transit lang="'+L[S.lang]+'"></jeju-transit>');
+ else if(k==='status'){if(pvOpen)closePlace(true);panel93(requests93())}
+ else if(k==='archive')history93();
+ else if(k==='read')read93(+v);
+ else if(k==='select'){
+  const on=b.getAttribute('aria-pressed')!=='true';
+  if(on&&$('ov').querySelectorAll('[data-p93=select][aria-pressed=true]').length>=3)showToast(say4('q_like3'));
+  else b.setAttribute('aria-pressed',String(on))
+ }
+ else if(k==='reuse')start93([...$('ov').querySelectorAll('[data-p93="select"][aria-pressed=true]')].map(el=>el.dataset.val));
+ else if(k==='reactivate')activate93(archive93[+v]);
+ else if(k==='new')start93();
+ else if(!f)return true;
+ else if(k==='style'){
+  if((f.dt&&time80(f.dt)<360)||(f.a===f.d&&(time80(f.at||'11:00')+20>=time80(f.dt||'19:00')-PAD.flight))){$('ov').querySelector('.err93').textContent=w93('invalid');return true}
+  choose93()
+ }else if(k==='finish')create93();
+ else if(k==='pref'||k==='companion'){
+  if(k==='companion')f.who=v;
+  else if(f.prefs.includes(v))f.prefs=f.prefs.filter(n=>n!==v);
+  else if(f.prefs.length>=3){showToast(say4('q_like3'));return true}
+  else f.prefs.push(v);
+  choose93();$('ov').querySelector('[data-val="'+v+'"]')?.focus({preventScroll:true})
+ }else{
+  if(k==='day'){
+   if(!f.a||f.d||v<f.a||between79(f.a,v)>13){f.a=v;f.d=''}else f.d=v
+  }else if(k==='prev')f.month=addDay79(f.month+'-01',-1).slice(0,7);
+  else if(k==='next')f.month=addDay79(f.month+'-01',32).slice(0,7);
+  else if(k==='restart'){if(v==='a')f.a='';f.d=''}
+  else if(k==='adults'||k==='kids'){f[k]+=+v;f.who=''}
+  dates93()
+ }
+ return true
+}
+document.addEventListener('input',e=>{const k=e.target.dataset.clock93;if(form93&&['at','dt'].includes(k))form93[k]=e.target.value});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.matches('[data-cutoff93]')){
+  const old=S.trip;S.trip={...old,pickup93:el.value?time80(el.value):null};
+  if(!rememberPlan()){S.trip=old;return fail80()}
+  choice92=0;placeMemo.key='';draw()
+ }
+ if(el.id?.startsWith('request86-')){
+  const line=el.closest('label')?.querySelector('.reqko93');
+  if(line)line.textContent=el.value&&S.lang?city86.say(0,el.value):''
+ }
+});
+
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
 
