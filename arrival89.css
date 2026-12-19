@@ -96,3 +96,13 @@
 #root#root.web .overMid89{white-space:normal;display:inline-flex;flex-direction:column;letter-spacing:-.025em;min-width:0;max-width:6ch}
 #root#root.web .overMid89 small{font-size:11px;font-weight:650;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 #root#root.web :is(.guide89,.land89,.leg89,.motel89) time.overMid89 small{margin:0;color:inherit}
+
+/* Keep the departure and the primary directions above the phone dock on short displays. */
+@media(max-height:610px) and (max-width:380px){
+ #root#root.web .feature.ai-hero:has(.land89){--scene:clamp(74px,14dvh,86px);--plan-pad:13px}
+ #root#root.web .ai-hero .feature-copy:has(.land89){padding-top:10px}
+ #root#root.web .ai-hero .leg89{padding:8px 10px 0}
+ #root#root.web .ai-hero .leg89 button.to89{padding-block:6px}
+ #root#root.web .ai-hero .how89{gap:0 7px}
+ #root#root.web .ai-hero .leg89 .gate89{margin-bottom:4px}
+}

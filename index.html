@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="89-arrival"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="89-arrival.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,16 +277,16 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=89-arrival">
+<link rel="stylesheet" href="./shape.css?v=89-arrival.1">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./opening.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=89-arrival">
+<link rel="stylesheet" href="./journey79.css?v=89-arrival.1">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=89-arrival">
-<link rel="stylesheet" href="./ux83.css?v=89-arrival">
-<link rel="stylesheet" href="./arrival89.css?v=89-arrival">
+<link rel="stylesheet" href="./local86.css?v=89-arrival.1">
+<link rel="stylesheet" href="./ux83.css?v=89-arrival.1">
+<link rel="stylesheet" href="./arrival89.css?v=89-arrival.1">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -364,14 +364,14 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=89-arrival"></script>
-<script src="./arrival89.js?v=89-arrival"></script>
+<script src="./words79.js?v=89-arrival.1"></script>
+<script src="./arrival89.js?v=89-arrival.1"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=89-arrival"></script>
-<script src="./device.js?v=89-arrival"></script>
+<script src="./local86.js?v=89-arrival.1"></script>
+<script src="./device.js?v=89-arrival.1"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -1990,7 +1990,10 @@ const ownStops79=()=>(S.own||[]).map(o=>({t:o.at,e:o.at+o.len,pad:0,spot:ownSpot
 const flight89=PJArrival89,readyAt89=()=>flight89.ready(S.trip);
 const at89=m=>m>=1440?ux78('nextDate89')+' '+hm(m%1440):hm(Math.max(0,m));
 const time89=m=>m>=1440?`<time class="overMid89"><small>${ux78('nextDate89')}</small>${hm(m%1440)}</time>`:`<time>${at89(m)}</time>`;
-const koreaDay89=()=>`${md79(S.trip.a)} (${week79(S.trip.a)}) · ${ux78('zone89')}`;
+function koreaDay89(short=false){
+ const day=new Intl.DateTimeFormat(L[S.lang],{month:'short',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(S.trip.a+'T00:00:00Z'));
+ return day+' · '+(short&&S.lang?'KST':ux78('zone89'))
+}
 const beforeHotel89=()=>isIn79()&&(oneDay79()?nowAt()<S.trip.dt:nowAt()<checkAt89()+20);
 const checkAt89=()=>Math.max(S.trip.inT,readyAt89()+ride(airSpot79().xy,staySpot().xy));
 const areaStay89=()=>S.lodge?lodgeName(S.lodge):ux78('areaStay89',areaName(S.stay));
@@ -2002,7 +2005,7 @@ const edit89=()=>`<button type="button" data-a="editAir89">${ux78('timeEdit89')}
 function head89(){
  const today=tripDate()===today78();
  return `<header class="plan81 land89">
-  <div class="date89"><span>${koreaDay89()}</span>${today?`<small>${ux78('demoClock',hm(clock79()))}</small>`:''}</div>
+  <div class="date89"><span>${koreaDay89(true)}</span>${today?`<small>${ux78('demo89',hm(clock79()))}</small>`:''}</div>
   <div class="eta89"><h1>${time89(S.trip.at)} <span>${ux78('landETA89')}</span></h1>${edit89()}</div>
   <p>${clockNote89()}</p>
  </header>`
