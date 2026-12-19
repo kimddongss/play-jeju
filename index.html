@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="92-easy.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="92-easy.2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,19 +277,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=92-easy.1">
+<link rel="stylesheet" href="./shape.css?v=92-easy.2">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=92-easy.1">
+<link rel="stylesheet" href="./journey79.css?v=92-easy.2">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=92-easy.1">
-<link rel="stylesheet" href="./ux83.css?v=92-easy.1">
+<link rel="stylesheet" href="./local86.css?v=92-easy.2">
+<link rel="stylesheet" href="./ux83.css?v=92-easy.2">
 
-<link rel="stylesheet" href="./arrival89.css?v=92-easy.1">
-<link rel="stylesheet" href="./village91.css?v=92-easy.1">
-<link rel="stylesheet" href="./arrival90.css?v=92-easy.1">
-<link rel="stylesheet" href="./easy92.css?v=92-easy.1">
+<link rel="stylesheet" href="./arrival89.css?v=92-easy.2">
+<link rel="stylesheet" href="./village91.css?v=92-easy.2">
+<link rel="stylesheet" href="./arrival90.css?v=92-easy.2">
+<link rel="stylesheet" href="./easy92.css?v=92-easy.2">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -366,19 +366,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=92-easy.1"></script>
-<script src="./arrival89.js?v=92-easy.1"></script>
-<script src="./words90.js?v=92-easy.1"></script>
-<script src="./words92.js?v=92-easy.1"></script>
-<script src="./island92.js?v=92-easy.1"></script>
-<script src="./village91.js?v=92-easy.1"></script>
-<script src="./arrival90.js?v=92-easy.1"></script>
+<script src="./words79.js?v=92-easy.2"></script>
+<script src="./arrival89.js?v=92-easy.2"></script>
+<script src="./words90.js?v=92-easy.2"></script>
+<script src="./words92.js?v=92-easy.2"></script>
+<script src="./island92.js?v=92-easy.2"></script>
+<script src="./village91.js?v=92-easy.2"></script>
+<script src="./arrival90.js?v=92-easy.2"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=92-easy.1"></script>
-<script src="./device.js?v=92-easy.1"></script>
+<script src="./local86.js?v=92-easy.2"></script>
+<script src="./device.js?v=92-easy.2"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -1650,7 +1650,7 @@ const trail92=()=>fold92(u86('trail'),entry91('my')+trail86(),'sch');
 function discover92(tab,H){
  const more=entry91(tab)+entry86(tab);
  if(tab==='stay')return fold92(w92('stays'),stayGuide87(H)+more,'local92');
- if(tab==='food')return `<div class="tools92"><button data-cam="0">${ic('cam')} ${w80('menu')}</button><button data-a="diet">${ic('ty3')} ${say4('s_diet')}</button></div>`+fold92(u86('taste87'),more,'local92');
+ if(tab==='food')return fold92(u86('taste87'),more,'local92');
  return fold92(w92('local'),`<div class="tools92"><button data-coast91="jeju">${ic('ty5')} ${w92('sea')}</button><button data-events92="list">${ic('cal79')} ${w92('events')}</button></div>`+cards87(tab)+`<button class="explore87" data-local86="jeju">${u86('area')} ${forward87()}</button><button class="explore87" data-tab="game">${say4('events')} ${forward87()}</button>`,'local92')
 }
 let choice92=0,routeKey92='';
@@ -1703,10 +1703,14 @@ function course92(land,m){
  const first=route?strip89(route,set):'',map=mapBtn90(geoList90(route,set));
  if(!set.length)return first?first+map:`<div class="empty92"><p>${m.r?ux78('noCourse84'):empty78()}</p>${mainBtn92('data-tab="my"',ux78('mySched'))}</div>`;
  const total=cost(set),price=total==null?'':money(total);
+ const actions=`<div class="go92">${setBtn(set)}${map}</div>`;
+ // On arrival pair actions with the airport leg, ahead of the longer timeline.
+ const before=land&&!!first;
  return first+`<section class="course92"><div class="title92"><h2>${say4('plan')}</h2>${plans.length>1?`<button data-choice92="next">${w92('other')} ${choice92+1}/${plans.length} ${ic('chevron')}</button>`:''}</div>
+  ${before?courseWarning81(set)+actions:''}
   ${courseRows78(set,route)}
-  <div class="plan-notes81">${courseWarning81(set)}<div class="cost78">${price?esc(price)+' · ':''}${say4('photoNote')}</div></div>
-  <div class="go92">${setBtn(set)}${map}</div>
+  <div class="plan-notes81">${before?'':courseWarning81(set)}<div class="cost78">${price?esc(price)+' · ':''}${say4('photoNote')}</div></div>
+  ${before?'':actions}
  </section>`
 }
 function homeFocus92(){
@@ -2157,11 +2161,11 @@ function placeList(){
  return `<div class="full places83"><div class="jh"><div><h2 class="sr">${say4(food?'food':'acts')}</h2><p class="sm">${due} <button type="button" class="txt" data-a="due">${say4('change2')}</button></p></div></div>
   <div class="filters"><label class="find">${ic('find')}<span class="sr">${say4('find')}</span><input type="search" id="find" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="${say4('find')}" value="${esc(S.find||'')}"></label>
   <details class="filter83" ${S.exp83===S.tab?'open':''}><summary aria-label="${esc(u83('filters')+' · '+filterLabels83(food))}"><span>${u83('filters')}</span><span>${u83('filter')}</span><b>${filterLabels83(food)}</b></summary>
-  <div class="chips roll" role="group" aria-label="${say4('sitT')}">${food?chip('data-a="diet"',hasNo(),hasNo()?say4('dietOn',{n:noNames()}):say4('s_diet'),ic('ty3'))+chip('data-cam="0"',false,w80('menu'),ic('cam')):Object.keys(NEEDS).map(k=>chip(`data-need="${k}"`,S.need===k,say4('s_'+k),ic({in:'wxrain',photo:'cam',kid:'kid',easy:'seat'}[k]))).join('')}</div>
+  ${food?'':`<div class="chips roll" role="group" aria-label="${say4('sitT')}">${Object.keys(NEEDS).map(k=>chip(`data-need="${k}"`,S.need===k,say4('s_'+k),ic({in:'wxrain',photo:'cam',kid:'kid',easy:'seat'}[k]))).join('')}</div>`}
   <div class="chips roll">${food?FOODS.map(([k],i)=>chip(`data-fd="${i}"`,(S.fd||0)===i,k==='all'?t('all'):say4('fd'+k))).join(''):[-1,5,4,1,0,2].map(i=>chip(`data-ty2="${i}"`,S.ty===i,t(i<0?'all':'ty'+i),i<0?'':ic('ty'+i))).join('')}</div><button class="txt" type="button" data-a="reset83">${u83('reset')}</button></details>
   <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span>${picker87('areaSelect87',areas(),area78())}</label>${modeSeg()}</div></div>
-  <div id="found">${foundList()}</div>
-  ${food?'':`<section class="ev-strip"><h2>${say4('events')}</h2><div>${[['join','beach-volleyball'],['watch','lacrosse-day']].map(([k,img])=>`<button type="button" data-evs="${k}">${art(img)}<b>${say4(k)}</b></button>`).join('')}</div></section>`}</div>`
+  ${food?`<div class="tools92"><button type="button" data-cam="0">${ic('cam')} ${w80('menu')}</button><button type="button" data-a="diet" aria-pressed="${hasNo()}">${ic('ty3')} ${hasNo()?say4('dietOn',{n:noNames()}):say4('s_diet')}</button></div>`:''}
+  <div id="found">${foundList()}</div></div>`
 }
 // Fixed examples in the 2026 catalogue must not roll forward each year.
 function event80(m,T=S.trip,day){

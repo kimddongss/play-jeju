@@ -104,7 +104,6 @@ html[data-text] #root#root.web #body:not(.help){padding-bottom:calc(134px + env(
 #root#root.web .sheet>div:has(>.eventName92)::before{display:none}
 #root#root.web .sheet>div:has(>.eventName92){grid-auto-rows:max-content;overflow-y:auto}
 #root#root.web .next92 h1>button span{min-width:0;white-space:normal;line-height:1.35;overflow-wrap:anywhere}
-#root#root.web .web-list .own79 button{min-width:0}
 @media(max-height:730px) and (max-width:700px){
  #root#root.web .feature.day-hero.ai-hero .feature-copy{gap:6px;padding-block:12px}
  #root#root.web .ai-hero .course92 .course78 li{min-height:42px}
@@ -119,3 +118,6 @@ html[data-text] #root#root.web #body:not(.help){padding-bottom:calc(134px + env(
  #root#root.web .feature-copy .course92 .go92{margin-top:4px}
  #root#root.web .feature-copy .course92 .go92>*{min-height:44px;padding-block:9px}
 }
+#root#root.web .feature-copy .course92 .go92:has(+.course78){margin:3px 0 10px}
+#root#root.web .feature-copy .course92>.waves78{display:block;font-size:13px;line-height:1.45;color:#93440a;margin:1px 0 5px}
+#root#root.web .tools92>button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--link)}
