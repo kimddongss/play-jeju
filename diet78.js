@@ -1,6 +1,10 @@
 // Only the guest's turns count. Never derive dietary restrictions from an assistant reply.
 const PJFood=(()=>{
  const foods={
+ shrimp:/새우|shrimp|prawns?|กุ้ง|エビ|えび|海老|虾|蝦|tôm|gambas?|camar[oó]n|crevettes?/giu,
+ crust:/갑각류|게살|랍스터|crustac|ปู|甲殻|甲壳|甲殼|giáp xác/giu,
+ peanut:/땅콩|peanuts?|ถั่วลิสง|ピーナッツ|落花生|花生|đậu phộng|cacahu[eè]te|maní|arachide/giu,
+ wheat:/밀가루|밀\s*알레르|wheat|gluten|ข้าวสาลี|小麦|小麥|lúa mì|trigo|blé/giu,
  pork:/흑?돼지(?:고기)?|돈육|돈[까가]스|삼겹살|베이컨|pork|bacon|\bham\b|หมู|สุกร|豚(?:肉)?|ブタ|ポーク|猪肉?|豬肉?|thịt (?:heo|lợn)|\bheo\b|cerdo|puerco|porc\b/giu,
  beef:/소고기|쇠고기|한우|beef|เนื้อวัว|牛肉|ビーフ|thịt bò|ternera|carne de res|b[oœ]e?uf/giu,
  sea:/해산물|해물|생선|새우|갑각류|조개|오징어|어패류|게살|sea\s?food|shellfish|shrimp|prawn|gambas?|camar[oó]n(?:es)?|fish\b|crab\b|อาหารทะเล|กุ้ง|ปลา|魚介類?|海産物|海鲜|海鮮|海產|エビ|えび|海老|蝦|虾|魚|鱼|hải sản|tôm|mariscos?|pescado|crevettes?|poisson|fruits de mer/giu,
@@ -62,5 +66,17 @@ function urgent78(x,allergic=false){
  /(?:cuesta|puedo|dificultad|difícil|problemas).{0,12}respirar|falta el aire|garganta.{0,15}(?:hinch|cierr|inflam)|(?:hinch|inflam).{0,16}garganta|ahog|ca[ií].{0,9}agua|(?:dolor|duele).{0,12}pecho|inconsciente|sin (?:sentido|conocimiento)|perdi.{0,6}con[sc]c?iencia|desmay|herid|sangr/i,
  /(?:mal|difficult|pas|plus|peine|arrive).{0,16}respirer|essouffl|respir[ea].{0,8}(?:pas|plus|mal)|gorge.{0,14}(?:gonfl|enfl|serr|ferme)|gonflement.{0,12}gorge|noie|noyade|tomb.{0,12}eau|(?:douleur|mal).{0,16}(?:poitrine|thorax)|douleur thoracique|inconscient|perdu connaissance|blessé|saign|évanoui/i
  ];
- return acute.some(re=>re.test(x))||(allergic||PJFood.allergy.test(x))&&/두드러기|hives|urticaria|ลมพิษ|蕁麻疹|じんましん|荨麻疹|mề đay|ronchas|urticaire/i.test(x)
+ x=String(x).normalize('NFKC').replace(/\s+/gu,' ');
+ const danger=[
+ /심장\s*(마비|발작|정지)|심정지|심근경색|경련|발작|아나필락|죽고\s*싶|죽을\s*거|자살|자해|목숨을\s*끊|(?:입술|혀|얼굴).{0,9}(부[었어기풀]|붓|부음)|부은\s*입술|두드러기/,
+ /heart attack|cardiac arrest|seizure|convuls|suicid|self[- ]?harm|kill myself|want to die|end my life|(?:lips?|tongue|face).{0,16}(?:swell|swoll|puff)|(?:swell|swoll|puff).{0,16}(?:lip|tongue|face)|\bhives\b|urticaria/i,
+ /หัวใจ(?:วาย|หยุดเต้น)|กล้ามเนื้อหัวใจ|ชัก|เกร็ง|อยากตาย|ฆ่าตัวตาย|ทำร้ายตัวเอง|(?:ปาก|ลิ้น|หน้า).{0,5}บวม|ลมพิษ|แพ้รุนแรง/,
+ /心臓発作|心筋梗塞|心停止|けいれん|痙攣|発作|死にたい|自殺|自傷|(?:唇|くちびる|舌|顔).{0,6}(?:腫|はれ)|じんましん|蕁麻疹|アナフィラ/,
+ /心[脏臟]病?发作|心臟病?發作|心[脏臟]?[骤驟]停|心梗|抽搐|抽筋|癫痫|癲癇|想死|不想活|自[杀殺残殘]|(?:唇|嘴|舌|脸|臉).{0,5}[肿腫]|荨麻疹|[过過]敏性休克/,
+ /đau tim|ngừng tim|nhồi máu cơ tim|co giật|động kinh|muốn chết|tự tử|tự sát|sưng.{0,10}(môi|lưỡi|mặt)|(môi|lưỡi|mặt).{0,10}sưng|mề đay|phản vệ/i,
+ /infarto|ataque (?:al coraz[oó]n|card[ií]aco)|paro card|convulsi|epilep|quiero morir|matarme|quitarme la vida|(?:labios?|lengua|cara).{0,14}(hinch|inflam)|(?:hinch|inflam).{0,16}(labios?|lengua|cara)|ronchas|anafil/i,
+ /crise cardiaque|arrêt cardiaque|infarctus|épilep|veux mourir|me tuer|mettre fin à mes jours|(?:lèvres?|langue|visage).{0,15}(gonfl|enfl)|(?:gonfl|enfl).{0,15}(lèvres?|langue|visage)|urticaire|anaphyla/i
+ ];
+ return acute.concat(danger).some(re=>re.test(x))||
+  (allergic||PJFood.allergy.test(x))&&/부기|부어|부었|부음|붓|구토|토했|토하|swell|swoll|vomit|throwing up|บวม|อาเจียน|腫|はれ|吐|肿|sưng|nôn|hinch|vómit|gonfl|enfl/i.test(x)
 }

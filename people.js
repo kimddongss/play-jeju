@@ -1,7 +1,7 @@
 // Who is travelling: one set of answers fills the whole app. The six visit types are ready-made answers.
 // Order of every list of words: ko en th ja zh-Hans zh-Hant vi es fr.
 WHO.k=['어린아이 동반','With children','มากับเด็ก','小さな子ども連れ','带小孩','帶小孩','Đi cùng trẻ nhỏ','Con niños','Avec des enfants'];
-const NOKEYS=['pork','beef','sea','meat','egg','alc','nut'],LIKEKEYS=['sea','walk','make','ride','show','cafe','photo'];
+const NOKEYS=['pork','beef','sea','meat','egg','alc','nut','shrimp','crust','peanut','wheat'],LIKEKEYS=['sea','walk','make','ride','show','cafe','photo'];
 const NOSET={pa:['pork','alc'],veg:['meat'],vegan:['meat','egg']};
 // first: the course Harubang opens with. Every place is one of the 900 real ones.
 const PEOPLE=[
@@ -28,6 +28,10 @@ const PEOPLETEXT={
  N_egg:['달걀과 우유','Eggs and milk','ไข่และนม','卵と乳製品','鸡蛋和牛奶','雞蛋和牛奶','Trứng và sữa','Huevo y leche','Œufs et lait'],
  N_alc:['술','Alcohol','แอลกอฮอล์','お酒','酒精','酒精','Rượu bia','Alcohol','Alcool'],
  N_nut:['견과류','Nuts','ถั่ว','ナッツ','坚果','堅果','Các loại hạt','Frutos secos','Fruits à coque'],
+ N_shrimp:['새우','Shrimp','กุ้ง','エビ','虾','蝦','Tôm','Camarones','Crevettes'],
+ N_crust:['갑각류','Crustaceans','สัตว์น้ำเปลือกแข็ง','甲殻類','甲壳类','甲殼類','Giáp xác','Crustáceos','Crustacés'],
+ N_peanut:['땅콩','Peanuts','ถั่วลิสง','ピーナッツ','花生','花生','Đậu phộng','Cacahuetes','Arachides'],
+ N_wheat:['밀','Wheat','ข้าวสาลี','小麦','小麦','小麥','Lúa mì','Trigo','Blé'],
  P_none:['없어요','None','ไม่มี','なし','无','無','Không có','Ninguno','Aucun'],
  P_pa:['돼지고기와 술 제외','No pork or alcohol','ไม่กินหมูและไม่ดื่ม','豚肉とお酒なし','不吃猪肉不喝酒','不吃豬肉不喝酒','Không heo, không rượu','Sin cerdo ni alcohol','Sans porc ni alcool'],
  P_veg:['채식','Vegetarian','มังสวิรัติ','ベジタリアン','素食','素食','Ăn chay','Vegetariano','Végétarien'],

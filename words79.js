@@ -47,7 +47,7 @@ Object.assign(JEJUTEXT,{
  putAt:['{0}에 넣기','Add at {0}','เพิ่ม {0}','{0}に入れる','{0}加入','{0}加入','Thêm lúc {0}','Añadir a las {0}','Ajouter à {0}'],
  askAt:['{0} 예약 요청','Request {0}','ขอจอง {0}','{0} 予約依頼','申请{0}预约','申請{0}預約','Yêu cầu {0}','Solicitar {0}','Demander {0}'],
  self:['직접 추가','Add my own','เพิ่มเอง','自分で追加','自己添加','自己新增','Tự thêm','Añadir algo mío','Ajouter moi-même'],
- selfS:['약속, 휴식, 이미 예약한 곳','Meeting, rest, existing booking','นัดหมาย พักผ่อน หรือที่จองไว้แล้ว','約束、休憩、予約済みの場所','约会、休息、已预约的地方','約會、休息、已預約的地方','Cuộc hẹn, nghỉ ngơi, nơi đã đặt','Cita, descanso o reserva ya hecha','Rendez-vous, repos, réservation déjà faite'],
+ selfS:['약속, 휴식, 이미 예약한 곳','Meeting, rest, existing booking','นัดหมาย พักผ่อน หรือที่จองไว้แล้ว','約束、休憩、予約済みの場所','安排、休息、已预约的地方','安排、休息、已預約的地方','Cuộc hẹn, nghỉ ngơi, nơi đã đặt','Cita, descanso o reserva ya hecha','Rendez-vous, repos, réservation déjà faite'],
  selfTag:['직접 추가한 일정','Added by me','เพิ่มเอง','自分で追加した予定','自己添加的行程','自己新增的行程','Tự thêm','Añadido por mí','Ajouté par moi'],
  ownName:['이름','Name','ชื่อ','名前','名称','名稱','Tên','Nombre','Nom'],
  ownPh:['예: 친구와 저녁','e.g. Dinner with a friend','เช่น มื้อเย็นกับเพื่อน','例: 友だちと夕食','例如：和朋友吃晚饭','例如：和朋友吃晚餐','VD: Ăn tối với bạn','Ej.: cena con un amigo','Ex. : dîner avec un ami'],

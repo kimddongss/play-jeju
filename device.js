@@ -17,7 +17,7 @@
   window.pjDevice = true;
   const base = new URL('.', document.currentScript.src);
   // Older cached documents can request this script before gaining data-release.
-  const release = document.documentElement.dataset.release || '79-trip';
+  const release = document.documentElement.dataset.release || '80-care';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('device.css?v='+release+'&rev=handset2', base);
@@ -214,8 +214,8 @@ function mountScubaMascot() {
     // Switch the pair together. If either download fails, keep the original scene.
     if (!scubaScene) {
       const diver = new Image(), ocean = new Image();
-      diver.src = './assets/identity/haru-travel-scuba.webp?v=79-trip';
-      ocean.src = './assets/identity/haru-coast-scuba.webp?v=79-trip';
+      diver.src = './assets/identity/haru-travel-scuba.webp?v=80-care';
+      ocean.src = './assets/identity/haru-coast-scuba.webp?v=80-care';
       scubaScene = Promise.all([diver.decode(), ocean.decode()])
         .then(() => ({diver, ocean})).catch(() => { scubaScene = null; return null; });
     }

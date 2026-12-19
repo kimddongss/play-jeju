@@ -1,0 +1,38 @@
+/* PLAY JEJU · traveller tools, reservation review and accessible time columns */
+#root#root .pj80-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+#root#root .pj80-tools button{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 9px;min-height:48px;min-width:0;border:1px solid #7991a431;border-radius:16px;background:#7494ae0c;color:inherit;font:inherit;font-size:.92em;font-weight:700;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+.pj80-tools svg,.pj80-file svg{height:21px;width:21px;flex:none;color:#2384b8}
+:is(#root,.pj80-dialog) .pj80-sheet{display:flex;flex-direction:column;gap:14px;padding-bottom:8px;min-width:0;overflow-wrap:anywhere}
+:is(#root,.pj80-dialog) .pj80-sheet :is(h2,h3,p){margin:0}
+:is(#root,.pj80-dialog) .pj80-sheet h3{font-size:1em;font-weight:750}
+:is(#root,.pj80-dialog) .pj80-sheet article{border-top:1px solid #8098ac42;padding:14px 0 0;display:grid;gap:6px;font-size:15px;line-height:1.5}
+:is(#root,.pj80-dialog) .pj80-sheet article small{display:block;color:inherit;opacity:.78}
+:is(#root,.pj80-dialog) .pj80-sheet article a{color:#1370ad;text-decoration:underline}
+:is(#root,.pj80-dialog) .pj80-sheet label{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between;font-weight:600;min-height:44px}
+:is(#root,.pj80-dialog) .pj80-sheet label>span{min-width:0;flex:1 1 7em}
+:is(#root,.pj80-dialog) .pj80-sheet :is(select,input:not([type=checkbox])){min-width:0;height:44px;max-width:100%;border-radius:12px;border:1px solid #8296a866;font:inherit;padding:6px 10px;background:transparent;color:inherit}
+:is(#root,.pj80-dialog) .pj80-sheet input[type=checkbox]{height:22px;width:22px}
+:is(#root,.pj80-dialog) .pj80-sheet label.pj80-file{position:relative;cursor:pointer;justify-content:center;border:1px dashed #5790a9;border-radius:14px;padding:12px;overflow:hidden}
+:is(#root,.pj80-dialog) .pj80-sheet .pj80-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#root .pj80-file:focus-within{outline:2px solid #2189ab}
+#pj-preview80{width:100%;border-radius:14px;max-height:200px;object-fit:contain}
+#root .pj80-note,.pj80-error,#root .pj80-alert{font-size:.92em;line-height:1.5;border-radius:12px;padding:11px 13px;background:#5689af16;white-space:pre-line;overflow-wrap:anywhere}
+#root .pj80-alert,.pj80-error{background:#ffeddc;color:#922e12}
+#root .pv-foot .pj80-note,#root .pv-foot .pj80-error{grid-column:1/-1;margin:0;font-size:13px}
+:is(#root,.pj80-dialog) .pj80-sheet .btn{min-height:46px;white-space:normal;height:auto}
+:is(#root,.pj80-dialog) .pj80-sheet .pj80-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+:is(#root,.pj80-dialog) .pj80-sheet .pj80-row select{flex:1 1 100%}
+#root#root .line79 li,#root#root .line li,html[data-text] #root#root .line79 li{--clock-col:max(58px,5.1ch,3.35em);grid-template-columns:var(--clock-col) minmax(0,1fr);column-gap:24px}
+#root#root .line79 li::before,#root#root .line79 li::after,html[data-text] #root#root .line79 li::before,html[data-text] #root#root .line79 li::after{left:calc(var(--clock-col) + 12px)}
+#root#root :is(time,.time79 select,.line79 time,.ev>b:first-child,.pick-quick button){white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;font-variant-numeric:tabular-nums;min-width:max-content}
+#opening>i{left:14px;right:auto;max-width:60%}
+#opening>.pj80-close{position:absolute;right:14px;top:max(12px,calc(env(safe-area-inset-top) + 6px));display:flex;align-items:center;min-height:44px;padding:0 15px;background:#081525bd;color:white;border-radius:24px;font-size:14px}
+@media(max-width:700px){#root#root .pj80-tools{margin:10px 16px}#root#root .pj80-tools button{font-size:14px}}
+@media(max-width:340px){#root#root .pj80-tools{grid-template-columns:1fr}}
+html[data-theme=dark] :is(#root,.pj80-dialog) .pj80-sheet article a{color:#87cbff}
+
+.pj80-dialog{position:fixed;inset:0;margin:auto;width:min(92vw,440px);max-height:84dvh;overflow:auto;border:0;border-radius:24px;background:var(--paper,#fff);color:var(--ink,#162631);font:inherit;padding:22px;box-shadow:0 6px 40px #13293e22}
+.pj80-dialog::backdrop{background:#14203177}
+.pj80-dialog button{padding:12px 15px;border-radius:14px;background:#116dba;color:white;font:inherit;border:0;cursor:pointer}
+.pj80-dialog button.o{background:#8899aa20;color:inherit}
+.pj80-dialog [role=alert]{color:#b74623}
