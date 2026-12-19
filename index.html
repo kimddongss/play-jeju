@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="86-local"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="86-local.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,15 +277,15 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=86-local">
+<link rel="stylesheet" href="./shape.css?v=86-local.1">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./opening.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=86-local">
+<link rel="stylesheet" href="./journey79.css?v=86-local.1">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=86-local">
-<link rel="stylesheet" href="./ux83.css?v=86-local">
+<link rel="stylesheet" href="./local86.css?v=86-local.1">
+<link rel="stylesheet" href="./ux83.css?v=86-local.1">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -363,17 +363,18 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=86-local"></script>
+<script src="./words79.js?v=86-local.1"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=86-local"></script>
-<script src="./device.js?v=86-local"></script>
+<script src="./local86.js?v=86-local.1"></script>
+<script src="./device.js?v=86-local.1"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
 const city86=PJLocal86,u86=k=>city86.say(S.lang,k),w86=i=>esc(p(PL[i][0]));
+const hostLabel86=(i,name)=>esc(city86.preset(i,'name',name,S.lang)||name);
 const kind86=i=>PT[i]!==3?'play':isCafe(i)?'cafe':'meal';
 const demo86=i=>real(i)?'':`<em class="demo86">${u86('demo')}</em>`;
 const viable86=(i,r)=>!!PL[i]&&!blocked78(i)&&!skipped(i)&&!skyBad(i)&&canEat(i)&&!RM[i]?.plain&&
@@ -443,7 +444,7 @@ function pairSheet86(i,at,where,kind=''){
  <p class="sm">${show.length?u86('match'):u86('empty')}</p>
  ${show.map(x=>`<article class="pairItem86">
  <button type="button" class="pairLink86" data-ref86="${x.i}">${placePhoto(x.i)}<span><small>${hm(x.at)}–${hm(x.at+dur(x.i))} · ${say4('car',{n:x.min})}</small><b>${w86(x.i)} ${demo86(x.i)}</b><small>${areaName(PA[x.i])} · ${u86(x.type)}</small>${sea78(x.i)}</span>${ic('forward')}</button>
- ${h?.to===x.i?`<small>${u86(city86.joint(i)?'joint':'by')} · ${esc(h.name)} ${h.ad?u86('ad'):''} ${demo86(i)}</small>`:''}
+ ${h?.to===x.i?`<small>${u86(city86.joint(i)?'joint':'by')} · ${hostLabel86(i,h.name)} ${h.ad?u86('ad'):''} ${demo86(i)}</small>`:''}
  ${setBtn(x.set,'btn o')}</article>`).join('')}</div>`);
 }
 function localList86(context){
@@ -477,7 +478,7 @@ function hostsSheet86(context){
  const ids=sampleHosts86(context),listing=ids.map(i=>{
   const p=city86.host(i),j=p.to,paired=j!=null&&viable86(j,isOut79()?route84(stops()):null),title=paired&&city86.joint(i)?u86('joint'):u86(PT[i]===3?'maker':'host');
   return `<article class="entry86"><small>${demo86(i)} ${title}${paired&&p.ad?' · '+u86('ad'):''}</small>
-  <button type="button" class="pairLink86" data-ref86="${i}">${p.photo?`<img src="${p.photo}" alt="">`:placePhoto(i)}<span><b>${w86(i)}</b><small>${esc(p.name)} · ${areaName(PA[i])}</small>${slot86(i)}</span>${ic('forward')}</button>
+  <button type="button" class="pairLink86" data-ref86="${i}">${p.photo?`<img src="${p.photo}" alt="">`:placePhoto(i)}<span><b>${w86(i)}</b><small>${hostLabel86(i,p.name)} · ${areaName(PA[i])}</small>${slot86(i)}</span>${ic('forward')}</button>
   ${paired?`<button class="go86" data-ref86="${j}">${u86('by')} · ${w86(j)} ${ic('forward')}</button>`:''}</article>`
  }).join('');
  over(`<div class="pairSheet86"><h2>${u86('learn')}</h2>${listing||`<p class="sm">${u86('empty')}</p>`}</div>`)
@@ -510,6 +511,8 @@ function localWords86(i,k){
  const raw=city86.host(i)?.[k];if(!raw)return '';
  const key=[i,k,S.lang,raw].join(':'),out=rendered86.get(key);
  if(!S.lang)return `<p>${esc(raw)}</p>`;
+ const preset=city86.preset(i,k,raw,S.lang);
+ if(preset)return `<div class="translate86">${translated86(preset,raw)}</div>`;
  return `<div class="translate86" data-words86="${i}|${k}">${out?translated86(out,raw):`<p lang="ko">${esc(raw)}</p><small>${u86('ai')}…</small>`}</div>`
 }
 const translated86=(s,orig)=>`<p>${esc(s)}</p><details><summary>${u86('ai')} · ${u86('original')}</summary><p lang="ko">${esc(orig)}</p></details>`;
@@ -530,15 +533,15 @@ async function translateHost86(i){
 function partner86(i){
  const h=city86.host(i),j=h?.to;
  if(j==null||!viable86(j,isOut79()?route84(stops()):null))return '';
- return `<div class="neighbor86"><small>${u86(city86.joint(i)?'joint':'by')} · ${esc(h.name)} ${demo86(i)} ${h.ad?u86('ad'):''}</small>
+ return `<div class="neighbor86"><small>${u86(city86.joint(i)?'joint':'by')} · ${hostLabel86(i,h.name)} ${demo86(i)} ${h.ad?u86('ad'):''}</small>
  ${localWords86(i,'why')}<button type="button" data-ref86="${j}" class="go86">${w86(j)} · ${say4('car',{n:ride(PXY[i],PXY[j])})}${ic('forward')}</button>${jointSet86(i,j)}</div>`
 }
 function placeLocal86(i){
  const h=city86.host(i),q=planOf(i),r=isOut79()?route84(stops()):null,base=q||start86(i,stops());
  const food=PT[i]===3,body=h?`<div class="host86">
- <div class="person86">${h.photo?`<img src="${h.photo}" alt="">`:''}<div><small>${u86(food?'maker':'host')} ${demo86(i)}</small><b>${esc(h.name)}${h.since?` · ${u86('since')} ${h.since}`:''}</b></div></div>
- ${localWords86(i,'about')}${h.langs.length?`<p>${u86('languages')} · ${h.langs.map(n=>LN[n]).join(' · ')}</p>`:''}
- ${slot86(i)}${['prep','ingredient','tip'].filter(k=>h[k]).map(k=>`<details><summary>${u86(k==='tip'?'guide':k)}</summary>${localWords86(i,k)}</details>`).join('')}
+ <div class="person86">${h.photo?`<img src="${h.photo}" alt="">`:''}<div><small>${u86(food?'maker':'host')} ${demo86(i)}</small><b>${hostLabel86(i,h.name)}${h.since?` · ${u86('since')} ${h.since}`:''}</b></div></div>
+ ${localWords86(i,'about')}${h.langs.length?`<p>${u86('languages')} · ${h.langs.map(n=>esc(city86.languageLabel(n,S.lang))).join(' · ')}</p>`:''}
+ ${slot86(i)}${['prep','ingredient','tip'].filter(k=>h[k]).map(k=>`<details><summary>${u86(k==='tip'?'guide':k==='ingredient'?'origin':k)}</summary>${localWords86(i,k)}</details>`).join('')}
  ${partner86(i)}</div>`:'';
  const available=!!base&&!blocked78(i)&&(!r||r.room&&base.at>=r.start&&base.at<r.until)&&!skyBad(i);
  const visit=city86.visits().find(v=>v.i===i&&v.day===tripDate());
