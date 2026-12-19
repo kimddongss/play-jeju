@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="90-flight.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="91-villages"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,18 +277,19 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=90-flight.1">
+<link rel="stylesheet" href="./shape.css?v=91-villages">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./opening.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=90-flight.1">
+<link rel="stylesheet" href="./journey79.css?v=91-villages">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=90-flight.1">
-<link rel="stylesheet" href="./ux83.css?v=90-flight.1">
+<link rel="stylesheet" href="./local86.css?v=91-villages">
+<link rel="stylesheet" href="./ux83.css?v=91-villages">
 
-<link rel="stylesheet" href="./arrival89.css?v=90-flight.1">
-<link rel="stylesheet" href="./arrival90.css?v=90-flight.1">
+<link rel="stylesheet" href="./arrival89.css?v=91-villages">
+<link rel="stylesheet" href="./village91.css?v=91-villages">
+<link rel="stylesheet" href="./arrival90.css?v=91-villages">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -366,16 +367,17 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=90-flight.1"></script>
-<script src="./arrival89.js?v=90-flight.1"></script>
-<script src="./words90.js?v=90-flight.1"></script>
-<script src="./arrival90.js?v=90-flight.1"></script>
+<script src="./words79.js?v=91-villages"></script>
+<script src="./arrival89.js?v=91-villages"></script>
+<script src="./words90.js?v=91-villages"></script>
+<script src="./village91.js?v=91-villages"></script>
+<script src="./arrival90.js?v=91-villages"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=90-flight.1"></script>
-<script src="./device.js?v=90-flight.1"></script>
+<script src="./local86.js?v=91-villages"></script>
+<script src="./device.js?v=91-villages"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -694,6 +696,7 @@ function placeLocal86(i){
  const available=!!base&&!blocked78(i)&&(!r||r.room&&base.at>=r.start&&base.at<r.until)&&!skyBad(i);
  const visit=city86.visits().find(v=>v.i===i&&v.day===tripDate());
  return `<div class="info86">
+ ${seaRow91(i)&&!blocked78(i)?entry91("detail",i):""}
  ${available?routeJump86(i,base.at,food?u86('near'):u86('side')):''}
  ${body}
  <div class="respect86">${ic('ok')}<div><b>${u86('care')}</b><p>${u86(respect86(i))}</p></div></div>
@@ -736,15 +739,15 @@ function stats86(records){
  return [['hood',new Set(ids.map(i=>PA[i])).size],['play',ids.filter(i=>PT[i]!==3).length],['spots',ids.length],['culture',ids.filter(i=>real(i)?['life87','farm87','craft87','market87'].includes(cultureKey87(i)):[0,1,2].includes(i)).length]]
 }
 function visitRow86(v){
- return `<article class="visited86"><div><b>${w86(v.i)} ${demo86(v.i)}</b><small>${md79(v.day)} · ${areaName(PA[v.i])}</small></div>
+ return `<article class="visited86"><div><b>${w86(v.i)} ${demo86(v.i)}</b><small>${md79(v.day)} · ${seaRow91(v.i)?vname91(seaRow91(v.i).v):areaName(PA[v.i])}</small></div>
  ${v.review?`<p lang="${v.lang}">${esc(v.review)}</p>`:''}
  ${v.clip?`<div class="clip87"><a href="${esc(v.clip)}" target="_blank" rel="noopener noreferrer">${v.clip.startsWith('https://www.instagram.')?'Instagram':'TikTok'} · ${u86('watch87')} ↗</a><button type="button" data-detach87="${v.key}">${u86('unlink87')}</button></div>`:''}
  ${v.reply?`<p class="hostReply86"><b>${u86('reply')}</b> ${esc(v.out||v.reply)}</p>${v.out&&v.lang!=='ko'?`<details><summary>${u86('ai')} · ${u86('original')}</summary>${esc(v.reply)}</details>`:''}`:''}
  <div class="kind86">${v.review?'':`<button data-write86="${v.key}">${u86('post')}</button>`}<button data-unvisit86="${v.key}">${u86('undo')}</button></div></article>`
 }
 function trail86(){
- const visits=recorded86(),pending=pending86();
- return `<section class="sch travel86"><h2>${u86('trail')}</h2><p class="sm">${u86('counted')}</p>
+ const visits=recorded86(),pending=pending86(),villages=villageNames91(visits);
+ return `<section class="sch travel86"><h2>${u86('trail')}</h2><p class="sm">${u86('counted')}</p>${villages?`<p class="visited91">${v91('visit')} · ${villages}</p>`:''}
  ${visits.length?`<div class="numbers86">${stats86(visits).map(([k,n])=>`<span>${u86(k)}<b>${n}</b></span>`).join('')}</div><div class="kind86"><button type="button" data-export86="save">${u86('save')}</button><button type="button" data-export86="share">${u86('share')}</button></div>`:''}
  ${pending.map(v=>`<div class="pending86"><span>${md79(v.day)} · ${w86(v.i)} ${demo86(v.i)}</span><button type="button" data-visit86="${v.day}|${v.i}">${u86('visited')}</button></div>`).join('')}
  ${visits.map(visitRow86).join('')}</section>`
@@ -865,16 +868,16 @@ function guestAnswer86(text){
 
 const rural86=h=>h?.license_type==='농어촌민박업';
 const license86=h=>rural86(h)?`<a class="license86" href="${esc(h.license_source_url)}" target="_blank" rel="noopener">${u86('source')} ${esc(h.license_as_of||'')} ↗</a>`:'';
-async function ruralSheet86(i){
+async function ruralSheet86(i,coast=false){
  if(pvOpen){closePlace(true);dt=null}
  over(`<div class="pairSheet86"><h2>${u86('ruralNear')}</h2><p>${w86(i)}</p><div id="rural86" class="st-list"><p>${u86('address')}</p></div></div>`);
  const target=$('rural86');
  try{
   await PJStays.load();if(!target||target!==$('rural86'))return;
-  const range=h=>ride(h.xy,PXY[i]);
-  const options=PJStays.data.stays.filter(h=>rural86(h)&&h.ok&&islet(h.xy)===islet(PXY[i])&&range(h)<=20).sort((a,b)=>range(a)-range(b)).slice(0,4);
-  target.innerHTML=options.length?options.map(h=>`<div class="entry86"><small>${say4('car',{n:range(h)})}</small>${stayCard(h)}</div>`).join(''):`<p class="sm">${u86('noneAround')}</p>`
- }catch{if(target=== $('rural86'))target.innerHTML=`<button type="button" class="btn o" data-rural86="${i}">${ST('retry')}</button>`}
+  const range=h=>coast?coast91.km(h.xy,PXY[i]):ride(h.xy,PXY[i]);
+  const options=PJStays.data.stays.filter(h=>rural86(h)&&h.ok&&islet(h.xy)===islet(PXY[i])&&range(h)<=(coast?3:20)).sort((a,b)=>range(a)-range(b)).slice(0,coast?8:4);
+  target.innerHTML=options.length?options.map(h=>`<div class="entry86"><small>${coast?v91('distance')+' · '+km91(range(h)):say4('car',{n:range(h)})}</small>${stayCard(h)}</div>`).join(''):`<p class="sm">${u86('noneAround')}</p>`
+ }catch{if(target=== $('rural86'))target.innerHTML=`<button type="button" class="btn o" data-${coast?'beds91':'rural86'}="${i}">${ST('retry')}</button>`}
 }
 function jointSet86(i,j){
  if(!city86.joint(i)||planOf(i)&&planOf(j))return '';
@@ -1135,9 +1138,127 @@ async function readSky(){
  if(entered78&&!S.sky&&!$('ov')?.innerHTML&&!['find','st-find'].includes(document.activeElement?.id))draw()
  else if(!S.sky&&skyState==='failed')document.querySelector('.haru-tip')?.remove()
 }
-const atSea=i=>PT[i]===5||/배|보트|섬 여행/.test(RM[i]?.sub[0]||''),inside=i=>!!PLACES[i][5];
+// Keep the historical inventory separate from places that can open a real itinerary.
+const coast91=PJVillage91,records91=coast91.bind(PL,PXY,REAL_FROM);
+const v91=k=>coast91.label(k,S.lang),vname91=v=>coast91.name(v,S.lang);
+const seaRow91=i=>records91.byId.get(i),coastDistance91=(i,j)=>coast91.km(PXY[i],PXY[j]);
+const type91=r=>r.codes.map(v91).join(' · '),fac91=r=>r.fac.map(v91).join(' · ')||v91('unknown');
+const coastDay91=()=>S.plans.filter(q=>booking(q)?.st!=='no'&&seaRow91(q.i));
+const villageNames91=list=>[...new Set(list.map(q=>seaRow91(q.i)).filter(Boolean).map(r=>vname91(r.v)))].join(' · ');
+const filter91={v:'',sport:'',mask:0,focus:null,ctx:''};
+function entry91(ctx,id){
+ const detail=seaRow91(id),plans=coastDay91(),saved=ctx==='my';
+ if(saved&&!plans.length)return '';
+ if(ctx==='stay'&&(S.stq?.trim()||S.mode==='map'||S.stt&&S.stt!=='rural86'))return '';
+ const title=saved?v91('saved'):detail?vname91(detail.v)+' · '+type91(detail):v91(ctx==='food'||ctx==='stay'?ctx:'title');
+ const sub=saved?villageNames91(plans):detail?u86('side')+' · '+u86('rural'):ctx==='food'||ctx==='stay'?'':v91('hint');
+ return `<button class="seaEntry91" type="button" data-coast91="${detail?id:ctx}"><i>${ic('ty5')}</i><span><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span>${forward87()}</button>`
+}
+function nearMeal91(i){
+ if(hasNo()||held90()||isOut79()&&!S.trip.bag2)return;
+ const list=stops(),route=route84(list);
+ const options=places().filter(({i:j})=>real(j)&&PT[j]===3&&!planOf(j)&&islet(PXY[j])===islet(PXY[i])&&coastDistance91(i,j)<=3&&viable86(j,route))
+  .sort((a,b)=>Number(isCafe(a.i))-Number(isCafe(b.i))||coastDistance91(i,a.i)-coastDistance91(i,b.i));
+ for(const {i:j} of options){
+  const m=start86(j,list);
+  if(!m||!available83(j,m.at,list)||route?.carry&&list.filter(s=>s.q&&s.t>=route.start).length>=2)continue;
+  return {...m,set:[{i:j,at:m.at}],type:kind86(j),when:'alternative'}
+ }
+}
+function course91(i){
+ const old=planOf(i),bad=skyBad(i),list=stops(),r=route84(list);
+ if(blocked78(i)||held90()||isOut79()&&!S.trip.bag2)return {bad,old};
+ const anchor=!bad&&viable86(i,r)&&(!old||booking(old)?.st!=='no')&&(old||start86(i,list));
+ if(!anchor||blocked78(i,anchor.at)||!available83(i,anchor.at,list)||r?.carry)return {bad,old,extra:nearMeal91(i)};
+ if(!hasNo())for(const where of ['after','before']){
+  for(const kind of ['meal','cafe']){
+   const extra=pairOptions86(i,anchor.at,where,kind).find(x=>real(x.i)&&coastDistance91(i,x.i)<=3&&available83(x.i,x.at,old?list:stops([...S.plans,anchor])));
+   if(extra)return {anchor,old,extra:{...extra,when:where}}
+  }
+ }
+ return {anchor,old}
+}
+const villageSet91=({anchor,old,extra})=>extra?extra.set:anchor&&!old?[{i:anchor.i,at:anchor.at}]:[];
+const km91=n=>n<1?Math.max(1,Math.round(n*1000))+' m':n.toFixed(1)+' km';
+function card91(row,expanded){
+ const {i,v}=row,stay=filter91.ctx==='stay',course=course91(i),{anchor,old,extra,bad}=course;
+ const set=villageSet91(course),sequence=[...(anchor?[anchor]:[]),...(extra?[extra]:[])].sort((a,b)=>a.at-b.at);
+ const map=mapBtn90(sequence.length?sequence.map(x=>x.i+'-'+x.at).join(','):String(i));
+ const beds=`<button type="button" class="beds91" data-beds91="${i}">${ic('bedline')}<span>${u86('ruralNear')} · 3 km</span>${forward87()}</button>`;
+ const place=(j,at,tag)=>`<button class="stop91" type="button" data-ref86="${j}"><span><small>${tag}</small><b>${at!==undefined?`<time>${hm(at)}</time> `:''}${w86(j)}</b></span>${forward87()}</button>`;
+ const local=extra?place(extra.i,extra.at,(extra.when==='alternative'?v91('alternative'):u86(extra.when))+' · '+u86(extra.type)+' · '+v91('distance')+' '+km91(coastDistance91(i,extra.i))):'';
+ return `<details class="coastCard91"${expanded?' open':''}><summary><span><small>${vname91(v)} · ${type91(row)}</small><b>${w86(i)}</b></span>${foldIcon87}</summary>
+ <div class="body91"><small>${fac91(row)}</small>${stay?beds:''}
+ ${!anchor?`<p class="skip91">${bad?v91('bad'):v91('noslot')}</p>`:''}
+ ${extra?.when==='before'?local:''}
+ ${anchor?place(i,anchor.at,old?t('added'):v91('sport')):''}
+ ${extra?.when!=='before'?local:''}
+ ${set.length?setBtn(set,'btn o'):''}${map}${!stay?beds:''}</div></details>`
+}
+function results91(){
+ const found=records91.filter(filter91),active=found.filter(r=>r.i!=null&&!blocked78(r.i)),old=found.filter(r=>r.i==null);
+ active.sort((a,b)=>Number(b.i===filter91.focus)-Number(a.i===filter91.focus)||Number(!!planOf(b.i))-Number(!!planOf(a.i))||Number(b.v===12)-Number(a.v===12));
+ const hidden=found.length>old.length+active.length;
+ const archive=old.length?`<details class="old91"${!active.length?' open':''}><summary>${v91('archive')} · ${old.length}</summary><p>${v91('unlinked')}</p>
+ ${old.map(r=>`<div><small>${vname91(r.v)} · ${type91(r)}</small><b lang="ko">${esc(r.title)}</b><small>${fac91(r)}</small></div>`).join('')}</details>`:'';
+ return active.map((r,n)=>card91(r,!n)).join('')+(hidden&&!active.length?`<p class="skip91">${w80('flight')}</p>`:'')+archive+(!found.length?`<p>${v91('empty')}</p>`:'')
+}
+function openCoast91(context){
+ const focus=seaRow91(+context)||seaRow91(coastDay91()[0]?.i);
+ if(pvOpen){closePlace(true);dt=null}
+ const local=Array.from(records91.byId.values()).filter(r=>!blocked78(r.i));
+ const preferred=S.lodge?.xy?local.slice().sort((a,b)=>coast91.km(PXY[a.i],S.lodge.xy)-coast91.km(PXY[b.i],S.lodge.xy))[0]:local.find(r=>PA[r.i]===area78()&&area78()!=='all');
+ const first=focus||preferred;
+ const start=first?.v??12;
+ Object.assign(filter91,{ctx:context,v:context==='my'&&coastDay91().length>1?'':String(start),sport:'',mask:0,focus:first?.i??null});
+ const vs=coast91.villages.map((_,v)=>[String(v),vname91(v)]).sort((a,b)=>a[1].localeCompare(b[1],L[S.lang]));
+ const field=(id,k,opts,value)=>`<label><small>${v91(k)}</small>${picker87(id,[['',t('all')],...opts],value)}</label>`;
+ over(`<section class="sea91"><h2>${v91('title')}</h2><p>${v91('survey')} <a href="https://www.data.go.kr/data/15109354/fileData.do" target="_blank" rel="noopener">${u86('source')} ↗</a></p>
+ <small>${ux78('planDay')} · ${tripDate()}</small><div class="fields91">${field('cv91','village',vs,filter91.v)}${field('cs91','sport',coast91.sports.map(k=>[k,v91(k)]),'')}</div>
+ <div class="amen91">${coast91.amenities.map((k,n)=>`<button type="button" aria-pressed="false" data-amen91="${1<<n}">${v91(k)}</button>`).join('')}<button type="button" data-reset91="yes">${v91('reset')}</button></div>
+ <div id="results91" aria-live="polite">${results91()}</div></section>`)
+}
+function refresh91(){
+ const el=$('results91');if(!el)return;
+ el.innerHTML=results91();
+ document.querySelectorAll('[data-amen91]').forEach(b=>b.setAttribute('aria-pressed',String(!!(filter91.mask&+b.dataset.amen91))))
+}
+document.addEventListener('change',e=>{
+ const s=e.target;if(!['cv91','cs91'].includes(s.id))return;
+ filter91[s.id==='cv91'?'v':'sport']=s.value;filter91.focus=null;refresh91()
+});
+function coastClick91(x){
+ if(x.coast91)openCoast91(x.coast91);
+ else if(x.amen91){filter91.mask^=+x.amen91;refresh91()}
+ else if(x.beds91&&seaRow91(+x.beds91))ruralSheet86(+x.beds91,true);
+ else if(x.reset91){
+  Object.assign(filter91,{v:'',sport:'',mask:0,focus:null});
+  for(const id of ['cv91','cs91']){
+   const select=$(id);select.value='';select.closest('.picker87').querySelector('span').textContent=t('all')
+  }
+  refresh91()
+ }else return false;
+ return true
+}
+function coastReply91(text){
+ const req=coast91.request(text);if(!req)return null;
+ const rows=records91.filter(req),near=rows.filter(r=>r.i!=null&&!blocked78(r.i));
+ if(!near.length)return rows.some(r=>r.i!=null&&blocked78(r.i))?{notice80:'flight'}:{a:'ai',r:rows.length?v91('unlinked'):v91('empty'),set:[]};
+ let best;
+ for(const row of near){
+  const course=course91(row.i);
+  if(!best||course.anchor&&(!best.course.anchor||course.extra)||!best.course.anchor&&!best.course.extra&&course.extra)best={row,course};
+  if(course.anchor&&course.extra)break
+ }
+ const {row,course}=best, set=villageSet91(course);
+ const lines=[vname91(row.v)+' · '+type91(row),course.anchor?hm(course.anchor.at)+' · '+p(PL[row.i][0])+' · '+fac91(row):v91(course.bad?'bad':'noslot')];
+ if(course.extra&&!course.anchor)lines.push(v91('alternative'));
+ return {a:'ai',r:[...lines,...set.filter(q=>q.i!==row.i).map(q=>hm(q.at)+' · '+p(PL[q.i][0])),v91('survey')].join('\n'),set,order:set.length>1,sent:new Set(set.map(q=>q.i)),route84:routeKey84(),day91:tripDate()}
+}
+
+const atSea=i=>!!seaRow91(i)||PT[i]===5||/배|보트|섬 여행/.test(RM[i]?.sub[0]||''),inside=i=>!!PLACES[i][5];
 // True when the weather makes this a poor choice now.
-const skyBad=i=>{const k=skyNow();return k==='rain'&&!inside(i)&&RM[i]?.cat!=='전통시장'||k==='wind'&&(atSea(i)||!!islet(PXY[i])||/능선|승마|해안|오름|한라산|등산|트레킹|올레/.test(RM[i]?.sub[0]||''))||coldNow()&&PT[i]===5&&!/해변|해수욕장|유람선/.test(RM[i]?.sub[0]||'')};
+const skyBad=i=>{const k=skyNow();return !!seaRow91(i)&&(coldNow()||k==='wind'||k==='rain')||k==='rain'&&!inside(i)&&RM[i]?.cat!=='전통시장'||k==='wind'&&(atSea(i)||!!islet(PXY[i])||/능선|승마|해안|오름|한라산|등산|트레킹|올레/.test(RM[i]?.sub[0]||''))||coldNow()&&PT[i]===5&&!/해변|해수욕장|유람선/.test(RM[i]?.sub[0]||'')};
 const NEEDS={
  in:i=>inside(i),
  photo:i=>/일출|일몰|전망|포토|노을|해안 명소|폭포|화산 지형|등대|정원 산책/.test(RM[i].hay.replace('일출랜드','')),
@@ -1165,7 +1286,7 @@ const canEat=(i,no=S.no)=>{
 };
 const needsBroth=i=>PT[i]===3&&!!RM[i]&&/국수|찌개|죽|우동|라면|국밥|탕|육수/.test(wordsOf(i));
 const halla78=i=>/한라산 탐방/.test(RM[i]?.sub[0]||'')||/한라산.*(?:탐방|등산)/.test(PL[i]?.[0]?.[0]||'');
-const dive78=i=>pjDive80.test([RM[i]?.sub?.[0],PL[i]?.[0]?.[0],PL[i]?.[0]?.[1]].join(' '));
+const dive78=i=>!!seaRow91(i)?.codes.includes('dive')||pjDive80.test([RM[i]?.sub?.[0],PL[i]?.[0]?.[0],PL[i]?.[0]?.[1]].join(' '));
 // Product buffer only, not a medical clearance. Exclude unknown durations and slots within 24 h of takeoff.
 const flyGap80=(day=tripDate(),T=S.trip)=>between79(day,T.d)*1440+T.dt;
 const diveBlocked80=(i,at,day=tripDate(),T=S.trip)=>dive78(i)&&(!Number.isFinite(at+dur(i))||flyGap80(day,T)-at-dur(i)<1440);
@@ -1599,7 +1720,7 @@ const inTab=i=>S.tab==='food'?PT[i]===3:PT[i]!==3;
 const FOODS=[['all',()=>true],['rest',i=>RM[i].cat==='음식점'],['cafe',isCafe],['mkt',i=>RM[i].cat==='전통시장']];
 function matches83(){
  const w=(S.find||'').trim().normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean),more=w.map(k=>HINT.filter(h=>h[0].test(k)).map(h=>h[1]));
- return places().filter(({i})=>canEat(i)&&w.every((k,n)=>pjMatch80(i,k)||more[n].some(h=>RM[i].hay.includes(h))))
+ return places().filter(({i})=>canEat(i)&&w.every((k,n)=>pjMatch80(i,k)||records91.match(i,k)||more[n].some(h=>RM[i].hay.includes(h))))
 }
 function shown(base=matches83()){
  const f=FOODS[S.fd||0][1],hits=base.filter(({i})=>inTab(i)&&(S.tab==='food'?f(i):S.ty<0||PT[i]===S.ty)&&(area78()==='all'||PA[i]===area78())&&(S.tab==='food'||!S.need||NEEDS[S.need](i)));
@@ -1718,11 +1839,11 @@ const V={
   my(){
    if(S.mv==='info')return `<div class="full my-page">${termBox79()}${myInfo79()}</div>`;
    const saved=savedPlaces.filter(i=>PL[i]),other=myGames().filter(m=>!isToday(m));
-   return `<div class="full my-page">${dayChips79()}<section class="sch day"><h2 class="sr" tabindex="-1">${dayLabel79()}</h2>${refusedList()}${dayLine79()}</section>${trail86()}
+   return `<div class="full my-page">${dayChips79()}<section class="sch day"><h2 class="sr" tabindex="-1">${dayLabel79()}</h2>${refusedList()}${dayLine79()}</section>${entry91('my')}${trail86()}
     ${other.length?`<section class="sch day"><h2>${d('다른 날 일정','Other days')}</h2>${other.map(m=>gameRow(m,true)).join('')}</section>`:''}
     <section class="sch"><h2>${d('저장한 곳','Saved places')}</h2>${saved.length?`<div class="my-saved">${saved.map(i=>{const x=placeOf(i);return`<button type="button" data-pl="${i}">${placePhoto(i)}<span><b>${p(x.n)}</b>${sea78(i)}<small>${areaName(PA[i])} · ${won(x)}</small></span>${ic('forward')}</button>`}).join('')}</div>`:`<p class="my-none">${d('장소에서 ‘저장’을 누르면 여기에 모여요.','Tap Save on a place to keep it here.')}</p>`}</section></div>`},
   home(){const msg=S.nt<0?0:NT[S.nt];
-    return`<div class="main">${services80()}${quick()}${stageCard79()}${dayNear86()}${voice87('home')}${sits()}${line()}</div><div class="side">${msg?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}${adCard()}</div>`},
+    return`<div class="main">${services80()}${quick()}${entry91('home')}${stageCard79()}${dayNear86()}${voice87('home')}${sits()}${line()}</div><div class="side">${msg?`<div class="c"><b>${t('note')}</b>${p(msg)}</div>`:''}${adCard()}</div>`},
   game(){const T0=S.gt<0?0:tour(S.gt),m=T0&&T0.g.find(m=>m.i===S.gm);
     if(!T0)return eventsPage();
     if(!m){const D=[...new Set(T0.g.map(m=>m.d))];return`<div class="main">${crumb([[t('game'),-1],[T0.n]])}${D.map((d,k)=>`<section class="sch day"><h2>${t('day',{n:k+1})} <small>${esc(d)}</small></h2>${T0.g.filter(m=>m.d===d).sort((a,b)=>a.t-b.t).map(m=>evRow(m,S.gt)).join('')}</section>`).join('')}</div><div class="side"><section class="c"><b>${t('iB')}</b>${p(R[rk(T0.type)])}</section>${S.gt?'':`<section class="c"><b>${t('news')}</b>${noticeList()}</section>`}<section class="sch"><h2>${t('loc')}</h2><div class="mapv" data-map="${[...new Set(T0.g.map(m=>m.v))].map(esc).join('|')}"></div><p class="sm">${t('demo')}</p></section></div>`}
@@ -1840,7 +1961,7 @@ function foundList(){
  if(!all.length)return switcher+`<p class="my-none">${other?u83('switch'):say4('findNone')}</p>`;
  const local=!typed&&S.mode!=='map'&&(!S.fd&&S.tab==='food'||S.tab==='jeju'&&!S.need&&S.ty<0);
  const note=`<p class="sm real-note"><b>${all.length===1&&S.lang===1?'1 place':say4('count',{n:all.length})}</b> ${say4('realNote')} ${u83('hours')}${S.tab==='food'&&hasNo()?` ${say4('mustAsk')}`:S.tab==='jeju'&&/kid|easy|photo/.test(S.need)?` ${say4('sitNote')}`:''}</p>`;
- return (typed?switcher:local?entry86(S.tab):'')+note+(S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div>${all.length>12?`<p class="sm">${say4('mapTop')}</p>`:''}`
+ return (typed?switcher:local?entry91(S.tab)+entry86(S.tab):'')+note+(S.mode==='map'?`<div class="mw"><div class="mapv big" data-map="*"></div><div id="mprev" aria-live="polite">${prev()}</div></div>${all.length>12?`<p class="sm">${say4('mapTop')}</p>`:''}`
   :`<div class="pl">${all.slice(0,n).map((x,k)=>`<button class="it ${x.why==='fit'?'':'no'}" data-pl="${x.i}">${placePhoto(x.i)}${planOf(x.i)?`<i class="best">${t('mine')}</i>`:!k&&x.why==='fit'&&!S.find?`<i class="best">${t('best')}</i>`:''}${placeFacts(x)}</button>${local&&k===Math.min(1,all.length-1)?voice87(S.tab):''}`).join('')}</div>${all.length>n?`<button type="button" class="btn o find-more" data-a="findMore">${say4('more30',{n:all.length-n})}</button>`:''}`)
 }
 function refind(){const e=$('found');if(!e)return;e.innerHTML=foundList();translateQuotes87();if(S.mode==='map')mountMaps()}
@@ -1986,7 +2107,7 @@ const origin79=()=>isIn79()?{e:Math.max(nowAt(),readyAt89()),spot:airSpot79()}:{
 // Nothing is suggested before nine on a day that has not begun.
 const planFrom79=()=>Math.max(tripDate()>today78()?540:0,origin79().e);
 // With bags in hand: no hill walks, no long walks, no sea.
-const heavy79=i=>PT[i]===5||PLACES[i][11]>=1||/오름|한라산|올레|둘레길|숲길|산책로|트레킹/.test((RM[i]?.sub[0]||'')+PL[i][0][0]);
+const heavy79=i=>!!seaRow91(i)||PT[i]===5||PLACES[i][11]>=1||/오름|한라산|올레|둘레길|숲길|산책로|트레킹/.test((RM[i]?.sub[0]||'')+PL[i][0][0]);
 const carry79=(i,at,L)=>!oneDay79()&&(isIn79()&&S.trip.bag==='carry'&&at<checkAt89()||isOut79()&&S.trip.bag2==='carry'&&at+dur(i)>(L?checkout83(L)?.t:S.trip.outT))&&heavy79(i);
 const ownOk79=o=>o&&typeof o.id==='string'&&/^o[a-z0-9]+$/.test(o.id)&&typeof o.n==='string'&&Number.isInteger(o.at)&&o.at>=0&&o.at<1440&&Number.isInteger(o.len)&&o.len>0&&o.len<=600;
 const ownSpot79=(w,i)=>Number.isInteger(i)&&PL[i]?placeSpot(i):w==='stay'?staySpot():w==='air'?airSpot79():AREA[w]?{name:areaName(w),ko:AREA[w][0][0],xy:AREA[w][1],addr:cityOf(w)}:null;
@@ -2680,7 +2801,7 @@ function setLodge(id){
 }
 const nearLodge=()=>{const r=isOut79()?route84(stops()):null,A=places().filter(x=>x.why==='fit'&&viable86(x.i,r)&&ride(staySpot().xy,PXY[x.i])<=20).map(x=>({x,d:ride(staySpot().xy,PXY[x.i])-score(x.i)/4})).sort((a,b)=>a.d-b.d).map(q=>q.x);return [...A.filter(x=>PT[x.i]===3).slice(0,2),...A.filter(x=>PT[x.i]!==3).slice(0,2)]};
 const stayTab=()=>`<div class="full stays83">${S.lodge?`<section class="sch st-mine"><h2>${say4('stMine')}</h2><div class="st-name"><b>${lodgeName(S.lodge)}</b>${S.lang&&S.lodge.en?`<small lang="ko">${esc(S.lodge.ko)}</small>`:''}</div><p class="sm">${areaName(S.lodge.area)} · ${S.lang?say4('stS'):'일정과 택시 요금을 이 숙소에 맞췄어요'}</p><div class="st-acts"><button type="button" class="btn o" data-sites="${S.lodge.id}">${say4('stPrice')}</button><button type="button" class="btn o" data-lodge="">${say4('stClear')}</button></div><h3>${say4('stNear')}</h3><div class="pv-list">${nearLodge().map(x=>tile(x)).join('')}</div></section>`:`<div class="approx83">${u83('temp')} · ${areaName(S.stay)}</div>`}
- ${entry86('stay')}<div class="filters"><label class="find">${ic('find')}<span class="sr">${ST('search')}</span><input type="search" id="st-find" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="${ST('search')}" value="${esc(S.stq)}"></label>
+ ${entry91('stay')}${entry86('stay')}<div class="filters"><label class="find">${ic('find')}<span class="sr">${ST('search')}</span><input type="search" id="st-find" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="${ST('search')}" value="${esc(S.stq)}"></label>
  <div class="stSort83 kindStay87"><label>${u86('lodging87')}${picker87('stt83',['','rural86',...PJStays.TYPES].map(k=>[k,k==='rural86'?u86('rural'):k==='house'?u86('house87'):k?ST(k):ST('kinds')]),S.stt)}</label><label>${u83('sort')}${picker87('sort83',[['air',u83('byAir')],['area',u83('byArea')],['name',u83('byName')]],S.sort83||'air')}</label></div>
  <div class="jh-tools"><label class="area-pick"><span class="sr">${say4('wArea')}</span>${picker87('areaSelect87',areas(),area78())}</label>${modeSeg()}</div></div>
  <div id="st-found">${stayFound()}</div></div>`;
@@ -3357,6 +3478,7 @@ function reserve80(items,day,n,share,remove=[],strict=true){
    if(!PL[i]||!Number.isInteger(at)||at<0||at>=1440||blocked78(i,at)||!canEat(i)||planOf(i))return false;
    const slot=city86.capacity(i,day,books);if(slot&&slot.at===at&&slot.left<n)return false;
    const status=trip(i,at);
+   if(seaRow91(i)&&(held90()||skyBad(i)||!available83(i,at,stops())))return false;
    if(strict?status.why:checkTime(i,at).block)return false;
    const q={i,at};
    if(bookable(i)){
@@ -3384,7 +3506,7 @@ let batch80;
 function addSet(set){
  if(Date.now()<lock80)return;
  const items=set.filter(([i,at])=>PL[i]&&!planOf(i)&&!blocked78(i,at)&&canEat(i));
- if(!items.length)return fail80('conflict');
+ if(!items.length||items.some(([i])=>seaRow91(i)&&(held90()||skyBad(i))))return fail80('conflict');
  batch80=items;
  const requests=items.filter(([i])=>bookable(i)),food=requests.some(([i])=>PT[i]===3);
  const section=flag=>{
@@ -3765,6 +3887,7 @@ function takePicks(l,out){
  // Keep private chat questions on the traveller side.
 }
 const chatCards=l=>{
+ if(l.day91&&(l.day91!==tripDate()||held90()||l.set?.some(q=>skyBad(q.i)||blocked78(q.i,q.at)||!planOf(q.i)&&!available83(q.i,q.at,stops([...S.plans,...l.set])))))return '';
  if(!l.set?.length||l.route84!==undefined&&l.route84!==routeKey84())return'';
  const live=l.set.filter(q=>l.sent?.has(q.i)&&!blocked78(q.i,q.at)&&canEat(q.i,[...S.no,...(l.diet?.no||[])])),left=live.filter(q=>!planOf(q.i));
  if(!live.length)return '';
@@ -3843,7 +3966,7 @@ async function askHaru(text,q){
  if(/^(?:안녕(?:하세요)?|하이|hello|hey|hi|hola|bonjour|こんにちは|你好|您好|สวัสดี(?:ครับ|ค่ะ)?|xin chào)[\s!！.]*$/iu.test(text.trim()))return push({notice80:'hello'});
  const risk=pjCare80.test(text)||PJFood.read(text).no.length>0||(diet.meal||/카페|디저트|café|cafe|coffee|กาแฟ|คาเฟ่?|カフェ|咖啡|cà phê/i.test(text))&&(diet.alg||hasNo()||diet.found.length>0);
  if(risk)return push({notice80:'noCheck',diet,food:diet.meal||diet.found.length||diet.alg||hasNo()||/halal|할랄|비건|veg|식단|채식|清真|ハラ|ฮาลาล|chay/i.test(text)});
- const local=guestAnswer86(text);if(local)return push(local);
+ const local=coastReply91(text)||guestAnswer86(text);if(local)return push(local);
  if(!['yes','no'].includes(profile80))return push({notice80:'privacy'});
  const personalized=profile80==='yes';
  const past=personalized?S.log.filter(l=>l.personalized&&l.r&&!l.again).slice(-3).flatMap(l=>[{role:'user',content:l.x},{role:'assistant',content:l.r}]):[];
@@ -3957,7 +4080,7 @@ function start(d){scaleText();aiRolling();addEventListener('resize',aiFit);docum
   if(e.target.id==='pv-taxi')return A.taxiX();
   const b=e.target.closest('button');if(!b)return;
   const x=b.dataset;if((x.set||x.put79||['saveTime','submit80','swapPlan'].includes(x.a))&&Date.now()<lock80)return;
-  if(browse87(x,b)||localClick86(x,b)||click79(x))return;
+  if(coastClick91(x)||browse87(x,b)||localClick86(x,b)||click79(x))return;
   if(x.themeSet){
    document.documentElement.dataset.theme=x.themeSet;
    document.querySelectorAll('.pj-mark img,.org-logo').forEach(img=>img.src=wordmarkSrc());
@@ -4042,7 +4165,7 @@ function checkBatch83(){
    const {i,k,at}=r;
    if(!Number.isFinite(at)||planOf(i)||!canEat(i)){bad.add(k);continue}
    const v=trip(i,at);
-   if(v.why||blocked78(i,at)){
+   if(v.why||blocked78(i,at)||seaRow91(i)&&(held90()||skyBad(i)||!available83(i,at,stops()))){
     bad.add(k);
     for(const s of [...v.over,...(v.why==='soon'?[v.prev]:v.why==='late'?[v.next]:[])]){
      const j=rows.find(m=>m.i===s?.q?.i);if(j)bad.add(j.k)

@@ -69,7 +69,7 @@ function owner86(i){
   ${Object.keys(city86.hosts()).map(Number).filter(j=>city86.host(j).to===i&&city86.host(j).joint&&(!city86.joint(i)||p.to!==j)).map(j=>`<p class="pair86">${esc(name(j))}에서 공동 코스를 제안했어요. 같은 가게를 고르시면 서로 연결돼요.</p>`).join('')}
   <button class="btn main" data-hostedit="1">${p?'소개와 동네 추천 수정':'소개와 동네 추천 등록'}</button>
   <button class="btn quiet" data-seat86="1">${slot?`${s.day.slice(5)} · ${hm(s.at)} 잔여 ${slot.left}명 · 변경`:'날짜별 잔여 인원 등록'}</button>
-  ${p?`<a class="hostPreview86" href="./?tab=${PLACES[i][7]===3?'food':'jeju'}&place=${i}&lang=ko&v=90-flight.1" target="_blank" rel="noopener">여행자 화면 보기 ↗</a>`:''}</section>`}
+  ${p?`<a class="hostPreview86" href="./?tab=${PLACES[i][7]===3?'food':'jeju'}&place=${i}&lang=ko&v=91-villages" target="_blank" rel="noopener">여행자 화면 보기 ↗</a>`:''}</section>`}
   <section class="card owner86"><h2>동네에서 이어진 방문</h2><p class="sub">이 기기의 시연 기록 · 예시 예약 제외</p>
    <div class="numbers86">${[['상세 조회',seen],['추천 유입',r.via],['예약 요청',events.length],['방문 표시',r.visits.length]].map(([a,n])=>`<span>${a}<b>${n}</b></span>`).join('')}</div>
    <p class="sub">조회 대비 요청 ${seen?Math.round(events.length*100/seen)+'%':'집계 전'} · 수락 ${events.filter(b=>b.st==='ok').length}건</p>
@@ -192,6 +192,25 @@ document.addEventListener('change',e=>{if(e.target.id==='photo86')photo86(e.targ
 document.addEventListener('input',e=>{if(e.target.id==='response86'){const b=sheet.querySelector('[data-post86]');if(b){b.prepared=null;b.textContent='답글 미리보기';$('resp86').textContent=''}}});
 window.addEventListener('storage',e=>{if([city86.key,city86.vis,city86.metrics].includes(e.key)){city86.refresh();if(!sheet.open)draw()}});
 
+// Jeju Tourism Association, final December 2025 tables. Do not sum the provisional CSV.
+function shopTour91(){
+ const regions=['일본','중국','홍콩','대만','싱가포르','말레이시아','인도네시아','베트남','태국','아시아 기타','미국','서구 기타'];
+ const year=[82140,1588107,49729,233590,47130,15796,16008,5784,10532,54632,55449,83290],dec=[3089,77075,4966,24009,8876,1730,657,475,1499,4340,3032,3762];
+ const rows=(title,values,prev)=>{
+  const total=values.reduce((a,b)=>a+b,0),fmt=n=>n.toLocaleString('ko-KR');
+  const items=values.map((n,i)=>[regions[i],n]).sort((a,b)=>b[1]-a[1]);
+  return `<details><summary>${title} · ${fmt(total)}명</summary>
+   <p>전년 같은 기간 ${fmt(prev)}명보다 ${((total/prev-1)*100).toFixed(1)}% 증가</p>
+   <ol>${items.map(([name,n])=>`<li><span>${name}</span><b>${fmt(n)}명</b><span>${(n*100/total).toFixed(1)}%</span><i style="width:${n*100/total}%" aria-hidden="true"></i></li>`).join('')}</ol></details>`
+ };
+ return `<details class="tour91"><summary>제주를 찾은 외국인 여행자<small>2025년 제주 전체 · 국적·지역별 통계</small></summary>
+ <p>기간을 눌러 방문객 수와 비중을 확인하세요. 내 매장의 예약 현황은 위에서 확인하세요.</p>
+ ${rows('2025년 전체',year,1905696)}${rows('2025년 12월',dec,108954)}
+ <p><a href="https://www.visitjeju.or.kr/issue/stats/monthly.htm?month=12&amp;year=2025" target="_blank" rel="noopener">제주특별자치도관광협회 확정 통계 ↗</a></p>
+ <h3>손님과 통역하기</h3><p>손님이 편한 언어를 먼저 물어보세요.</p>
+ <div>${L.slice(1).map(lang=>`<button type="button" data-talk="${lang}">${langName(lang)}</button>`).join('')}</div></details>`
+}
+
 const V={
  // Question: what needs my answer now?
  home(i){
@@ -213,6 +232,7 @@ const V={
     <div class="acts"><button type="button" class="btn main" data-talk="${first.lang==='ko'?'en':first.lang}">${ic('mic')}${hm(first.at)} · ${first.lang==='ko'?'통역 언어 선택':langName(first.lang)+' 통역하기'}</button></div></section>`:`<section class="lead"><h1 class="say">오늘 확정된 손님이 없어요</h1><p class="what">예약을 받으면 손님의 언어를 여기서 볼 수 있어요.</p><div class="acts"><button type="button" class="btn main" data-talk="en">${ic('mic')}말로 통역하기</button></div></section>`}
    ${all.length?`<section class="group"><h2>예약 손님</h2><p class="sub">확정 ${n}명 · 대기 ${people83(pending)}명　눌러서 예약 상세 보기</p><div class="rows">${all.map(b=>`<button type="button" class="row" data-open="${b.id}"><time>${hm(b.at)}</time><span><b>${b.st==='ok'?'확정':'대기'} · ${party(b)}</b><small>${langName(b.lang)} · ${b.again?'두 번째 방문':'첫 방문'}${b.sample?' · 예시':''}</small></span>${ic('go')}</button>`).join('')}</div></section>`:''}
    ${asks.length||!real(i)?`<section class="group"><h2>하루방이 받은 질문</h2><p class="sub">이 매장을 두고 여행자가 물어본 말이에요.</p><div class="rows asks">${asks.map(a=>`<div class="row"><span><b>${esc(a.x)}</b><small>${langName(a.lang)} · 시연에서 방금</small></span></div>`).join('')}${ASK(i).map(([q,n])=>`<div class="row"><span><b>${q}</b><small>2026년 3분기 · 예시</small></span><em class="num">${n}번</em></div>`).join('')}</div></section>`:''}
+   ${shopTour91()}
    <p class="foot">손님의 이름과 연락처는 매장에 전달되지 않아요.</p>`},
  // Question: who is waiting for a reply?
  reviews(i){
