@@ -13,7 +13,11 @@
 #root#root.web .lang93 button{background:#edf4ff;color:#1354aa}
 #root#root.web .intro93 h1{font-size:1.38em;line-height:1.3;letter-spacing:-.04em;margin:0;color:#14233a}
 #root#root.web .intro93 p,#root#root.web .flow93 p{color:#506078;margin:6px 0 14px;font-size:.93em}
-#root#root.web :is(.intro93,.flow93) button.btn{display:block;width:100%;padding:15px 12px;background:#145cce;color:white;font-size:1.05em}
+#root#root.web :is(.intro93,.flow93) button.primary93{display:block;box-sizing:border-box;width:100%;margin:12px 0 0;padding:15px 12px;background:#145cce;color:#fff;font-size:1.05em;border:none}
+#root#root.web .flow93 button,#root#root.web .lang93 button,#root#root.web button.link93,#root#root.web button.hint93,#root#root.web .tools .font93,#opening button.launchSOS{border:none}
+#root#root.web .flow93 button.link93{margin-top:6px;background:#f2f6fc;color:#1655a7}
+#root#root.web .flow93 :is(.period93,.opts93) button{border:1px solid #dfe7f2}
+#root#root.web .intro93 .primary93:focus-visible,#root#root.web .flow93 button:focus-visible{outline:3px solid #de7929;outline-offset:2px}
 #root#root.web .intro93>div,#root#root.web .tripbar93,#root#root.web .period93,#root#root.web .hot93{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 #root#root.web .hot93{padding:0;margin:0;width:100%}
 #root#root.web :is(.intro93>div,.tripbar93,.hot93) button{display:flex;align-items:center;justify-content:center;gap:7px;background:white;color:#183252;font-size:.94em;border:1px solid #dee5ef;box-shadow:0 2px 5px #294f8105}
@@ -24,7 +28,10 @@
 #root#root.web .tripbar93 button:first-child{color:#1459bf;background:#eef5ff;border-color:#d5e7ff}
 #root#root.web :is(.hint93,.link93){display:flex;align-items:center;justify-content:center;gap:5px;color:#1255ac;background:none;width:100%;font-size:15px}
 #root#root.web .hint93{background:#fff5dd;color:#824714;text-align:start}
-#root#root.web .sheet>div:has(.flow93){padding:20px 16px calc(22px + env(safe-area-inset-bottom));max-height:94dvh;overflow:auto;overscroll-behavior:contain;scroll-padding-bottom:16px}
+#root#root.web .sheet>div:has(.flow93){padding:10px 16px 0;max-height:94dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:44px minmax(0,1fr);gap:4px;background:white}
+#root#root.web .sheet>div:has(.flow93)::before{display:none}
+#root#root.web .sheet:not(.chats)>div:has(.flow93)>.ib{position:static;margin:0;background:#f1f4f8;color:#152c48}
+#root#root.web .sheet .flow93{grid-area:2/1;min-height:0;min-width:0;max-height:calc(100dvh - max(16px,var(--pj-top,0px)) - 74px);overflow:auto;overscroll-behavior:contain;padding:3px 2px calc(22px + env(safe-area-inset-bottom));scroll-padding:8px;scrollbar-width:none}
 #root#root.web .flow93 h2,.em93 h2{margin:0 40px 12px 0;font-size:1.22em;line-height:1.4}
 #root#root.web .flow93 h3{font-size:1em;margin:18px 0 8px}
 #root#root.web .flow93 small,#root#root.web .cut93 small{display:block;color:#53627a;font-size:.87em;margin:7px 0}
@@ -59,7 +66,13 @@
 .em93 .call a{height:auto;padding:14px;background:#fff3f3;color:#931c21;border-radius:14px;text-decoration:none}
 .em93 .call svg{width:22px;flex:none}
 .em93 .call b{font-size:1.25em}
-.em93 .emergency-actions a{height:auto;white-space:normal;padding:14px}
+.em93 .emergency-actions a.near93{display:flex;align-items:center;gap:10px;justify-content:center;border-radius:14px;text-decoration:none;width:100%;height:auto;white-space:normal;padding:14px;background:#eaf3ff;color:#0c489a;font-weight:700}
+.em93 .near93 svg{width:23px;flex:none}
+.em93 .call>div{height:auto;min-height:0;padding:0;background:transparent;box-shadow:none;border:none}
+.em93 .call>div>a{margin:5px 0}
+.em93 p{margin:14px 0;padding:10px;background:#f4f6f8;border-radius:10px}
+html[data-theme=dark] #root#root.web :is(.intro93,.hot93,.lang93){background:white;border-radius:16px;padding:10px}
+html[data-theme=dark] #root#root.web .tools .font93{color:#cce3ff}
 #opening .launchSOS{position:absolute;right:16px;top:max(42px,calc(12px + env(safe-area-inset-top)));background:white;color:#9d1724;border-radius:16px;padding:8px 12px;max-width:45%;font-weight:750;font-size:15px;min-height:44px;overflow-wrap:anywhere}
 #opening .splash-label{max-width:43%;top:max(42px,calc(12px + env(safe-area-inset-top)))}
 @media(max-width:360px){

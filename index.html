@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-release="93-journeys.1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<html lang="ko" data-release="93-journeys.2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>PLAY JEJU</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/ticket-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/identity/ticket.svg">
@@ -277,21 +277,21 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <link rel="stylesheet" media="(max-width:700px)" href="./mobile.css?v=80-care">
 <link rel="stylesheet" href="./pickup.css?v=80-care">
 <link rel="stylesheet" href="./talk.css?v=80-care">
-<link rel="stylesheet" href="./shape.css?v=93-journeys.1">
+<link rel="stylesheet" href="./shape.css?v=93-journeys.2">
 <link rel="stylesheet" href="./stays.css?v=80-care">
 <link rel="stylesheet" href="./fix78.css?v=80-care&amp;rev=2">
-<link rel="stylesheet" href="./journey79.css?v=93-journeys.1">
+<link rel="stylesheet" href="./journey79.css?v=93-journeys.2">
 <link rel="stylesheet" href="./care80.css?v=80-care">
 <link rel="stylesheet" href="./plan81.css?v=81-plan.2">
-<link rel="stylesheet" href="./local86.css?v=93-journeys.1">
-<link rel="stylesheet" href="./ux83.css?v=93-journeys.1">
+<link rel="stylesheet" href="./local86.css?v=93-journeys.2">
+<link rel="stylesheet" href="./ux83.css?v=93-journeys.2">
 
-<link rel="stylesheet" href="./arrival89.css?v=93-journeys.1">
-<link rel="stylesheet" href="./village91.css?v=93-journeys.1">
-<link rel="stylesheet" href="./arrival90.css?v=93-journeys.1">
-<link rel="stylesheet" href="./easy92.css?v=93-journeys.1">
-<link rel="stylesheet" href="./opening.css?v=93-journeys.1">
-<link rel="stylesheet" href="./journeys93.css?v=93-journeys.1">
+<link rel="stylesheet" href="./arrival89.css?v=93-journeys.2">
+<link rel="stylesheet" href="./village91.css?v=93-journeys.2">
+<link rel="stylesheet" href="./arrival90.css?v=93-journeys.2">
+<link rel="stylesheet" href="./easy92.css?v=93-journeys.2">
+<link rel="stylesheet" href="./opening.css?v=93-journeys.2">
+<link rel="stylesheet" href="./journeys93.css?v=93-journeys.2">
 <script defer src="./pickup.js?v=80-care"></script>
 <script defer src="./transit/bus.js?v=80-care"></script>
 <!-- The same action artwork is used in the shortcuts, guide and place sheet. -->
@@ -368,21 +368,21 @@ button.ev{width:100%;border:0;border-bottom:1px solid var(--line);background:non
 <script src="./diet78.js?v=83-ux&amp;rev=2"></script>
 <script src="./care80.js?v=83-ux"></script>
 <script src="./words78.js?v=80-care"></script>
-<script src="./words79.js?v=93-journeys.1"></script>
-<script src="./arrival89.js?v=93-journeys.1"></script>
-<script src="./words90.js?v=93-journeys.1"></script>
-<script src="./words92.js?v=93-journeys.1"></script>
-<script src="./island92.js?v=93-journeys.1"></script>
-<script src="./village91.js?v=93-journeys.1"></script>
-<script src="./arrival90.js?v=93-journeys.1"></script>
+<script src="./words79.js?v=93-journeys.2"></script>
+<script src="./arrival89.js?v=93-journeys.2"></script>
+<script src="./words90.js?v=93-journeys.2"></script>
+<script src="./words92.js?v=93-journeys.2"></script>
+<script src="./island92.js?v=93-journeys.2"></script>
+<script src="./village91.js?v=93-journeys.2"></script>
+<script src="./arrival90.js?v=93-journeys.2"></script>
 <script src="./people.js?v=83-ux"></script>
 <script src="./book.js?v=83-ux"></script>
 <script src="./stays.js?v=83-ux"></script>
 <script src="./talk.js?v=80-care"></script>
-<script src="./local86.js?v=93-journeys.1"></script>
-<script src="./device.js?v=93-journeys.1"></script>
-<script src="./journeys93.js?v=93-journeys.1"></script>
-<script src="./opening.js?v=93-journeys.1"></script>
+<script src="./local86.js?v=93-journeys.2"></script>
+<script src="./device.js?v=93-journeys.2"></script>
+<script src="./journeys93.js?v=93-journeys.2"></script>
+<script src="./opening.js?v=93-journeys.2"></script>
 <script>if(!window.pjDevice){
 
 // Pair actual visits using the same travel, opening and reservation checks as the timetable.
@@ -1980,7 +1980,7 @@ function askPage(){
  const at=$('ov').querySelector('.ask')?.dataset.k===String(k)?$('ov').querySelector('.ask-in').scrollTop:0;
  $('ov').innerHTML=`<div class="ask" data-k="${k}" role="dialog" aria-modal="true" aria-label="${say4(['q_lang','q_who','q_no','q_like'][k])}"><header>${k?`<button type="button" class="ib" data-step="${k-1}" aria-label="${d('뒤로','Back')}">${ic('back')}</button>`:'<span></span>'}<div class="ask-bar" aria-hidden="true">${[0,1,2,3].map(n=>`<i class="${n<=k?'lit':''}"></i>`).join('')}</div><button type="button" class="txt" data-a="askEnd">${say4('q_skip')}</button></header>
   <div class="ask-in">${k===0?'<div class="lang93">'+info93()+alert93()+'</div>':''}<div class="ask-top">${haru('wave')}<h1>${say4(['q_lang','q_who','q_no','q_like'][k])}</h1></div>${body}</div>
-  <footer><button type="button" class="btn" ${last?'data-a="askEnd"':`data-step="${k+1}"`}>${say4(last?'q_done':'q_next')}</button></footer></div>`;
+  <footer><button type="button" class="btn" ${last?'data-a="askEnd"':`data-step="${k+1}"`}>${say4(k===0?'q_next':last?'q_done':'q_next')}</button></footer></div>`;
  $('ov').querySelector('.ask-in').scrollTop=at
 }
 const mine=()=>{S.person='';S.first=[]};
@@ -4464,7 +4464,7 @@ function hot93(){
 }
 function help93(){
  const el=document.createElement('dialog');el.className='em93';el.lang=L[S.lang];
- el.innerHTML='<button class="ib" data-dismiss93 aria-label="'+t('close')+'">×</button><h2>'+w93('sos')+'</h2>'+callGrid(true)+'<p lang="ko">도움이 필요합니다. 신고를 도와주세요.</p>'+emergencyActions(false);
+ el.innerHTML='<button class="ib" data-dismiss93 aria-label="'+t('close')+'">×</button><h2>'+w93('sos')+'</h2>'+callGrid(true)+'<p lang="ko">도움이 필요합니다. 신고를 도와주세요.</p>'+emergencyActions(false).replace('class="btn o"','class="near93"');
  document.body.append(el);el.addEventListener('close',()=>el.remove(),{once:true});el.querySelector('[data-dismiss93]').onclick=()=>el.close();el.showModal()
 }
 function tripButtons93(){
@@ -4474,7 +4474,7 @@ function tripButtons93(){
 function home93(){
  if(backup83())return hot93()+homeFocus92();
  if(!S.trip.id93&&S.trip.auto&&!S.likes.length&&!S.lodge&&!S.plans.length&&!S.own.length&&!S.games.length&&!S.person&&!S.trip.flight90&&!direct87){
-  return '<div class="intro93"><h1>'+w93('when')+'</h1><p>'+w93('keep')+'</p>'+edit93('new',w93('newTrip'),'btn')+'<div>'+edit93('archive',w93('past'))+'<button data-tab="jeju">'+w92('explore')+'</button></div></div>'+hot93()
+  return '<div class="intro93"><h1>'+w93('when')+'</h1><p>'+w93('keep')+'</p>'+edit93('new',w93('newTrip'),'primary93')+'<div>'+edit93('archive',w93('past'))+'<button data-tab="jeju">'+w92('explore')+'</button></div></div>'+hot93()
  }
  return hot93()+(S.trip.guess93?'<button type="button" class="hint93" data-a="tripInfo">'+w93('later')+' '+ic('forward')+'</button>':'')+homeFocus92()
 }
@@ -4482,10 +4482,10 @@ function start93(prefs=[]){
  form93={month:today78().slice(0,7),a:'',d:'',adults:1,kids:0,who:'',prefs:PJTrips93.clean(prefs),at:'',dt:''};dates93()
 }
 function panel93(html){
- const old=$('ov')?.querySelector('.flow93')?.parentElement;
+ const old=$('ov')?.querySelector('.flow93');
  const scroll=old?.scrollTop||0;
  over('<div class="flow93">'+html+'</div>');
- const host=$('ov').querySelector('.flow93').parentElement;
+ const host=$('ov').querySelector('.flow93');
  if(old&&['.cal93','.opts93'].some(k=>host.querySelector(k)&&old.querySelector(k)))host.scrollTop=scroll
 }
 function dates93(){
@@ -4494,7 +4494,7 @@ function dates93(){
  panel93('<h2>'+w93('people')+'</h2><div class="period93">'+['a','d'].map(k=>edit93('restart',ux78(k==='a'?'arrD':'depD')+'<strong>'+(f[k]?md79(f[k])+' '+week79(f[k]):'—')+'</strong>','',k,'aria-pressed="'+(k===(f.a&&!f.d?'d':'a'))+'"')).join('')+'</div>'+
  PJTrips93.calendar(f,S.lang,today78(),addDay79,between79,L[S.lang])+count('adults')+count('kids')+
  '<div class="period93">'+[['at','arrT'],['dt','depT']].map(([k,name])=>'<label>'+ux78(name)+'<input type="time" data-clock93="'+k+'" value="'+f[k]+'"></label>').join('')+'</div>'+
- '<small>'+w93('later')+'</small><p class="err93" role="alert"></p>'+edit93('style',say4('q_next'),'btn','',ok?'':'disabled'))
+ '<small>'+w93('later')+'</small><p class="err93" role="alert"></p>'+edit93('style',say4('q_next'),'primary93','',ok?'':'disabled'))
 }
 function choose93(){
  const f=form93;
@@ -4502,7 +4502,7 @@ function choose93(){
  panel93('<h2>'+w93('style')+'</h2><p>'+f.a+' – '+f.d+' · '+say4('ppl',{n:f.adults+f.kids})+'</p>'+
  (f.adults>1&&!f.kids?'<div class="opts93">'+['m','c','f'].filter(k=>k!=='c'||f.adults===2).map(k=>pick(k,p(WHO[k]),k===f.who,'companion')).join('')+'</div>':'<b>'+p(WHO[f.kids?'k':'s'])+'</b>')+
  '<h3>'+say4('q_like3')+'</h3><div class="opts93">'+['less',...LIKEKEYS].map(k=>pick(k,k==='less'?w93('less'):say4('L_'+k),f.prefs.includes(k),'pref')).join('')+'</div>'+
- '<small>'+w93('keep')+'</small><p class="err93" role="alert"></p>'+edit93('finish',f.prefs.length?w93('apply'):w93('confirm'),'btn')+edit93('dates',w93('people'),'link93'))
+ '<small>'+w93('keep')+'</small><p class="err93" role="alert"></p>'+edit93('finish',f.prefs.length?w93('apply'):w93('confirm'),'primary93')+edit93('dates',w93('people'),'link93'))
 }
 function snapshot93(me=meNow(),days=dayBox80(),day=tripDate()){
  const {trip,n,who,likes,lodge,stay,area,clock}=me;
@@ -4544,7 +4544,7 @@ function create93(){
 function history93(){
  archive93=all93();
  panel93('<h2>'+w93('device')+'</h2><small>'+w93('keep')+'</small>'+archive93.map(({me},i)=>edit93('read',(me.trip.id93===S.trip.id93?w93('saved')+' · ':'')+me.trip.a+' – '+me.trip.d+'<small>'+say4('ppl',{n:me.n})+'</small>','row93',i)).join('')+
-  (!archive93.length?'<p>'+w93('empty')+'</p>':'')+edit93('new',w93('newTrip'),'btn'))
+  (!archive93.length?'<p>'+w93('empty')+'</p>':'')+edit93('new',w93('newTrip'),'primary93'))
 }
 function read93(i){
  const snap=archive93[i],T=snap.me.trip;
@@ -4570,12 +4570,12 @@ function read93(i){
  panel93('<h2>'+T.a+' – '+T.d+'</h2>'+route+
  visits.map(v=>'<article><b>'+w86(v.i)+'</b><p>'+esc(v.review||u86('visited'))+'</p></article>').join('')+
  (snap.tips.length?'<p>'+w93('question')+'</p><div class="opts93">'+snap.tips.map(k=>edit93('select',k==='less'?w93('less'):say4('L_'+k),'',k,'aria-pressed="false"')).join('')+'</div>':'')+
- edit93('reuse',snap.tips.length?w93('use'):w93('newTrip'),'btn',i)+(T.d>=today78()?edit93('reactivate',w93('reopen'),'link93',i):'')+edit93('archive',w93('past'),'link93'))
+ edit93('reuse',snap.tips.length?w93('use'):w93('newTrip'),'primary93',i)+(T.d>=today78()?edit93('reactivate',w93('reopen'),'link93',i):'')+edit93('archive',w93('past'),'link93'))
 }
 function bag93(r){
  if(!r||!r.key||r.carry)return '';
  const possible=Number.isInteger(S.trip.pickup93),spot=r.airport?airSpot79():S.lodge?staySpot():null;
- return '<div class="cut93"><b>'+w93('pickup')+' · '+(r.room?hm(Math.max(0,r.until)):w93('conflict'))+'</b>'+
+ return '<div class="cut93"><b>'+(r.room?w93('pickup')+' · '+hm(r.until):w93('conflict'))+'</b>'+
  (spot?'<p>'+esc(spot.ko)+' · '+outside89(directions92(spot),say4('dir'))+'</p>':'')+
  '<label>'+w93('deadline')+'<input type="time" aria-label="'+w93('cutoff')+'" data-cutoff93 value="'+(possible?hm(S.trip.pickup93):'')+'"></label>'+
  '<small>'+(possible?hm(S.trip.pickup93)+' · '+(r.room?w93('pickup')+' '+hm(r.until):ux78('short84')):w93('check'))+'</small><button type="button" data-a="services80">'+w80('services')+' '+ic('forward')+'</button></div>'
